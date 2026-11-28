@@ -4,6 +4,17 @@ import { defineConfig, devices } from '@playwright/test';
 // non-desktop projects; see the projects block below.
 const VIEWPORT_SENSITIVE_SPECS = /(visual-regression|responsive|pwa)\.spec\.ts$/;
 
+// Chromium-only flags that remove run-to-run variation in text rasterisation
+// (sub-pixel glyph positioning and hinting), the source of random
+// visual-regression failures on bold headings. WebKit ignores Chromium flags,
+// so the WebKit projects rely on the screenshot tolerance below instead.
+const STABLE_TEXT_RENDERING = [
+  '--font-render-hinting=none',
+  '--disable-font-subpixel-positioning',
+  '--disable-lcd-text',
+  '--force-color-profile=srgb',
+];
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -25,7 +36,13 @@ export default defineConfig({
   // Visual regression settings
   expect: {
     toHaveScreenshot: {
+      // Playwright allows the larger of these two limits. A flat 100px was
+      // tighter than Chromium's own run-to-run glyph anti-aliasing on bold
+      // headings (392-6,042px seen between identical builds), so baselines
+      // failed at random. 0.2% of the image (~1,800px at 1280x720) absorbs
+      // that noise; a real layout shift still moves far more pixels.
       maxDiffPixels: 100,
+      maxDiffPixelRatio: 0.002,
       threshold: 0.2,
       animations: 'disabled',
     },
@@ -44,7 +61,7 @@ export default defineConfig({
     // Desktop Chrome runs the full suite -- it is the reference project.
     {
       name: 'Desktop Chrome',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], launchOptions: { args: STABLE_TEXT_RENDERING } },
     },
     // The remaining viewports run ONLY the specs whose assertions actually
     // depend on viewport size. Previously every project ran every spec, so 412
@@ -83,7 +100,7 @@ export default defineConfig({
     {
       name: 'Mobile Chrome',
       testMatch: VIEWPORT_SENSITIVE_SPECS,
-      use: { ...devices['Pixel 5'] },
+      use: { ...devices['Pixel 5'], launchOptions: { args: STABLE_TEXT_RENDERING } },
     },
     // Small Mobile WebKit (320px - Galaxy Fold, webkit engine)
     {

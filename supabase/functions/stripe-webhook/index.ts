@@ -10,6 +10,43 @@ import { SubscriptionCanceledEmail } from "./_templates/subscription-canceled.ts
 import { logEmail, updateEmailStatus } from "../_shared/emailLogger.ts";
 
 // Helper to determine plan type from Stripe subscription
+// Canonical production origin. Email links previously pointed at the
+// zeroherobudget.lovable.app preview host, and at /account-settings, which is
+// not a route (the page is /account) -- so every billing link in every
+// transactional email 404'd.
+const APP_URL = "https://zeroherobudget.com";
+const DASHBOARD_URL = `${APP_URL}/dashboard`;
+const PORTAL_URL = `${APP_URL}/account`;
+const PRICING_URL = `${APP_URL}/pricing`;
+
+// The Basil API version (2025-08-27.basil) removed `current_period_end` from the
+// Subscription object; the period now lives on each subscription item. Reading
+// the old field yielded undefined, and `new Date(undefined * 1000).toISOString()`
+// throws a RangeError -- which took down every subscription event handler.
+// Falls back to the legacy top-level field so an older API version still works.
+const periodEndSeconds = (subscription: Stripe.Subscription): number | null => {
+  const fromItem = subscription.items?.data?.[0]?.current_period_end;
+  const legacy = (subscription as unknown as { current_period_end?: number }).current_period_end;
+  const seconds = fromItem ?? legacy;
+  return typeof seconds === "number" && Number.isFinite(seconds) ? seconds : null;
+};
+
+// ISO timestamp for the end of the current period, or null when Stripe did not
+// give us one. Callers must handle null rather than writing an Invalid Date.
+const periodEndISO = (subscription: Stripe.Subscription): string | null => {
+  const seconds = periodEndSeconds(subscription);
+  return seconds === null ? null : new Date(seconds * 1000).toISOString();
+};
+
+// A trialing subscription's end-of-trial is trial_end; fall back to the period
+// end, which equals it while the trial is running.
+const trialEndISO = (subscription: Stripe.Subscription): string | null => {
+  const seconds = subscription.trial_end ?? periodEndSeconds(subscription);
+  return typeof seconds === "number" && Number.isFinite(seconds)
+    ? new Date(seconds * 1000).toISOString()
+    : null;
+};
+
 const getPlanType = (subscription: Stripe.Subscription): 'monthly' | 'annual' => {
   const recurringInterval = subscription.items.data[0]?.price?.recurring?.interval;
   return recurringInterval === 'year' ? 'annual' : 'monthly';
@@ -90,7 +127,7 @@ serve(async (req) => {
             stripe_customer_id: customerId,
             subscription_tier: planType, // Now stores 'monthly' or 'annual'
             subscription_amount: amountCents,
-            subscription_end: new Date(subscription.current_period_end * 1000).toISOString(),
+            subscription_end: periodEndISO(subscription),
             updated_at: new Date().toISOString(),
           })
           .eq('email', customerEmail.toLowerCase());
@@ -105,9 +142,9 @@ serve(async (req) => {
           try {
             const resend = new Resend(resendKey);
             const isTrialing = status === 'trialing';
-            const trialEndDate = new Date(subscription.current_period_end * 1000).toISOString();
-            const dashboardUrl = "https://zeroherobudget.lovable.app/dashboard";
-            const portalUrl = "https://zeroherobudget.lovable.app/account-settings";
+            const trialEndDate = trialEndISO(subscription);
+            const dashboardUrl = DASHBOARD_URL;
+            const portalUrl = PORTAL_URL;
 
             // Log email attempt
             const logId = await logEmail(supabase, {
@@ -186,7 +223,7 @@ serve(async (req) => {
             subscription_status: subscriptionStatus,
             subscription_tier: subscriptionStatus === 'canceled' ? null : planType,
             subscription_amount: subscriptionStatus === 'canceled' ? null : amountCents,
-            subscription_end: new Date(subscription.current_period_end * 1000).toISOString(),
+            subscription_end: periodEndISO(subscription),
             updated_at: new Date().toISOString(),
           })
           .eq('email', customer.email.toLowerCase());
@@ -208,7 +245,7 @@ serve(async (req) => {
         const amountCents = subscription.items.data[0]?.price?.unit_amount || 500;
         const planType = getPlanType(subscription);
         const planDisplayName = getPlanDisplayName(planType);
-        const accessEndDate = new Date(subscription.current_period_end * 1000).toISOString();
+        const accessEndDate = periodEndISO(subscription);
 
         const { error: updateError } = await supabase
           .from('profiles')
@@ -230,7 +267,7 @@ serve(async (req) => {
         if (resendKey) {
           try {
             const resend = new Resend(resendKey);
-            const pricingUrl = "https://zeroherobudget.lovable.app/pricing";
+            const pricingUrl = PRICING_URL;
             const supportEmail = "info@zeroherobudget.com";
 
             // Log email attempt
@@ -322,7 +359,7 @@ serve(async (req) => {
         if (resendKey) {
           try {
             const resend = new Resend(resendKey);
-            const portalUrl = "https://zeroherobudget.lovable.app/account-settings";
+            const portalUrl = PORTAL_URL;
             const supportEmail = "info@zeroherobudget.com";
 
             // Log email attempt

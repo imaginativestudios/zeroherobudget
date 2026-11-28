@@ -89,7 +89,10 @@ const AccountSettings = () => {
     try {
       const url = await openCustomerPortal();
       if (url) {
-        window.open(url, '_blank');
+        // Same tab: a window.open() after an await is popup-blocked on iOS Safari.
+        window.location.href = url;
+      } else {
+        toast.error('Could not open the billing portal. Please try again.');
       }
     } catch (error) {
       toast.error('Failed to open subscription portal');

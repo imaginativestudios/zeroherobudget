@@ -75,7 +75,15 @@ const Pricing = () => {
     try {
       const checkoutUrl = await createCheckout(selectedInterval);
       if (checkoutUrl) {
-        window.open(checkoutUrl, '_blank');
+        // Redirect in the same tab. window.open() after an await runs outside the
+        // click gesture, so iOS Safari blocks it and the button does nothing.
+        window.location.href = checkoutUrl;
+      } else {
+        toast({
+          title: 'Could not start checkout',
+          description: 'Please try again. If it keeps happening, contact support.',
+          variant: 'destructive',
+        });
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to create checkout';

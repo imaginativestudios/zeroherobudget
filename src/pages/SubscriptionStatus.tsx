@@ -44,7 +44,9 @@ export default function SubscriptionStatus() {
     try {
       setPortalLoading(true);
       const url = await openCustomerPortal();
-      window.open(url, "_blank");
+      // Same tab: a window.open() after an await is popup-blocked on iOS Safari.
+      if (!url) throw new Error("Could not open the billing portal");
+      window.location.href = url;
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not open billing portal");
     } finally {

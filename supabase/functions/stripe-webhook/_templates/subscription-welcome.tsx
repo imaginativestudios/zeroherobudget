@@ -17,7 +17,9 @@ interface SubscriptionWelcomeEmailProps {
   planDisplayName: string;
   amount: number;
   isTrialing: boolean;
-  trialEndDate: string;
+  // Null when Stripe did not report a trial/period end; the trial line is then
+  // omitted rather than rendering a 1970 date.
+  trialEndDate: string | null;
   dashboardUrl: string;
   portalUrl: string;
 }
@@ -32,11 +34,13 @@ export const SubscriptionWelcomeEmail = ({
   dashboardUrl,
   portalUrl,
 }: SubscriptionWelcomeEmailProps) => {
-  const formattedTrialEnd = new Date(trialEndDate).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const formattedTrialEnd = trialEndDate
+    ? new Date(trialEndDate).toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      })
+    : null;
 
   return (
     <Html>
@@ -82,8 +86,12 @@ export const SubscriptionWelcomeEmail = ({
             {/* Trial Info */}
             {isTrialing && (
               <Text style={trialInfo}>
-                Trial ends: <strong>{formattedTrialEnd}</strong>
-                <br />
+                {formattedTrialEnd && (
+                  <>
+                    Trial ends: <strong>{formattedTrialEnd}</strong>
+                    <br />
+                  </>
+                )}
                 First charge: {planType === 'annual' ? `$${amount}/year` : `$${amount}/month`} after trial
               </Text>
             )}

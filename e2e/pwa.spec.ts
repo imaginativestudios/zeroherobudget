@@ -1,14 +1,26 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('PWA Features', () => {
-  test('manifest is accessible', async ({ page }) => {
-    const response = await page.goto('/site.webmanifest');
-    expect(response?.status()).toBe(200);
-    
-    const manifest = await response?.json();
-    expect(manifest.name).toContain('Zero Hero');
-    expect(manifest.short_name).toBe('Zero Hero');
-    expect(manifest.display).toBe('standalone');
+  // NOTE ON COVERAGE: this suite runs against `npm run dev`, and the PWA plugin
+  // is configured devOptions.enabled:false, so no manifest is generated or
+  // injected in dev. The generated manifest's contents (start_url, scope,
+  // maskable icon) are therefore NOT covered here -- they are only observable
+  // in a production build. Enabling the plugin in dev would register a real
+  // service worker during every e2e run, since useServiceWorkerUpdate.ts calls
+  // registerSW, which is not a trade worth making for this.
+  //
+  // What IS checkable in both modes, and what actually broke: nothing may link
+  // the old static /site.webmanifest. It had no start_url, no scope and no
+  // maskable icon, and being first in the document it won over the generated
+  // manifest -- so the app failed install criteria outright.
+  test('nothing links the old shadowing site.webmanifest', async ({ page }) => {
+    await page.goto('/');
+    const hrefs = await page.evaluate(() =>
+      [...document.querySelectorAll('link[rel="manifest"]')].map((l) =>
+        l.getAttribute('href')
+      )
+    );
+    expect(hrefs).not.toContain('/site.webmanifest');
   });
 
   test('favicon files are accessible', async ({ page }) => {

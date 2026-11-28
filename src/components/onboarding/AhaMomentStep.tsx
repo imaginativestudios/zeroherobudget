@@ -26,6 +26,11 @@ export function AhaMomentStep({ hourlyWage, debt, onContinue, isDemoMode }: AhaM
   let hoursReclaimed = 0;
   let interestSaved = 0;
   let targetDebtName = '';
+  // Whether the minimum payment actually clears this debt. When it doesn't, the
+  // simulation runs to its 600-month cap, and both the date and the
+  // interest-derived "hours" are meaningless -- this screen used to show them
+  // anyway, as "Oct 2076" and "79,518,105 Hours".
+  let clearsDebt = true;
   
   if (hasDebt) {
     const debtItem: DebtItem = {
@@ -42,6 +47,7 @@ export function AhaMomentStep({ hourlyWage, debt, onContinue, isDemoMode }: AhaM
     freedomDate = impact.baselineFreedomDateFormatted;
     interestSaved = impact.totalInterestSaved;
     targetDebtName = debt.name;
+    clearsDebt = impact.baselineClearsDebt;
     
     // Translate to hours using their hourly wage
     const humanTime = translateToHumanTime(
@@ -101,18 +107,21 @@ export function AhaMomentStep({ hourlyWage, debt, onContinue, isDemoMode }: AhaM
               <div className="flex items-center gap-3 mb-2">
                 <Calendar className="h-5 w-5 text-primary" />
                 <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
-                  Freedom Date
+                  {clearsDebt ? 'Freedom Date' : 'The Problem'}
                 </span>
               </div>
               <p className="text-2xl font-bold text-foreground">
-                {freedomDate}
+                {clearsDebt ? freedomDate : 'Interest is outpacing you'}
               </p>
               <p className="text-sm text-muted-foreground mt-1">
-                When you'll pay off {targetDebtName}
+                {clearsDebt
+                  ? `When you'll pay off ${targetDebtName}`
+                  : `The $${debt.minimumPayment.toLocaleString()} minimum on ${targetDebtName} doesn't cover its monthly interest, so the balance grows. Anything you pay above the interest starts shrinking it.`}
               </p>
             </div>
 
-            {/* Hours Reclaimed Card */}
+            {/* Hours Reclaimed Card -- only meaningful once the debt actually clears */}
+            {clearsDebt && (
             <div className="bg-accent/10 rounded-xl p-4 border border-accent/20">
               <div className="flex items-center gap-3 mb-2">
                 <Clock className="h-5 w-5 text-accent" />
@@ -127,6 +136,7 @@ export function AhaMomentStep({ hourlyWage, debt, onContinue, isDemoMode }: AhaM
                 By avoiding interest at ${wage}/hour
               </p>
             </div>
+            )}
 
             {/* First Target Card */}
             <div className="bg-destructive/10 rounded-xl p-4 border border-destructive/20">

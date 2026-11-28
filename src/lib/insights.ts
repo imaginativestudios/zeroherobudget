@@ -128,17 +128,21 @@ function generateDebtInsight(data: InsightData): string | undefined {
   return undefined;
 }
 
-// Helper function to get previous month data (placeholder - you'll need to implement this based on your data structure)
-export function getPreviousMonthData(currentData: any): Partial<InsightData> {
-  // This is a placeholder - you'd implement actual previous month data fetching
-  // For now, return empty object or mock data for demonstration
-  const mockPreviousData = {
-    previousIncome: currentData.income * 0.95,
-    previousExpenses: currentData.expenses * 1.05,
-    previousNetWorth: currentData.netWorth - 500,
-    previousSubscriptions: currentData.subscriptions * 1.1,
-    previousAvailableForDebt: currentData.availableForDebt * 0.9,
-  };
-  
-  return mockPreviousData;
-}
+// No month-over-month comparison is produced yet, and none is faked.
+//
+// This file used to export getPreviousMonthData(), which derived "last month"
+// by multiplying the *current* figures by fixed factors (income x 0.95,
+// expenses x 1.05, net worth - 500, ...). The dashboard fed that straight into
+// the money cards, so every user was told their income rose 5.3% and their
+// spending fell 4.8% -- numbers nobody had measured.
+//
+// A real implementation needs history we do not store yet: income is a single
+// current-value setting (bdt_income) with no history, and net worth is computed
+// from today's balances. Note also that "Planned Expenses" is a budget figure,
+// so it cannot honestly be compared against last month's *actual* spending from
+// the transaction log; those are different quantities.
+//
+// Until that history exists, the previous* fields on InsightData stay undefined.
+// Every insight generator already guards on them and falls through to an
+// insight computed from measured data, and FinancialCard hides its trend row
+// when previousAmount is absent.

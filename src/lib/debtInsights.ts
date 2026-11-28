@@ -91,6 +91,13 @@ export interface FreedomImpactResult {
   baselineFreedomDateFormatted: string;
   newFreedomDateFormatted: string;
   targetDebt: { name: string; balance: number; apr: number } | null;
+  /**
+   * False when the payments never clear the debt within the simulated horizon,
+   * usually because the minimums do not cover the interest. The formatted
+   * dates then read 'Not on this plan' and must not be shown as a promise.
+   */
+  baselineClearsDebt: boolean;
+  newClearsDebt: boolean;
 }
 
 export interface HumanTimeResult {
@@ -220,16 +227,28 @@ export function calculateTrueCost(
     return { purchaseAmount, trueCost: purchaseAmount, opportunityCost: 0, monthsDelayed: 0 };
   }
 
-  const withPayment = getDetailedPaymentSchedule(activeDebts, currentExtraBudget + purchaseAmount, strategy);
-  const withoutPayment = getDetailedPaymentSchedule(activeDebts, currentExtraBudget, strategy);
-  const interestDifference = withoutPayment.summary.totalInterest - withPayment.summary.totalInterest;
-  const monthsDelayed = withoutPayment.summary.totalMonths - withPayment.summary.totalMonths;
+  // A purchase is one-off money, so compare against putting that same one-off
+  // amount at the strategy's target debt. This used to pass
+  // currentExtraBudget + purchaseAmount into the schedule, modelling a $50
+  // dinner as $50 *every month* for the life of the plan and inflating both the
+  // true cost and the months delayed by roughly an order of magnitude.
+  const sortedDebts = [...activeDebts].sort((a, b) =>
+    strategy === 'Avalanche' ? b.apr - a.apr : a.balance - b.balance
+  );
+  const target = sortedDebts[0];
+  const { totalInterestSaved, monthsSaved } = calculateOneTimePaymentImpact(
+    activeDebts,
+    currentExtraBudget,
+    purchaseAmount,
+    target.id,
+    strategy
+  );
 
   return {
     purchaseAmount,
-    trueCost: purchaseAmount + interestDifference,
-    opportunityCost: interestDifference,
-    monthsDelayed: Math.abs(monthsDelayed),
+    trueCost: purchaseAmount + totalInterestSaved,
+    opportunityCost: totalInterestSaved,
+    monthsDelayed: monthsSaved,
   };
 }
 
@@ -246,6 +265,52 @@ function createEmptyImpactResult(): FreedomImpactResult {
     baselineFreedomDateFormatted: 'Already Free!',
     newFreedomDateFormatted: 'Already Free!',
     targetDebt: null,
+    baselineClearsDebt: true,
+    newClearsDebt: true,
+  };
+}
+
+/**
+ * Impact of a ONE-TIME lump payment against a single debt.
+ *
+ * calculateFreedomImpact() models a *recurring* monthly extra, so using it for a
+ * one-off payment counted that amount as if it were paid every month for the
+ * life of the plan -- which overstated the interest saved by roughly 8-11x on
+ * realistic debts, and that inflated figure was written into the transaction
+ * note. This compares the real plan against the same plan with the lump already
+ * applied to the target debt's balance.
+ */
+export function calculateOneTimePaymentImpact(
+  debts: DebtItem[],
+  currentExtraBudget: number,
+  lumpAmount: number,
+  targetDebtId: string,
+  strategy: 'Snowball' | 'Avalanche' = 'Snowball'
+): { totalInterestSaved: number; monthsSaved: number; clearsDebt: boolean } {
+  const activeDebts = debts.filter(d => d.balance > 0);
+  if (activeDebts.length === 0 || lumpAmount <= 0) {
+    return { totalInterestSaved: 0, monthsSaved: 0, clearsDebt: true };
+  }
+
+  const afterStrike = activeDebts.map(d =>
+    d.id === targetDebtId
+      ? { ...d, balance: Math.max(0, d.balance - lumpAmount) }
+      : d
+  );
+
+  const baseline = getDetailedPaymentSchedule(activeDebts, currentExtraBudget, strategy);
+  const improved = getDetailedPaymentSchedule(afterStrike, currentExtraBudget, strategy);
+
+  // A plan that never clears has no meaningful interest total to difference
+  // against, so report no saving rather than a number derived from the cap.
+  if (!baseline.summary.clearsDebt || !improved.summary.clearsDebt) {
+    return { totalInterestSaved: 0, monthsSaved: 0, clearsDebt: false };
+  }
+
+  return {
+    totalInterestSaved: Math.max(0, baseline.summary.totalInterest - improved.summary.totalInterest),
+    monthsSaved: Math.max(0, baseline.summary.totalMonths - improved.summary.totalMonths),
+    clearsDebt: true,
   };
 }
 
@@ -282,11 +347,22 @@ export function calculateFreedomImpact(
     newFreedomDate,
     monthsSaved: baselineSchedule.summary.totalMonths - newSchedule.summary.totalMonths,
     totalInterestSaved: baselineSchedule.summary.totalInterest - newSchedule.summary.totalInterest,
-    baselineFreedomDateFormatted: baselineSchedule.summary.totalMonths > 0
-      ? format(baselineFreedomDate, 'MMM yyyy') : 'Already Free!',
-    newFreedomDateFormatted: newSchedule.summary.totalMonths > 0
-      ? format(newFreedomDate, 'MMM yyyy') : 'Already Free!',
+    // A date is only reported when the schedule actually reaches zero. Without
+    // this guard a plan whose minimums never cover the interest ran to the
+    // 600-month cap and was presented as a debt-free date 50 years out.
+    baselineFreedomDateFormatted: !baselineSchedule.summary.clearsDebt
+      ? 'Not on this plan'
+      : baselineSchedule.summary.totalMonths > 0
+        ? format(baselineFreedomDate, 'MMM yyyy')
+        : 'Already Free!',
+    newFreedomDateFormatted: !newSchedule.summary.clearsDebt
+      ? 'Not on this plan'
+      : newSchedule.summary.totalMonths > 0
+        ? format(newFreedomDate, 'MMM yyyy')
+        : 'Already Free!',
     targetDebt: sortedDebts[0] ? { name: sortedDebts[0].name, balance: sortedDebts[0].balance, apr: sortedDebts[0].apr } : null,
+    baselineClearsDebt: baselineSchedule.summary.clearsDebt,
+    newClearsDebt: newSchedule.summary.clearsDebt,
   };
 }
 

@@ -19,7 +19,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { CurrencyInput } from '@/components/ui/currency-input';
 import { Debt, useLocalDebts } from '@/hooks/useLocalDebts';
-import { calculateFreedomImpact, translateToHumanTime } from '@/lib/debtInsights';
+import { calculateOneTimePaymentImpact, translateToHumanTime } from '@/lib/debtInsights';
 import { useHeroProfile } from '@/hooks/useHeroProfile';
 import { useLocalTransactions } from '@/hooks/useLocalTransactions';
 import { cn } from '@/lib/utils';
@@ -62,10 +62,12 @@ export function StrikePaymentModal({
       type: d.type as 'card' | 'loan'
     }));
     
-    const result = calculateFreedomImpact(debtItems, 0, paymentAmount, 'Snowball');
-    return result;
+    // A strike payment is one-off money against this debt. Passing it to
+    // calculateFreedomImpact() modelled it as a recurring monthly extra and
+    // overstated the interest saved by ~8-11x.
+    return calculateOneTimePaymentImpact(debtItems, 0, paymentAmount, debt.id, 'Snowball');
     
-  }, [paymentAmount, allDebts]);
+  }, [paymentAmount, allDebts, debt.id]);
 
   // Translate to human time
   const humanTime = useMemo(() => {

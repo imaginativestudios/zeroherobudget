@@ -564,13 +564,25 @@ export const DebtSnowball = () => {
                   </ResponsiveContainer>
                 </div>
                 {currentPlan.totalInterest > 0 && (
-                  <div className="mt-4 p-4 bg-muted rounded-lg flex items-center justify-between flex-wrap gap-3">
-                    <div className="text-sm text-muted-foreground">
-                      Total Interest: <span className="font-bold text-destructive text-lg">{formatCurrency(currentPlan.totalInterest)}</span>
+                  <div className="mt-4 p-4 bg-muted rounded-lg space-y-2">
+                    <div className="flex items-center justify-between flex-wrap gap-3">
+                      <div className="text-sm text-muted-foreground">
+                        Total Interest: <span className="font-bold text-destructive text-lg">{formatCurrency(currentPlan.totalInterest)}</span>
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        Debt-Free By: <span className="font-bold text-accent-dark text-lg">{currentPlan.debtFreeDate}</span>
+                      </div>
                     </div>
-                    <div className="text-sm text-muted-foreground">
-                      Debt-Free By: <span className="font-bold text-accent-dark text-lg">{currentPlan.debtFreeDate}</span>
-                    </div>
+                    {/* Without this, a plan that never clears showed the simulation's
+                        600-month cap as a confident debt-free date. */}
+                    {!currentPlan.clearsDebt && (
+                      <p className="text-sm text-muted-foreground">
+                        At these payments the interest grows faster than you're paying
+                        it down, so there's no payoff date to show yet. Raising the
+                        monthly amount above the interest is what starts bringing the
+                        balance down.
+                      </p>
+                    )}
                   </div>
                 )}
               </>

@@ -15,6 +15,13 @@ export interface PayoffResult {
     label: string;
     totalBalance: number;
   }>;
+  /**
+   * False when the simulation hit its month limit with a balance still owing --
+   * i.e. the payments never clear the debt, typically because the minimums do
+   * not cover the monthly interest. Callers must not present the last timeline
+   * label as a debt-free date when this is false.
+   */
+  clearsDebt: boolean;
   totalInterest: number;
   perDebt: Array<{
     id: string;
@@ -62,6 +69,8 @@ export interface DetailedPaymentSchedule {
     totalInterest: number;
     totalPaid: number;
     debtFreeDate: string;
+    /** See PayoffResult.clearsDebt. False means debtFreeDate is '—'. */
+    clearsDebt: boolean;
   };
 }
 
@@ -87,11 +96,14 @@ export function simulatePayoff(
   const monthlyBudget = debts.reduce((sum, debt) => sum + debt.min, 0) + leftover;
 
   if (!debts.length) {
-    return { timeline: [], totalInterest: 0, perDebt: [] };
+    return { timeline: [], totalInterest: 0, perDebt: [], clearsDebt: true };
   }
 
   let month = 0;
   let totalInterest = 0;
+  // Stays false if we leave the loop by exhausting monthsLimit, which means the
+  // debt is never actually paid off under this plan.
+  let clearsDebt = false;
   const timeline: Array<{ label: string; totalBalance: number }> = [];
   const today = new Date();
 
@@ -103,7 +115,10 @@ export function simulatePayoff(
 
   while (month < monthsLimit) {
     const activeDebts = getActiveDebts();
-    if (!activeDebts.length) break;
+    if (!activeDebts.length) {
+      clearsDebt = true;
+      break;
+    }
 
     // Calculate interest for all active debts
     const interestMap = new Map<string, number>();
@@ -169,7 +184,10 @@ export function simulatePayoff(
     
     timeline.push({ label, totalBalance });
 
-    if (totalBalance <= 0.01) break;
+    if (totalBalance <= 0.01) {
+      clearsDebt = true;
+      break;
+    }
     month++;
   }
 
@@ -193,7 +211,7 @@ export function simulatePayoff(
     };
   });
 
-  return { timeline, totalInterest, perDebt };
+  return { timeline, totalInterest, perDebt, clearsDebt };
 }
 
 export interface PayoffPlan {
@@ -211,6 +229,8 @@ export interface PayoffPlan {
   }>;
   totalDebt: number;
   totalInterest: number;
+  /** See PayoffResult.clearsDebt. False means debtFreeDate is '—'. */
+  clearsDebt: boolean;
   totalPaid: number;
   debtFreeDate: string;
   months: number;
@@ -243,6 +263,7 @@ export function calculatePayoffPlan(
       debtFreeDate: '—',
       months: 0,
       timeline: [],
+      clearsDebt: true,
     };
   }
 
@@ -272,7 +293,12 @@ export function calculatePayoffPlan(
   });
 
   const months = result.timeline.length;
-  const debtFreeDate = result.timeline[months - 1]?.label || '—';
+  // Only a real payoff gets a date. Previously the last simulated month was
+  // reported regardless, so a plan that never clears showed the 600-month cap
+  // as a debt-free date.
+  const debtFreeDate = result.clearsDebt
+    ? (result.timeline[months - 1]?.label || '—')
+    : '—';
 
   return {
     priorityOrder,
@@ -282,6 +308,7 @@ export function calculatePayoffPlan(
     debtFreeDate,
     months,
     timeline: result.timeline,
+    clearsDebt: result.clearsDebt,
   };
 }
 
@@ -342,7 +369,8 @@ export function getDetailedPaymentSchedule(
         totalMonths: 0, 
         totalInterest: 0, 
         totalPaid: 0, 
-        debtFreeDate: '—' 
+        debtFreeDate: '—',
+        clearsDebt: true
       } 
     };
   }
@@ -350,6 +378,8 @@ export function getDetailedPaymentSchedule(
   let month = 0;
   let totalInterest = 0;
   let totalPaid = 0;
+  // See simulatePayoff: false means monthsLimit ran out with a balance owing.
+  let clearsDebt = false;
   const months: MonthlyScheduleEntry[] = [];
   const today = new Date();
 
@@ -361,7 +391,10 @@ export function getDetailedPaymentSchedule(
 
   while (month < monthsLimit) {
     const activeDebts = getActiveDebts();
-    if (!activeDebts.length) break;
+    if (!activeDebts.length) {
+      clearsDebt = true;
+      break;
+    }
 
     const monthlyPayments: MonthlyDebtPayment[] = [];
     const debtsPaidOffThisMonth: string[] = [];
@@ -463,12 +496,18 @@ export function getDetailedPaymentSchedule(
       debtsPaidOffThisMonth
     });
 
-    if (remainingBalance <= 0.01) break;
+    if (remainingBalance <= 0.01) {
+      clearsDebt = true;
+      break;
+    }
     month++;
   }
 
   const lastMonth = months[months.length - 1];
-  const debtFreeDate = lastMonth ? lastMonth.label : '—';
+  // Only call it a debt-free date if the debt is actually gone by then. It used
+  // to report the final simulated month unconditionally, so a plan whose
+  // minimums never cover the interest produced a confident "Oct 2076".
+  const debtFreeDate = clearsDebt && lastMonth ? lastMonth.label : '—';
 
   return {
     months,
@@ -476,7 +515,8 @@ export function getDetailedPaymentSchedule(
       totalMonths: months.length,
       totalInterest,
       totalPaid,
-      debtFreeDate
+      debtFreeDate,
+      clearsDebt
     }
   };
 }

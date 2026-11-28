@@ -6,7 +6,9 @@ import { AuthModal } from '@/components/AuthModal';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
 import { DeviceMockups } from '@/components/DeviceMockups';
-import { ArrowRight, Shield, TrendingDown, Target, Heart, Zap, Sprout, ChevronRight } from 'lucide-react';
+import { ArrowRight, Shield, TrendingDown, Target, Heart, Zap, Sprout, ChevronRight, PlayCircle } from 'lucide-react';
+import { loadDemoData } from '@/lib/demoDataLoader';
+import { useToast } from '@/hooks/use-toast';
 import { ScrollCue } from '@/components/ScrollCue';
 import { ProductHuntBadge } from '@/components/ProductHuntBadge';
 import { motion } from 'framer-motion';
@@ -15,6 +17,25 @@ export default function Landing() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup');
   const navigate = useNavigate();
+  const { toast } = useToast();
+
+  // The demo was reachable only from inside /dashboard, which redirects
+  // unauthenticated visitors to /auth -- so there was no way in from here, and
+  // a visitor's only options were a five-step signup or leaving. This drops
+  // them straight into a populated dashboard; loadDemoData() seeds the profile,
+  // income, debts, transactions and accounts, so no onboarding is needed.
+  const exploreDemo = () => {
+    const result = loadDemoData();
+    if (result.loaded) {
+      navigate('/dashboard');
+      return;
+    }
+    toast({
+      title: 'Demo not available',
+      description: result.summary,
+      variant: 'destructive',
+    });
+  };
 
   const openAuth = (mode: 'login' | 'signup') => {
     setAuthMode(mode);
@@ -186,6 +207,27 @@ export default function Landing() {
               >
                 Sign In
               </Button>
+            </motion.div>
+
+            {/* Demo entry -- deliberately its own row rather than a third button
+                in the one above, which would crowd the hero at small widths. */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+              className="flex flex-col items-center gap-1.5 mb-8 sm:mb-12 px-2"
+            >
+              <Button
+                variant="link"
+                onClick={exploreDemo}
+                className="text-white underline min-h-[44px] px-3 py-2 text-sm sm:text-base font-medium"
+              >
+                <PlayCircle className="mr-2 h-4 w-4" aria-hidden="true" />
+                Explore the demo first
+              </Button>
+              <span className="text-white/80 text-xs sm:text-sm">
+                No account needed. Real numbers, nothing to set up.
+              </span>
             </motion.div>
 
             {/* Trust Badges */}
@@ -380,6 +422,17 @@ export default function Landing() {
                 <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </Button>
             </motion.div>
+
+            <p className="mt-4 text-xs sm:text-sm text-white/90">
+              Or{' '}
+              <button
+                onClick={exploreDemo}
+                className="underline hover:text-white transition-colors font-medium"
+              >
+                explore the demo
+              </button>{' '}
+              without an account.
+            </p>
 
             <p className="mt-6 sm:mt-8 text-xs sm:text-sm text-white/90">
               Already have an account?{' '}

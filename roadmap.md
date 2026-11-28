@@ -1,4 +1,5 @@
 # Footer and trademark updates
+- [x] Fix stale Dashboard budget readers with account-key synchronization; nine checks passed for inline edits, payoff dates, multi-row drafts and existing demo math. Real-account verification unavailable on user-managed Supabase; design unchanged and not published.
 - [x] Fix sidebar ScrollArea width and soften active shadow only in Layout.tsx; Dashboard, Budget and Data Management verified at 1280px with demo data, equal 24px insets excluding the border, unclipped badge and preserved title spacing. Preview build passed.
 - [x] Correct shared page-title spacing only in src/index.css; measured 73px phone/69px tablet headers including borders, verified 24px clearance and 40px desktop spacing across 18 route/viewport checks.
 - [x] Activate event-driven referral emails to info@zeroherobudget.com via existing Resend; seven tests/type checks/build passed, live labeled test accepted by Resend and repeat check sent zero. Inbox receipt and real signup trigger remain unverified; no site publishing.

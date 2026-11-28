@@ -43,7 +43,11 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <!-- No manifest link here: vite-plugin-pwa injects one for the generated
+         manifest.webmanifest. A static link to /site.webmanifest used to sit
+         here and, being first in the document, won -- and that file has no
+         start_url, no scope and no maskable icon, so the app failed install
+         criteria entirely. -->
     
     <!-- iOS PWA Configuration -->
     <meta name="apple-mobile-web-app-capable" content="yes" />

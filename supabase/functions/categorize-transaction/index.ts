@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.56.0';
 import { buildCors } from "../_shared/cors.ts";
+import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
 
 // ── Category groups with keyword hints ───────────────────────────────
 const CATEGORY_GROUPS = [
@@ -24,22 +25,10 @@ const sanitizeForLike = (str: string): string => {
   return str.replace(/[%_\\]/g, '\\$&');
 };
 
-// Simple in-memory rate limiter per user
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT_MAX = 10;
-const RATE_LIMIT_WINDOW_MS = 60000;
-
-const checkRateLimit = (userId: string): boolean => {
-  const now = Date.now();
-  const userLimit = rateLimitMap.get(userId);
-  if (!userLimit || now > userLimit.resetTime) {
-    rateLimitMap.set(userId, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return true;
-  }
-  if (userLimit.count >= RATE_LIMIT_MAX) return false;
-  userLimit.count++;
-  return true;
-};
+// Rate limiting lives in the database now -- the Map this file used to keep was
+// per-isolate, and Supabase runs many isolates concurrently, so the counter
+// reset constantly and the limit was far looser than the 10/minute it looked
+// like. See _shared/rateLimit.ts.
 
 serve(async (req) => {
   const corsHeaders = buildCors(req);
@@ -86,11 +75,16 @@ serve(async (req) => {
     }
     const userId = user.id;
 
-    if (!checkRateLimit(userId)) {
-      return new Response(
-        JSON.stringify({ error: "Too many requests. Please wait a moment before trying again." }),
-        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+    const verdict = await checkRateLimit(
+      // The client (src/lib/batchCategorization.ts) paces a bulk import at one
+      // request per 200ms, i.e. 300/minute, so anything below that silently
+      // breaks CSV import. The old in-memory limit claimed 10/minute, which is
+      // why a bulk categorisation used to abandon most of its rows.
+      { bucket: "categorize-transaction", max: 300, windowSeconds: 60 },
+      callerIdentity(req, userId),
+    );
+    if (!verdict.allowed) {
+      return tooManyRequests(verdict, corsHeaders);
     }
 
     // Query user's categorization history

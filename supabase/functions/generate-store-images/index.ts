@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { buildCors } from "../_shared/cors.ts";
+import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
 
 // Image generation prompts - Zero Hero branding with "Sophisticated Adventure" theme
 const PROMPTS: Record<string, string> = {
@@ -73,6 +74,16 @@ Deno.serve(async (req) => {
         JSON.stringify({ error: 'Unauthorized' }),
         { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
+    }
+
+    // Image generation is the most expensive call we make, and this accepted
+    // any valid JWT. It exists to produce a handful of store assets.
+    const verdict = await checkRateLimit(
+      { bucket: "generate-store-images", max: 5, windowSeconds: 3600 },
+      callerIdentity(req, claimsData.claims.sub as string | undefined),
+    );
+    if (!verdict.allowed) {
+      return tooManyRequests(verdict, corsHeaders);
     }
 
     const { type } = await req.json();

@@ -6,6 +6,7 @@ import { renderAsync } from "npm:@react-email/components@0.0.22";
 import { WaitlistWelcomeEmail } from "./_templates/waitlist-welcome.tsx";
 import { logEmail, updateEmailStatus } from "../_shared/emailLogger.ts";
 import { buildCors } from "../_shared/cors.ts";
+import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 const audienceId = Deno.env.get("RESEND_AUDIENCE_ID");
@@ -27,11 +28,26 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Unauthenticated, unlimited, and it sends mail from our DKIM domain using
+    // the same Resend key as account-deletion codes -- an email-bombing
+    // amplifier pointed at our sending reputation.
+    const verdict = await checkRateLimit(
+      { bucket: "subscribe-waitlist", max: 5, windowSeconds: 3600 },
+      callerIdentity(req),
+    );
+    if (!verdict.allowed) {
+      return tooManyRequests(verdict, corsHeaders, "Too many signups from this connection. Please try again later.");
+    }
+
     const { email }: WaitlistRequest = await req.json();
 
+    // A bare includes("@") accepted "@" itself, "a@b", and anything with an @
+    // anywhere in it. This is still deliberately permissive -- real addresses
+    // are stranger than people expect -- but it requires the basic shape.
+    const emailPattern = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
     // Validate email format
-    if (!email || !email.includes("@")) {
+    if (!email || typeof email !== "string" || email.length > 320 || !emailPattern.test(email)) {
       return new Response(
         JSON.stringify({ error: "Invalid email address" }),
         {

@@ -12,6 +12,7 @@ import { formatCurrency } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { soundEffects } from '@/lib/soundEffects';
 import { batchCategorizeTransactions, BatchCategorizationProgress } from '@/lib/batchCategorization';
+import { useToast } from '@/hooks/use-toast';
 import { CategoryBadgeSelect } from './CategoryBadgeSelect';
 import { useTransactionCategorization } from '@/hooks/useTransactionCategorization';
 
@@ -30,6 +31,7 @@ export function ConnectorReviewModal({
   existingTransactions,
   onConfirmImport,
 }: ConnectorReviewModalProps) {
+  const { toast } = useToast();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isImporting, setIsImporting] = useState(false);
   const [importProgress, setImportProgress] = useState(0);
@@ -97,13 +99,23 @@ export function ConnectorReviewModal({
     }));
     
     try {
-      const results = await batchCategorizeTransactions(
+      const { results, notAttempted, stoppedEarly } = await batchCategorizeTransactions(
         transactionsToCategorize,
         (progress) => setCategorizationProgress(progress)
       );
       
       setCategorySuggestions(results);
-      soundEffects.success();
+      // Only celebrate a run that actually finished. This played the success
+      // chime even when most of the list had been silently abandoned.
+      if (stoppedEarly) {
+        toast({
+          title: 'Categorization paused',
+          description: `We categorized ${results.size} of ${transactionsToCategorize.length} transactions before hitting a limit. ${notAttempted} still need a category -- set them below, or try again in a minute.`,
+          variant: 'destructive',
+        });
+      } else {
+        soundEffects.success();
+      }
     } catch (error) {
       console.error('Error during batch categorization:', error);
     } finally {

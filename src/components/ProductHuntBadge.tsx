@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-// Launch moment: Dec 1, 2026 at 12:00 AM Pacific (08:00 UTC).
+// Launch moment: Dec 15, 2026 at 12:00 AM Pacific (08:00 UTC).
 // Before this instant the badge renders nothing so it never links to a hidden launch page.
-const PH_LAUNCH_START = new Date('2026-12-01T08:00:00Z').getTime();
+const PH_LAUNCH_START = new Date('2026-12-15T08:00:00Z').getTime();
 
 const PH_POST_URL =
   'https://www.producthunt.com/posts/zero-hero?embed=true' +

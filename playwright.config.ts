@@ -36,13 +36,14 @@ export default defineConfig({
   // Visual regression settings
   expect: {
     toHaveScreenshot: {
-      // Playwright allows the larger of these two limits. A flat 100px was
-      // tighter than Chromium's own run-to-run glyph anti-aliasing on bold
-      // headings (392-6,042px seen between identical builds), so baselines
-      // failed at random. 0.2% of the image (~1,800px at 1280x720) absorbs
-      // that noise; a real layout shift still moves far more pixels.
-      maxDiffPixels: 100,
-      maxDiffPixelRatio: 0.002,
+      // A ratio, not a flat pixel count. Chromium's run-to-run glyph
+      // anti-aliasing varies by a few hundred pixels per page (up to 1,225px
+      // measured on a 393x727 phone capture), which a flat 100px limit turned
+      // into random failures. 0.5% of the image (~1,430px on phones, ~4,600px
+      // at 1280x720) absorbs that noise; a moved or missing element changes
+      // far more. Do NOT also set maxDiffPixels: Playwright applies the
+      // SMALLER of the two limits, which silently cancels the ratio.
+      maxDiffPixelRatio: 0.005,
       threshold: 0.2,
       animations: 'disabled',
     },

@@ -9,7 +9,7 @@ const navItems = [
   { name: 'Home', href: '/dashboard', icon: Home },
   { name: 'Budget', href: '/budgets', icon: Compass },
   { name: 'Debts', href: '/debts', icon: Cloud },
-  { name: 'Log', href: '/transactions', icon: Scroll },
+  { name: 'Spending', href: '/transactions', icon: Scroll },
 ];
 
 export function MobileBottomNav() {

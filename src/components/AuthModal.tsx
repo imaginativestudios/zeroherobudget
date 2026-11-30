@@ -483,7 +483,7 @@ export function AuthModal({
                 </h1>
               </DialogPrimitive.Title>
               <DialogDescription className="text-center text-sm sm:text-base">
-                Start your journey to financial freedom
+                Track your budget and pay off debt faster
               </DialogDescription>
             </DialogHeader>
 

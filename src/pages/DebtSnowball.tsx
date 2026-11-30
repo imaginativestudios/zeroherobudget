@@ -186,8 +186,8 @@ export const DebtSnowball = () => {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Debt Crusher</h1>
-              <p className="text-sm text-muted-foreground mt-1">Your path to financial freedom</p>
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Debt Payoff Plan</h1>
+              <p className="text-sm text-muted-foreground mt-1">Your payoff order and debt-free date</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" onClick={exportDebts} aria-label="Export debts to CSV">

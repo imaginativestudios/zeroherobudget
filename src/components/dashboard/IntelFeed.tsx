@@ -54,7 +54,7 @@ export function IntelFeed({
       </div>
       
       <p className="text-sm text-muted-foreground mb-6" role="status" aria-live="polite">
-        Your surplus, spending guardrails and projected debt-free date.
+        Your spare money, your spending limits and your projected debt-free date.
       </p>
 
       {/* Cards Grid */}

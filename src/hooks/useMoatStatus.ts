@@ -183,9 +183,8 @@ export function useMoatStatus(): MoatStatusResult {
     };
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame();
     
-    // Show heroic toast
-    toast.success('Defenses Fully Restored!', {
-      description: 'Your fortress stands strong once more. The moat is at full strength!',
+    toast.success('Emergency fund restored', {
+      description: 'Your emergency fund is back to its full target amount.',
       icon: '🛡️',
       duration: 6000,
     });

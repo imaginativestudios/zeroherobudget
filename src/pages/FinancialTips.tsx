@@ -99,7 +99,7 @@ export default function FinancialTips() {
           </div>
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Financial Tips</h1>
-            <p className="text-muted-foreground mt-1">Expert advice for your financial journey</p>
+            <p className="text-muted-foreground mt-1">Plain-English guides to budgeting and debt</p>
           </div>
         </div>
       </div>

@@ -36,7 +36,7 @@ export const SubscriptionCanceledEmail: React.FC<SubscriptionCanceledEmailProps>
   return (
     <Html>
       <Head />
-      <Preview>Thank you for being part of Zero Hero. Your quest is paused, but we'll be here when you're ready to continue.</Preview>
+      <Preview>Your subscription is cancelled. Your data stays put if you come back.</Preview>
       <Body style={main}>
         <Container style={container}>
           {/* Header */}
@@ -47,7 +47,7 @@ export const SubscriptionCanceledEmail: React.FC<SubscriptionCanceledEmailProps>
           {/* Content */}
           <Section style={content}>
             <Text style={iconStyle}>👋</Text>
-            <Heading style={title}>Your Quest is Paused</Heading>
+            <Heading style={title}>Your subscription is cancelled</Heading>
             <Text style={subtitle}>
               Thank you for being part of Zero Hero, {email.split("@")[0]}.
             </Text>
@@ -76,16 +76,15 @@ export const SubscriptionCanceledEmail: React.FC<SubscriptionCanceledEmailProps>
             <Section style={welcomeBackBox}>
               <Text style={welcomeBackTitle}>We'd love to have you back</Text>
               <Text style={welcomeBackText}>
-                If you ever want to continue your quest toward financial freedom, 
-                we'll be here with open arms. Your progress, your data, your journey—it's 
-                all waiting for you.
+                If you want to pick this back up later, your budget, debts and
+                history are all still here.
               </Text>
             </Section>
 
             {/* CTA Button */}
             <Section style={buttonContainer}>
               <Link href={pricingUrl} style={button}>
-                Start a New Quest
+                Resubscribe
               </Link>
             </Section>
 
@@ -98,7 +97,7 @@ export const SubscriptionCanceledEmail: React.FC<SubscriptionCanceledEmailProps>
             </Text>
 
             <Text style={closingNote}>
-              Wishing you continued success on your financial journey,<br />
+              Wishing you all the best,<br />
               <strong>The Zero Hero Team</strong>
             </Text>
           </Section>

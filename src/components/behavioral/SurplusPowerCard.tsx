@@ -1,7 +1,7 @@
 /**
  * Surplus Power Card
  * 
- * Displays the calculated Surplus Power metric with contextual hero messaging.
+ * Displays the monthly surplus with a short contextual message.
  * Shows Income - Survival - Debt Minimums = Surplus Power
  */
 
@@ -21,7 +21,7 @@ export function SurplusPowerCard() {
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
             <Zap className="h-4 w-4 text-warning" />
-            Surplus Power
+            Monthly Surplus
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -78,7 +78,7 @@ export function SurplusPowerCard() {
         <CardTitle className="text-sm font-medium flex items-center justify-between">
           <span className="flex items-center gap-2">
             <Zap className="h-5 w-5 text-warning" />
-            Surplus Power
+            Monthly Surplus
           </span>
           <span className={cn('text-xs px-2 py-0.5 rounded-full', config.bgColor, config.color)}>
             {config.label}

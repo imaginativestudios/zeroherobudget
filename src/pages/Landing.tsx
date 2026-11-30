@@ -21,38 +21,34 @@ export default function Landing() {
     setAuthModalOpen(true);
   };
 
-  const beginQuest = () => {
+  const startForFree = () => {
     navigate('/onboarding');
   };
 
-  // The Three Oaths
-  const oaths = [
+  const principles = [
     {
       icon: Heart,
-      title: 'The Sanctuary',
-      quote: '"Build a safe haven before the storm."',
+      title: 'Your emergency fund first',
       description: 'Your first goal: A $1,000 emergency fund. This safety net protects 80% of people from falling back into debt.',
     },
     {
       icon: Zap,
-      title: 'The Freedom Engine',
-      quote: '"Every dollar saved is an hour of life reclaimed."',
-      description: 'We calculate the TRUE cost of purchases—in hours of work, not just dollars.',
+      title: 'Prices in hours, not just dollars',
+      description: 'We calculate the true cost of purchases—in hours of work, not just dollars.',
     },
     {
       icon: Sprout,
       title: 'Growth Over Guilt',
-      quote: '"There are no failures here—only lessons."',
-      description: 'Off the path? That\'s just a \'Detour\' not a character flaw. Behind on goals? You\'re \'Finding the Way.\'',
+      description: 'Over budget one month? That is data, not a verdict. We show you what changed and what to do next.',
     },
   ];
 
-  // The Path - Stoic Wisdom Journey
-  const journeyLevels = [
+  // The four steps shown in the 'How it works' section
+  const howItWorksSteps = [
     {
       level: 1,
       title: 'Establish Your Budget',
-      quote: 'You must see the path before you can walk it.',
+      quote: 'You cannot plan what you have not written down.',
       milestones: [
         'Complete onboarding',
         'Log your first month of transactions',
@@ -62,7 +58,7 @@ export default function Landing() {
     {
       level: 2,
       title: 'Build Your Starter Fund',
-      quote: 'A hero builds on solid ground, not sand.',
+      quote: 'Build the safety net before you attack the debt.',
       milestones: [
         'Save $1,000 emergency fund',
         'Maintain consistent tracking',
@@ -72,7 +68,7 @@ export default function Landing() {
     {
       level: 3,
       title: 'Eliminate Consumer Debt',
-      quote: 'Remove the weight of the past to move forward.',
+      quote: 'Clearing debt frees up money every single month.',
       milestones: [
         'Pay off your first debt',
         'Maintain momentum',
@@ -82,7 +78,7 @@ export default function Landing() {
     {
       level: 4,
       title: 'Financial Freedom',
-      quote: 'The ultimate victory is owning your own time.',
+      quote: 'The goal is choosing how you spend your time.',
       milestones: [
         'All consumer debts eliminated',
         'Full emergency fund (3-6 months)',
@@ -161,7 +157,7 @@ export default function Landing() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto px-2"
             >
-              Your debt doesn't define you. Your journey does.
+              Free to start. No bank connection required.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -175,7 +171,7 @@ export default function Landing() {
                 size="lg"
                 variant="inverse"
                 className="text-sm sm:text-base md:text-lg px-6 sm:px-8 h-11 sm:h-12"
-                onClick={beginQuest}
+                onClick={startForFree}
               >
                 Get Started Free
                 <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
@@ -222,23 +218,23 @@ export default function Landing() {
             </motion.div>
           </div>
 
-          <ScrollCue targetId="oaths-section" />
+          <ScrollCue targetId="principles-section" />
         </section>
 
-        {/* The Three Oaths Section */}
-        <section id="oaths-section" className="py-16 sm:py-24 bg-background/80 backdrop-blur-sm">
+        {/* Principles Section */}
+        <section id="principles-section" className="py-16 sm:py-24 bg-background/80 backdrop-blur-sm">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-foreground">
-                The Three Oaths
+                What Zero Hero believes
               </h2>
               <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-                Every Zero Hero pledges to honor these truths
+                Three principles behind every number we show you
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-              {oaths.map((oath, idx) => (
+              {principles.map((principle, idx) => (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, y: 30 }}
@@ -247,15 +243,12 @@ export default function Landing() {
                   transition={{ duration: 0.5, delay: idx * 0.15 }}
                   className="bg-card border border-border rounded-xl p-6 sm:p-8 hover:shadow-royal transition-all duration-300 hover:scale-[1.02]"
                 >
-                  <oath.icon className="w-10 h-10 sm:w-12 sm:h-12 text-primary mb-4" aria-hidden="true" />
+                  <principle.icon className="w-10 h-10 sm:w-12 sm:h-12 text-primary mb-4" aria-hidden="true" />
                   <h3 className="text-xl sm:text-2xl font-bold mb-3 text-card-foreground">
-                    {oath.title}
+                    {principle.title}
                   </h3>
-                  <p className="text-accent font-normal mb-4 text-sm sm:text-base">
-                    {oath.quote}
-                  </p>
                   <p className="text-muted-foreground text-sm sm:text-base">
-                    {oath.description}
+                    {principle.description}
                   </p>
                 </motion.div>
               ))}
@@ -263,15 +256,15 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* The Path Section - Journey Map */}
+        {/* How it works */}
         <section className="py-16 sm:py-24 bg-secondary overflow-x-clip">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-foreground">
-                The Path
+                How it works
               </h2>
               <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-                Your path to financial freedom
+                Four steps, in order
               </p>
             </div>
 
@@ -280,7 +273,7 @@ export default function Landing() {
               {/* Timeline Line */}
               <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-primary/30 transform sm:-translate-x-1/2" />
 
-              {journeyLevels.map((level, idx) => (
+              {howItWorksSteps.map((level, idx) => (
                 <motion.div
                   key={level.level}
                   initial={{ opacity: 0, x: idx % 2 === 0 ? -30 : 30 }}
@@ -363,7 +356,7 @@ export default function Landing() {
               transition={{ delay: 0.1 }}
               className="text-sm sm:text-base md:text-lg lg:text-xl mb-8 sm:mb-12 text-white/90 max-w-2xl mx-auto px-2"
             >
-              Transform your relationship with money. Your path to financial freedom starts today.
+              Add your debts, see your debt-free date. Takes about two minutes.
             </motion.p>
 
             <motion.div
@@ -375,7 +368,7 @@ export default function Landing() {
               <Button
                 size="lg"
                 variant="inverse"
-                onClick={beginQuest}
+                onClick={startForFree}
                 className="text-sm sm:text-base md:text-lg px-6 sm:px-8 py-4 sm:py-6"
               >
                 Get Started Free

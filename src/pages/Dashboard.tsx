@@ -272,7 +272,7 @@ export const Dashboard = () => {
   }, !isLoadingDebts);
 
   // Get greeting name
-  const greetingName = userProfile?.first_name || userProfile?.display_name || 'hero';
+  const greetingName = userProfile?.first_name || userProfile?.display_name || 'there';
 
   // Auth for welcome toast
   const { user } = useAuth();
@@ -544,7 +544,7 @@ export const Dashboard = () => {
         />
       </motion.div>
 
-      {/* Financial Insights - Surplus Power, Shadow Budget, Freedom Timeline */}
+      {/* Financial Insights - Monthly Surplus, Spending Impact, Freedom Timeline */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

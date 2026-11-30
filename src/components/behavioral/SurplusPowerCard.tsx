@@ -44,7 +44,7 @@ export function SurplusPowerCard() {
         <CardHeader className="p-6 pb-2">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
             <Zap className="h-5 w-5 text-warning" />
-            Surplus Power
+            Monthly Surplus
           </CardTitle>
         </CardHeader>
         <CardContent className="p-6 pt-0 space-y-3">

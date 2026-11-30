@@ -63,8 +63,13 @@ export default defineConfig(({ mode }) => ({
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MiB
-        globPatterns: ['**/*.{js,css,ico,png,svg,woff2}'],
-        navigateFallback: null,
+        // 'html' matters: without it index.html was never precached, so with
+        // navigateFallback also null an offline navigation had nothing to serve
+        // -- while /install advertised "Works Offline".
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        navigateFallback: '/index.html',
+        // The OAuth callback must reach the network, never the SPA shell.
+        navigateFallbackDenylist: [/^\/~oauth/],
         runtimeCaching: [
           {
             urlPattern: ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/~oauth'),

@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { EditableValue } from '@/components/ui/editable-value';
 import { formatCurrency } from '@/lib/utils';
-import { FUNCTIONAL_COPY, HEROIC_SUBTEXTS } from '@/lib/functionalVocabulary';
+import { FUNCTIONAL_COPY, CARD_SUBTEXTS } from '@/lib/functionalVocabulary';
 import { cn } from '@/lib/utils';
 
 interface EmergencyFundCardProps {
@@ -88,7 +88,7 @@ export function EmergencyFundCard({
                 {FUNCTIONAL_COPY.emergencyFund}
               </CardTitle>
               <p className="text-sm text-muted-foreground mt-0.5">
-                {HEROIC_SUBTEXTS.emergencyFund}
+                {CARD_SUBTEXTS.emergencyFund}
               </p>
             </div>
             {isComplete && (

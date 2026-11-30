@@ -150,7 +150,7 @@ const CheckoutSuccess = () => {
                     <div className="mx-auto w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
                       <Trophy className="w-8 h-8 text-primary" aria-hidden="true" />
                     </div>
-                    <h1 className="text-3xl font-bold text-foreground">Your Quest Begins!</h1>
+                    <h1 className="text-3xl font-bold text-foreground">You're all set</h1>
                     <p className="inline-flex items-center gap-2 text-primary font-medium">
                       <Sparkles className="h-4 w-4" aria-hidden="true" />
                       {isTrialing ? 'Your 7-day free trial is active' : 'Your subscription is active'}

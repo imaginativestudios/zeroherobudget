@@ -20,10 +20,10 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-// Navigation items - Thematic Headers, Functional Names
+// Navigation items
 const navigationItems = [
   { name: "Dashboard", href: "/dashboard", icon: Home },
-  { name: "Journey", href: "/journey", icon: Rocket },
+  { name: "My Plan", href: "/journey", icon: Rocket },
   { name: "Budget", href: "/budgets", icon: Compass },
   { name: "Debt Strategy", href: "/debts", icon: Cloud },
   { name: "Transactions", href: "/transactions", icon: Scroll },

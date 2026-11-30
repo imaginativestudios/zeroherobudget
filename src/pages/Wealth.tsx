@@ -130,7 +130,7 @@ export default function Wealth() {
             Wealth Optimizer
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base">
-            Your money is on the bench—let's get it in the game! 👟
+            Cash sitting in checking earns nothing. Move the surplus to savings.
           </p>
         </div>
 

@@ -110,7 +110,7 @@ export function ShadowImpactCard({
     });
     
     // Show success toast
-    toast.success("Hero Move!", {
+    toast.success("Nice call", {
       description: `${formatCurrency(amount)} redirected to debt payoff. You're ${humanTime.displayString} closer to freedom!`,
     });
     

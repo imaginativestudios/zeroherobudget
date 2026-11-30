@@ -41,7 +41,7 @@ export const SubscriptionWelcomeEmail = ({
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Zero Hero, brave adventurer. Your quest begins now!</Preview>
+      <Preview>You're all set. Here's what happens next.</Preview>
       <Body style={main}>
         <Container style={container}>
           {/* Header */}
@@ -53,9 +53,9 @@ export const SubscriptionWelcomeEmail = ({
           <Section style={content}>
             {/* Trophy and Title */}
             <Text style={trophyIcon}>🏆</Text>
-            <Heading style={title}>Your Quest Begins!</Heading>
+            <Heading style={title}>You're all set</Heading>
             <Text style={subtitle}>
-              Welcome to Zero Hero, brave adventurer.
+              Welcome to Zero Hero.
               {isTrialing
                 ? " Your 7-day trial has been activated."
                 : " Your subscription is now active."}

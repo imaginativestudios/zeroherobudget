@@ -27,7 +27,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { CompactDebtRow } from './CompactDebtRow';
 import { PayoffStrategyCard } from './PayoffStrategyCard';
 import { formatCurrency } from '@/lib/utils';
-import { FUNCTIONAL_COPY, HEROIC_SUBTEXTS } from '@/lib/functionalVocabulary';
+import { FUNCTIONAL_COPY, CARD_SUBTEXTS } from '@/lib/functionalVocabulary';
 import type { Debt } from '@/hooks/useLocalDebts';
 import type { DebtItem } from '@/lib/debtCalculations';
 
@@ -118,7 +118,7 @@ export function CommandCenter({
                     </Tooltip>
                   </CardTitle>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    {HEROIC_SUBTEXTS.debts}
+                    {CARD_SUBTEXTS.debts}
                   </p>
                 </div>
                 {activeDebts.length > 0 && (
@@ -216,7 +216,7 @@ export function CommandCenter({
                     </Tooltip>
                   </CardTitle>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    {HEROIC_SUBTEXTS.budget}
+                    {CARD_SUBTEXTS.budget}
                   </p>
                 </div>
               </div>

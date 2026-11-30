@@ -95,28 +95,33 @@ export const FUNCTIONAL_COPY = {
   excellent: 'Excellent',
   good: 'Good',
 
-  // Levels (keep some flavor for gamification)
-  squire: 'Beginner',
-  knight: 'Intermediate',
-  warrior: 'Advanced',
-  hero: 'Expert',
-  legend: 'Master',
+  // Levels. The keys used to be squire/knight/warrior/hero/legend; they were
+  // already mapped to these plain labels, so the fantasy keys bought nothing
+  // but a way for the vocabulary to creep back in.
+  level1: 'Beginner',
+  level2: 'Intermediate',
+  level3: 'Advanced',
+  level4: 'Expert',
+  level5: 'Master',
 };
 
 /**
- * Heroic subtexts to add flavor without confusing primary labels
+ * Short subtexts shown under the primary labels. Plain descriptions of what the
+ * number is -- five of these were fantasy phrasing ("Your Journey Log",
+ * "Your Remaining Vitality") sitting directly under a figure the user needs to
+ * read quickly.
  */
-export const HEROIC_SUBTEXTS = {
+export const CARD_SUBTEXTS = {
   budget: 'Monthly cash flow',
   debts: 'Active balances',
   emergencyFund: 'Emergency reserve',
   debtStrategy: 'Debt elimination plan',
   strategy: 'Debt elimination plan',
-  transactions: 'Your Journey Log',
-  achievements: 'Your Milestones',
-  reports: 'Your Discoveries',
-  leftToSpend: 'Your Remaining Vitality',
-  surplus: 'Your Surplus Power',
+  transactions: 'Income and spending',
+  achievements: 'Progress',
+  reports: 'Reports',
+  leftToSpend: 'Left to spend',
+  surplus: 'Monthly surplus',
 };
 
 /**
@@ -127,10 +132,10 @@ export function getFunctionalTerm(term: keyof typeof FUNCTIONAL_COPY): string {
 }
 
 /**
- * Get the heroic subtext for a section
+ * Get the subtext for a section
  */
-export function getHeroicSubtext(section: keyof typeof HEROIC_SUBTEXTS): string {
-  return HEROIC_SUBTEXTS[section] || '';
+export function getCardSubtext(section: keyof typeof CARD_SUBTEXTS): string {
+  return CARD_SUBTEXTS[section] || '';
 }
 
 /**

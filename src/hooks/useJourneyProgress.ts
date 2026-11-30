@@ -4,7 +4,20 @@ import { useHeroProfile } from './useHeroProfile';
 import { useLocalDebts } from './useLocalDebts';
 import { useLocalExpenses } from './useLocalExpenses';
 import { useLocalAccounts } from './useLocalAccounts';
-import { HEROIC_COPY } from '@/lib/heroicVocabulary';
+// Step titles and subtexts used to live in lib/heroicVocabulary.ts, a map of
+// fantasy euphemisms ("The Atlas" for budget, "The Shadow" for debt). Only
+// these fourteen entries were ever imported, and only here, so they now live
+// beside the steps they label and the rest of the module is gone. Subtexts are
+// plain statements of why each step comes where it does.
+const STEP_COPY = {
+  step1: { title: 'Establish Your Budget',        subtext: 'You cannot plan what you have not written down.' },
+  step2: { title: 'Build Starter Fund',           subtext: 'Build the safety net before you attack the debt.' },
+  step3: { title: 'Eliminate Consumer Debt',      subtext: 'Clearing debt frees up money every single month.' },
+  step4: { title: 'Save 3-6 Months Expenses',     subtext: 'Three to six months of expenses means a bad month stays a bad month.' },
+  step5: { title: 'Start Building Wealth',        subtext: 'Idle cash earns nothing. Move it somewhere that pays.' },
+  step6: { title: 'Invest for the Future',        subtext: 'Invest early; time does most of the work.' },
+  step7: { title: 'Financial Freedom',            subtext: 'The goal is choosing how you spend your time.' },
+} as const;
 
 export interface JourneyStep {
   id: number;
@@ -29,56 +42,56 @@ interface JourneyProgress {
 const JOURNEY_STEPS_CONFIG = [
   {
     id: 1,
-    title: HEROIC_COPY.journeyStep1,
-    quote: HEROIC_COPY.wisdomBudget,
+    title: STEP_COPY.step1.title,
+    quote: STEP_COPY.step1.subtext,
     icon: Compass,
     actionHref: '/budgets',
     actionLabel: 'Set Up Budget',
   },
   {
     id: 2,
-    title: HEROIC_COPY.journeyStep2,
-    quote: HEROIC_COPY.wisdomStarterFund,
+    title: STEP_COPY.step2.title,
+    quote: STEP_COPY.step2.subtext,
     icon: Blocks,
     actionHref: '/dashboard',
     actionLabel: 'Add to Fund',
   },
   {
     id: 3,
-    title: HEROIC_COPY.journeyStep3,
-    quote: HEROIC_COPY.wisdomDebtFree,
+    title: STEP_COPY.step3.title,
+    quote: STEP_COPY.step3.subtext,
     icon: Link2,
     actionHref: '/debts',
     actionLabel: 'View Debt Strategy',
   },
   {
     id: 4,
-    title: HEROIC_COPY.journeyStep4,
-    quote: HEROIC_COPY.wisdomEmergencyFund,
+    title: STEP_COPY.step4.title,
+    quote: STEP_COPY.step4.subtext,
     icon: Shield,
     actionHref: '/dashboard',
     actionLabel: 'Grow Emergency Fund',
   },
   {
     id: 5,
-    title: HEROIC_COPY.journeyStep5,
-    quote: HEROIC_COPY.wisdomWealth,
+    title: STEP_COPY.step5.title,
+    quote: STEP_COPY.step5.subtext,
     icon: Landmark,
     actionHref: '/wealth',
     actionLabel: 'Explore High-Yield Savings',
   },
   {
     id: 6,
-    title: HEROIC_COPY.journeyStep6,
-    quote: HEROIC_COPY.wisdomInvesting,
+    title: STEP_COPY.step6.title,
+    quote: STEP_COPY.step6.subtext,
     icon: Sprout,
     actionHref: '/budgets',
     actionLabel: 'Plan Investments',
   },
   {
     id: 7,
-    title: HEROIC_COPY.journeyStep7,
-    quote: HEROIC_COPY.wisdomFreedom,
+    title: STEP_COPY.step7.title,
+    quote: STEP_COPY.step7.subtext,
     icon: Sun,
     actionHref: '/achievements',
     actionLabel: 'View Achievements',

@@ -287,11 +287,11 @@ export function GettingStartedChecklist({
             >
               <Link to="/journey" className="flex items-center justify-center gap-2">
                 <Rocket className="h-4 w-4" />
-                View Your Full Journey
+                See all setup steps
               </Link>
             </Button>
             <p className="text-xs text-muted-foreground text-center mt-2">
-              Explore the 7-stage roadmap to financial freedom
+              Seven steps from first budget to investing
             </p>
           </div>
         </CardContent>

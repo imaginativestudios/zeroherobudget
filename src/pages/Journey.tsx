@@ -14,10 +14,10 @@ export default function Journey() {
       <header>
         <div className="flex items-center gap-3 mb-2">
           <MapPin className="h-7 w-7 text-primary" aria-hidden="true" />
-          <h1 className="text-2xl sm:text-3xl font-bold">Financial Journey</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">Your plan</h1>
         </div>
         <p className="text-muted-foreground">
-          Your path to financial freedom — one step at a time.
+          Seven steps, in order. You are here.
         </p>
       </header>
 
@@ -50,7 +50,7 @@ export default function Journey() {
       {/* Journey Timeline */}
       <section aria-labelledby="journey-timeline-heading">
         <h2 id="journey-timeline-heading" className="sr-only">
-          Journey Steps Timeline
+          Plan steps
         </h2>
         <div className="space-y-4">
           {steps.map((step) => (

@@ -23,7 +23,7 @@ import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { formatCurrency } from '@/lib/utils';
-import { FUNCTIONAL_COPY, HEROIC_SUBTEXTS } from '@/lib/functionalVocabulary';
+import { FUNCTIONAL_COPY, CARD_SUBTEXTS } from '@/lib/functionalVocabulary';
 import { simulatePayoff } from '@/lib/debtCalculations';
 import type { Debt } from '@/hooks/useLocalDebts';
 import type { DebtItem } from '@/lib/debtCalculations';
@@ -123,7 +123,7 @@ export function PayoffStrategyCard({
               {FUNCTIONAL_COPY.strategy}
             </CardTitle>
             <p className="text-sm text-muted-foreground mt-0.5">
-              {HEROIC_SUBTEXTS.strategy}
+              {CARD_SUBTEXTS.strategy}
             </p>
           </div>
         </CardHeader>

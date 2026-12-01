@@ -191,7 +191,7 @@ export default function Landing() {
               Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
             </motion.p>
 
-            <motion.div {...heroMotion} className="mt-8 flex items-center justify-center gap-8 lg:mt-12">
+            <motion.div {...heroMotion} className="mt-8 flex items-center justify-center lg:mt-12">
               <Button
                 size="lg"
                 variant="inverse"
@@ -201,13 +201,9 @@ export default function Landing() {
                 Get Started Free
                 <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
               </Button>
-              <Button variant="link" onClick={exploreDemo} className={`${heroLink} hidden px-0 text-base font-medium hover:text-primary-foreground lg:inline-flex`}>
-                <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
-                Explore the demo
-              </Button>
             </motion.div>
-            <p className="mt-4 text-sm lg:text-base">
-              Guided setup, step by step.<span className="hidden lg:inline"> The demo needs no account.</span>
+            <p className="mx-auto mt-3 max-w-[720px] text-center text-[14px] font-normal leading-[1.5] text-primary-foreground lg:text-[16px]">
+              Make your own plan with your real numbers. Free to start, with guided setup.
             </p>
 
             <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-6 flex w-full flex-col gap-0 rounded-xl border border-primary-foreground/20 bg-primary-foreground/[0.07] px-4 py-3 text-left text-sm font-medium lg:mt-8 lg:w-fit lg:flex-row lg:items-center lg:gap-6 lg:rounded-full lg:px-6 lg:text-base">
@@ -221,17 +217,22 @@ export default function Landing() {
                   <span>{text}</span>
                 </div>
               ))}
-              <Link to="/data-privacy" className={`${heroLink} font-semibold lg:min-h-0 lg:border-l lg:border-primary-foreground/20 lg:pl-6`}>
+              <Link to="/data-privacy" className={`${heroLink} relative font-semibold lg:min-h-0 lg:border-l lg:border-primary-foreground/20 lg:pl-6 lg:after:absolute lg:after:inset-x-0 lg:after:top-1/2 lg:after:h-11 lg:after:-translate-y-1/2 lg:after:content-['']`}>
                 How we protect your data
               </Link>
             </motion.div>
 
-            <Button variant="link" onClick={exploreDemo} className={`mt-4 w-full px-0 text-sm font-medium hover:text-primary-foreground lg:hidden ${heroLink}`}>
-              <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
-              Explore the demo, no account needed
-            </Button>
+            <motion.div {...heroMotion} className="mt-6 flex justify-center lg:mt-8">
+              <Button variant="link" onClick={exploreDemo} className={`${heroLink} w-full px-0 text-[16px] font-semibold hover:text-primary-foreground lg:w-auto lg:text-[18px]`}>
+                <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                Explore the demo
+              </Button>
+            </motion.div>
+            <p className="mt-3 text-center text-[14px] font-normal leading-[1.5] text-primary-foreground lg:text-[16px]">
+              Look around with sample data. No sign-up needed.
+            </p>
 
-            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-6 grid max-w-[656px] rounded-2xl border border-primary-foreground/[0.32] bg-primary-foreground/[0.07] px-5 py-6 text-left lg:mt-12 lg:grid-cols-[1fr_1.4fr_auto] lg:items-center lg:gap-8 lg:px-8">
+            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-6 grid max-w-[656px] rounded-2xl border border-primary-foreground/[0.32] bg-primary-foreground/[0.07] px-5 py-6 text-left lg:mt-8 lg:grid-cols-[1fr_1.4fr_auto] lg:items-center lg:gap-8 lg:px-8">
               <div className="flex items-center justify-between border-b border-primary-foreground/[0.32] pb-3 lg:block lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
                 <p className="text-sm font-semibold uppercase tracking-[1.2px]">Budgeting</p>
                 <p className="text-[17px] font-bold lg:mt-1 lg:text-[22px]">Free</p>

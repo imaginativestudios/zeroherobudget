@@ -18,11 +18,23 @@ test.describe('calmer first visit and demo exit', () => {
     await expect(pricing.getByText('Free', { exact: true })).toBeVisible();
     await expect(hero.getByRole('region', { name: 'Data protection' }).getByRole('link', { name: 'How we protect your data' })).toHaveAttribute('href', '/data-privacy');
     await expect(page.getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '/pricing');
+    // The two starting paths, in order: sign up first, demo second.
+    await expect(hero.getByText('Make your own plan with your real numbers. Free to start, with guided setup.')).toBeVisible();
+    await expect(hero.getByText('Look around with sample data. No sign-up needed.')).toBeVisible();
+    await expect(hero.getByRole('button', { name: 'Explore the demo', exact: true })).toHaveCount(1);
     // Hold for 5 seconds, past the old 3s install banner and 1.5s Zoe timers.
     await page.waitForTimeout(5000);
     await expect(page.getByText(/Install Zero Hero/)).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Open chat assistant' })).toHaveCount(0);
     await expect(page.getByText("Hi, I'm Zoe")).toHaveCount(0);
+  });
+
+  test('hero demo link opens the sample dashboard', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
+    await hero.getByRole('button', { name: 'Explore the demo', exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30000 });
+    await expect(page.getByRole('region', { name: 'Demo mode' })).toBeVisible({ timeout: 30000 });
   });
 
 

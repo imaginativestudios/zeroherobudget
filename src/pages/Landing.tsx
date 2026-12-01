@@ -6,18 +6,25 @@ import { AuthModal } from '@/components/AuthModal';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
 import { DeviceMockups } from '@/components/DeviceMockups';
-import { ArrowRight, Shield, TrendingDown, Target, Heart, Zap, Sprout, ChevronRight, PlayCircle, Building2, CreditCard, Lock } from 'lucide-react';
+import { ArrowRight, Shield, TrendingDown, Target, Heart, Zap, Sprout, ChevronRight, PlayCircle, Building2, CreditCard, Lock, EyeOff } from 'lucide-react';
 import { loadDemoData } from '@/lib/demoDataLoader';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollCue } from '@/components/ScrollCue';
 import { ProductHuntBadge } from '@/components/ProductHuntBadge';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export default function Landing() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup');
   const navigate = useNavigate();
   const { toast } = useToast();
+  const reducedMotion = useReducedMotion();
+  const heroMotion = {
+    initial: reducedMotion ? false as const : { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.18 },
+  };
+  const heroLink = 'inline-flex min-h-11 items-center justify-center rounded-sm text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground';
 
   // The demo was reachable only from inside /dashboard, which redirects
   // unauthenticated visitors to /auth -- so there was no way in from here, and
@@ -157,142 +164,93 @@ export default function Landing() {
       />
       <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background">
         {/* Hero Section */}
-        {/* Bottom padding reserves room for the absolutely positioned ScrollCue so
-            centered hero content can never sit underneath it on short viewports. */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-x-hidden pt-6 pb-24">
-          {/* Solid Gradient Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary-light to-primary-dark">
-            {/* Subtle decorative elements for visual depth */}
-            <div className="absolute top-20 left-10 w-72 h-72 bg-white/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
-          </div>
+        <section aria-label="Welcome to Zero Hero" className="relative min-h-screen overflow-hidden bg-primary-dark text-primary-foreground [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
+          {/* Edge-only glows leave the central reading area on primary-dark. */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[12%] bg-[radial-gradient(ellipse_at_right,hsl(var(--primary-light)/0.3),transparent_70%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-48 w-[12%] bg-[radial-gradient(ellipse_at_bottom_left,hsl(var(--accent)/0.14),transparent_70%)]" />
 
-          {/* Hero Content */}
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            {/* Logo - Focal Point */}
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="mb-4 sm:mb-6 md:mb-8 flex justify-center"
-            >
-              <Logo className="h-12 xs:h-16 sm:h-24 md:h-32 lg:h-40 w-auto max-w-[90vw]" />
-            </motion.div>
-
-            {/* Headline - THE MANIFESTO */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight"
-            >
-              From Balances Due to a More Balanced You
-            </motion.h1>
-
-            <p className="text-sm sm:text-base md:text-lg font-normal text-primary-foreground mb-4 max-w-3xl mx-auto px-2">
-              Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
-            </p>
-
-            {/* Subheadline */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto px-2"
-            >
-              Budgeting is free. Bank linking is $10/month or $99/year after a 7-day free trial.{' '}
-              <Link to="/pricing" className="text-sm font-medium text-white underline underline-offset-4 hover:text-white/80 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                See pricing
-              </Link>
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-3 px-2"
-            >
+          <header className="relative flex h-14 items-center justify-between border-b border-primary-foreground/[0.14] px-5 lg:h-[72px] lg:px-[72px]">
+            <Logo className="h-5 w-auto lg:h-7" />
+            <nav aria-label="Landing navigation" className="flex items-center gap-8">
+              <Link to="/pricing" className={`${heroLink} hidden text-base font-medium no-underline lg:inline-flex`}>Pricing</Link>
               <Button
-                size="lg"
-                variant="inverse"
-                className="text-sm sm:text-base md:text-lg px-6 sm:px-8 h-11 sm:h-12"
-                onClick={startForFree}
-              >
-                Get Started Free
-                <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-              </Button>
-              <Button
-                size="lg"
                 variant="inverse-outline"
-                className="text-sm sm:text-base md:text-lg px-6 sm:px-8 h-11 sm:h-12"
                 onClick={() => openAuth('login')}
+                className="h-11 border-0 px-0 text-base font-semibold text-primary-foreground underline underline-offset-4 hover:bg-transparent hover:text-primary-foreground focus-visible:ring-primary-foreground lg:border lg:border-primary-foreground lg:px-6 lg:no-underline lg:hover:bg-primary-foreground lg:hover:text-primary-dark"
               >
                 Sign In
               </Button>
-            </motion.div>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.65 }}
-              className="text-white/80 text-xs sm:text-sm max-w-xl mx-auto px-2 mb-8 sm:mb-12"
-            >
-              New here? Get Started Free sets up your plan step by step. Already have an account? Sign In.
+            </nav>
+          </header>
+
+          <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-12 text-center lg:px-8 lg:pt-24">
+            <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] lg:text-[72px] lg:tracking-[-1.5px]">
+              From Balances Due to<br />a More Balanced You
+            </motion.h1>
+            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] lg:mt-6 lg:text-[22px]">
+              Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
             </motion.p>
 
-            {/* Demo entry -- deliberately its own row rather than a third button
-                in the one above, which would crowd the hero at small widths. */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="flex flex-col items-center gap-1.5 mb-8 sm:mb-12 px-2"
-            >
+            <motion.div {...heroMotion} className="mt-8 flex items-center justify-center gap-8 lg:mt-12">
               <Button
-                variant="link"
-                onClick={exploreDemo}
-                className="text-white underline min-h-[44px] px-3 py-2 text-sm sm:text-base font-medium"
+                size="lg"
+                variant="inverse"
+                className="h-14 sm:h-14 w-full rounded-xl bg-primary-foreground px-8 text-lg font-semibold text-primary-dark hover:bg-primary-foreground hover:text-primary-dark focus-visible:ring-primary-dark lg:w-auto"
+                onClick={startForFree}
               >
-                <PlayCircle className="mr-2 h-4 w-4" aria-hidden="true" />
-                Explore the demo first
+                Get Started Free
+                <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
               </Button>
-              <span className="text-white/80 text-xs sm:text-sm">
-                No account needed. Real numbers, nothing to set up.
-              </span>
+              <Button variant="link" onClick={exploreDemo} className={`${heroLink} hidden px-0 text-base font-medium hover:text-primary-foreground lg:inline-flex`}>
+                <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                Explore the demo
+              </Button>
             </motion.div>
+            <p className="mt-4 text-sm lg:text-base">
+              Guided setup, step by step.<span className="hidden lg:inline"> The demo needs no account.</span>
+            </p>
 
-            {/* Trust Badges */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-              className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 text-white text-xs sm:text-sm"
-            >
-              <Link to="/data-privacy" className="flex items-center gap-1.5 sm:gap-2 underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                <Shield className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-                <span>Privacy &amp; data controls</span>
+            <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-6 flex w-full flex-col gap-0 rounded-xl border border-primary-foreground/20 bg-primary-foreground/[0.07] px-4 py-3 text-left text-sm font-medium lg:mt-8 lg:w-fit lg:flex-row lg:items-center lg:gap-6 lg:rounded-full lg:px-6 lg:text-base">
+              {[
+                { icon: Lock, text: 'Your bank login stays with Plaid' },
+                { icon: Shield, text: 'Encrypted connection' },
+                { icon: EyeOff, text: 'We never sell your data' },
+              ].map(({ icon: Icon, text }) => (
+                <div key={text} className="flex items-center gap-3 py-1 lg:py-0">
+                  <Icon className="h-[18px] w-[18px] shrink-0 text-accent" aria-hidden="true" />
+                  <span>{text}</span>
+                </div>
+              ))}
+              <Link to="/data-privacy" className={`${heroLink} font-semibold lg:min-h-0 lg:border-l lg:border-primary-foreground/20 lg:pl-6`}>
+                How we protect your data
               </Link>
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <TrendingDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-                <span>Proven Debt Strategies</span>
-              </div>
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <Target className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-                <span>Track Every Dollar</span>
-              </div>
             </motion.div>
 
-            {/* Product Hunt launch badge */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 1 }}
-              className="mt-4 flex justify-center"
-            >
+            <Button variant="link" onClick={exploreDemo} className={`mt-4 w-full px-0 text-sm font-medium hover:text-primary-foreground lg:hidden ${heroLink}`}>
+              <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+              Explore the demo, no account needed
+            </Button>
+
+            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-6 grid max-w-[656px] rounded-2xl border border-primary-foreground/[0.32] bg-primary-foreground/[0.07] px-5 py-6 text-left lg:mt-12 lg:grid-cols-[1fr_1.4fr_auto] lg:items-center lg:gap-8 lg:px-8">
+              <div className="flex items-center justify-between border-b border-primary-foreground/[0.32] pb-3 lg:block lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
+                <p className="text-sm font-semibold uppercase tracking-[1.2px]">Budgeting</p>
+                <p className="text-[17px] font-bold lg:mt-1 lg:text-[22px]">Free</p>
+                <p className="hidden text-sm lg:block">Budget and debt plan</p>
+              </div>
+              <div className="flex items-start justify-between gap-3 pt-3 lg:block lg:border-r lg:border-primary-foreground/[0.32] lg:pt-0 lg:pr-8">
+                <p className="text-sm font-semibold uppercase tracking-[1.2px]">Bank linking</p>
+                <div className="text-right lg:text-left">
+                  <p className="whitespace-nowrap text-[17px] font-bold lg:mt-1 lg:text-[22px]">$10/mo or $99/yr</p>
+                  <p className="text-sm">after a 7-day free trial</p>
+                </div>
+              </div>
+              <Link to="/pricing" className={`${heroLink} mt-4 text-base font-semibold lg:mt-0`}>See pricing</Link>
+            </motion.div>
+
+            <motion.div {...heroMotion} className="mt-4 flex justify-center">
               <ProductHuntBadge theme="dark" />
             </motion.div>
           </div>
-
           <ScrollCue targetId="principles-section" />
         </section>
 
@@ -434,7 +392,7 @@ export default function Landing() {
                   className="flex items-start gap-3 sm:gap-4 bg-card border border-border rounded-xl p-5 sm:p-6"
                 >
                   <promise.icon className="h-6 w-6 sm:h-7 sm:w-7 text-primary flex-shrink-0" aria-hidden="true" />
-                  <p className="text-sm sm:text-base text-muted-foreground">
+                  <p className="text-sm sm:text-base text-foreground">
                     {promise.text}
                   </p>
                 </motion.div>

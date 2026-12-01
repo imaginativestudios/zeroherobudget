@@ -81,7 +81,7 @@ test.describe('plain-language data protection copy', () => {
       await expect(page.getByText(line, { exact: true })).toBeVisible();
     }
 
-    const link = page.getByRole('link', { name: /How we protect your data/ });
+    const link = heading.locator('xpath=ancestor::section').getByRole('link', { name: /How we protect your data/ });
     await expect(link).toHaveAttribute('href', '/data-privacy');
     await link.click();
     await expect(page).toHaveURL(/\/data-privacy$/);

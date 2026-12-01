@@ -65,7 +65,7 @@ export function DashboardEmptyState({ greetingName, showGuidedSetup = false }: D
           <Button asChild size="lg">
             <Link to="/onboarding">Start guided setup</Link>
           </Button>
-          <span className="text-sm text-muted-foreground">About 5 minutes</span>
+          <span className="text-sm text-foreground">About 5 minutes</span>
         </div>
       )}
       {/* Welcome Hero */}

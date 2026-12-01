@@ -280,7 +280,7 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
 
           {/* Data-handling reassurance at the moment people decide whether to
               hand over financial information. */}
-          <p className="text-center text-xs sm:text-sm text-muted-foreground">
+          <p className="text-center text-xs sm:text-sm text-foreground">
             Your bank login stays with Plaid, and we never sell your data.{' '}
             <Link
               to="/data-privacy"

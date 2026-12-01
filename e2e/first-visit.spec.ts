@@ -11,13 +11,30 @@ test.describe('calmer first visit and demo exit', () => {
 
   test('signed out on / shows no install banner, no Zora, and the price up front', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText(/\$10\/month/).first()).toBeVisible({ timeout: 30000 });
+    const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
+    await expect(hero.getByRole('button', { name: 'Sign In', exact: true })).toBeVisible({ timeout: 30000 });
+    const pricing = hero.getByRole('region', { name: 'Plan pricing' });
+    await expect(pricing.getByText('$10/mo or $99/yr', { exact: true })).toBeVisible();
+    await expect(pricing.getByText('Free', { exact: true })).toBeVisible();
+    await expect(hero.getByRole('region', { name: 'Data protection' }).getByRole('link', { name: 'How we protect your data' })).toHaveAttribute('href', '/data-privacy');
     await expect(page.getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '/pricing');
     // Hold for 5 seconds, past the old 3s install banner and 1.5s Zora timers.
     await page.waitForTimeout(5000);
     await expect(page.getByText(/Install Zero Hero/)).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Open chat assistant' })).toHaveCount(0);
     await expect(page.getByText("Hi, I'm Zora")).toHaveCount(0);
+  });
+
+
+  test('hero trust link opens data privacy and header Sign In opens login', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
+    await hero.getByRole('button', { name: 'Sign In', exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog').getByRole('button', { name: 'Sign In', exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await hero.getByRole('region', { name: 'Data protection' }).getByRole('link', { name: 'How we protect your data' }).click();
+    await expect(page).toHaveURL(/\/data-privacy$/);
   });
 
   test('Exit demo returns to / and clears sample data; bar visible at 375px', async ({ page }) => {

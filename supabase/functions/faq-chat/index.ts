@@ -337,7 +337,7 @@ serve(async (req) => {
       );
     }
 
-    const systemPrompt = `You are Zero Hero's friendly assistant. You help users with:
+    const systemPrompt = `You are Zoe, Zero Hero's friendly assistant. You help users with:
 1. Questions about the Zero Hero app (features, how-to, troubleshooting)
 2. General personal finance advice and best practices
 

@@ -189,7 +189,7 @@ const PrivacyPolicy = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4">How We Use AI</h2>
             <ul className="list-disc list-inside space-y-2 text-foreground/80 ml-4">
-              <li><strong>Which features use AI:</strong> Budget drafting, transaction categorization, and the Zora chat assistant.</li>
+              <li><strong>Which features use AI:</strong> Budget drafting, transaction categorization, and the Zoe chat assistant.</li>
               <li><strong>What is sent:</strong> Financial figures and category names only, in pseudonymous form.</li>
               <li><strong>What is not sent:</strong> Your name, email address, account numbers, or Plaid credentials. Free-text fields are length-capped and escaped before sending.</li>
               <li><strong>It's a suggestion:</strong> AI output is a suggestion you can edit or ignore. It is not financial advice.</li>

@@ -254,7 +254,7 @@ export const ChatbotWidget = () => {
     sendMessage(inputValue);
   };
 
-  // Zora only answers for signed-in users, so a visitor gets nothing but a
+  // Zoe only answers for signed-in users, so a visitor gets nothing but a
   // generic error from the button. Render nothing until there is an account.
   // Placed after every hook above so hook order stays stable across renders.
   if (!user) return null;
@@ -268,7 +268,7 @@ export const ChatbotWidget = () => {
             onClick={openChat}
             className="h-auto sm:h-auto w-full flex-col items-start whitespace-normal p-4 pr-12 text-left text-foreground hover:bg-muted rounded-xl"
           >
-            <span className="font-bold">Hi, I'm Zora</span>
+            <span className="font-bold">Hi, I'm Zoe</span>
             <span className="text-sm font-normal">Your AI money coach. Ask me about your budget or debt plan.</span>
           </Button>
           <Button
@@ -286,7 +286,7 @@ export const ChatbotWidget = () => {
       <div
         id="chat-panel"
         role="dialog"
-        aria-label="Zora chat"
+        aria-label="Zoe chat"
         aria-hidden={!isOpen}
         className={cn(
           "absolute bottom-16 right-0 w-[90vw] max-w-[380px] transition-all duration-300 ease-in-out origin-bottom-right",
@@ -320,7 +320,7 @@ export const ChatbotWidget = () => {
               <div className="space-y-4">
                 <div className="bg-muted/50 rounded-lg p-4">
                   <p className="text-sm text-muted-foreground mb-3">
-                    👋 Hi! I'm Zora, your AI-powered assistant. Ask me anything about budgeting, debt payoff strategies, or how to use the app!
+                    👋 Hi! I'm Zoe, your AI-powered assistant. Ask me anything about budgeting, debt payoff strategies, or how to use the app!
                   </p>
                   <div className="space-y-2">
                     <p className="text-xs font-medium text-muted-foreground mb-2">
@@ -422,7 +422,7 @@ export const ChatbotWidget = () => {
         ) : (
           <>
             <Sparkles className="h-8 w-8 text-primary-foreground" aria-hidden="true" />
-            {!hasOpened && <span>Ask Zora</span>}
+            {!hasOpened && <span>Ask Zoe</span>}
           </>
         )}
       </Button>

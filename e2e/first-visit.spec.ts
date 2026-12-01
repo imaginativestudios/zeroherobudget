@@ -9,7 +9,7 @@ test.describe('calmer first visit and demo exit', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('signed out on / shows no install banner, no Zora, and the price up front', async ({ page }) => {
+  test('signed out on / shows no install banner, no Zoe, and the price up front', async ({ page }) => {
     await page.goto('/');
     const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
     await expect(hero.getByRole('button', { name: 'Sign In', exact: true })).toBeVisible({ timeout: 30000 });
@@ -18,11 +18,11 @@ test.describe('calmer first visit and demo exit', () => {
     await expect(pricing.getByText('Free', { exact: true })).toBeVisible();
     await expect(hero.getByRole('region', { name: 'Data protection' }).getByRole('link', { name: 'How we protect your data' })).toHaveAttribute('href', '/data-privacy');
     await expect(page.getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '/pricing');
-    // Hold for 5 seconds, past the old 3s install banner and 1.5s Zora timers.
+    // Hold for 5 seconds, past the old 3s install banner and 1.5s Zoe timers.
     await page.waitForTimeout(5000);
     await expect(page.getByText(/Install Zero Hero/)).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Open chat assistant' })).toHaveCount(0);
-    await expect(page.getByText("Hi, I'm Zora")).toHaveCount(0);
+    await expect(page.getByText("Hi, I'm Zoe")).toHaveCount(0);
   });
 
 

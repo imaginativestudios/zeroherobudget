@@ -6,7 +6,7 @@ import { AuthModal } from '@/components/AuthModal';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
 import { DeviceMockups } from '@/components/DeviceMockups';
-import { ArrowRight, Shield, TrendingDown, Target, Heart, Zap, Sprout, ChevronRight, PlayCircle } from 'lucide-react';
+import { ArrowRight, Shield, TrendingDown, Target, Heart, Zap, Sprout, ChevronRight, PlayCircle, Building2, CreditCard, Lock } from 'lucide-react';
 import { loadDemoData } from '@/lib/demoDataLoader';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollCue } from '@/components/ScrollCue';
@@ -105,6 +105,28 @@ export default function Landing() {
         'Full emergency fund (3-6 months)',
         'You own your time',
       ],
+    },
+  ];
+
+  // The four data-handling points shown before the closing CTA. Each line
+  // restates a promise the Privacy Policy already makes; nothing here adds a
+  // new claim.
+  const privacyPromises = [
+    {
+      icon: Building2,
+      text: 'Your bank login stays with Plaid. We never see your bank username, password or full account numbers.',
+    },
+    {
+      icon: CreditCard,
+      text: 'Payments run through Stripe. We never see your full card number.',
+    },
+    {
+      icon: Lock,
+      text: 'Every connection is encrypted, and your synced data is locked to your account.',
+    },
+    {
+      icon: Shield,
+      text: 'We never sell your data. Your budgets and debts stay in your browser, and you can export or delete your data anytime.',
     },
   ];
 
@@ -387,6 +409,46 @@ export default function Landing() {
 
             <div className="max-w-5xl mx-auto [&>div]:flex-wrap sm:[&>div]:flex-nowrap">
               <DeviceMockups />
+            </div>
+          </div>
+        </section>
+
+        {/* Data handling Section -- testers asked what happens to their
+            financial information, so the answer sits on the page itself. */}
+        <section className="py-16 sm:py-24 bg-secondary overflow-x-clip">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="text-center mb-10 sm:mb-14">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
+                Your data, handled with care
+              </h2>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
+              {privacyPromises.map((promise, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  className="flex items-start gap-3 sm:gap-4 bg-card border border-border rounded-xl p-5 sm:p-6"
+                >
+                  <promise.icon className="h-6 w-6 sm:h-7 sm:w-7 text-primary flex-shrink-0" aria-hidden="true" />
+                  <p className="text-sm sm:text-base text-muted-foreground">
+                    {promise.text}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="text-center mt-8 sm:mt-10">
+              <Link
+                to="/data-privacy"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm sm:text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80 transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                How we protect your data
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>

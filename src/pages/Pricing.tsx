@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
 import SparklesIcon from '@/components/icons/SparklesIcon';
 
 const trustBadges = [
-  { icon: Shield, text: '256-bit encryption' },
+  { icon: Shield, text: 'Encrypted connection' },
   { icon: Lock, text: 'Stripe secured' },
   { icon: CreditCard, text: 'Cancel anytime' },
 ];

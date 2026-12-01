@@ -9,7 +9,7 @@ import { AuthModal } from '@/components/AuthModal';
 import { toast } from 'sonner';
 import { STRIPE_PRICES, type PricingInterval } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { OnboardingData } from '@/hooks/useHeroProfile';
 import { applyPendingOnboarding, stageOnboarding } from '@/lib/onboardingHandoff';
 import { supabase } from '@/integrations/supabase/client';
@@ -277,6 +277,18 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
               then ${selectedPrice.amount}/{selectedInterval === 'annual' ? 'year' : 'month'} · Cancel anytime
             </span>
           </div>
+
+          {/* Data-handling reassurance at the moment people decide whether to
+              hand over financial information. */}
+          <p className="text-center text-xs sm:text-sm text-muted-foreground">
+            Your bank login stays with Plaid, and we never sell your data.{' '}
+            <Link
+              to="/data-privacy"
+              className="text-primary underline underline-offset-4 hover:text-primary/80 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Learn more
+            </Link>
+          </p>
         </motion.div>
 
         {/* Buttons */}

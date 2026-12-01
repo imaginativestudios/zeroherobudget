@@ -13,6 +13,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface DashboardEmptyStateProps {
+  /** Signed in but guided setup not finished: offer it first. */
+  showGuidedSetup?: boolean;
   greetingName: string;
 }
 
@@ -55,9 +57,17 @@ const gettingStartedSteps = [
   },
 ];
 
-export function DashboardEmptyState({ greetingName }: DashboardEmptyStateProps) {
+export function DashboardEmptyState({ greetingName, showGuidedSetup = false }: DashboardEmptyStateProps) {
   return (
     <div className="space-y-8">
+      {showGuidedSetup && (
+        <div className="flex flex-col items-start gap-1">
+          <Button asChild size="lg">
+            <Link to="/onboarding">Start guided setup</Link>
+          </Button>
+          <span className="text-sm text-muted-foreground">About 5 minutes</span>
+        </div>
+      )}
       {/* Welcome Hero */}
       <div className="relative overflow-hidden rounded-2xl bg-primary p-6 sm:p-8 text-primary-foreground">
         <div className="absolute top-0 right-0 -mt-8 -mr-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" />

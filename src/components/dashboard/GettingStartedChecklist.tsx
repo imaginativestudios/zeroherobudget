@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Compass, 
@@ -59,7 +59,10 @@ export function GettingStartedChecklist({
   moatCurrent,
   accounts,
 }: GettingStartedChecklistProps) {
-  const [isCollapsed, setIsCollapsed] = useUserLocalStorage('bdt_checklist_collapsed_v2', true);
+  // null = the person has not chosen yet; see the effective value below.
+  const [storedCollapsed, setStoredCollapsed] = useUserLocalStorage<boolean | null>('bdt_checklist_collapsed_v2', null);
+  const [visitChoice, setVisitChoice] = useState<boolean | null>(null);
+  const location = useLocation();
   const [hasShownCelebration, setHasShownCelebration] = useUserLocalStorage('bdt_checklist_celebrated', false);
   const [isHidden, setIsHidden] = useState(false);
   const { linkedAccounts } = useLinkedAccounts();
@@ -113,7 +116,7 @@ export function GettingStartedChecklist({
       title: 'Set up your budget', 
       description: 'Add expense categories to track spending',
       icon: Receipt,
-      isComplete: expenses.length > 0, 
+      isComplete: expenses.filter(e => !e.is_income && Number(e.amount) > 0).length >= 3, 
       href: '/budgets'
     },
     { 
@@ -171,6 +174,27 @@ export function GettingStartedChecklist({
   const allComplete = completedCount === tasks.length;
   const progressPercentage = (completedCount / tasks.length) * 100;
 
+  // Fewer than 2 tasks done: start expanded (only this visit's toggle counts),
+  // so an old saved "collapsed" never hides the steps from a new user.
+  // After that, the person's saved choice applies, collapsed by default.
+  const isCollapsed = completedCount < 2
+    ? (visitChoice ?? false)
+    : (visitChoice ?? storedCollapsed ?? true);
+  const setIsCollapsed = (value: boolean) => {
+    setVisitChoice(value);
+    setStoredCollapsed(value);
+  };
+
+  // "Back to checklist" lands on /dashboard#getting-started: open and show it.
+  useEffect(() => {
+    if (location.hash !== '#getting-started') return;
+    setVisitChoice(false);
+    const t = window.setTimeout(() => {
+      document.getElementById('getting-started')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+    return () => window.clearTimeout(t);
+  }, [location.hash]);
+
   // Celebrate when all tasks complete
   useEffect(() => {
     if (allComplete && !hasShownCelebration) {
@@ -201,7 +225,7 @@ export function GettingStartedChecklist({
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.3 }}
     >
-      <Card className="shadow-royal hover-lift bg-white dark:bg-card">
+      <Card id="getting-started" className="scroll-mt-24 shadow-royal hover-lift bg-white dark:bg-card">
         <CardHeader className="p-6 pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -349,7 +373,7 @@ function TaskItem({ task }: { task: ChecklistTask }) {
 
   if (!task.isComplete && task.href) {
     return (
-      <Link to={task.href} className="block">
+      <Link to={`${task.href}?from=checklist&task=${task.id}`} className="block">
         {content}
       </Link>
     );

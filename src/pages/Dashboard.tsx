@@ -379,7 +379,10 @@ export const Dashboard = () => {
     return (
       <SwipeablePageWrapper leftRoute="/budgets">
         <div className="space-y-6 lg:space-y-8">
-          <DashboardEmptyState greetingName={greetingName} />
+          <DashboardEmptyState
+            greetingName={greetingName}
+            showGuidedSetup={!!user && heroProfile?.onboarding_completed === false}
+          />
         </div>
       </SwipeablePageWrapper>
     );

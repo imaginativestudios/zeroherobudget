@@ -15,6 +15,7 @@ import { DemoModeBadge } from "./DemoModeBadge";
 import { MobileBottomNav } from "./MobileBottomNav";
 import { isDemoDataLoaded } from "@/lib/demoDataLoader";
 import { DemoModeBar } from "@/components/DemoModeBar";
+import { ChecklistReturnBar } from "@/components/ChecklistReturnBar";
 import { toast } from "@/hooks/use-toast";
 
 interface LayoutProps {
@@ -352,6 +353,7 @@ export const Layout = ({ children }: LayoutProps) => {
       >
         <div className="flex-1 max-w-7xl mx-auto w-full">
           {isInDemoMode && <DemoModeBar />}
+          <ChecklistReturnBar />
           {children}
         </div>
         

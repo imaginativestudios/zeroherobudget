@@ -1,4 +1,5 @@
 # Footer and trademark updates
+- [x] Clarify public calculator search wording, add a verified two-card example and a visible homepage link; four calculator tests and phone/desktop checks passed, calculations/design preserved, not published.
 - [x] Fix stale Dashboard budget readers with account-key synchronization; nine checks passed for inline edits, payoff dates, multi-row drafts and existing demo math. Real-account verification unavailable on user-managed Supabase; design unchanged and not published.
 - [x] Fix sidebar ScrollArea width and soften active shadow only in Layout.tsx; Dashboard, Budget and Data Management verified at 1280px with demo data, equal 24px insets excluding the border, unclipped badge and preserved title spacing. Preview build passed.
 - [x] Correct shared page-title spacing only in src/index.css; measured 73px phone/69px tablet headers including borders, verified 24px clearance and 40px desktop spacing across 18 route/viewport checks.

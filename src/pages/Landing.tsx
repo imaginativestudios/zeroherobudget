@@ -366,6 +366,15 @@ export default function Landing() {
             <div className="max-w-5xl mx-auto [&>div]:flex-wrap sm:[&>div]:flex-nowrap">
               <DeviceMockups />
             </div>
+            <div className="mt-8 text-center">
+              <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal py-3 text-base">
+                <Link to="/debt-payoff-calculator">
+                  Try the free debt snowball and avalanche calculator
+                  <ArrowRight className="ml-2 h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </Button>
+              <p className="mt-3 text-sm text-muted-foreground">Compare your payoff plans. No sign-up or bank login needed.</p>
+            </div>
           </div>
         </section>
 

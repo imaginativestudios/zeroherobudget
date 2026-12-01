@@ -34,7 +34,7 @@ export default function DebtPayoffCalculator() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEO title="Debt-Free Date Calculator: Snowball vs Avalanche | Zero Hero" description="Free calculator: add your debts and see your debt-free date, total interest and the work hours you get back with snowball or avalanche. No sign-up." path="/debt-payoff-calculator" />
+      <SEO title="Debt Snowball and Avalanche Calculator | Zero Hero" description="Free debt snowball and avalanche calculator. Compare your debt-free date, payoff time and interest with extra payments. No sign-up or bank login." path="/debt-payoff-calculator" />
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-4 px-4 lg:px-8">
           <Link to="/" aria-label="Zero Hero home" className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
@@ -48,8 +48,8 @@ export default function DebtPayoffCalculator() {
         <section aria-labelledby="calculator-title" className="space-y-8">
           <div className="max-w-3xl space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-primary"><TrendingDown className="h-5 w-5" aria-hidden="true" />Your debt-free date</div>
-            <h1 id="calculator-title" className="text-3xl font-bold lg:text-4xl">Debt payoff calculator</h1>
-            <p className="text-lg text-muted-foreground">Compare snowball and avalanche. Find a payoff plan you can stick with.</p>
+            <h1 id="calculator-title" className="text-3xl font-bold lg:text-4xl">Debt snowball and avalanche calculator</h1>
+            <p className="text-lg text-muted-foreground">Compare debt snowball and debt avalanche with your balances, interest rates and extra monthly payment. See your estimated debt-free date, months to payoff and total interest.</p>
             <p className="text-sm text-muted-foreground">No sign-up. Your entries stay in this page and are not saved or sent to our servers.</p>
           </div>
           <form className="space-y-6" onSubmit={event => {
@@ -119,6 +119,37 @@ export default function DebtPayoffCalculator() {
             <h3 className="text-xl font-semibold">Choose a sustainable payment</h3>
             <p className="leading-relaxed text-muted-foreground">Compare the dates and interest totals above, but also consider which plan you will follow. Keep enough money for essentials and unexpected expenses before increasing payments. Check your statements for accurate balances, rates, and minimums. Your lender may calculate interest differently, so treat these results as estimates rather than promises.</p>
             <p className="leading-relaxed text-muted-foreground">The calculator already rolls each paid-off debt's payment into the next debt. Revisit the calculator when your income or rates change. If you enter hourly pay, the hours shown translate estimated interest savings into working time, not a guarantee of fewer hours at your job.</p>
+            <h3 className="text-xl font-semibold">Worked example: two credit cards, $100 extra each month</h3>
+            <p className="leading-relaxed text-muted-foreground">Card A has a $1,000 balance at 12% APR with a $40 minimum payment. Card B has a $3,000 balance at 24% APR with a $90 minimum payment. Adding $100 extra gives a fixed monthly payoff budget of $230. As each card is paid off, its payment rolls into the other card.</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm lg:text-base">
+                <caption className="sr-only">Estimated payoff comparison for the two-card example</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className="px-3 py-3 font-semibold">Method</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">First target</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">Months</th>
+                    <th scope="col" className="px-3 py-3 font-semibold">Interest</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  <tr>
+                    <th scope="row" className="px-3 py-3 font-medium">Snowball</th>
+                    <td className="px-3 py-3">Card A</td>
+                    <td className="px-3 py-3 tabular-nums">22</td>
+                    <td className="px-3 py-3 tabular-nums">$902.90</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-3 py-3 font-medium">Avalanche</th>
+                    <td className="px-3 py-3">Card B</td>
+                    <td className="px-3 py-3 tabular-nums">21</td>
+                    <td className="px-3 py-3 tabular-nums">$782.58</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="leading-relaxed text-muted-foreground">In this example, avalanche saves $120.32 in interest and finishes one month earlier. Snowball clears the smaller card first. These results use this calculator's monthly-interest assumptions, not a lender quote. Your own balances and rates may produce different results.</p>
+            <p className="leading-relaxed text-muted-foreground">Read our <Link to="/learn/debt-strategies" className="inline-flex min-h-11 items-center rounded-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">debt snowball vs avalanche guide</Link> for more on choosing a method.</p>
           </div>
         </section>
       </main>

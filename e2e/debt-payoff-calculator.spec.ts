@@ -1,6 +1,38 @@
 import { test, expect } from '@playwright/test';
 import { calculatePayoffPlan } from '../src/lib/debtCalculations';
 
+test('worked two-card example reproduces the published estimates', async ({ page }) => {
+  const debts = [
+    { id: 'card-a', name: 'Card A', balance: 1000, apr: 12, min: 40, type: 'debt' },
+    { id: 'card-b', name: 'Card B', balance: 3000, apr: 24, min: 90, type: 'debt' },
+  ];
+  const snowball = calculatePayoffPlan(debts, 100, 'Snowball');
+  const avalanche = calculatePayoffPlan(debts, 100, 'Avalanche');
+  expect(snowball.months).toBe(22);
+  expect(snowball.totalInterest).toBeCloseTo(902.90, 2);
+  expect(avalanche.months).toBe(21);
+  expect(avalanche.totalInterest).toBeCloseTo(782.58, 2);
+  expect(snowball.totalInterest - avalanche.totalInterest).toBeCloseTo(120.32, 2);
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Try the free debt snowball and avalanche calculator', exact: true }).click();
+  await expect(page).toHaveURL(/\/debt-payoff-calculator$/);
+  await page.getByRole('button', { name: 'Add debt', exact: true }).click();
+  for (const [index, debt] of debts.entries()) {
+    const row = page.locator('fieldset').nth(index);
+    await row.getByLabel('Name', { exact: true }).fill(debt.name);
+    await row.getByLabel('Balance', { exact: true }).fill(String(debt.balance));
+    await row.getByLabel('Interest rate (APR)', { exact: true }).fill(String(debt.apr));
+    await row.getByLabel('Minimum payment', { exact: true }).fill(String(debt.min));
+  }
+  await page.getByLabel('Extra monthly payment', { exact: true }).fill('100');
+  await page.getByRole('button', { name: 'Compare payoff plans' }).click();
+  await expect(page.getByTestId('snowball-months')).toHaveText('22');
+  await expect(page.getByTestId('snowball-interest')).toHaveText('$902.90');
+  await expect(page.getByTestId('avalanche-months')).toHaveText('21');
+  await expect(page.getByTestId('avalanche-interest')).toHaveText('$782.58');
+});
+
 test('visitor can add no more than 10 debts', async ({ page }) => {
   await page.goto('/debt-payoff-calculator');
   for (let count = 1; count < 10; count++) await page.getByRole('button', { name: 'Add debt', exact: true }).click();

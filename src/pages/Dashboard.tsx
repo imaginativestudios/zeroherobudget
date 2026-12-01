@@ -272,7 +272,7 @@ export const Dashboard = () => {
   }, !isLoadingDebts);
 
   // Get greeting name
-  const greetingName = userProfile?.first_name || userProfile?.display_name || 'there';
+  const greetingName = userProfile?.first_name || userProfile?.display_name || 'hero';
 
   // Auth for welcome toast
   const { user } = useAuth();

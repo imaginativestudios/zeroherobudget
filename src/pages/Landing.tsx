@@ -165,9 +165,6 @@ export default function Landing() {
       <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background">
         {/* Hero Section */}
         <section aria-label="Welcome to Zero Hero" className="relative min-h-screen overflow-hidden bg-primary-dark text-primary-foreground [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
-          {/* Edge-only glows leave the central reading area on primary-dark. */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[12%] bg-[radial-gradient(ellipse_at_right,hsl(var(--primary-light)/0.3),transparent_70%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-48 w-[12%] bg-[radial-gradient(ellipse_at_bottom_left,hsl(var(--accent)/0.14),transparent_70%)]" />
 
           <header className="relative flex h-14 items-center justify-between border-b border-primary-foreground/[0.14] px-5 md:h-16 md:px-10 lg:h-[72px] lg:px-[72px]">
             <Logo className="h-5 w-auto md:h-6 lg:h-7" />

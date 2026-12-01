@@ -34,3 +34,6 @@
 - Synchronize `usePriorityLocalStorage` writes by account-scoped key across mounted readers and tabs, including visit-only updates, so Dashboard editors and derived budget views cannot retain stale amounts.
 - Every screen that shows planned expenses or leftover for debt reads the Budget page's `expenses` list (via `useExpenses`/`useLocalExpenses`) with `useIncome`, and computes totals with `src/lib/budgetMath` (expense lines only), so the Budget page, Dashboard and Debt Strategy always agree.
 - Signed-in transaction writes broadcast a change event that every `useLocalTransactions` instance reloads on, and bulk saves report the stored count, so imports appear right away and never over-report.
+
+## Monthly income
+- `useIncome` returns the sum of Budget Income-group lines when any is above 0, else saved `bdt_income` (default 0); the dashboard links to the Budget page instead of editing in that case, so there is one source of truth for income.

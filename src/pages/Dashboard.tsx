@@ -75,7 +75,7 @@ import { simulatePayoff as simulatePayoffCalc } from "@/lib/debtCalculations";
 
 export const Dashboard = () => {
   const navigate = useNavigate();
-  const [income, setIncome] = useIncome();
+  const [income, setIncome, , incomeFromBudget] = useIncome();
   const [expenses, , isLoadingExpenses] = useExpenses();
   
   // Use the new dashboard state hook for progressive disclosure
@@ -515,6 +515,7 @@ export const Dashboard = () => {
           freedomDate={freedomDate}
           onAddDebt={() => setQuickAddDebtOpen(true)}
           onIncomeChange={setIncome}
+          incomeFromBudget={incomeFromBudget}
           onExpenseChange={handleExpenseChange}
         />
       </motion.div>

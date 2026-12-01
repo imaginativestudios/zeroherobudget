@@ -125,7 +125,8 @@ export function GroupCard({
       <div
         ref={setNodeRef}
         style={style}
-        className="border border-border/50 rounded-lg bg-card/80 backdrop-blur-md transition-all duration-200 hover:shadow-lg hover:border-primary/30"
+        data-budget-group={groupName}
+        className="scroll-mt-24 border border-border/50 rounded-lg bg-card/80 backdrop-blur-md transition-all duration-200 hover:shadow-lg hover:border-primary/30"
       >
         <Accordion type="single" collapsible defaultValue={`group-${groupName}`}>
           <AccordionItem value={`group-${groupName}`} className="border-none">
@@ -176,6 +177,7 @@ export function GroupCard({
                       }}
                     >
                       <Plus className="h-4 w-4" />
+                      Add item
                     </Button>
                     
                     <DropdownMenu>
@@ -252,7 +254,7 @@ export function GroupCard({
                 </div>
               ) : (
                 <div className="text-center py-8 text-muted-foreground">
-                  No budget items in this group. Click + to add one.
+                  No items yet. Use Add item to start one.
                 </div>
               )}
             </AccordionContent>

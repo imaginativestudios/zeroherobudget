@@ -50,6 +50,8 @@ interface CommandCenterProps {
   onAddDebt?: () => void;
   // Budget editing props
   onIncomeChange?: (newIncome: number) => void;
+  /** Income comes from Budget page Income lines; link there instead of editing inline. */
+  incomeFromBudget?: boolean;
   onExpenseChange?: (id: string, newAmount: number) => void;
 }
 
@@ -64,6 +66,7 @@ export function CommandCenter({
   freedomDate,
   onAddDebt,
   onIncomeChange,
+  incomeFromBudget = false,
   onExpenseChange,
 }: CommandCenterProps) {
   // Calculate totals
@@ -226,7 +229,15 @@ export function CommandCenter({
               {/* Income Display/Edit */}
               <div className="flex items-center justify-between p-3 rounded-lg bg-success/5 border border-success/20">
                 <span className="font-medium">Monthly Income</span>
-                {onIncomeChange ? (
+                {incomeFromBudget ? (
+                  <Link
+                    to="/budgets?group=Income"
+                    className="text-lg font-bold text-success rounded-md px-1 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-label={`Monthly income ${formatCurrency(income)}, edit Income lines on the Budget page`}
+                  >
+                    {formatCurrency(income)}
+                  </Link>
+                ) : onIncomeChange ? (
                   <EditableValue
                     value={income}
                     onChange={onIncomeChange}

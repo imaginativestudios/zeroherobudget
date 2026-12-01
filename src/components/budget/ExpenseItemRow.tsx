@@ -4,6 +4,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { CSSProperties } from "react";
 import { Input } from "@/components/ui/input";
+import { AmountInput } from "./AmountInput";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
@@ -94,11 +95,9 @@ export function ExpenseItemRow({
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1">
               <label className="text-xs text-muted-foreground">Planned</label>
-              <Input
-                type="number"
-                step="0.01"
+              <AmountInput
                 value={expense.planned}
-                onChange={(e) => onUpdate('planned', parseFloat(e.target.value) || 0)}
+                onValueChange={(v) => onUpdate('planned', v)}
                 aria-label="Planned amount"
               />
             </div>
@@ -160,11 +159,10 @@ export function ExpenseItemRow({
           />
         </div>
         <div>
-          <Input
-            type="number"
-            step="0.01"
+          <AmountInput
             value={expense.planned}
-            onChange={(e) => onUpdate('planned', parseFloat(e.target.value) || 0)}
+            onValueChange={(v) => onUpdate('planned', v)}
+            aria-label={`Planned amount for ${expense.name}`}
             className="w-full transition-all duration-200 group-hover:border-primary/30"
           />
         </div>

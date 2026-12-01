@@ -3,7 +3,6 @@ import { useUserLocalStorage } from './useUserLocalStorage';
 import { useLocalExpenses } from './useLocalExpenses';
 
 // Export individual hooks for each setting
-export const useIncome = () => useUserLocalStorage('bdt_income', 5000);
 export const useStrategy = () => useUserLocalStorage('bdt_strategy', 'Snowball');
 export const useAssets = () => useUserLocalStorage('bdt_assets', []);
 export const useGroupOrder = () => useUserLocalStorage('bdt_group_order', []);
@@ -22,4 +21,21 @@ export const useExpenses = (): [any[], (value: any) => void, boolean] => {
     [expenses]
   );
   return [planned, () => {}, isLoading];
+};
+
+/**
+ * Monthly income, one source of truth: the sum of Income-group lines on the
+ * Budget page when at least one has an amount above 0, otherwise the saved
+ * `bdt_income` value (0 for an account with nothing saved). The 4th item says
+ * whether the figure comes from Budget lines (then edit it on the Budget page).
+ */
+export const useIncome = (): [number, (value: number | ((prev: number) => number)) => void, boolean, boolean] => {
+  const [saved, setSaved, isLoading] = useUserLocalStorage<number>('bdt_income', 0);
+  const { expenses } = useLocalExpenses('critical');
+  const lineTotal = useMemo(
+    () => expenses.filter(e => e.is_income).reduce((sum, e) => sum + (Number(e.amount) || 0), 0),
+    [expenses]
+  );
+  const fromLines = expenses.some(e => e.is_income && Number(e.amount) > 0);
+  return [fromLines ? lineTotal : (Number(saved) || 0), setSaved, isLoading, fromLines];
 };

@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from "react";
 import { toast } from "sonner";
-import { Download, Upload, Calendar, ChevronDown, BarChart3, Plus, Trash2, TrendingUp, PieChart as PieChartIcon } from "lucide-react";
+import { Check, Download, Upload, Calendar, ChevronDown, BarChart3, Plus, Trash2, TrendingUp, PieChart as PieChartIcon } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,8 @@ import { CategorySuggestionBanner } from '@/components/budget/CategorySuggestion
 import { CategoryManager } from '@/components/budget/CategoryManager';
 import { DEFAULT_BUDGET_CATEGORIES, INCOME_GROUP_NAME } from '@/lib/defaultBudgetCategories';
 import { useUserLocalStorage } from '@/hooks/useUserLocalStorage';
+import { AmountInput } from '@/components/budget/AmountInput';
+import { useSearchParams } from 'react-router-dom';
 
 export const Budget = () => {
   const budgetSectionRef = useRef<HTMLDivElement>(null);
@@ -32,6 +34,16 @@ export const Budget = () => {
   const [income, setIncome] = useIncome();
   const [assets, setAssets] = useAssets();
   const [chartsExpanded, setChartsExpanded] = useState(false);
+  const [showSaved, setShowSaved] = useState(false);
+  const savedTimer = useRef<ReturnType<typeof setTimeout>>();
+  const markSaved = () => {
+    setShowSaved(true);
+    clearTimeout(savedTimer.current);
+    savedTimer.current = setTimeout(() => setShowSaved(false), 2000);
+  };
+  useEffect(() => () => clearTimeout(savedTimer.current), []);
+  const [searchParams] = useSearchParams();
+  const focusGroup = searchParams.get('group');
 
   // Critical: Load expenses first (needed for budget display)
   const {
@@ -74,6 +86,13 @@ export const Budget = () => {
     batchAddExpenses(items);
     setBudgetSeeded(true);
   }, [isLoadingExpenses, budgetSeeded, expenses.length]);
+
+  // Dashboard links here with ?group=Income: bring that group into view.
+  useEffect(() => {
+    if (isLoadingExpenses || !focusGroup) return;
+    const el = document.querySelector(`[data-budget-group="${CSS.escape(focusGroup)}"]`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [isLoadingExpenses, focusGroup]);
 
   const isCriticalLoading = isLoadingExpenses;
   const isSecondaryLoading = isLoadingTransactions;
@@ -293,7 +312,22 @@ export const Budget = () => {
       {/* Expenses Section */}
       <Card ref={budgetSectionRef} className="shadow-royal hover-lift">
         <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-4">
-          <CardTitle className="text-lg sm:text-xl text-foreground">Monthly Budget</CardTitle>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-lg sm:text-xl text-foreground">Monthly Budget</CardTitle>
+            <span
+              role="status"
+              aria-live="polite"
+              className={cn(
+                "inline-flex items-center gap-1 text-sm font-medium text-success transition-opacity duration-200",
+                showSaved ? "opacity-100" : "opacity-0"
+              )}
+            >
+              {showSaved && <><Check className="h-4 w-4" aria-hidden="true" />Saved</>}
+            </span>
+          </div>
+          <p className="text-sm text-muted-foreground mt-1">
+            Type what you plan to spend each month. Changes save automatically.
+          </p>
         </CardHeader>
         <CardContent className="p-4 sm:p-6 pt-0">
           <GroupableExpenses expenses={expenses.map(e => ({
@@ -308,6 +342,7 @@ export const Budget = () => {
             const newOrder = newExpenses.map(e => e.id);
             const oldOrder = expenses.map(e => e.id);
             const isReorder = newOrder.length === oldOrder.length && newOrder.every(id => oldOrder.includes(id)) && JSON.stringify(newOrder) !== JSON.stringify(oldOrder);
+            markSaved();
             if (isReorder) {
               setExpensesOrder(newOrder);
               return;
@@ -337,7 +372,7 @@ export const Budget = () => {
                   name: newExpense.name,
                   amount: newExpense.planned,
                   category: newExpense.category,
-                  is_income: false
+                  is_income: newExpense.category === INCOME_GROUP_NAME
                 });
               }
             });
@@ -374,7 +409,7 @@ export const Budget = () => {
                 <div className="flex items-end gap-2">
                   <div className="flex-1 space-y-1">
                     <label className="text-xs text-muted-foreground">Value</label>
-                    <Input type="number" step="0.01" value={asset.value} onChange={e => updateAsset(asset.id, 'value', parseFloat(e.target.value) || 0)} />
+                    <AmountInput value={asset.value || 0} onValueChange={v => { updateAsset(asset.id, 'value', v); markSaved(); }} aria-label="Asset value" />
                   </div>
                   <Button variant="ghost" size="sm" onClick={() => removeAsset(asset.id)} className="text-destructive hover:text-destructive min-h-[44px] min-w-[44px]">
                     <Trash2 className="h-4 w-4" />
@@ -400,7 +435,7 @@ export const Budget = () => {
                       <Input value={asset.name} onChange={e => updateAsset(asset.id, 'name', e.target.value)} className="min-w-0" />
                     </td>
                     <td className="p-3">
-                      <Input type="number" step="0.01" value={asset.value} onChange={e => updateAsset(asset.id, 'value', parseFloat(e.target.value) || 0)} className="w-40" />
+                      <AmountInput value={asset.value || 0} onValueChange={v => { updateAsset(asset.id, 'value', v); markSaved(); }} aria-label="Asset value" className="w-40" />
                     </td>
                     <td className="p-3 text-center">
                       <Button variant="ghost" size="sm" onClick={() => removeAsset(asset.id)} className="text-destructive hover:text-destructive hover:bg-destructive/10">

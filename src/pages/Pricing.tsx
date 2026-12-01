@@ -115,7 +115,7 @@ const Pricing = () => {
           "@context": "https://schema.org",
           "@type": "Product",
           "name": "Zero Hero Subscription",
-          "description": "Budget tracking and debt payoff app with AI insights, household sharing, and bank-level security.",
+          "description": "Free budgeting and debt payoff planning, with optional paid bank sync for automatic transactions.",
           "brand": { "@type": "Brand", "name": "Zero Hero" },
           "offers": [
             {

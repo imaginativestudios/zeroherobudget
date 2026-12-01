@@ -169,25 +169,25 @@ export default function Landing() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[12%] bg-[radial-gradient(ellipse_at_right,hsl(var(--primary-light)/0.3),transparent_70%)]" />
           <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-48 w-[12%] bg-[radial-gradient(ellipse_at_bottom_left,hsl(var(--accent)/0.14),transparent_70%)]" />
 
-          <header className="relative flex h-14 items-center justify-between border-b border-primary-foreground/[0.14] px-5 lg:h-[72px] lg:px-[72px]">
-            <Logo className="h-5 w-auto lg:h-7" />
+          <header className="relative flex h-14 items-center justify-between border-b border-primary-foreground/[0.14] px-5 md:h-16 md:px-10 lg:h-[72px] lg:px-[72px]">
+            <Logo className="h-5 w-auto md:h-6 lg:h-7" />
             <nav aria-label="Landing navigation" className="flex items-center gap-8">
-              <Link to="/pricing" className={`${heroLink} hidden text-base font-medium no-underline lg:inline-flex`}>Pricing</Link>
+              <Link to="/pricing" className={`${heroLink} hidden text-base font-medium no-underline md:inline-flex`}>Pricing</Link>
               <Button
                 variant="inverse-outline"
                 onClick={() => openAuth('login')}
-                className="h-11 border-0 px-0 text-base font-semibold text-primary-foreground underline underline-offset-4 hover:bg-transparent hover:text-primary-foreground focus-visible:ring-primary-foreground lg:border lg:border-primary-foreground lg:px-6 lg:no-underline lg:hover:bg-primary-foreground lg:hover:text-primary-dark"
+                className="h-11 border-0 px-0 text-base font-semibold text-primary-foreground underline underline-offset-4 hover:bg-transparent hover:text-primary-foreground focus-visible:ring-primary-foreground md:border md:border-primary-foreground md:px-6 md:no-underline md:hover:bg-primary-foreground md:hover:text-primary-dark"
               >
                 Sign In
               </Button>
             </nav>
           </header>
 
-          <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-12 text-center lg:px-8 lg:pt-24">
-            <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] lg:text-[72px] lg:tracking-[-1.5px]">
+          <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-12 text-center md:px-10 md:pt-16 lg:px-8 lg:pt-24">
+            <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:text-[72px] lg:tracking-[-1.5px]">
               From Balances Due to<br />a More Balanced You
             </motion.h1>
-            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] lg:mt-6 lg:text-[22px]">
+            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] md:max-w-[600px] md:text-[19px] lg:mt-6 lg:max-w-[720px] lg:text-[22px]">
               Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
             </motion.p>
 
@@ -195,18 +195,18 @@ export default function Landing() {
               <Button
                 size="lg"
                 variant="inverse"
-                className="h-14 sm:h-14 w-full rounded-xl bg-primary-foreground px-8 text-lg font-semibold text-primary-dark hover:bg-primary-foreground hover:text-primary-dark focus-visible:ring-primary-dark lg:w-auto"
+                className="h-14 sm:h-14 w-full rounded-xl bg-primary-foreground px-8 text-lg font-semibold text-primary-dark hover:bg-primary-foreground hover:text-primary-dark focus-visible:ring-primary-dark md:w-auto md:px-10 lg:px-8"
                 onClick={startForFree}
               >
                 Get Started Free
                 <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
               </Button>
             </motion.div>
-            <p className="mx-auto mt-3 max-w-[720px] text-center text-[14px] font-normal leading-[1.5] text-primary-foreground lg:text-[16px]">
+            <p className="mx-auto mt-3 max-w-[720px] text-center text-[14px] font-normal leading-[1.5] text-primary-foreground md:text-[16px]">
               Make your own plan with your real numbers. Free to start, with guided setup.
             </p>
 
-            <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-6 flex w-full flex-col gap-0 rounded-xl border border-primary-foreground/20 bg-primary-foreground/[0.07] px-4 py-3 text-left text-sm font-medium lg:mt-8 lg:w-fit lg:flex-row lg:items-center lg:gap-6 lg:rounded-full lg:px-6 lg:text-base">
+            <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-6 flex w-full flex-col gap-0 rounded-xl border border-primary-foreground/20 bg-primary-foreground/[0.07] px-4 py-3 text-left text-sm font-medium md:mt-8 md:max-w-[656px] md:rounded-2xl md:px-6 md:py-4 md:text-base lg:w-fit lg:max-w-none lg:flex-row lg:items-center lg:gap-4 lg:rounded-full lg:px-5 lg:py-3 xl:gap-6 xl:px-6">
               {[
                 { icon: Lock, text: 'Your bank login stays with Plaid' },
                 { icon: Shield, text: 'Encrypted connection' },
@@ -217,35 +217,35 @@ export default function Landing() {
                   <span>{text}</span>
                 </div>
               ))}
-              <Link to="/data-privacy" className={`${heroLink} relative font-semibold lg:min-h-0 lg:border-l lg:border-primary-foreground/20 lg:pl-6 lg:after:absolute lg:after:inset-x-0 lg:after:top-1/2 lg:after:h-11 lg:after:-translate-y-1/2 lg:after:content-['']`}>
+              <Link to="/data-privacy" className={`${heroLink} relative font-semibold lg:min-h-0 lg:border-l lg:border-primary-foreground/20 lg:pl-4 xl:pl-6 lg:after:absolute lg:after:inset-x-0 lg:after:top-1/2 lg:after:h-11 lg:after:-translate-y-1/2 lg:after:content-['']`}>
                 How we protect your data
               </Link>
             </motion.div>
 
-            <motion.div {...heroMotion} className="mt-6 flex justify-center lg:mt-8">
-              <Button variant="link" onClick={exploreDemo} className={`${heroLink} w-full px-0 text-[16px] font-semibold hover:text-primary-foreground lg:w-auto lg:text-[18px]`}>
+            <motion.div {...heroMotion} className="mt-6 flex justify-center md:mt-8">
+              <Button variant="link" onClick={exploreDemo} className={`${heroLink} w-full px-0 text-[16px] font-semibold hover:text-primary-foreground md:w-auto md:text-[18px]`}>
                 <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
                 Explore the demo
               </Button>
             </motion.div>
-            <p className="mt-3 text-center text-[14px] font-normal leading-[1.5] text-primary-foreground lg:text-[16px]">
+            <p className="mt-3 text-center text-[14px] font-normal leading-[1.5] text-primary-foreground md:text-[16px]">
               Look around with sample data. No sign-up needed.
             </p>
 
-            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-6 grid max-w-[656px] rounded-2xl border border-primary-foreground/[0.32] bg-primary-foreground/[0.07] px-5 py-6 text-left lg:mt-8 lg:grid-cols-[1fr_1.4fr_auto] lg:items-center lg:gap-8 lg:px-8">
-              <div className="flex items-center justify-between border-b border-primary-foreground/[0.32] pb-3 lg:block lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
+            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-6 grid max-w-[656px] rounded-2xl border border-primary-foreground/[0.32] bg-primary-foreground/[0.07] px-5 py-6 text-left md:mt-8 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8 md:px-8">
+              <div className="flex items-center justify-between border-b border-primary-foreground/[0.32] pb-3 md:block md:border-b-0 md:border-r md:pb-0 md:pr-8">
                 <p className="text-sm font-semibold uppercase tracking-[1.2px]">Budgeting</p>
-                <p className="text-[17px] font-bold lg:mt-1 lg:text-[22px]">Free</p>
-                <p className="hidden text-sm lg:block">Budget and debt plan</p>
+                <p className="text-[17px] font-bold md:mt-1 md:text-[22px]">Free</p>
+                <p className="hidden text-sm md:block">Budget and debt plan</p>
               </div>
-              <div className="flex items-start justify-between gap-3 pt-3 lg:block lg:border-r lg:border-primary-foreground/[0.32] lg:pt-0 lg:pr-8">
+              <div className="flex items-start justify-between gap-3 pt-3 md:block md:border-r md:border-primary-foreground/[0.32] md:pt-0 md:pr-8">
                 <p className="text-sm font-semibold uppercase tracking-[1.2px]">Bank linking</p>
-                <div className="text-right lg:text-left">
-                  <p className="whitespace-nowrap text-[17px] font-bold lg:mt-1 lg:text-[22px]">$10/mo or $99/yr</p>
+                <div className="text-right md:text-left">
+                  <p className="whitespace-nowrap text-[17px] font-bold md:mt-1 md:text-[22px]">$10/mo or $99/yr</p>
                   <p className="text-sm">after a 7-day free trial</p>
                 </div>
               </div>
-              <Link to="/pricing" className={`${heroLink} mt-4 text-base font-semibold lg:mt-0`}>See pricing</Link>
+              <Link to="/pricing" className={`${heroLink} mt-4 text-base font-semibold md:mt-0`}>See pricing</Link>
             </motion.div>
 
             <motion.div {...heroMotion} className="mt-4 flex justify-center">
@@ -267,7 +267,7 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+            <div className="grid gap-6 sm:gap-8 max-w-6xl mx-auto md:max-w-2xl lg:max-w-6xl lg:grid-cols-3">
               {principles.map((principle, idx) => (
                 <motion.div
                   key={idx}
@@ -413,7 +413,7 @@ export default function Landing() {
         </section>
 
         {/* Final CTA Section */}
-        <section className="py-12 sm:py-16 md:py-24 bg-gradient-to-br from-primary to-primary-light text-primary-foreground">
+        <section className="py-12 sm:py-16 md:py-24 bg-primary-dark text-primary-foreground">
           <div className="container mx-auto px-4 sm:px-6 text-center">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -428,7 +428,7 @@ export default function Landing() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-sm sm:text-base md:text-lg lg:text-xl mb-8 sm:mb-12 text-white/90 max-w-2xl mx-auto px-2"
+              className="text-sm sm:text-base md:text-lg lg:text-xl mb-8 sm:mb-12 text-white max-w-2xl mx-auto px-2"
             >
               Add your debts, see your debt-free date. Takes about two minutes.
             </motion.p>
@@ -450,7 +450,7 @@ export default function Landing() {
               </Button>
             </motion.div>
 
-            <p className="mt-4 text-xs sm:text-sm text-white/90">
+            <p className="mt-4 text-xs sm:text-sm text-white">
               Or{' '}
               <button
                 onClick={exploreDemo}
@@ -461,7 +461,7 @@ export default function Landing() {
               without an account.
             </p>
 
-            <p className="mt-6 sm:mt-8 text-xs sm:text-sm text-white/90">
+            <p className="mt-6 sm:mt-8 text-xs sm:text-sm text-white">
               Already have an account?{' '}
               <button
                 onClick={() => openAuth('login')}

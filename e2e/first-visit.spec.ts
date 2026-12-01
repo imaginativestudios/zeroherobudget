@@ -29,6 +29,26 @@ test.describe('calmer first visit and demo exit', () => {
     await expect(page.getByText("Hi, I'm Zoe")).toHaveCount(0);
   });
 
+  for (const width of [768, 1024]) {
+    test(`hero at ${width}px: Get Started Free is not full width${width === 1024 ? ' and trust strip is one line' : ''}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto('/');
+      const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
+      const cta = hero.getByRole('button', { name: 'Get Started Free', exact: true });
+      await expect(cta).toBeVisible({ timeout: 30000 });
+      const ctaBox = (await cta.boundingBox())!;
+      expect(ctaBox.width).toBeLessThan(width / 2);
+      if (width === 1024) {
+        const strip = hero.getByRole('region', { name: 'Data protection' });
+        const box = (await strip.boundingBox())!;
+        expect(box.height).toBeLessThan(64);
+        const lines = await strip.locator('span, a').evaluateAll((els) =>
+          els.map((el) => el.getClientRects().length));
+        expect(lines.every((n) => n === 1)).toBe(true);
+      }
+    });
+  }
+
   test('hero demo link opens the sample dashboard', async ({ page }) => {
     await page.goto('/');
     const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });

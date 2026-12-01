@@ -28,6 +28,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -84,6 +85,7 @@ export type Database = {
           updated_at: string
           used_count: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -123,6 +125,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance: number
           created_at?: string
@@ -171,6 +174,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delivered_at?: string | null
@@ -211,6 +215,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -257,6 +262,7 @@ export type Database = {
           token: string | null
           token_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -309,6 +315,7 @@ export type Database = {
           profile_id: string
           role: Database["public"]["Enums"]["household_role"]
         }
+        ComputedFields: never
         Insert: {
           household_id: string
           id?: string
@@ -350,6 +357,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -381,6 +389,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           created_at?: string
@@ -428,6 +437,7 @@ export type Database = {
           subscription_tier: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           beta_access?: boolean
@@ -476,6 +486,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_attempt_at?: string | null
@@ -514,6 +525,7 @@ export type Database = {
           transaction_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence_score?: number
           created_at?: string
@@ -570,6 +582,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           billing_cycle?: string
@@ -617,6 +630,7 @@ export type Database = {
           user_id: string
           user_selected_category: string
         }
+        ComputedFields: never
         Insert: {
           ai_suggested_category?: string | null
           created_at?: string
@@ -657,6 +671,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -722,6 +737,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -742,16 +758,17 @@ export type Database = {
           household_id: string | null
           id: string
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           household_id?: string | null
           id?: string
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -760,7 +777,7 @@ export type Database = {
           household_id?: string | null
           id?: string
           setting_key?: string
-          setting_value?: Json
+          setting_value?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -785,6 +802,7 @@ export type Database = {
           unsubscribed_at: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -814,7 +832,7 @@ export type Database = {
     Functions: {
       accept_invitation: { Args: { invitation_token: string }; Returns: Json }
       claim_referral_notifications: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           other: string
           signup_at: string
@@ -822,8 +840,14 @@ export type Database = {
           user_id: string
         }[]
       }
-      create_default_household: { Args: never; Returns: string }
-      finish_referral_notification_batch: { Args: never; Returns: undefined }
+      create_default_household: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      finish_referral_notification_batch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_household_member_profiles: {
         Args: { _household_id: string }
         Returns: {
@@ -844,7 +868,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      wake_referral_notifications: { Args: never; Returns: undefined }
+      wake_referral_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

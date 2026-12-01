@@ -13,4 +13,4 @@
 - [x] Storage regression and preview checks passed; bank-link checks unchanged. Hosted signup remains unverified on external Supabase; existing browser e2e blocked by missing matching Playwright binary.
 - [x] Remove duplicate copyright and add the legal notice to remaining pages.
 - [x] Add trademark symbols to logos and prominent brand labels, preserving ordinary prose.
-- [x] Verify desktop/mobile footers and logo rendering; build passes. App-layout checks used demo mode; authenticated checks are unavailable for the external Supabase project.
+- [x] Verify desktop/mobile footers and logo rendering; build passes. App-layout checks used demo mode; authenticated checks are unavailable for the external Supabase project.- [x] Add plain-language data-handling copy: landing "Your data, handled with care" section, onboarding plan-step reassurance line, and "Encrypted connection" trust badge on Pricing and Checkout Success; four new e2e checks and preview build passed. Standard runner needed the installed Chromium build because the pinned 1.64.1 binary was absent; nothing published.

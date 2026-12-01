@@ -14,6 +14,7 @@ import { LocalFirstBadge } from "./LocalFirstBadge";
 import { DemoModeBadge } from "./DemoModeBadge";
 import { MobileBottomNav } from "./MobileBottomNav";
 import { isDemoDataLoaded } from "@/lib/demoDataLoader";
+import { DemoModeBar } from "@/components/DemoModeBar";
 import { toast } from "@/hooks/use-toast";
 
 interface LayoutProps {
@@ -170,7 +171,7 @@ export const Layout = ({ children }: LayoutProps) => {
       {/* Mobile Header */}
       <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-sidebar shadow-md border-b border-sidebar-border">
         <div className="flex items-center justify-between p-4">
-          <Link to="/dashboard" className="flex items-center gap-3 hover:opacity-80 transition-opacity" aria-label="Zero Hero home">
+          <Link to={isInDemoMode ? "/" : "/dashboard"} className="flex items-center gap-3 hover:opacity-80 transition-opacity" aria-label="Zero Hero home">
             <Logo className="h-6 sm:h-7 w-auto" variant="dark" />
           </Link>
           <div className="flex items-center gap-1">
@@ -225,7 +226,7 @@ export const Layout = ({ children }: LayoutProps) => {
           <ScrollArea className="flex-1 min-w-0 [&_[data-radix-scroll-area-viewport]>div]:!block">
             <div className="p-4 lg:p-6">
               {/* Desktop Header */}
-              <Link to="/dashboard" className="flex items-center gap-3 mb-8 hover:opacity-80 transition-opacity" aria-label="Zero Hero home">
+              <Link to={isInDemoMode ? "/" : "/dashboard"} className="flex items-center gap-3 mb-8 hover:opacity-80 transition-opacity" aria-label="Zero Hero home">
                 <Logo className="h-8 w-auto" variant="dark" />
               </Link>
               
@@ -350,6 +351,7 @@ export const Layout = ({ children }: LayoutProps) => {
         role="main"
       >
         <div className="flex-1 max-w-7xl mx-auto w-full">
+          {isInDemoMode && <DemoModeBar />}
           {children}
         </div>
         

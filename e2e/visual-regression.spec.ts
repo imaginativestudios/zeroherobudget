@@ -49,10 +49,6 @@ test.describe('Visual Regression - Public Pages', () => {
     await visualPage.compareScreenshot('help-page');
   });
 
-  test('Install page', async ({ visualPage }) => {
-    await visualPage.goto('/install');
-    await visualPage.compareScreenshot('install-page');
-  });
 
   test('Data Privacy FAQ page', async ({ visualPage }) => {
     await visualPage.goto('/data-privacy');

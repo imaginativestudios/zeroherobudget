@@ -30,7 +30,6 @@ const publicRoutes: RouteInfo[] = [
   { path: "/legal", name: "Legal", description: "Legal information hub", icon: Scale, tags: ["legal"] },
   { path: "/help", name: "Help & Support", description: "FAQ and support resources", icon: HelpCircle, tags: ["support"] },
   { path: "/data-privacy", name: "Data Privacy FAQ", description: "Detailed data privacy questions and answers", icon: Lock, tags: ["legal", "support"] },
-  { path: "/install", name: "Install Guide", description: "PWA installation instructions for all platforms", icon: Smartphone, tags: ["pwa"] },
 ];
 
 const protectedRoutes: RouteInfo[] = [
@@ -56,7 +55,6 @@ const features = [
   { name: "Shadow Cost Calculator", description: "Shows purchase costs in work hours, not just dollars", tags: ["behavioral"] },
   { name: "Behavioral Coaching", description: "Supportive vocabulary, victory celebrations, and level-up system", tags: ["gamification"] },
   { name: "CSV Import Wizard", description: "Column mapping, category suggestions, and duplicate detection", tags: ["data"] },
-  { name: "PWA + Offline", description: "Install to home screen, works offline, pull-to-refresh", tags: ["pwa"] },
   { name: "Household Sharing", description: "Invite family members with role-based access control", tags: ["collaboration"] },
   { name: "Stripe Billing", description: "Subscription management with checkout, portal, and webhooks", tags: ["billing"] },
 ];

@@ -42,14 +42,6 @@ test.describe('PWA Features', () => {
     expect(icon512?.status()).toBe(200);
   });
 
-  test('install page shows device-specific instructions', async ({ page }) => {
-    await page.goto('/install');
-    
-    // Should show iOS or Android instructions
-    await expect(
-      page.getByText(/iOS|iPhone|Android|Chrome/i).first()
-    ).toBeVisible();
-  });
 
   test('service worker registers', async ({ page }) => {
     await page.goto('/');

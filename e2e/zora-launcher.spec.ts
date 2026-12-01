@@ -31,6 +31,23 @@ test.beforeEach(async ({ page }) => {
     body: signInStub(),
   }));
   await seedDemoData(page);
+  // Treat the next load as a second visit: the intro never shows on a first visit.
+  await page.evaluate(() => {
+    localStorage.setItem('zh_visit_count', '1');
+    sessionStorage.removeItem('zh_visit_counted');
+  });
+});
+
+test('first visit shows the launcher but no introduction bubble', async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.removeItem('zh_visit_count');
+    sessionStorage.removeItem('zh_visit_counted');
+  });
+  await goto(page, '/dashboard');
+  await expect(page.getByRole('button', { name: 'Open chat assistant', exact: true })).toBeVisible();
+  // The introduction would appear 1.5s after mount, so wait past it.
+  await page.waitForTimeout(2500);
+  await expect(page.getByText("Hi, I'm Zora")).toHaveCount(0);
 });
 
 test('signed-out visitors see no Zora launcher or introduction', async ({ page }) => {

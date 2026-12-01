@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { safeLocalStorage } from '@/lib/safeStorage';
+import { useVisitCount } from '@/hooks/useVisitCount';
 
 type Message = {
   role: "user" | "assistant";
@@ -47,14 +48,16 @@ export const ChatbotWidget = () => {
   const [hasOpened, setHasOpened] = useState(() => readZoraFlag("zora_opened"));
   const [introDismissed, setIntroDismissed] = useState(() => readZoraFlag("zora_intro_dismissed"));
   const [showIntro, setShowIntro] = useState(false);
+  // First visits stay calm: the intro bubble only appears from the second visit on.
+  const visitCount = useVisitCount();
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    if (hasOpened || introDismissed) return;
+    if (hasOpened || introDismissed || visitCount < 2) return;
     const timer = window.setTimeout(() => setShowIntro(true), 1500);
     return () => window.clearTimeout(timer);
-  }, [hasOpened, introDismissed]);
+  }, [hasOpened, introDismissed, visitCount]);
 
   const dismissIntro = () => {
     setShowIntro(false);

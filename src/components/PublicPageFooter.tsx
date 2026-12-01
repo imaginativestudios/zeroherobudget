@@ -3,7 +3,7 @@ import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 
 // Other pages already render a footer themselves or through Layout.
 const standalonePaths = new Set([
-  "/auth", "/reset-password", "/data-privacy", "/install",
+  "/auth", "/reset-password", "/data-privacy",
   "/debt-payoff-calculator",
   "/learn/debt-strategies",
   "/internal/style-guide/icons", "/internal/style-guide/colors",

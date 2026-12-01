@@ -13,7 +13,7 @@ test.describe('Search indexing boundaries', () => {
     await expect(page.getByLabel('Balance', { exact: true })).toBeVisible();
   });
 
-  for (const path of ['/auth', '/onboarding', '/reset-password', '/checkout-success', '/accept-invite/invalid', '/install', '/plaid-oauth', '/internal/coming-soon', '/internal/style-guide/icons', '/internal/style-guide/colors', '/internal/sitemap', '/internal/unavailable', '/internal/join-beta', '/admin', '/admin/login', '/admin/waitlist', '/admin/beta-codes']) {
+  for (const path of ['/auth', '/onboarding', '/reset-password', '/checkout-success', '/accept-invite/invalid', '/plaid-oauth', '/internal/coming-soon', '/internal/style-guide/icons', '/internal/style-guide/colors', '/internal/sitemap', '/internal/unavailable', '/internal/join-beta', '/admin', '/admin/login', '/admin/waitlist', '/admin/beta-codes']) {
     test(`${path} is excluded from indexing`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');

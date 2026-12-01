@@ -47,7 +47,6 @@ import { useSubscriptionStatus } from "@/hooks/useSubscriptionStatus";
 import { formatCurrency } from "@/lib/constants";
 import { generateFinancialInsights, getPreviousMonthData, type InsightData } from "@/lib/insights";
 import { simulatePayoff } from "@/lib/debtCalculations";
-import { showWelcomeToast, hasWelcomeBeenShown, markWelcomeAsShown } from "@/lib/welcomeToast";
 import { useAuth } from "@/hooks/useAuth";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, Legend, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
 import { CustomPieLegend, CustomLineLegend } from "@/components/charts/CustomChartLegend";
@@ -274,9 +273,8 @@ export const Dashboard = () => {
   // Get greeting name
   const greetingName = userProfile?.first_name || userProfile?.display_name || 'hero';
 
-  // Auth for welcome toast
+  // Auth
   const { user } = useAuth();
-  const welcomeToastShownRef = useRef(false);
 
   // Debt Victory Observer - detect newly paid off debts
   useEffect(() => {
@@ -291,27 +289,6 @@ export const Dashboard = () => {
     
     previousPaidOffRef.current = currentPaidOff;
   }, [debts]);
-
-  // Welcome Toast for First-Time Users
-  useEffect(() => {
-    // Only show for authenticated users who haven't seen the welcome toast yet
-    if (!user || welcomeToastShownRef.current || isCriticalLoading) return;
-    
-    // Check if this is a first-time user (no debts and no transactions)
-    const isFirstTimeUser = debts.length === 0 && transactions.length === 0;
-    
-    if (isFirstTimeUser && !hasWelcomeBeenShown(user.id)) {
-      // Small delay to let the page settle
-      const timer = setTimeout(() => {
-        const userName = user.user_metadata?.first_name || null;
-        showWelcomeToast(userName, () => navigate('/debts'));
-        markWelcomeAsShown(user.id);
-        welcomeToastShownRef.current = true;
-      }, 1500);
-      
-      return () => clearTimeout(timer);
-    }
-  }, [user, debts.length, transactions.length, isCriticalLoading, navigate]);
 
   // Check if user is new (no meaningful data)
   const isNewUser = useMemo(() => {

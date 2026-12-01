@@ -178,7 +178,10 @@ export default function Landing() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto px-2"
             >
-              Free to start. No bank connection required.
+              Budgeting is free. Bank linking is $10/month or $99/year after a 7-day free trial.{' '}
+              <Link to="/pricing" className="text-sm font-medium text-white underline underline-offset-4 hover:text-white/80 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                See pricing
+              </Link>
             </motion.p>
 
             {/* CTA Buttons */}
@@ -186,7 +189,7 @@ export default function Landing() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-12 px-2"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-3 px-2"
             >
               <Button
                 size="lg"
@@ -206,6 +209,14 @@ export default function Landing() {
                 Sign In
               </Button>
             </motion.div>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.65 }}
+              className="text-white/80 text-xs sm:text-sm max-w-xl mx-auto px-2 mb-8 sm:mb-12"
+            >
+              New here? Get Started Free sets up your plan step by step. Already have an account? Sign In.
+            </motion.p>
 
             {/* Demo entry -- deliberately its own row rather than a third button
                 in the one above, which would crowd the hero at small widths. */}
@@ -235,10 +246,10 @@ export default function Landing() {
               transition={{ duration: 0.6, delay: 0.8 }}
               className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 text-white text-xs sm:text-sm"
             >
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <Link to="/data-privacy" className="flex items-center gap-1.5 sm:gap-2 underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                 <Shield className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 <span>Privacy &amp; data controls</span>
-              </div>
+              </Link>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <TrendingDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 <span>Proven Debt Strategies</span>

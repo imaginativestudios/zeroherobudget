@@ -72,7 +72,6 @@ Zero Hero is a progressive web app (PWA) for personal finance management. It use
 
 ### PWA Features
 - Offline support with service worker
-- Install prompt for home screen
 - Pull-to-refresh on mobile
 - Swipe navigation between pages
 
@@ -91,7 +90,6 @@ Zero Hero is a progressive web app (PWA) for personal finance management. It use
 - `/legal` - Legal information
 - `/help` - Help & support
 - `/data-privacy` - Data privacy FAQ
-- `/install` - PWA installation guide
 - `/accept-invite/:token` - Household invitation acceptance
 
 ### Protected Pages (require layout/sidebar)

@@ -41,10 +41,6 @@ test.describe('Navigation & Core Pages', () => {
     await expect(page.getByText(/terms/i).first()).toBeVisible();
   });
 
-  test('install page shows PWA instructions', async ({ page }) => {
-    await page.goto('/install');
-    await expect(page.getByText(/install/i).first()).toBeVisible();
-  });
 
   test('404 page for unknown routes', async ({ page }) => {
     await page.goto('/this-route-does-not-exist');

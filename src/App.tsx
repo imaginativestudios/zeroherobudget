@@ -50,8 +50,6 @@ import { AcceptInvite } from "./pages/AcceptInvite";
 import { Subscriptions } from "./pages/Subscriptions";
 import { Accounts } from "./pages/Accounts";
 import { SubscriptionsReport } from "./pages/reports/SubscriptionsReport";
-import Install from "./pages/Install";
-import InstallPromptBanner from "./components/InstallPromptBanner";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { useServiceWorkerUpdate } from "./hooks/useServiceWorkerUpdate";
 import Journey from "./pages/Journey";
@@ -106,7 +104,7 @@ const App = () => (
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/checkout-success" element={<CheckoutSuccess />} />
           <Route path="/accept-invite/:token" element={<AcceptInvite />} />
-          <Route path="/install" element={<Install />} />
+          <Route path="/install" element={<Navigate to="/" replace />} />
           <Route path="/plaid-oauth" element={<PlaidOAuth />} />
 
           {/* Internal / dev / pre-launch pages (not part of the normal user flow) */}
@@ -164,7 +162,6 @@ const App = () => (
             <PublicPageFooter />
             <OfflineBanner />
             <ServiceWorkerUpdate />
-            <InstallPromptBanner />
             <BetaTesterBadge />
             <ChatbotWidget />
             </BehavioralTriggerProvider>

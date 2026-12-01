@@ -587,6 +587,17 @@ export function AuthModal({
               </TabsContent>
 
               <TabsContent value="signup">
+                <p className="mt-4 text-sm text-muted-foreground">
+                  New to Zero Hero? Get Started Free walks you through setup first.{' '}
+                  <Button
+                    type="button"
+                    variant="link"
+                    className="h-auto p-0 text-sm font-medium"
+                    onClick={() => { onOpenChange(false); navigate('/onboarding'); }}
+                  >
+                    Get Started Free
+                  </Button>
+                </p>
                 <form onSubmit={handleSignup} className="space-y-4 mt-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div className="space-y-2">

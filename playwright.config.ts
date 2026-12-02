@@ -19,17 +19,16 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  // TEMPORARY: 0 retries in CI while the suite is being triaged.
+  // Retries absorb genuine flakiness. They were set to 0 during the August
+  // triage because 82 of 143 tests were failing deterministically, and
+  // retrying a deterministic failure three times only tripled the wall-clock
+  // -- that is what pushed the job past its 60-minute timeout twice without
+  // ever producing a complete failure list.
   //
-  // Retries exist to absorb flakiness, but 82 of 143 tests currently fail
-  // deterministically (missing snapshot baselines, no CI test account, broken
-  // demo mode). Retrying a deterministic failure three times just triples the
-  // wall-clock -- it is what pushed the job past its 60-minute timeout twice
-  // without ever producing a complete failure list.
-  //
-  // Restore to 2 once the suite is green and retries are absorbing real
-  // flakiness rather than masking a broken baseline.
-  retries: 0,
+  // The suite is green again, so retries now do the job they are for. They
+  // cost nothing on a passing run: a test that passes first time is never
+  // retried, so this does not slow a green build.
+  retries: 2,
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   

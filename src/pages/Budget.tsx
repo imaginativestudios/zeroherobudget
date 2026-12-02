@@ -252,7 +252,10 @@ export const Budget = () => {
             <div className="flex items-center gap-2 flex-1 sm:flex-none">
               <Calendar className="h-4 w-4 text-muted-foreground hidden sm:block" />
               <Select value={selectedMonth} onValueChange={setSelectedMonth}>
-                <SelectTrigger className="w-full sm:w-40">
+                {/* The trigger shows the selected month, but that is its value,
+                    not its name -- a screen reader announced the date with no
+                    indication of what it controls. */}
+                <SelectTrigger className="w-full sm:w-40" aria-label="Budget month">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -463,7 +466,10 @@ export const Budget = () => {
       {categoryData.length > 0 && (
         <Collapsible open={chartsExpanded} onOpenChange={setChartsExpanded}>
           <Card className="shadow-royal">
-            <CollapsibleTrigger asChild>
+            {/* Not asChild: CardHeader renders a <div>, so Radix put type and
+                aria-expanded on a non-button -- ARIA disallows that, and the
+                charts could not be expanded from the keyboard at all. */}
+            <CollapsibleTrigger className="w-full text-left">
               <CardHeader className="p-6 cursor-pointer hover:bg-muted/30 transition-colors">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg text-foreground flex items-center gap-3">

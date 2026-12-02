@@ -193,10 +193,10 @@ export function CategoryManager() {
                                   className="h-7 text-xs"
                                   autoFocus
                                 />
-                                <Button size="icon" variant="ghost" className="h-6 w-6" onClick={confirmEdit}>
+                                <Button size="icon" variant="ghost" className="h-6 w-6" aria-label="Save category name" onClick={confirmEdit}>
                                   <Check className="h-3 w-3" />
                                 </Button>
-                                <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setEditingId(null)}>
+                                <Button size="icon" variant="ghost" className="h-6 w-6" aria-label="Cancel renaming" onClick={() => setEditingId(null)}>
                                   <X className="h-3 w-3" />
                                 </Button>
                               </div>
@@ -215,6 +215,7 @@ export function CategoryManager() {
                                     size="icon"
                                     variant="ghost"
                                     className="h-6 w-6"
+                                    aria-label={`Rename ${cat.name}`}
                                     onClick={() => startEdit(cat.id, cat.name)}
                                   >
                                     <Pencil className="h-3 w-3" />
@@ -224,6 +225,7 @@ export function CategoryManager() {
                                       size="icon"
                                       variant="ghost"
                                       className="h-6 w-6 text-destructive"
+                                      aria-label={`Delete the ${cat.name} category`}
                                       onClick={() => deleteCategory(cat.id)}
                                     >
                                       <Trash2 className="h-3 w-3" />
@@ -232,10 +234,10 @@ export function CategoryManager() {
                                 </div>
                                 <Switch
                                   checked={cat.enabledByDefault}
+                                  aria-label={`Show ${cat.name} by default`}
                                   onCheckedChange={(checked) =>
                                     checked ? enableCategory(cat.id) : disableCategory(cat.id)
                                   }
-                                  className="scale-75"
                                 />
                               </>
                             )}
@@ -254,10 +256,10 @@ export function CategoryManager() {
                             className="h-7 text-xs flex-1"
                             autoFocus
                           />
-                          <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => handleAdd(group.id)}>
+                          <Button size="icon" variant="ghost" className="h-6 w-6" aria-label="Add this category" onClick={() => handleAdd(group.id)}>
                             <Check className="h-3 w-3" />
                           </Button>
-                          <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setAddingToGroup(null)}>
+                          <Button size="icon" variant="ghost" className="h-6 w-6" aria-label="Cancel adding a category" onClick={() => setAddingToGroup(null)}>
                             <X className="h-3 w-3" />
                           </Button>
                         </div>

@@ -130,11 +130,17 @@ export function GroupCard({
       >
         <Accordion type="single" collapsible defaultValue={`group-${groupName}`}>
           <AccordionItem value={`group-${groupName}`} className="border-none">
-            <AccordionTrigger className="px-3 sm:px-4 py-2 sm:py-3 hover:no-underline">
-              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 w-full min-w-0 mr-2 sm:mr-4">
-                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            {/* The accordion trigger used to wrap this whole header, so the
+                drag handle, rename, Add item and More actions buttons were all
+                focusable descendants of a <button> -- which is why each of them
+                needed stopPropagation to avoid toggling the section. Only the
+                group name is the trigger now; the controls are siblings. */}
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 w-full min-w-0 px-3 sm:px-4 py-2 sm:py-3">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                   <button
-                    className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200"
+                    type="button"
+                    aria-label={`Reorder the ${groupName} group`}
+                    className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200 min-h-[24px] min-w-[24px] flex items-center justify-center"
                     {...attributes}
                     {...listeners}
                   >
@@ -146,6 +152,7 @@ export function GroupCard({
                       <Input
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
+                        aria-label={`New name for the ${groupName} group`}
                         className="h-8 w-40"
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') handleRename();
@@ -153,25 +160,28 @@ export function GroupCard({
                         }}
                         autoFocus
                       />
-                      <Button size="sm" variant="ghost" onClick={handleRename}>
+                      <Button size="sm" variant="ghost" aria-label={`Save the new name for ${groupName}`} onClick={handleRename}>
                         <Check className="h-4 w-4" />
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={handleCancelEdit}>
+                      <Button size="sm" variant="ghost" aria-label="Cancel renaming" onClick={handleCancelEdit}>
                         <X className="h-4 w-4" />
                       </Button>
                     </div>
                   ) : (
-                    <h3 className="font-semibold text-base sm:text-lg min-w-0 truncate text-balance">{groupName}</h3>
+                    <AccordionTrigger className="flex-1 min-w-0 p-0 hover:no-underline">
+                      <h3 className="font-semibold text-base sm:text-lg min-w-0 truncate text-balance">{groupName}</h3>
+                    </AccordionTrigger>
                   )}
                 </div>
-                
-                 <div className="flex items-center gap-6 text-sm ml-auto">
-                  
-                  <div className="flex items-center gap-1">
+
+                <div className="flex items-center gap-1">
                     <Button
                       size="sm"
                       variant="outline"
                       className="min-h-11"
+                      // Must start with the visible text ("Add item") -- WCAG 2.5.3 Label in
+                      // Name, so a voice-control user saying "add item" matches it.
+                      aria-label={`Add item to ${groupName}`}
                       onClick={(e) => {
                         e.stopPropagation();
                         onAddExpense(groupName);
@@ -187,6 +197,7 @@ export function GroupCard({
                           size="sm"
                           variant="ghost"
                           className="min-h-11 min-w-11"
+                          aria-label={`More actions for ${groupName}`}
                           onClick={(e) => e.stopPropagation()}
                         >
                           <MoreHorizontal className="h-4 w-4" />
@@ -218,11 +229,9 @@ export function GroupCard({
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
-                  </div>
-                </div>
               </div>
-            </AccordionTrigger>
-            
+            </div>
+
             <AccordionContent className="px-3 sm:px-4 pb-3 sm:pb-4">
               {expenses.length > 0 ? (
                 <div className="overflow-x-auto">

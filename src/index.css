@@ -27,7 +27,8 @@ All colors MUST be HSL.
     --secondary-foreground: 175 15% 8%;
 
     --muted: 175 15% 95%;
-    --muted-foreground: 175 10% 40%; /* Improved contrast from 45% to 40% */
+    --muted-foreground: 175 10% 39%; /* 40% measured 4.49:1 on the tinted card
+                                        backgrounds -- just under AA. 39% gives 4.67:1. */
 
     --accent: 32 88% 65%; /* Sandy Orange #F4A259 */
     --accent-foreground: 175 80% 18%; /* Dark teal text on accent backgrounds */
@@ -38,13 +39,19 @@ All colors MUST be HSL.
     --destructive: 0 75% 55%; /* Improved contrast from 60% to 55% */
     --destructive-foreground: 0 0% 100%;
 
-    --success: 160 60% 35%; /* Teal-green for success states - WCAG AA compliant */
+    --success: 160 60% 30%; /* Teal-green. 35% measured 3.55:1 on the tinted
+                               card backgrounds it is used on, despite the old
+                               "AA compliant" note; 30% gives 4.61:1. */
     --success-foreground: 0 0% 100%;
     
-    --warning: 38 92% 40%; /* Orange-amber for warnings - WCAG AA compliant */
+    --warning: 38 92% 31%; /* Amber. 40% measured 2.95:1 behind 24px bold text
+                              (needs 3:1) and 3.13:1 behind 12px text (needs
+                              4.5:1), despite the old "AA compliant" note.
+                              31% gives 4.61:1. Noticeably darker than before. */
     --warning-foreground: 0 0% 100%;
     
-    --info: 200 80% 40%; /* Blue for informational states - WCAG AA compliant */
+    --info: 200 80% 36%; /* Blue. 40% measured 3.80:1 on the info badge
+                            background; 36% gives 4.53:1. */
     --info-foreground: 0 0% 100%;
 
     --border: 175 15% 82%; /* Improved contrast from 88% to 82% */

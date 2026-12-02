@@ -247,11 +247,11 @@ export default function Onboarding() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background flex flex-col">
       {/* Header */}
-      <header className="p-4 sm:p-6 flex items-center justify-between">
+      <header className="p-4 sm:p-6 flex flex-wrap items-center justify-between gap-2">
         <Link to="/">
           <Logo className="h-8 sm:h-10" variant="dark" />
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {isDemoMode && (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info/10 border border-info/30 text-xs font-medium text-info">
               Demo Mode

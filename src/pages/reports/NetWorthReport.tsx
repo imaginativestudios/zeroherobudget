@@ -116,8 +116,10 @@ export const NetWorthReport = () => {
   return (
     <div className="pt-8 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+      {/* flex-wrap + min-w-0: at 320px the Export button was pushed past the
+          viewport edge, taking the page scrollWidth to 401. */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-4 min-w-0">
           <Button variant="outline" size="sm" asChild>
             <Link to="/reports">
               <ArrowLeft className="h-4 w-4" />
@@ -130,7 +132,7 @@ export const NetWorthReport = () => {
               Net Worth Report
             </h1>
             <p className="text-muted-foreground mt-2">
-              Your financial kingdom&apos;s position and projected growth
+              What you own minus what you owe, and where it is heading
             </p>
           </div>
         </div>

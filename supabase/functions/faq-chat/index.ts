@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCors } from "../_shared/cors.ts";
+import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
 
 const FAQ_KNOWLEDGE = `
 # Zero Hero FAQ Knowledge Base
@@ -265,6 +266,15 @@ serve(async (req) => {
     }
 
     console.log("Authenticated user:", user.id);
+
+    // Costs money per call and had no limit at all.
+    const verdict = await checkRateLimit(
+      { bucket: "faq-chat", max: 20, windowSeconds: 300 },
+      callerIdentity(req, user.id),
+    );
+    if (!verdict.allowed) {
+      return tooManyRequests(verdict, corsHeaders, "You're sending messages faster than we can answer. Please wait a moment.");
+    }
 
     const { messages } = await req.json();
     console.log("Received chat request with", messages?.length || 0, "messages");

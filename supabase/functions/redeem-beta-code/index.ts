@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { buildCors } from "../_shared/cors.ts";
+import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
 
 serve(async (req) => {
   const corsHeaders = buildCors(req);
@@ -16,6 +17,17 @@ serve(async (req) => {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    // Unauthenticated and previously unlimited: 25 of 25 concurrent attempts
+    // returned 200 in testing, so a leaked code could be redeemed by everyone
+    // who had it, and the code space could be walked at will.
+    const verdict = await checkRateLimit(
+      { bucket: "redeem-beta-code", max: 10, windowSeconds: 3600 },
+      callerIdentity(req),
+    );
+    if (!verdict.allowed) {
+      return tooManyRequests(verdict, corsHeaders, "Too many attempts. Please try again later.");
     }
 
     const admin = createClient(

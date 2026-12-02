@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCors } from "../_shared/cors.ts";
+import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
 
 function escapeHtml(str: string): string {
   return str
@@ -39,6 +40,16 @@ serve(async (req) => {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    // Costs money per call and had no limit at all. Drafting a budget is a
+    // deliberate, occasional action, so this is generous for real use.
+    const verdict = await checkRateLimit(
+      { bucket: "draft-budget", max: 10, windowSeconds: 3600 },
+      callerIdentity(req, claimsData.claims.sub as string | undefined),
+    );
+    if (!verdict.allowed) {
+      return tooManyRequests(verdict, corsHeaders, "You've drafted a lot of budgets in a short time. Please try again shortly.");
     }
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");

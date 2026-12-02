@@ -1,94 +1,106 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { seedDemoData } from './fixtures/demo.fixture';
 
 /**
- * Accessible names on /budgets.
+ * Accessible names and target sizes on /budgets.
  *
- * The 2026-11-24 UX review found 146 of 226 buttons and 59 of 117 inputs on
- * this page with no accessible name: the budget-line inputs rendered as bare
+ * The 2026-11-24 UX review found 146 of 226 buttons and 59 of 117 inputs here
+ * with no accessible name: the budget-line inputs rendered as bare
  * <input value="Rent">, and every drag handle and row icon-button was
- * anonymous. Budgeting is one of the two things this product does, so that
- * made a core job unusable with a screen reader.
+ * anonymous. Budgeting is one of the two things this product does, so that made
+ * a core job unusable with a screen reader.
  *
- * Computes the accessible name the way a browser does, rather than asserting
- * on aria-label alone -- a button named by its text content is fine, and this
- * must not push anyone toward adding redundant labels to pass a test.
+ * Two things worth knowing before editing this file.
  *
- * Note on tooling: axe-core could not be made to evaluate its button-name and
- * label rules against this app when injected from a CDN (it returned zero
- * results even with runOnly set to exactly those rules). If @axe-core/playwright
- * is ever added as a dependency, prefer it over this probe.
+ * 1. Do NOT open every collapsible at once to "measure more". Radix marks the
+ *    rest of the document aria-hidden while a popover is open, so axe correctly
+ *    skips it -- with all of them open the rule count collapsed from 55 to 0
+ *    and the suite passed while testing nothing. Each overlay gets its own
+ *    test, opened the way a user opens it.
+ *
+ * 2. axe only reports what it actually evaluated, so every check below asserts
+ *    that the rule it cares about appeared in the results. Without that, the
+ *    failure mode in (1) reads as a pass.
  */
-const ACCESSIBLE_NAME = `(el) => {
-  const al = el.getAttribute('aria-label'); if (al && al.trim()) return al.trim();
-  const lb = el.getAttribute('aria-labelledby');
-  if (lb) {
-    const t = lb.split(/\\s+/).map((id) => document.getElementById(id)?.textContent || '').join(' ').trim();
-    if (t) return t;
-  }
-  if (el.id) {
-    const l = document.querySelector('label[for="' + CSS.escape(el.id) + '"]');
-    if (l?.textContent?.trim()) return l.textContent.trim();
-  }
-  if (el.closest('label')?.textContent?.trim()) return el.closest('label').textContent.trim();
-  const ttl = el.getAttribute('title'); if (ttl?.trim()) return ttl.trim();
-  if (el.tagName === 'INPUT') { const ph = el.getAttribute('placeholder'); if (ph?.trim()) return ph.trim(); }
-  const txt = (el.innerText || el.textContent || '').trim(); if (txt) return txt;
-  return '';
-}`;
 
-// Seeding, navigation and expanding every group costs ~25s on its own; under
-// parallel load the default 30s timeout is marginal.
+const NAMING_RULES = [
+  'button-name',
+  'link-name',
+  'label',
+  'select-name',
+  'aria-input-field-name',
+  'aria-toggle-field-name',
+];
+
 test.setTimeout(90_000);
 
-test('every control on /budgets has an accessible name', async ({ page }) => {
+async function openBudgets(page: Page) {
   await seedDemoData(page);
   await page.goto('/budgets');
   // Guard against measuring a redirect to /auth instead of the page.
   await expect(page).toHaveURL(/\/budgets/);
-
-  // Wait for real content rather than a fixed sleep. Anchored on the group
-  // container's data attribute, not on a control: waiting for an input picks
-  // up the hidden CSV file input, which is never visible, and waiting for a
-  // labelled control would make a label regression look like a timeout
-  // instead of reporting the missing name.
+  // Wait on the group container's data attribute, not on a control: waiting for
+  // an input picks up the hidden CSV file input, which is never visible, and
+  // waiting for a labelled control would turn a label regression into a timeout
+  // instead of a named failure.
   await page.locator('[data-budget-group]').first().waitFor({ state: 'visible' });
+}
 
-  // Open every collapsible on the page, not just the budget groups: the
-  // per-category edit, delete and visibility controls live inside row popovers
-  // and were all anonymous too. Done in one round-trip because fifteen
-  // sequential Playwright clicks dominated the runtime and tipped the test
-  // over its timeout under parallel load.
-  await page.evaluate(() => {
-    document
-      .querySelectorAll<HTMLElement>('button[aria-expanded="false"]')
-      .forEach((b) => b.click());
+/** axe's naming rules, plus proof that the one we most care about ran. */
+async function expectNamed(page: Page, where: string, mustHaveRun: string) {
+  const results = await new AxeBuilder({ page }).withRules(NAMING_RULES).analyze();
+  const evaluated = [...results.passes, ...results.violations, ...results.incomplete].map((r) => r.id);
+  expect(evaluated, `axe never evaluated ${mustHaveRun} on ${where}`).toContain(mustHaveRun);
+
+  const violations = results.violations.map((v) => ({
+    rule: v.id,
+    count: v.nodes.length,
+    example: v.nodes[0]?.html?.slice(0, 140),
+  }));
+  expect(violations, `naming violations on ${where}`).toEqual([]);
+}
+
+/** WCAG 2.5.8 target size. axe has no rule for it, so this stays a measurement. */
+async function expectTargetsAtLeast24px(page: Page, where: string) {
+  const small = await page.evaluate(() => {
+    const els = [...document.querySelectorAll('button,[role="button"],[role="switch"],a')];
+    return els
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return false;
+        // Skip links are 1x1 until focused, then expand. Not a real target.
+        if (el.className.toString().includes('sr-only')) return false;
+        return r.width < 24 || r.height < 24;
+      })
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        const label = (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 30);
+        return `${el.tagName.toLowerCase()} "${label}" ${Math.round(r.width)}x${Math.round(r.height)}`;
+      });
   });
-  await page.waitForTimeout(500);
+  expect(small, `controls below the 24px minimum target size on ${where}`).toEqual([]);
+}
 
-  const result = await page.evaluate((nameFnSrc) => {
-    const name = eval('(' + nameFnSrc + ')');
-    const visible = (el: Element) => {
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== 'none';
-    };
-    const describe = (el: Element) =>
-      `${el.tagName.toLowerCase()}[${(el.className || '').toString().split(' ').slice(0, 2).join('.')}]`;
+test('the budget page names every control', async ({ page }) => {
+  await openBudgets(page);
+  // A page that failed to render would otherwise pass vacuously.
+  expect(await page.locator('button').count()).toBeGreaterThan(20);
+  expect(await page.locator('input').count()).toBeGreaterThan(10);
 
-    const buttons = [...document.querySelectorAll('button,[role="button"]')].filter(visible);
-    const inputs = [...document.querySelectorAll('input,select,textarea')].filter(visible);
-    return {
-      totalButtons: buttons.length,
-      totalInputs: inputs.length,
-      unnamedButtons: buttons.filter((b) => !name(b)).map(describe),
-      unnamedInputs: inputs.filter((i) => !name(i)).map(describe),
-    };
-  }, ACCESSIBLE_NAME);
+  await expectNamed(page, '/budgets', 'button-name');
+  await expectTargetsAtLeast24px(page, '/budgets');
+});
 
-  // Sanity: a page with no controls would pass vacuously.
-  expect(result.totalButtons).toBeGreaterThan(20);
-  expect(result.totalInputs).toBeGreaterThan(10);
+test('the category manager names every control', async ({ page }) => {
+  await openBudgets(page);
+  await page.getByRole('button', { name: /manage categories/i }).click();
+  // The per-category visibility switches are the controls under test.
+  await page.getByRole('switch').first().waitFor({ state: 'visible' });
 
-  expect(result.unnamedButtons, 'buttons with no accessible name').toEqual([]);
-  expect(result.unnamedInputs, 'inputs with no accessible name').toEqual([]);
+  // button-name, not aria-toggle-field-name: Radix renders the switch as a
+  // <button role="switch">, so axe checks its name under the button rule and
+  // reports aria-toggle-field-name as inapplicable.
+  await expectNamed(page, 'the category manager', 'button-name');
+  await expectTargetsAtLeast24px(page, 'the category manager');
 });

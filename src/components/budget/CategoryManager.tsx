@@ -238,7 +238,6 @@ export function CategoryManager() {
                                   onCheckedChange={(checked) =>
                                     checked ? enableCategory(cat.id) : disableCategory(cat.id)
                                   }
-                                  className="scale-75"
                                 />
                               </>
                             )}

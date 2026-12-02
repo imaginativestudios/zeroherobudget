@@ -77,6 +77,8 @@ export function ExpenseItemRow({
           {/* Row 1: Drag handle + Name */}
           <div className="flex items-center gap-2">
             <button
+              type="button"
+              aria-label={`Reorder ${expense.name}`}
               className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200 flex-shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
               {...attributes}
               {...listeners}
@@ -87,7 +89,7 @@ export function ExpenseItemRow({
               value={expense.name}
               onChange={(e) => onUpdate('name', e.target.value)}
               className="flex-1"
-              aria-label="Expense name"
+              aria-label={`Name for ${expense.name || 'this expense'}`}
             />
           </div>
           
@@ -98,7 +100,7 @@ export function ExpenseItemRow({
               <AmountInput
                 value={expense.planned}
                 onValueChange={(v) => onUpdate('planned', v)}
-                aria-label="Planned amount"
+                aria-label={`Planned amount for ${expense.name || 'this expense'}`}
               />
             </div>
             <div className="space-y-1">
@@ -115,7 +117,7 @@ export function ExpenseItemRow({
               value={expense.category || 'Uncategorized'}
               onValueChange={onMoveToGroup}
             >
-              <SelectTrigger className="flex-1 min-h-[44px]">
+              <SelectTrigger className="flex-1 min-h-[44px]" aria-label={`Category for ${expense.name || 'this expense'}`}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-background z-50">
@@ -129,6 +131,7 @@ export function ExpenseItemRow({
             <Button
               variant="ghost"
               size="sm"
+              aria-label={`Delete ${expense.name || 'this expense'}`}
               onClick={() => setShowDeleteConfirm(true)}
               className="text-destructive hover:text-destructive min-h-[44px] min-w-[44px]"
             >
@@ -146,7 +149,9 @@ export function ExpenseItemRow({
       >
         <div className="flex items-center gap-2 min-w-0">
           <button
-            className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200 flex-shrink-0"
+            type="button"
+            aria-label={`Reorder ${expense.name}`}
+            className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200 flex-shrink-0 min-h-[24px] min-w-[24px] flex items-center justify-center"
             {...attributes}
             {...listeners}
           >
@@ -155,6 +160,7 @@ export function ExpenseItemRow({
           <Input
             value={expense.name}
             onChange={(e) => onUpdate('name', e.target.value)}
+            aria-label={`Name for ${expense.name || 'this expense'}`}
             className="min-w-0 transition-all duration-200 group-hover:border-primary/30"
           />
         </div>
@@ -176,7 +182,7 @@ export function ExpenseItemRow({
             value={expense.category || 'Uncategorized'}
             onValueChange={onMoveToGroup}
           >
-            <SelectTrigger className="w-full bg-background z-50">
+            <SelectTrigger className="w-full bg-background z-50" aria-label={`Category for ${expense.name || 'this expense'}`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-background z-50">
@@ -192,6 +198,7 @@ export function ExpenseItemRow({
           <Button
             variant="ghost"
             size="sm"
+            aria-label={`Delete ${expense.name || 'this expense'}`}
             onClick={() => setShowDeleteConfirm(true)}
             className="text-destructive hover:text-destructive"
           >

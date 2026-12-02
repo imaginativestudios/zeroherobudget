@@ -363,7 +363,7 @@ export const Layout = ({ children }: LayoutProps) => {
             <LocalFirstBadge variant="footer" />
             <Link 
               to="/legal" 
-              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex items-center min-h-[24px] text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
               Legal & Privacy
             </Link>

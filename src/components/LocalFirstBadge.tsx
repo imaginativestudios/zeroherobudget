@@ -52,7 +52,9 @@ export function LocalFirstBadge({ className, variant = 'default' }: LocalFirstBa
         <PopoverTrigger asChild>
           <button 
             className={cn(
-              "inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors group",
+              // min-h-[24px] meets WCAG 2.5.8: the footer variant rendered 16px
+              // tall, below the 24px minimum target size.
+              "inline-flex items-center gap-1.5 min-h-[24px] text-xs text-muted-foreground hover:text-foreground transition-colors group",
               className
             )}
             aria-label="Learn about privacy and your data"

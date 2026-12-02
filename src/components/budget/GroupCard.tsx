@@ -131,7 +131,7 @@ export function GroupCard({
         <Accordion type="single" collapsible defaultValue={`group-${groupName}`}>
           <AccordionItem value={`group-${groupName}`} className="border-none">
             <AccordionTrigger className="px-3 sm:px-4 py-2 sm:py-3 hover:no-underline">
-              <div className="flex items-center justify-between w-full mr-2 sm:mr-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 w-full min-w-0 mr-2 sm:mr-4">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                   <button
                     className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200"
@@ -165,12 +165,13 @@ export function GroupCard({
                   )}
                 </div>
                 
-                 <div className="flex items-center gap-6 text-sm">
+                 <div className="flex items-center gap-6 text-sm ml-auto">
                   
                   <div className="flex items-center gap-1">
                     <Button
                       size="sm"
                       variant="outline"
+                      className="min-h-11"
                       onClick={(e) => {
                         e.stopPropagation();
                         onAddExpense(groupName);
@@ -185,6 +186,7 @@ export function GroupCard({
                         <Button
                           size="sm"
                           variant="ghost"
+                          className="min-h-11 min-w-11"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <MoreHorizontal className="h-4 w-4" />

@@ -3,12 +3,13 @@ import { seedDemoData } from './fixtures/demo.fixture';
 
 // Guards the de-theming pass: these strings were live user-facing copy in a
 // debt app ("Welcome, hero", "Tactical Overstretch", "Kingdom Wealth Report").
+// "Welcome, hero" is allowed: it is the intentional Zero Hero greeting.
 // Listed individually so a failure names the one that came back.
 const BANNED = [
   'The Three Oaths', 'brave adventurer', 'Kingdom Wealth Report',
   'The Atlas', 'Shadow Path', 'Tactical Overstretch', 'Strategic Surplus',
   'Reset Quest', 'End Journey', 'Point of No Return', 'Debt Crusher',
-  'Your Quest', 'Surplus Power', 'Welcome, hero', 'Journey Log',
+  'Your Quest', 'Surplus Power', 'Journey Log',
   'Remaining Vitality', 'Hero Move', 'The Sanctuary', 'Expand Your Kingdom',
 ];
 

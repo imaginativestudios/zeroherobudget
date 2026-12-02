@@ -61,3 +61,25 @@ test.describe('budget income entry', () => {
     await expect(page.getByText('$5,800').first()).toBeVisible();
   });
 });
+
+test.describe('budget page at 320px', () => {
+  test.use({ viewport: { width: 320, height: 800 } });
+
+  test('has no horizontal overflow', async ({ page }) => {
+    await signInFreshUser(page);
+    await page.goto('/budgets');
+    await expect(page.getByRole('button', { name: 'Add item' }).first()).toBeVisible({ timeout: 30000 });
+    const offenders = await page.evaluate(() => {
+      const w = window.innerWidth;
+      return Array.from(document.querySelectorAll('body *'))
+        .filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.right > w + 1; })
+        .slice(0, 8)
+        .map((e) => `${e.tagName}.${String((e as HTMLElement).className).slice(0, 80)}`);
+    });
+    const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(scrollWidth, `overflowing: ${offenders.join(' | ')}`).toBeLessThanOrEqual(innerWidth);
+  });
+});

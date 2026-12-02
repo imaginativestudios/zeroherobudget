@@ -71,7 +71,7 @@ export function gatherUserData(userId: string): BackupData['data'] {
     subscriptions: getItem<Subscription[]>('subscriptions', []),
     accounts: getItem<any[]>('accounts', []),
     settings: {
-      income: getSetting<number>('bdt_income', 'monthly_income', 5000),
+      income: getSetting<number>('bdt_income', 'monthly_income', 0),
       strategy: getSetting<string>('bdt_strategy', 'debt_strategy', 'Snowball'),
       assets: getSetting<any[]>('bdt_assets', 'assets', []),
     },

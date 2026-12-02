@@ -10,10 +10,12 @@ import { Link } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useBehavioralEngine } from '@/hooks/useBehavioralEngine';
+import { useIncome } from '@/hooks/useLocalSettings';
 import { cn } from '@/lib/utils';
 
 export function SurplusPowerCard() {
   const { surplusPower, isLoading } = useBehavioralEngine();
+  const [income] = useIncome();
 
   if (isLoading) {
     return (
@@ -29,6 +31,33 @@ export function SurplusPowerCard() {
             <div className="h-8 bg-muted rounded w-24" />
             <div className="h-4 bg-muted rounded w-full" />
           </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // With no income on record there is no surplus to report. Grading an unknown
+  // budget as "Needs Attention" reads as a measurement; it isn't one.
+  if (!income) {
+    return (
+      <Card className="h-full shadow-royal hover-lift bg-white dark:bg-card">
+        <CardHeader className="p-6 pb-2">
+          <CardTitle className="text-sm font-medium flex items-center gap-2">
+            <Zap className="h-5 w-5 text-warning" />
+            Monthly Surplus
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-6 pt-0 space-y-3">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Add your monthly income and we'll work out how much is left over for
+            debt payments after your bills.
+          </p>
+          <Button variant="ghost" size="sm" asChild className="w-full justify-between">
+            <Link to="/budgets">
+              Add your income
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
         </CardContent>
       </Card>
     );

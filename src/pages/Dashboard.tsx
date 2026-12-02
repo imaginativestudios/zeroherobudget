@@ -45,7 +45,7 @@ import { useProfile } from "@/hooks/useProfile";
 import { useAchievements } from "@/hooks/useAchievements";
 import { useSubscriptionStatus } from "@/hooks/useSubscriptionStatus";
 import { formatCurrency } from "@/lib/constants";
-import { generateFinancialInsights, getPreviousMonthData, type InsightData } from "@/lib/insights";
+import { generateFinancialInsights, type InsightData } from "@/lib/insights";
 import { simulatePayoff } from "@/lib/debtCalculations";
 import { useAuth } from "@/hooks/useAuth";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, Legend, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
@@ -332,8 +332,11 @@ export const Dashboard = () => {
     totalDebt,
     totalTransactions: transactions.length,
     largestExpenseCategory,
-    payoffMonths: schedule.timeline.length,
-    ...getPreviousMonthData({ income, expenses: totalExpenses, netWorth, subscriptions: monthlySubscriptionSpend, availableForDebt: leftover })
+    // Only a schedule that actually clears the debt has a payoff length. When it
+    // doesn't, timeline.length is just the simulation's 600-month cap.
+    payoffMonths: schedule.clearsDebt ? schedule.timeline.length : undefined,
+    // No previous* fields: we do not store the history needed to compute a real
+    // month-over-month change, and we no longer invent one. See lib/insights.ts.
   };
 
   const insights = generateFinancialInsights(insightData);

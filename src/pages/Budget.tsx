@@ -466,7 +466,10 @@ export const Budget = () => {
       {categoryData.length > 0 && (
         <Collapsible open={chartsExpanded} onOpenChange={setChartsExpanded}>
           <Card className="shadow-royal">
-            <CollapsibleTrigger asChild>
+            {/* Not asChild: CardHeader renders a <div>, so Radix put type and
+                aria-expanded on a non-button -- ARIA disallows that, and the
+                charts could not be expanded from the keyboard at all. */}
+            <CollapsibleTrigger className="w-full text-left">
               <CardHeader className="p-6 cursor-pointer hover:bg-muted/30 transition-colors">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg text-foreground flex items-center gap-3">

@@ -192,6 +192,10 @@ export function BudgetOverviewCard({
                     <Tooltip key={cat.name}>
                       <TooltipTrigger asChild>
                         <div 
+                          // role="img" because ARIA prohibits aria-label on a
+                          // plain div: without a role the name was simply
+                          // dropped, so the segment announced nothing.
+                          role="img"
                           className="h-full transition-all hover:opacity-80 cursor-pointer first:rounded-l-full"
                           style={{
                             width: `${segmentWidth}%`,

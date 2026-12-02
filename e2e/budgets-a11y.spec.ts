@@ -24,14 +24,9 @@ import { seedDemoData } from './fixtures/demo.fixture';
  *    failure mode in (1) reads as a pass.
  */
 
-const NAMING_RULES = [
-  'button-name',
-  'link-name',
-  'label',
-  'select-name',
-  'aria-input-field-name',
-  'aria-toggle-field-name',
-];
+// The whole A/AA ruleset, not just naming. /budgets is at zero violations, so
+// anything that appears here is a regression rather than pre-existing debt.
+const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test.setTimeout(90_000);
 
@@ -47,18 +42,19 @@ async function openBudgets(page: Page) {
   await page.locator('[data-budget-group]').first().waitFor({ state: 'visible' });
 }
 
-/** axe's naming rules, plus proof that the one we most care about ran. */
-async function expectNamed(page: Page, where: string, mustHaveRun: string) {
-  const results = await new AxeBuilder({ page }).withRules(NAMING_RULES).analyze();
+/** axe's A/AA rules, plus proof that the one we most care about ran. */
+async function expectNoViolations(page: Page, where: string, mustHaveRun: string) {
+  const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
   const evaluated = [...results.passes, ...results.violations, ...results.incomplete].map((r) => r.id);
   expect(evaluated, `axe never evaluated ${mustHaveRun} on ${where}`).toContain(mustHaveRun);
 
   const violations = results.violations.map((v) => ({
     rule: v.id,
+    impact: v.impact,
     count: v.nodes.length,
-    example: v.nodes[0]?.html?.slice(0, 140),
+    example: v.nodes[0]?.html?.replace(/\s+/g, ' ').slice(0, 140),
   }));
-  expect(violations, `naming violations on ${where}`).toEqual([]);
+  expect(violations, `WCAG A/AA violations on ${where}`).toEqual([]);
 }
 
 /** WCAG 2.5.8 target size. axe has no rule for it, so this stays a measurement. */
@@ -82,17 +78,17 @@ async function expectTargetsAtLeast24px(page: Page, where: string) {
   expect(small, `controls below the 24px minimum target size on ${where}`).toEqual([]);
 }
 
-test('the budget page names every control', async ({ page }) => {
+test('/budgets has no WCAG A/AA violations', async ({ page }) => {
   await openBudgets(page);
   // A page that failed to render would otherwise pass vacuously.
   expect(await page.locator('button').count()).toBeGreaterThan(20);
   expect(await page.locator('input').count()).toBeGreaterThan(10);
 
-  await expectNamed(page, '/budgets', 'button-name');
+  await expectNoViolations(page, '/budgets', 'button-name');
   await expectTargetsAtLeast24px(page, '/budgets');
 });
 
-test('the category manager names every control', async ({ page }) => {
+test('the category manager has no WCAG A/AA violations', async ({ page }) => {
   await openBudgets(page);
   await page.getByRole('button', { name: /manage categories/i }).click();
   // The per-category visibility switches are the controls under test.
@@ -101,6 +97,6 @@ test('the category manager names every control', async ({ page }) => {
   // button-name, not aria-toggle-field-name: Radix renders the switch as a
   // <button role="switch">, so axe checks its name under the button rule and
   // reports aria-toggle-field-name as inapplicable.
-  await expectNamed(page, 'the category manager', 'button-name');
+  await expectNoViolations(page, 'the category manager', 'button-name');
   await expectTargetsAtLeast24px(page, 'the category manager');
 });

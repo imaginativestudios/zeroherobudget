@@ -57,8 +57,10 @@ export function LocalFirstBadge({ className, variant = 'default' }: LocalFirstBa
               "inline-flex items-center gap-1.5 min-h-[24px] text-xs text-muted-foreground hover:text-foreground transition-colors group",
               className
             )}
-            aria-label="Learn about privacy and your data"
           >
+            {/* No aria-label: the visible text is the name. An aria-label that
+                does not contain the visible text fails WCAG 2.5.3 Label in
+                Name and breaks voice control. */}
             <Shield 
               className={cn(
                 "h-3.5 w-3.5 text-success transition-all",

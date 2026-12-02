@@ -14,7 +14,9 @@ import {
 interface SubscriptionCanceledEmailProps {
   email: string;
   planDisplayName: string;
-  accessEndDate: string;
+  // Null when Stripe did not report a period end; the date sentence is then
+  // replaced with a generic one rather than rendering a 1970 date.
+  accessEndDate: string | null;
   pricingUrl: string;
   supportEmail: string;
 }
@@ -26,12 +28,14 @@ export const SubscriptionCanceledEmail: React.FC<SubscriptionCanceledEmailProps>
   pricingUrl,
   supportEmail,
 }) => {
-  const formattedEndDate = new Date(accessEndDate).toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const formattedEndDate = accessEndDate
+    ? new Date(accessEndDate).toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : null;
 
   return (
     <Html>
@@ -62,7 +66,12 @@ export const SubscriptionCanceledEmail: React.FC<SubscriptionCanceledEmailProps>
             <Section style={infoBox}>
               <Text style={infoBoxTitle}>What happens next</Text>
               <Text style={infoBoxItem}>
-                ✓ You'll have full access until <strong>{formattedEndDate}</strong>
+                ✓ You'll have full access until{" "}
+                {formattedEndDate ? (
+                  <strong>{formattedEndDate}</strong>
+                ) : (
+                  <>the end of your current billing period</>
+                )}
               </Text>
               <Text style={infoBoxItem}>
                 ✓ Your account data remains available if you resubscribe

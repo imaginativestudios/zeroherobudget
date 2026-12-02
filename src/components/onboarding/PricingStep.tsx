@@ -196,7 +196,7 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
           className="space-y-6"
         >
           {/* Interval Toggle */}
-          <div className="flex justify-center">
+          <div className="flex justify-center items-center gap-2">
             <div className="inline-flex items-center bg-muted p-1 rounded-lg">
               <button
                 onClick={() => setSelectedInterval('monthly')}
@@ -219,11 +219,14 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
                 )}
               >
                 Annual
-                <span className="absolute -top-2 -right-2 bg-chart-3 text-chart-3-foreground text-[10px] px-1.5 py-0.5 rounded-full font-bold">
-                  -$10
-                </span>
               </button>
             </div>
+            {/* Beside the toggle, not absolutely positioned on top of it: the
+                badge used to overlap the word "Annual", and widening the text
+                from "-$10" to the correct "Save $21" made that worse. */}
+            <span className="bg-chart-3 text-chart-3-foreground text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap">
+              Save ${STRIPE_PRICES.annual.savings}
+            </span>
           </div>
 
           {/* Pricing Cards */}

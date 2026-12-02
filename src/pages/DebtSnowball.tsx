@@ -24,6 +24,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useUserLocalStorage } from "@/hooks/useUserLocalStorage";
 import { useDebtItems } from "@/hooks/useDebtItems";
+import type { DebtItem } from "@/lib/debtCalculations";
 import { useTransactions } from "@/hooks/useTransactions";
 import { formatCurrency } from "@/lib/constants";
 import { simulatePayoff, getDetailedPaymentSchedule, calculatePayoffPlan, compareStrategies } from "@/lib/debtCalculations";
@@ -36,6 +37,16 @@ import { PaymentScheduleTable } from "@/components/debt/PaymentScheduleTable";
 import { StrategyComparison } from "@/components/debt/StrategyComparison";
 import { DebtSimulatorCard } from "@/components/debt/DebtSimulatorCard";
 import { EditableValue } from "@/components/ui/editable-value";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useExpenses, useIncome } from "@/hooks/useLocalSettings";
 import { plannedLeftover } from "@/lib/budgetMath";
 import { SwipeablePageWrapper } from '@/components/SwipeablePageWrapper';
@@ -52,6 +63,12 @@ export const DebtSnowball = () => {
 
   const [editingNameId, setEditingNameId] = useState<string | null>(null);
   const [editingNameValue, setEditingNameValue] = useState<string>('');
+  // Removing a debt used to happen on the first click with no confirmation and
+  // no undo, which is out of step with the rest of the app -- clearing data and
+  // deleting an account both require a checkbox, typing DELETE and an emailed
+  // code. A mis-tap on a 32px icon destroyed a tracked balance, APR and payoff
+  // position outright.
+  const [debtPendingDelete, setDebtPendingDelete] = useState<DebtItem | null>(null);
 
   const leftover = plannedLeftover(income, expenses);
 
@@ -473,7 +490,7 @@ export const DebtSnowball = () => {
                         </div>
                         <Button
                           variant="ghost" size="sm"
-                          onClick={() => removeDebt(debt.id)}
+                          onClick={() => setDebtPendingDelete(debt)}
                           className="text-destructive hover:text-destructive"
                           aria-label={`Remove ${debt.name}`}
                         >
@@ -680,6 +697,33 @@ export const DebtSnowball = () => {
           </motion.div>
         )}
       </div>
+
+      <AlertDialog
+        open={debtPendingDelete !== null}
+        onOpenChange={(open) => { if (!open) setDebtPendingDelete(null); }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remove {debtPendingDelete?.name}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {debtPendingDelete
+                ? `This removes ${debtPendingDelete.name} (${formatCurrency(debtPendingDelete.balance)} at ${debtPendingDelete.apr}% APR) from your payoff plan. Your payoff order and debt-free date will be recalculated. This cannot be undone.`
+                : null}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep it</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (debtPendingDelete) removeDebt(debtPendingDelete.id);
+                setDebtPendingDelete(null);
+              }}
+            >
+              Remove debt
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </SwipeablePageWrapper>
   );
 };

@@ -48,12 +48,24 @@ async function expectNoViolations(page: Page, where: string, mustHaveRun: string
   const evaluated = [...results.passes, ...results.violations, ...results.incomplete].map((r) => r.id);
   expect(evaluated, `axe never evaluated ${mustHaveRun} on ${where}`).toContain(mustHaveRun);
 
-  const violations = results.violations.map((v) => ({
-    rule: v.id,
-    impact: v.impact,
-    count: v.nodes.length,
-    example: v.nodes[0]?.html?.replace(/\s+/g, ' ').slice(0, 140),
-  }));
+  // Full detail, not a summary. A truncated example tells you a rule failed but
+  // not which element or why, and this suite has already produced a failure
+  // that could not be reproduced outside CI -- at which point the CI output is
+  // the only evidence there is, so it has to carry the colours and the
+  // selector.
+  const violations = results.violations.flatMap((v) =>
+    v.nodes.map((n) => ({
+      rule: v.id,
+      impact: v.impact,
+      target: n.target.join(' '),
+      html: n.html.replace(/\s+/g, ' ').slice(0, 300),
+      why: [...n.any, ...n.all, ...n.none]
+        .map((c) => c.message)
+        .join(' | ')
+        .replace(/\s+/g, ' ')
+        .slice(0, 400),
+    })),
+  );
   expect(violations, `WCAG A/AA violations on ${where}`).toEqual([]);
 }
 

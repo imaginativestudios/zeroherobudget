@@ -75,8 +75,9 @@ export const IncomeReport = () => {
   return (
     <div className="pt-8 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+      {/* See NetWorthReport: the Export button overflowed 320px viewports. */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-4 min-w-0">
           <Button variant="outline" size="sm" asChild>
             <Link to="/reports">
               <ArrowLeft className="h-4 w-4" />

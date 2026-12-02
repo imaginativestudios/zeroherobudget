@@ -83,13 +83,13 @@ export function EmailLogsTable() {
   return (
     <div className="space-y-4">
       {/* Filters and Actions */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
           <Select
             value={typeFilter}
             onValueChange={(value) => setTypeFilter(value as EmailType | 'all')}
           >
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-full max-w-[180px]">
               <SelectValue placeholder="Filter by type" />
             </SelectTrigger>
             <SelectContent>

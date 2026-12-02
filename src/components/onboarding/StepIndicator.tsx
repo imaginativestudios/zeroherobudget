@@ -8,10 +8,13 @@ interface StepIndicatorProps {
 export function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm text-muted-foreground mr-2">
+      <span className="text-sm text-muted-foreground whitespace-nowrap sm:mr-2">
         Step {currentStep} of {totalSteps}
       </span>
-      <div className="flex gap-1.5">
+      {/* Hidden below sm and aria-hidden throughout: the dots repeat what the
+          text already says, and at 320px they pushed the header past the
+          viewport edge. The text is the accessible version and always shows. */}
+      <div className="hidden sm:flex gap-1.5" aria-hidden="true">
         {Array.from({ length: totalSteps }).map((_, idx) => (
           <div
             key={idx}

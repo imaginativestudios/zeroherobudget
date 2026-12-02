@@ -13,6 +13,13 @@ const BANNED = [
   'Remaining Vitality', 'Hero Move', 'The Sanctuary', 'Expand Your Kingdom',
 ];
 
+// Single words, matched on word boundaries rather than as substrings.
+// "Your financial kingdom's position" survived the de-theming pass because the
+// phrase list only held "Kingdom Wealth Report" and "Expand Your Kingdom".
+// These must be boundary-matched: a plain substring check for "quest" fires on
+// "request" and "questions", both of which are ordinary words on /help.
+const BANNED_WORDS = ['kingdom', 'kingdoms', 'realm', 'realms', 'adventurer', 'quest', 'quests', 'oath', 'oaths'];
+
 const PUBLIC_ROUTES = ['/', '/pricing', '/help'];
 const APP_ROUTES = [
   '/dashboard', '/journey', '/debts', '/budgets',
@@ -20,9 +27,11 @@ const APP_ROUTES = [
 ];
 
 function assertPlain(text: string, route: string) {
-  const found = BANNED.filter((phrase) =>
-    text.toLowerCase().includes(phrase.toLowerCase())
-  );
+  const lower = text.toLowerCase();
+  const found = [
+    ...BANNED.filter((phrase) => lower.includes(phrase.toLowerCase())),
+    ...BANNED_WORDS.filter((word) => new RegExp(`\\b${word}\\b`, 'i').test(text)),
+  ];
   expect(found, `fantasy copy on ${route}`).toEqual([]);
 }
 

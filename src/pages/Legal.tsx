@@ -24,7 +24,7 @@ const Legal = () => {
       <SEO title="Legal and Privacy — Zero Hero" description="Understand Zero Hero's privacy practices, terms, payment rules, bank connections, and financial information disclaimer." path="/legal" />
       {/* Sticky Header */}
       <header className="sticky top-0 z-50 bg-card/50 backdrop-blur-sm border-b border-border">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
           <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity" aria-label="Zero Hero home">
             <Logo className="h-8 w-auto" variant="dark" />
           </Link>

@@ -21,6 +21,7 @@ export interface OnboardingData {
   debtBalance?: number;
   debtApr?: number;
   debtMinPayment?: number;
+  debtType?: string;
   moatTarget?: number;
   referral?: ReferralAnswer;
 }

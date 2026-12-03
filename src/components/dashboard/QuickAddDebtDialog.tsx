@@ -180,7 +180,7 @@ export function QuickAddDebtDialog({ open, onOpenChange, onDebtAdded }: QuickAdd
           
           {/* Minimum Payment */}
           <div className="space-y-2">
-            <Label htmlFor="debt-min-payment">Minimum Payment</Label>
+            <Label htmlFor="debt-min-payment">{type === 'card' ? 'Minimum payment' : 'Monthly payment'}</Label>
             <CurrencyInput
               id="debt-min-payment"
               prefix="$"

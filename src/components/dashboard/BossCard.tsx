@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Debt } from '@/hooks/useLocalDebts';
+import { paymentLabel } from '@/lib/debtTypes';
 import { StrikePaymentModal } from './StrikePaymentModal';
 import { cn } from '@/lib/utils';
 import { simulatePayoff } from '@/lib/debtCalculations';
@@ -140,7 +141,7 @@ export function BossCard({
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground flex items-center gap-1">
                 <TrendingDown className="w-3 h-3" />
-                Minimum Payment
+                {paymentLabel(debt.type, 'Minimum Payment', 'Monthly Payment')}
               </p>
               <p className="text-lg font-semibold">
                 ${debt.minimum_payment.toLocaleString()}/mo

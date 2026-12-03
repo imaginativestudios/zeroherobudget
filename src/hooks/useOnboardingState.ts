@@ -8,12 +8,14 @@ import { useAuth } from './useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { referralMetadata, type ReferralAnswer } from '@/lib/referralSource';
 import { safeLocalStorage } from '@/lib/safeStorage';
+import type { OnboardingDebtType } from '@/lib/debtTypes';
 
 export interface DebtEntry {
   name: string;
   balance: number;
   apr: number;
   minimumPayment: number;
+  type?: OnboardingDebtType;
 }
 
 export interface OnboardingDataState {
@@ -102,6 +104,7 @@ export function useOnboardingState(): UseOnboardingStateResult {
           balance: 3500,
           apr: 23.99,
           minimumPayment: 90,
+          type: 'credit_card',
         },
         moatTarget: 1000,
       };
@@ -115,6 +118,7 @@ export function useOnboardingState(): UseOnboardingStateResult {
         balance: effectiveSavedData.debtBalance || 0,
         apr: effectiveSavedData.debtApr || 0,
         minimumPayment: effectiveSavedData.debtMinPayment || 25,
+        type: (effectiveSavedData.debtType as OnboardingDebtType) || 'credit_card',
       } : null,
       moatTarget: effectiveSavedData?.moatTarget || 1000,
       referral: effectiveSavedData?.referral,
@@ -196,6 +200,7 @@ export function useOnboardingState(): UseOnboardingStateResult {
       debtBalance: currentData.primaryDebt?.balance,
       debtApr: currentData.primaryDebt?.apr,
       debtMinPayment: currentData.primaryDebt?.minimumPayment,
+      debtType: currentData.primaryDebt?.type,
       moatTarget: currentData.moatTarget,
       referral: currentData.referral,
     };
@@ -259,7 +264,7 @@ export function useOnboardingState(): UseOnboardingStateResult {
         balance: data.primaryDebt.balance,
         interest_rate: data.primaryDebt.apr,
         minimum_payment: data.primaryDebt.minimumPayment || 25,
-        type: 'credit_card',
+        type: data.primaryDebt.type || 'credit_card',
       });
     }
 

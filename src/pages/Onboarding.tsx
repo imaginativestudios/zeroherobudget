@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { CurrencyInput } from '@/components/ui/currency-input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { ONBOARDING_DEBT_TYPES, paymentLabel, type OnboardingDebtType } from '@/lib/debtTypes';
 import { salaryToHourly, formatPay } from '@/lib/payRate';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { REFERRAL_SOURCES } from '@/lib/referralSource';
@@ -96,6 +97,7 @@ export default function Onboarding() {
   const [slideDirection, setSlideDirection] = useState(1);
 
   // Local form state for step 2
+  const [debtType, setDebtType] = useState<OnboardingDebtType>(data.primaryDebt?.type || 'credit_card');
   const [debtName, setDebtName] = useState(data.primaryDebt?.name || '');
   const [debtBalance, setDebtBalance] = useState(data.primaryDebt?.balance?.toString() || '');
   const [debtApr, setDebtApr] = useState(data.primaryDebt?.apr?.toString() || '');
@@ -203,6 +205,7 @@ export default function Onboarding() {
         balance,
         apr: isNaN(apr) ? 0 : apr,
         minimumPayment: isNaN(minPayment) ? 25 : minPayment,
+        type: debtType,
       });
     }
     setSlideDirection(1);
@@ -401,10 +404,31 @@ export default function Onboarding() {
                   {currentStep === 2 && (
                     <div className="space-y-4">
                       <div>
+                        <Label id="debt-type-label" className="text-foreground">Debt type</Label>
+                        <RadioGroup
+                          aria-labelledby="debt-type-label"
+                          value={debtType}
+                          onValueChange={(value) => setDebtType(value as OnboardingDebtType)}
+                          className="mt-1.5 flex flex-wrap gap-2"
+                        >
+                          {ONBOARDING_DEBT_TYPES.map(({ value, label }) => (
+                            <Label
+                              key={value}
+                              htmlFor={`debt-type-${value}`}
+                              className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 text-sm font-medium text-foreground transition-colors ${debtType === value ? 'border-primary bg-primary/10' : 'border-border hover:bg-muted'}`}
+                            >
+                              <RadioGroupItem id={`debt-type-${value}`} value={value} />
+                              {label}
+                            </Label>
+                          ))}
+                        </RadioGroup>
+                      </div>
+
+                      <div>
                         <Label htmlFor="debt-name">Debt Name</Label>
                         <Input
                           id="debt-name"
-                          placeholder="Chase Sapphire"
+                          placeholder={ONBOARDING_DEBT_TYPES.find((t) => t.value === debtType)?.placeholder}
                           value={debtName}
                           onChange={(e) => setDebtName(e.target.value)}
                           className="mt-1.5"
@@ -458,7 +482,7 @@ export default function Onboarding() {
                         </div>
 
                         <div>
-                          <Label htmlFor="debt-min-payment">Min Payment</Label>
+                          <Label htmlFor="debt-min-payment">{paymentLabel(debtType, 'Minimum payment', 'Monthly payment')}</Label>
                           <CurrencyInput
                             id="debt-min-payment"
                             prefix="$"
@@ -616,7 +640,7 @@ export default function Onboarding() {
                 transition={slideTransition}
               >
                 <PricingStep
-                  setupData={{ hourlyWage: data.hourlyWage ?? undefined, payType: data.payType, annualSalary: data.annualSalary ?? undefined, debtName: data.primaryDebt?.name, debtBalance: data.primaryDebt?.balance, debtApr: data.primaryDebt?.apr, debtMinPayment: data.primaryDebt?.minimumPayment, moatTarget: data.moatTarget, referral: data.referral }}
+                  setupData={{ hourlyWage: data.hourlyWage ?? undefined, payType: data.payType, annualSalary: data.annualSalary ?? undefined, debtName: data.primaryDebt?.name, debtBalance: data.primaryDebt?.balance, debtApr: data.primaryDebt?.apr, debtMinPayment: data.primaryDebt?.minimumPayment, debtType: data.primaryDebt?.type, moatTarget: data.moatTarget, referral: data.referral }}
                   onStartTrial={handlePricingStartTrial}
                   onSkipTrial={handlePricingSkip}
                 />

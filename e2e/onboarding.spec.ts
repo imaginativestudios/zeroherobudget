@@ -147,6 +147,69 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     expect(profile.onboarding_completed).toBe(true);
   });
 
+
+  test('auto loan uses Monthly payment wording and saves type auto', async ({ page }) => {
+    await page.goto('/onboarding');
+    
+    // Step 1: Wage
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
+    await page.locator('#hourly-wage').fill('25');
+    await page.getByRole('button', { name: /continue/i }).click();
+    
+    // Step 2: Debt
+    await page.getByRole('radio', { name: 'Auto loan', exact: true }).check();
+    await expect(page.getByLabel('Monthly payment', { exact: true })).toBeVisible();
+    await expect(page.locator('#debt-name')).toHaveAttribute('placeholder', 'Honda Civic loan');
+    await page.locator('#debt-name').fill('Honda Civic loan');
+    await page.locator('#debt-balance').fill('3000');
+    await page.locator('#debt-apr').fill('18.5');
+    await page.locator('#debt-min-payment').fill('75');
+    await page.getByRole('button', { name: /continue/i }).click();
+    
+    // Step 3: Moat - select $1,000 and see freedom path
+    // .first(): '$1,000' is both the option label and part of the sentence
+    // below it, so a bare match is a strict mode violation.
+    await page.getByText('$1,000').first().click();
+    await page.getByRole('button', { name: /See My Payoff Timeline/i }).click();
+    
+    // Step 4: Aha Moment - Continue
+    await page.getByRole('button', { name: /continue/i }).click({ timeout: 5000 });
+    
+    // Free signup completes setup without starting a paid checkout.
+    await page.getByRole('button', { name: 'Continue with a Free Account', exact: true }).click();
+    const user = { id: '00000000-0000-4000-8000-000000000037', email: 'onboarding@example.com', aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
+    let signupRequests = 0;
+    let checkoutRequests = 0;
+    await page.route('**/*.supabase.co/**', async route => {
+      const url = route.request().url();
+      if (url.includes('/auth/v1/signup')) {
+        signupRequests++;
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access_token: 'mock-onboarding-token', token_type: 'bearer', expires_in: 3600, refresh_token: 'mock-refresh-token', user }) });
+      } else if (url.includes('/auth/v1/user')) {
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(user) });
+      } else if (url.includes('/functions/v1/')) {
+        if (url.includes('/create-checkout')) checkoutRequests++;
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ subscribed: false }) });
+      } else {
+        await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+      }
+    });
+    await page.getByLabel('First Name', { exact: true }).fill('Test');
+    await page.getByLabel('Email', { exact: true }).fill(user.email);
+    await page.getByLabel('Password', { exact: true }).fill('TestPassword123!');
+    await page.getByRole('button', { name: 'Create Account', exact: true }).click();
+    
+    // Should be on dashboard
+    await expect(page).toHaveURL(/dashboard/);
+    expect(signupRequests).toBe(1);
+    expect(checkoutRequests).toBe(0);
+    const profile = await page.evaluate(id => JSON.parse(localStorage.getItem(`${id}_bdt_hero_profile`) ?? '{}'), user.id);
+    expect(profile.hourly_wage).toBe(25);
+    expect(profile.onboarding_completed).toBe(true);
+    const debts = await page.evaluate(id => JSON.parse(localStorage.getItem(`${id}_debts`) ?? '[]'), user.id);
+    expect(debts).toHaveLength(1);
+    expect(debts[0]).toMatchObject({ name: 'Honda Civic loan', type: 'auto', minimum_payment: 75 });
+  });
   test('can skip Step 1 (hourly wage)', async ({ page }) => {
     await page.goto('/onboarding');
     

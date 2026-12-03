@@ -25,6 +25,7 @@ import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from "@/componen
 import { useUserLocalStorage } from "@/hooks/useUserLocalStorage";
 import { useDebtItems } from "@/hooks/useDebtItems";
 import type { DebtItem } from "@/lib/debtCalculations";
+import { paymentLabel } from "@/lib/debtTypes";
 import { useTransactions } from "@/hooks/useTransactions";
 import { formatCurrency } from "@/lib/constants";
 import { simulatePayoff, getDetailedPaymentSchedule, calculatePayoffPlan, compareStrategies } from "@/lib/debtCalculations";
@@ -527,7 +528,7 @@ export const DebtSnowball = () => {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-muted-foreground block mb-1">Min Payment</label>
+                          <label className="text-xs text-muted-foreground block mb-1">{paymentLabel(debt.type, 'Min Payment', 'Monthly Payment')}</label>
                           <EditableValue
                             value={debt.min}
                             onChange={v => updateDebt(debt.id, 'min', v)}

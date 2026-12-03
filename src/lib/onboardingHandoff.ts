@@ -43,7 +43,7 @@ export function applyPendingOnboarding(userId: string) {
       safeLocalStorage.setItem(key, JSON.stringify([...debts, {
         id, user_id: userId, name: data.debtName, balance: data.debtBalance,
         interest_rate: data.debtApr ?? 0, minimum_payment: data.debtMinPayment ?? 25,
-        type: 'credit_card', created_at: now, updated_at: now,
+        type: data.debtType || 'credit_card', created_at: now, updated_at: now,
       }]));
     }
   }

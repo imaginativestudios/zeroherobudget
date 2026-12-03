@@ -30,7 +30,43 @@ const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test.setTimeout(90_000);
 
+/**
+ * Wait until nothing on the page is still animating.
+ *
+ * This exists because of a real failure. The category manager check failed on
+ * CI and nowhere else, reporting "Add category" at 4.09:1. The authored colour
+ * measures 5.19:1, and solving the CI colour against the background gives a
+ * consistent alpha of 0.885 on all three channels -- the element was rendered
+ * mid-fade, so axe was measuring a blended colour, not a real one.
+ *
+ * Samples every element's opacity, waits, and samples again, settling only when
+ * two consecutive reads match. It does NOT wait for opacity to reach 1: some
+ * elements are deliberately translucent (the hover-reveal row controls sit at
+ * 0), and an element that stays at 0.885 forever is a genuine contrast failure
+ * that should still be reported.
+ */
+async function waitForAnimationsToSettle(page: Page, timeoutMs = 5000) {
+  const sample = () =>
+    page.evaluate(() =>
+      Array.from(document.querySelectorAll('*'))
+        .map((el) => getComputedStyle(el).opacity)
+        .join(','),
+    );
+  const deadline = Date.now() + timeoutMs;
+  let previous = await sample();
+  while (Date.now() < deadline) {
+    await page.waitForTimeout(150);
+    const current = await sample();
+    if (current === previous) return;
+    previous = current;
+  }
+}
+
 async function openBudgets(page: Page) {
+  // Belt and braces alongside waitForAnimationsToSettle. Colour does not depend
+  // on motion preference, so this cannot mask a real contrast failure, but it
+  // removes the fades that produced one.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await seedDemoData(page);
   await page.goto('/budgets');
   // Guard against measuring a redirect to /auth instead of the page.
@@ -44,6 +80,7 @@ async function openBudgets(page: Page) {
 
 /** axe's A/AA rules, plus proof that the one we most care about ran. */
 async function expectNoViolations(page: Page, where: string, mustHaveRun: string) {
+  await waitForAnimationsToSettle(page);
   const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
   const evaluated = [...results.passes, ...results.violations, ...results.incomplete].map((r) => r.id);
   expect(evaluated, `axe never evaluated ${mustHaveRun} on ${where}`).toContain(mustHaveRun);

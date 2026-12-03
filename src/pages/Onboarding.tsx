@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { CurrencyInput } from '@/components/ui/currency-input';
 import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { salaryToHourly, formatPay } from '@/lib/payRate';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { REFERRAL_SOURCES } from '@/lib/referralSource';
 import { Logo } from '@/components/Logo';
@@ -33,7 +35,7 @@ const stepTitles = {
 };
 
 const stepSubtitles = {
-  1: 'Enter your hourly wage',
+  1: 'Enter what you earn',
   2: 'Enter your largest or highest-interest debt',
   3: 'Choose your savings target',
 };
@@ -106,7 +108,11 @@ export default function Onboarding() {
   }>({});
 
   // Local form state for step 1
-  const [hourlyWageInput, setHourlyWageInput] = useState(data.hourlyWage?.toString() || '');
+  const [payType, setPayType] = useState<'salary' | 'hourly'>(data.payType);
+  const [hourlyWageInput, setHourlyWageInput] = useState(
+    data.payType === 'hourly' ? data.hourlyWage?.toString() || '' : ''
+  );
+  const [salaryInput, setSalaryInput] = useState(data.annualSalary?.toString() || '');
 
   const StepIcon = currentStep <= 3 ? stepIcons[currentStep as 1 | 2 | 3] : Shield;
 
@@ -167,9 +173,16 @@ export default function Onboarding() {
   };
 
   const handleStep1Continue = () => {
-    const wage = parseFloat(hourlyWageInput);
-    if (!isNaN(wage) && wage > 0) {
-      setHourlyWage(wage);
+    if (payType === 'salary') {
+      const salary = parseFloat(salaryInput);
+      if (!isNaN(salary) && salary > 0) {
+        setHourlyWage(salaryToHourly(salary), { payType: 'salary', annualSalary: salary });
+      }
+    } else {
+      const wage = parseFloat(hourlyWageInput);
+      if (!isNaN(wage) && wage > 0) {
+        setHourlyWage(wage, { payType: 'hourly' });
+      }
     }
     setSlideDirection(1);
     nextStep();
@@ -317,27 +330,70 @@ export default function Onboarding() {
                 >
                   {currentStep === 1 && (
                     <div className="space-y-4">
-                      <div className="flex flex-col items-center">
-                        <Label htmlFor="hourly-wage" className="sr-only">
-                          Hourly Wage
+                      <div className="flex flex-col items-center gap-2">
+                        <Label id="pay-type-label" className="text-sm font-medium text-foreground">
+                          How are you paid?
                         </Label>
-                        <CurrencyInput
-                          id="hourly-wage"
-                          prefix="$"
-                          placeholder="30.00"
-                          value={hourlyWageInput}
-                          onChange={(e) => setHourlyWageInput(e.target.value)}
-                          className="text-center text-2xl h-16 max-w-[200px] font-semibold"
-                          min="1"
-                          step="0.01"
-                        />
-                        <p className="text-center text-sm text-muted-foreground mt-2">
-                          per hour
+                        <RadioGroup
+                          aria-labelledby="pay-type-label"
+                          value={payType}
+                          onValueChange={(value) => setPayType(value as 'salary' | 'hourly')}
+                          className="grid grid-cols-2 gap-2 w-full max-w-[320px]"
+                        >
+                          {([['salary', 'Yearly salary'], ['hourly', 'Hourly']] as const).map(([value, label]) => (
+                            <Label
+                              key={value}
+                              htmlFor={`pay-type-${value}`}
+                              className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium text-foreground transition-colors ${payType === value ? 'border-primary bg-primary/10' : 'border-border hover:bg-muted'}`}
+                            >
+                              <RadioGroupItem id={`pay-type-${value}`} value={value} />
+                              {label}
+                            </Label>
+                          ))}
+                        </RadioGroup>
+                      </div>
+
+                      <div className="flex flex-col items-center">
+                        {payType === 'salary' ? (
+                          <>
+                            <Label htmlFor="annual-salary" className="sr-only">
+                              Yearly salary
+                            </Label>
+                            <CurrencyInput
+                              id="annual-salary"
+                              prefix="$"
+                              placeholder="52000"
+                              value={salaryInput}
+                              onChange={(e) => setSalaryInput(e.target.value)}
+                              className="text-center text-2xl h-16 max-w-[220px] font-semibold"
+                              min="1"
+                              step="1000"
+                            />
+                          </>
+                        ) : (
+                          <>
+                            <Label htmlFor="hourly-wage" className="sr-only">
+                              Hourly wage
+                            </Label>
+                            <CurrencyInput
+                              id="hourly-wage"
+                              prefix="$"
+                              placeholder="30.00"
+                              value={hourlyWageInput}
+                              onChange={(e) => setHourlyWageInput(e.target.value)}
+                              className="text-center text-2xl h-16 max-w-[200px] font-semibold"
+                              min="1"
+                              step="0.01"
+                            />
+                          </>
+                        )}
+                        <p className="text-center text-sm text-foreground mt-2">
+                          {payType === 'salary' ? 'per year' : 'per hour'}
                         </p>
                       </div>
 
                       <HeroTip>
-                        We use this to calculate how many hours of work you're 'buying back' from the banks.
+                        We use this to show how many hours of work you buy back by paying less interest. A yearly salary counts as 40 hours a week.
                       </HeroTip>
                     </div>
                   )}
@@ -539,6 +595,8 @@ export default function Onboarding() {
               >
                 <AhaMomentStep
                   hourlyWage={data.hourlyWage}
+                  payType={data.payType}
+                  annualSalary={data.annualSalary}
                   debt={data.primaryDebt}
                   onContinue={handleAhaMomentContinue}
                   isDemoMode={isDemoMode}
@@ -558,7 +616,7 @@ export default function Onboarding() {
                 transition={slideTransition}
               >
                 <PricingStep
-                  setupData={{ hourlyWage: data.hourlyWage ?? undefined, debtName: data.primaryDebt?.name, debtBalance: data.primaryDebt?.balance, debtApr: data.primaryDebt?.apr, debtMinPayment: data.primaryDebt?.minimumPayment, moatTarget: data.moatTarget, referral: data.referral }}
+                  setupData={{ hourlyWage: data.hourlyWage ?? undefined, payType: data.payType, annualSalary: data.annualSalary ?? undefined, debtName: data.primaryDebt?.name, debtBalance: data.primaryDebt?.balance, debtApr: data.primaryDebt?.apr, debtMinPayment: data.primaryDebt?.minimumPayment, moatTarget: data.moatTarget, referral: data.referral }}
                   onStartTrial={handlePricingStartTrial}
                   onSkipTrial={handlePricingSkip}
                 />
@@ -627,7 +685,7 @@ export default function Onboarding() {
                   )}
                   {data.hourlyWage && (
                     <p className="text-foreground">
-                      Your Time Value: <span className="font-bold text-accent">${data.hourlyWage}/hour</span>
+                      Your Time Value: <span className="font-bold text-accent">{formatPay(data.hourlyWage, data.payType, data.annualSalary)}</span>
                     </p>
                   )}
                   {!data.primaryDebt?.name && !data.hourlyWage && (

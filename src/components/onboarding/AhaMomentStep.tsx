@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import { formatPay } from '@/lib/payRate';
+import type { PayType } from '@/hooks/useHeroProfile';
 import { Calendar, Clock, Sparkles, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
@@ -8,6 +10,8 @@ import { DebtItem } from '@/lib/debtCalculations';
 
 interface AhaMomentStepProps {
   hourlyWage: number | null;
+  payType?: PayType;
+  annualSalary?: number | null;
   debt: {
     name: string;
     balance: number;
@@ -18,7 +22,7 @@ interface AhaMomentStepProps {
   isDemoMode?: boolean;
 }
 
-export function AhaMomentStep({ hourlyWage, debt, onContinue, isDemoMode }: AhaMomentStepProps) {
+export function AhaMomentStep({ hourlyWage, payType, annualSalary, debt, onContinue, isDemoMode }: AhaMomentStepProps) {
   // Calculate freedom metrics if we have debt data
   const hasDebt = debt && debt.balance > 0;
   
@@ -133,7 +137,7 @@ export function AhaMomentStep({ hourlyWage, debt, onContinue, isDemoMode }: AhaM
                 {hoursReclaimed.toLocaleString()} Hours
               </p>
               <p className="text-sm text-muted-foreground mt-1">
-                By avoiding interest at ${wage}/hour
+                By avoiding interest at {hourlyWage ? formatPay(hourlyWage, payType, annualSalary) : `$${wage}/hour`}
               </p>
             </div>
             )}
@@ -165,7 +169,7 @@ export function AhaMomentStep({ hourlyWage, debt, onContinue, isDemoMode }: AhaM
               You can add debts later, or focus on building your emergency fund first.
               {hourlyWage && (
                 <span className="block mt-2 text-accent font-medium">
-                  At ${hourlyWage}/hour, every dollar you save is time you're buying back.
+                  At {formatPay(hourlyWage, payType, annualSalary)}, every dollar you save is time you're buying back.
                 </span>
               )}
             </p>

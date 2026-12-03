@@ -11,8 +11,12 @@ import { useUserLocalStorage } from './useUserLocalStorage';
 import { useStrategy } from './useLocalSettings';
 import type { ReferralAnswer } from '@/lib/referralSource';
 
+export type PayType = 'salary' | 'hourly';
+
 export interface OnboardingData {
   hourlyWage?: number;
+  payType?: PayType;
+  annualSalary?: number;
   debtName?: string;
   debtBalance?: number;
   debtApr?: number;
@@ -24,6 +28,8 @@ export interface OnboardingData {
 export interface HeroProfile {
   onboarding_completed: boolean;
   hourly_wage: number | null; // For Freedom Engine calculations
+  pay_type?: PayType; // How the user entered pay, for display only
+  annual_salary?: number;
   moat_target: number;
   moat_current: number;
   last_active_date: string | null;
@@ -97,7 +103,7 @@ export interface UseHeroProfileResult {
   recordDailyActivity: () => void;
   
   // Onboarding
-  setHourlyWage: (wage: number) => void;
+  setHourlyWage: (wage: number, pay?: { pay_type: PayType; annual_salary?: number }) => void;
   completeOnboarding: () => void;
   
   // Onboarding persistence
@@ -245,8 +251,12 @@ export function useHeroProfile(): UseHeroProfileResult {
   }, [profile, setProfile, savingsVault, setSavingsVault]);
 
   // Onboarding
-  const setHourlyWage = useCallback((wage: number) => {
-    setProfile(previous => ({ ...previous, hourly_wage: wage }));
+  const setHourlyWage = useCallback((wage: number, pay?: { pay_type: PayType; annual_salary?: number }) => {
+    setProfile(previous => ({
+      ...previous,
+      hourly_wage: wage,
+      ...(pay ? { pay_type: pay.pay_type, annual_salary: pay.pay_type === 'salary' ? pay.annual_salary : undefined } : {}),
+    }));
   }, [setProfile]);
 
   const completeOnboarding = useCallback(() => {

@@ -23,11 +23,10 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     
     // Should see Step 1 content - "Define Your Life Value"
     await expect(page.getByText('Define Your Life Value')).toBeVisible();
-    // Actual copy is "Enter your hourly wage"; the string below never existed
-    // on this step, so this assertion could only ever time out.
-    await expect(page.getByText('Enter your hourly wage')).toBeVisible();
+    await expect(page.getByText('Enter what you earn')).toBeVisible();
     
     // Enter hourly wage
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     const wageInput = page.locator('#hourly-wage');
     await wageInput.fill('35');
     
@@ -42,6 +41,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Complete Step 1 first
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('30');
     await page.getByRole('button', { name: /continue/i }).click();
     
@@ -64,6 +64,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Complete Steps 1-2
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('30');
     await page.getByRole('button', { name: /continue/i }).click();
     
@@ -93,6 +94,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Step 1: Wage
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('25');
     await page.getByRole('button', { name: /continue/i }).click();
     
@@ -162,6 +164,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Go to Step 2
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('30');
     await page.getByRole('button', { name: /continue/i }).click();
     
@@ -179,6 +182,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Go to Step 2
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('30');
     await page.getByRole('button', { name: /continue/i }).click();
     
@@ -195,6 +199,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Go to Step 2
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('30');
     await page.getByRole('button', { name: /continue/i }).click();
     
@@ -211,6 +216,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Go to Step 2
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('30');
     await page.getByRole('button', { name: /continue/i }).click();
     
@@ -228,6 +234,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Fill Step 1
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('45');
     await page.getByRole('button', { name: /continue/i }).click();
     
@@ -247,6 +254,7 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     await page.goto('/onboarding');
     
     // Complete Steps 1-2
+    await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
     await page.locator('#hourly-wage').fill('30');
     await page.getByRole('button', { name: /continue/i }).click();
     await page.getByRole('button', { name: /continue/i }).click(); // Skip debt

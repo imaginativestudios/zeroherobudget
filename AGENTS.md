@@ -37,3 +37,6 @@
 
 ## Monthly income
 - `useIncome` returns the sum of Budget Income-group lines when any is above 0, else saved `bdt_income` (default 0); the dashboard links to the Budget page instead of editing in that case, so there is one source of truth for income.
+
+## Pay entry
+- Onboarding accepts yearly salary or hourly; salary converts to `hourly_wage` via `src/lib/payRate` (salary / 2080, cents) and `pay_type`/`annual_salary` are display-only, so every time-value calculation keeps reading `hourly_wage`.

@@ -19,6 +19,7 @@ export function applyPendingOnboarding(userId: string) {
     moat_current: 0, last_active_date: null, activity_log: [], trial_started: false,
     ...previous,
     ...(data.hourlyWage !== undefined ? { hourly_wage: data.hourlyWage } : {}),
+    ...(data.payType ? { pay_type: data.payType, annual_salary: data.payType === 'salary' ? data.annualSalary : undefined } : {}),
     moat_target: data.moatTarget ?? previous.moat_target ?? 1000,
     onboarding_completed: free || previous.onboarding_completed || false,
     onboarding_step: free ? undefined : 5,

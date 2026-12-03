@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useHeroProfile, OnboardingData } from './useHeroProfile';
+import { useHeroProfile, OnboardingData, type PayType } from './useHeroProfile';
 import { useLocalDebts } from './useLocalDebts';
 import { toast } from 'sonner';
 import { loadDemoData } from '@/lib/demoDataLoader';
@@ -18,6 +18,8 @@ export interface DebtEntry {
 
 export interface OnboardingDataState {
   hourlyWage: number | null;
+  payType: PayType;
+  annualSalary: number | null;
   primaryDebt: DebtEntry | null;
   moatTarget: number;
   referral?: ReferralAnswer;
@@ -26,7 +28,7 @@ export interface OnboardingDataState {
 export interface UseOnboardingStateResult {
   currentStep: 1 | 2 | 3 | 4 | 5 | 6;
   data: OnboardingDataState;
-  setHourlyWage: (wage: number | null) => void;
+  setHourlyWage: (wage: number | null, pay?: { payType: PayType; annualSalary?: number | null }) => void;
   setPrimaryDebt: (debt: DebtEntry | null) => void;
   setMoatTarget: (target: number) => void;
   setReferral: (answer?: ReferralAnswer) => void;
@@ -91,7 +93,10 @@ export function useOnboardingState(): UseOnboardingStateResult {
   const [data, setData] = useState<OnboardingDataState>(() => {
     if (isDemoMode) {
       return {
+        // $52,000 / 2080 hours = $25/hour, so demo numbers match the old hourly sample.
         hourlyWage: 25,
+        payType: 'salary',
+        annualSalary: 52000,
         primaryDebt: {
           name: 'Amex',
           balance: 3500,
@@ -103,6 +108,8 @@ export function useOnboardingState(): UseOnboardingStateResult {
     }
     return {
       hourlyWage: effectiveSavedData?.hourlyWage || null,
+      payType: effectiveSavedData?.payType ?? (effectiveSavedData?.hourlyWage ? 'hourly' : 'salary'),
+      annualSalary: effectiveSavedData?.annualSalary ?? null,
       primaryDebt: effectiveSavedData?.debtName ? {
         name: effectiveSavedData.debtName,
         balance: effectiveSavedData.debtBalance || 0,
@@ -145,8 +152,12 @@ export function useOnboardingState(): UseOnboardingStateResult {
     }
   }, [isReturning]);
 
-  const setHourlyWage = useCallback((wage: number | null) => {
-    setData((prev) => ({ ...prev, hourlyWage: wage }));
+  const setHourlyWage = useCallback((wage: number | null, pay?: { payType: PayType; annualSalary?: number | null }) => {
+    setData((prev) => ({
+      ...prev,
+      hourlyWage: wage,
+      ...(pay ? { payType: pay.payType, annualSalary: pay.payType === 'salary' ? pay.annualSalary ?? null : null } : {}),
+    }));
   }, []);
 
   const setPrimaryDebt = useCallback((debt: DebtEntry | null) => {
@@ -179,6 +190,8 @@ export function useOnboardingState(): UseOnboardingStateResult {
     if (isDemoMode) return;
     const persistData: OnboardingData = {
       hourlyWage: currentData.hourlyWage || undefined,
+      payType: currentData.payType,
+      annualSalary: currentData.annualSalary ?? undefined,
       debtName: currentData.primaryDebt?.name,
       debtBalance: currentData.primaryDebt?.balance,
       debtApr: currentData.primaryDebt?.apr,
@@ -236,7 +249,7 @@ export function useOnboardingState(): UseOnboardingStateResult {
   const saveOnboardingData = useCallback(() => {
     // Update the per-account profile state as well as its browser storage.
     if (data.hourlyWage !== null) {
-      setProfileHourlyWage(data.hourlyWage);
+      setProfileHourlyWage(data.hourlyWage, { pay_type: data.payType, annual_salary: data.annualSalary ?? undefined });
     }
 
     // Create debt entry if provided

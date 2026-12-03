@@ -47,6 +47,7 @@ async function reachOnboardingPricingStep(page: Page) {
   await page.goto('/onboarding');
 
   // Step 1: hourly wage
+  await page.getByRole('radio', { name: 'Hourly', exact: true }).check();
   await page.locator('#hourly-wage').fill('30');
   await page.getByRole('button', { name: /continue/i }).click();
 

@@ -124,8 +124,8 @@ const PrivacyPolicy = () => {
               Zero Hero uses a <strong>hybrid storage model</strong>:
             </p>
             <ul className="list-disc list-inside space-y-2 text-foreground/80 ml-4 mb-4">
-              <li><strong>On your device:</strong> Your budgets, debts, subscriptions, and settings are saved only in this browser's storage, even when you're signed in. They don't sync to other devices and aren't shared with household members. Browser data is kept separately for each account, so another person signing in on the same browser can't see it. Signing out doesn't delete anything — it's all still there when you sign back in on the same browser. In demo mode (no account), everything stays only on your device and never reaches our servers.</li>
-              <li><strong>On our servers (Supabase):</strong> When you're signed in, your transactions and linked account summaries are stored in our database so they're available across your devices. We also store your account profile (email, name), subscription status, and household membership info.</li>
+              <li><strong>On your device:</strong> Your budgets, debts, subscriptions, and settings are saved only in this browser's storage, even when you're signed in. They don't sync to other devices and aren't shared with household members. Browser data is kept separately for each account, so another person signing in on the same browser can't see it. Signing out doesn't delete anything. It's all still there when you sign back in on the same browser. In demo mode (no account), everything stays only on your device and never reaches our servers.</li>
+              <li><strong>On our servers (Supabase):</strong> When you're signed in, your transactions and linked account summaries are stored in our database so they're available across your devices. We also store your account profile (email, name), subscription status, and a basic household record that's set up for household sharing, which is coming soon.</li>
             </ul>
 
             <h3 className="text-xl font-semibold mt-6 mb-3">Security Measures</h3>
@@ -175,9 +175,9 @@ const PrivacyPolicy = () => {
               <li><strong>Plaid:</strong> Connects your bank account, only if you choose to link one. Plaid receives your bank login directly and sends us account and transaction information so the app can show your real spending.</li>
               <li><strong>Supabase:</strong> Hosts our database and sign-in system. When you are signed in, it stores your account profile and your linked account and transaction records so they're available on any device. Your budgets, debts, subscriptions, and settings stay in your browser.</li>
               <li><strong>Google (Gemini, via the Lovable AI Gateway):</strong> Powers our AI features. It receives a pseudonymous financial snapshot — monthly income, budget categories and amounts, debts with balance and APR, 3-month spending averages, upcoming bill names and amounts, transaction descriptions for categorization, and questions you ask the chat assistant. It never receives your name, email address, or account numbers. This lets us suggest budgets and categories tailored to your numbers.</li>
-              <li><strong>Resend:</strong> Sends our transactional emails, such as waitlist confirmations, account deletion codes, and household invitations. Resend receives your email address so the message can reach you.</li>
+              <li><strong>Resend:</strong> Sends our transactional emails, such as waitlist confirmations and account deletion codes. Resend receives your email address so the message can reach you.</li>
               <li><strong>ipwho.is:</strong> Looks up the country of your IP address each time you start checkout. It receives your IP address so we can confirm the service is available in your region (currently the US).</li>
-              <li><strong>Household members:</strong> Data you explicitly choose to share within a household.</li>
+              <li><strong>Household members (coming soon):</strong> once household sharing is available, only data you choose to share within a household.</li>
             </ul>
             <p className="text-foreground/80 leading-relaxed mt-4">
               We may also share information when required by law, court order, or to protect the rights and safety of our users.

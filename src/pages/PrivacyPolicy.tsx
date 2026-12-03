@@ -12,7 +12,7 @@ const PrivacyPolicy = () => {
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <Link to="/" className="flex items-center gap-3">
               <Logo className="h-8 md:h-10 w-auto" variant="dark" />
             </Link>
@@ -35,7 +35,7 @@ const PrivacyPolicy = () => {
           </div>
           <h1 className="text-4xl font-bold mb-4">Privacy Policy</h1>
           <p className="text-muted-foreground">
-            Last Updated: September 29, 2026
+            Last Updated: December 3, 2026
           </p>
         </div>
 
@@ -106,7 +106,6 @@ const PrivacyPolicy = () => {
             <ul className="list-disc list-inside space-y-2 text-foreground/80 ml-4">
               <li>Provide budgeting, debt tracking, and financial insight features</li>
               <li>Authenticate your identity and keep your account secure</li>
-              <li>Enable household collaboration (shared budgets with family/partners)</li>
               <li>Send important service notifications</li>
               <li>Improve the app based on anonymous usage patterns</li>
               <li>Comply with legal obligations</li>

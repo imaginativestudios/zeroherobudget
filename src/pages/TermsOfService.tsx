@@ -10,7 +10,7 @@ const TermsOfService = () => {
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <Link to="/" className="flex items-center gap-3">
               <Logo variant="dark" className="h-8 md:h-10 w-auto" />
             </Link>
@@ -32,7 +32,7 @@ const TermsOfService = () => {
             <FileText className="h-8 w-8 text-primary" />
           </div>
           <h1 className="text-4xl font-bold mb-4">Terms of Service</h1>
-          <p className="text-muted-foreground">Last Updated: November 9, 2026</p>
+          <p className="text-muted-foreground">Last Updated: December 3, 2026</p>
         </div>
 
         {/* Terms Content */}
@@ -136,7 +136,7 @@ const TermsOfService = () => {
               <li>Debt management with snowball and avalanche strategies</li>
               <li>Subscription tracking and analysis</li>
               <li>Financial reporting and insights</li>
-              <li>Household collaboration features</li>
+              <li>Household sharing (coming soon)</li>
               <li>Transaction management and account tracking</li>
               <li>Optional bank account linking via Plaid for importing balances and transactions (part of a paid subscription)</li>
             </ul>

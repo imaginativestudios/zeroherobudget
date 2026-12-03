@@ -163,22 +163,23 @@ export default function Landing() {
         }}
       />
       <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background">
+        <header className="relative flex bg-primary-dark text-primary-foreground [&_button]:duration-200 [&_button]:transition-[opacity,transform] h-14 items-center justify-between border-b border-primary-foreground/[0.14] px-5 md:h-16 md:px-10 lg:h-[72px] lg:px-[72px]">
+          <Logo className="h-5 w-auto md:h-6 lg:h-7" />
+          <nav aria-label="Main" className="flex items-center gap-8">
+            <Link to="/pricing" className={`${heroLink} hidden text-base font-medium no-underline md:inline-flex`}>Pricing</Link>
+            <Button
+              variant="inverse-outline"
+              onClick={() => openAuth('login')}
+              className="h-11 border-0 px-0 text-base font-semibold text-primary-foreground underline underline-offset-4 hover:bg-transparent hover:text-primary-foreground focus-visible:ring-primary-foreground md:border md:border-primary-foreground md:px-6 md:no-underline md:hover:bg-primary-foreground md:hover:text-primary-dark"
+            >
+              Sign In
+            </Button>
+          </nav>
+        </header>
+        <main>
         {/* Hero Section */}
-        <section aria-label="Welcome to Zero Hero" className="relative min-h-screen overflow-hidden bg-primary-dark text-primary-foreground [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
+        <section aria-label="Welcome to Zero Hero" className="relative min-h-[calc(100vh-3.5rem)] overflow-hidden bg-primary-dark md:min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-4.5rem)] text-primary-foreground [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
 
-          <header className="relative flex h-14 items-center justify-between border-b border-primary-foreground/[0.14] px-5 md:h-16 md:px-10 lg:h-[72px] lg:px-[72px]">
-            <Logo className="h-5 w-auto md:h-6 lg:h-7" />
-            <nav aria-label="Landing navigation" className="flex items-center gap-8">
-              <Link to="/pricing" className={`${heroLink} hidden text-base font-medium no-underline md:inline-flex`}>Pricing</Link>
-              <Button
-                variant="inverse-outline"
-                onClick={() => openAuth('login')}
-                className="h-11 border-0 px-0 text-base font-semibold text-primary-foreground underline underline-offset-4 hover:bg-transparent hover:text-primary-foreground focus-visible:ring-primary-foreground md:border md:border-primary-foreground md:px-6 md:no-underline md:hover:bg-primary-foreground md:hover:text-primary-dark"
-              >
-                Sign In
-              </Button>
-            </nav>
-          </header>
 
           <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-12 text-center md:px-10 md:pt-16 lg:px-8 lg:pt-24">
             <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:text-[72px] lg:tracking-[-1.5px]">
@@ -478,6 +479,7 @@ export default function Landing() {
             </p>
           </div>
         </section>
+        </main>
 
         {/* Footer */}
         <footer className="py-8 bg-background border-t border-border">

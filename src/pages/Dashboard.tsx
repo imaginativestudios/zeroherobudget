@@ -10,7 +10,6 @@ import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import { DollarSign, TrendingUp, Target, AlertTriangle, BarChart3, TrendingDown, CreditCard, Trophy, Heart, Sparkles } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { HouseholdViewToggle } from "@/components/HouseholdViewToggle";
 import { FinancialCard } from "@/components/FinancialCard";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -433,7 +432,6 @@ export const Dashboard = () => {
                   : 'Build your emergency fund'}
               </p>
             </div>
-            <HouseholdViewToggle />
             <Button 
               variant="outline" 
               size="lg" 

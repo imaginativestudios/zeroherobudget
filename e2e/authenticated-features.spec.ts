@@ -9,47 +9,19 @@ test.describe('Household Features (Authenticated)', () => {
     await seedDemoData(page);
   });
 
-  test('household page requires authentication', async ({ page }) => {
+  test('household page shows the coming soon card', async ({ page }) => {
     await page.goto('/household');
-    
-    // Should redirect to auth or show login prompt
-    await expect(
-      page.getByPlaceholder(/email/i)
-        .or(page.getByText(/sign in|log in/i).first())
-        .or(page.getByText(/household/i).first())
-    ).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('heading', { name: 'Household sharing is coming soon' })).toBeVisible();
+    await expect(page.getByText('For now, your budget and debt plan are yours alone.', { exact: false })).toBeVisible();
+    // No selector or invite button while sharing is unavailable.
+    await expect(page.locator('[data-testid="household-selector"]')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /invite/i })).toHaveCount(0);
   });
 
-  test('household selector is visible for authenticated users', async ({ page }) => {
+  test('dashboard has no personal or household view toggle', async ({ page }) => {
     await page.goto('/dashboard');
-    
-    // Look for household selector
-    const householdSelector = page.getByRole('combobox', { name: /household/i })
-      .or(page.getByText(/my household/i).first())
-      .or(page.locator('[data-testid="household-selector"]'));
-    
-    // May or may not be visible depending on auth state
-    const isVisible = await householdSelector.isVisible().catch(() => false);
-    expect(typeof isVisible).toBe('boolean');
-  });
-
-  test('invitation form validates email', async ({ page }) => {
-    await page.goto('/household');
-    
-    // Look for invite form
-    const inviteInput = page.getByPlaceholder(/email.*invite|invite.*email/i);
-    
-    if (await inviteInput.isVisible()) {
-      await inviteInput.fill('notanemail');
-      
-      const inviteButton = page.getByRole('button', { name: /invite|send/i });
-      if (await inviteButton.isVisible()) {
-        await inviteButton.click();
-        
-        // Should show validation error
-        await expect(page.getByText(/invalid|error/i).first()).toBeVisible();
-      }
-    }
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /household view|personal view/i })).toHaveCount(0);
   });
 
   test('accept invitation page handles invalid tokens', async ({ page }) => {

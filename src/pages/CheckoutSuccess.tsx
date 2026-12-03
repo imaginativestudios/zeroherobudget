@@ -15,7 +15,7 @@ const features = [
   'Bank sync, automatic transactions',
   'Debt payoff strategies',
   'Budgets, insights and reports',
-  'Achievements and household sharing',
+  'Achievements',
 ];
 
 const trustBadges = [
@@ -118,8 +118,8 @@ const CheckoutSuccess = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <div className="container mx-auto px-4 py-8 flex-1 flex flex-col">
-        <div className="flex justify-center mb-8">
+      <header className="container mx-auto px-4 pt-8">
+        <nav aria-label="Main" className="flex justify-center">
           <button
             onClick={() => navigate('/')}
             className={`rounded-lg transition-transform duration-150 hover:scale-105 ${focusRing}`}
@@ -127,7 +127,9 @@ const CheckoutSuccess = () => {
           >
             <Logo className="h-8" variant="dark" />
           </button>
-        </div>
+        </nav>
+      </header>
+      <main className="container mx-auto px-4 pt-8 pb-8 flex-1 flex flex-col">
 
         <div className="flex-1 flex items-center justify-center">
           {loading ? (
@@ -236,7 +238,7 @@ const CheckoutSuccess = () => {
             </motion.div>
           )}
         </div>
-      </div>
+      </main>
 
       <footer className="border-t border-border/40 py-8 mt-16">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">

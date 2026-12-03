@@ -9,11 +9,13 @@ import { seedDemoData } from './fixtures/demo.fixture';
  * Measured on documentElement rather than body: the off-canvas mobile sidebar
  * sits at a negative x, which is not overflow, so only the right edge counts.
  */
-test.setTimeout(180_000);
+test.setTimeout(300_000);
 
-const PUBLIC = ['/', '/pricing', '/help', '/legal', '/debt-payoff-calculator', '/onboarding?canceled=true', '/auth'];
+const PUBLIC = ['/', '/pricing', '/help', '/legal', '/debt-payoff-calculator', '/onboarding?canceled=true', '/auth',
+                '/onboarding', '/privacy', '/terms', '/data-privacy', '/learn/debt-strategies', '/checkout-success'];
 const APP = ['/dashboard', '/budgets', '/debts', '/transactions', '/accounts', '/wealth',
-             '/reports/net-worth', '/reports/income', '/reports/expenses', '/data', '/account', '/journey'];
+             '/reports/net-worth', '/reports/income', '/reports/expenses', '/data', '/account', '/journey',
+             '/household', '/subscriptions', '/achievements', '/learn', '/reports/available', '/reports/subscriptions'];
 
 async function overflowOf(page: import('@playwright/test').Page, route: string) {
   await page.goto(route, { waitUntil: 'domcontentloaded' });

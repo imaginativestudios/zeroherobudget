@@ -1,6 +1,6 @@
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, Heart, Shield, Zap, Users, ChartBar, CreditCard, Loader2, Lock, Trophy, TrendingUp, Clock, DollarSign } from 'lucide-react';
 import { motion, MotionConfig } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -146,9 +146,10 @@ const Pricing = () => {
       {/* Header */}
       <header className="relative z-10 border-b border-border/40 bg-background">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <button onClick={() => navigate('/')} className="flex items-center">
+          <Link to="/" className="flex items-center" aria-label="Zero Hero home">
             <Logo className="h-8" variant="dark" />
-          </button>
+          </Link>
+          <nav aria-label="Main">
           {user ? (
             <Button variant="outline" onClick={() => navigate('/dashboard')}>
               Dashboard
@@ -156,6 +157,7 @@ const Pricing = () => {
           ) : (
             <Button onClick={() => navigate('/auth')}>Sign In</Button>
           )}
+          </nav>
         </div>
       </header>
 

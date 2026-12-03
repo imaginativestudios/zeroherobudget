@@ -141,9 +141,10 @@ const AccountSettings = () => {
     },
     {
       title: 'Household',
-      description: 'Manage household members and sharing',
+      description: 'Coming soon: share your plan with a partner or family member',
       icon: Users,
       href: '/household',
+      comingSoon: true,
     },
     {
       title: 'Privacy FAQ',
@@ -366,7 +367,10 @@ const AccountSettings = () => {
                     <link.icon className="h-6 w-6 text-primary" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="font-medium">{link.title}</p>
+                    <p className="font-medium flex flex-wrap items-center gap-2">
+                      {link.title}
+                      {'comingSoon' in link && link.comingSoon && <Badge variant="secondary">Coming soon</Badge>}
+                    </p>
                     <p className="text-sm text-muted-foreground">{link.description}</p>
                   </div>
                 </CardContent>

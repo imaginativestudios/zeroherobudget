@@ -37,11 +37,9 @@ Zero Hero is a progressive web app (PWA) for personal finance management. It use
 - Balance tracking per account
 - Net worth calculation (assets minus debts)
 
-### Household Management
-- Multi-user household support
-- Role-based access (owner, admin, member, viewer)
-- Email-based invitation system with secure token hashing
-- Shared financial data across household members
+### Household Sharing (coming soon)
+- Not available yet: budgets and debt plans are not shared between people
+- For now, each person uses their own account
 
 ### Behavioral Coaching
 - Supportive vocabulary system ("Detour" not "failure")
@@ -109,7 +107,7 @@ Zero Hero is a progressive web app (PWA) for personal finance management. It use
 - `/learn` - Financial tips and educational content
 - `/data` - Data management (backup, restore, clear, delete account)
 - `/account` - Account settings and profile
-- `/household` - Household management and invitations
+- `/household` - Household sharing (coming soon)
 - `/settings/connector` - Browser extension connector setup
 - `/settings/release-kit` - Release kit and branding assets
 

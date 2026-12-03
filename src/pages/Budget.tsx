@@ -406,16 +406,16 @@ export const Budget = () => {
             {assets.map(asset => (
               <div key={asset.id} className="p-3 border border-border/50 rounded-lg bg-card/50 space-y-2">
                 <div className="space-y-1">
-                  <label className="text-xs text-muted-foreground">Asset Name</label>
-                  <Input value={asset.name} onChange={e => updateAsset(asset.id, 'name', e.target.value)} className="min-w-0" />
+                  <label htmlFor={`asset-name-${asset.id}`} className="text-xs text-muted-foreground">Asset Name</label>
+                  <Input id={`asset-name-${asset.id}`} value={asset.name} onChange={e => updateAsset(asset.id, 'name', e.target.value)} className="min-w-0" />
                 </div>
                 <div className="flex items-end gap-2">
                   <div className="flex-1 space-y-1">
-                    <label className="text-xs text-muted-foreground">Value</label>
-                    <AmountInput value={asset.value || 0} onValueChange={v => { updateAsset(asset.id, 'value', v); markSaved(); }} aria-label="Asset value" />
+                    <label htmlFor={`asset-value-${asset.id}`} className="text-xs text-muted-foreground">Value</label>
+                    <AmountInput id={`asset-value-${asset.id}`} value={asset.value || 0} onValueChange={v => { updateAsset(asset.id, 'value', v); markSaved(); }} aria-label={asset.name ? `Value of ${asset.name}` : "Value of this asset"} />
                   </div>
-                  <Button variant="ghost" size="sm" onClick={() => removeAsset(asset.id)} className="text-destructive hover:text-destructive min-h-[44px] min-w-[44px]">
-                    <Trash2 className="h-4 w-4" />
+                  <Button variant="ghost" size="sm" onClick={() => removeAsset(asset.id)} aria-label={asset.name ? `Delete ${asset.name}` : "Delete this asset"} className="text-destructive hover:text-destructive min-h-[44px] min-w-[44px]">
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </Button>
                 </div>
               </div>
@@ -441,8 +441,8 @@ export const Budget = () => {
                       <AmountInput value={asset.value || 0} onValueChange={v => { updateAsset(asset.id, 'value', v); markSaved(); }} aria-label="Asset value" className="w-40" />
                     </td>
                     <td className="p-3 text-center">
-                      <Button variant="ghost" size="sm" onClick={() => removeAsset(asset.id)} className="text-destructive hover:text-destructive hover:bg-destructive/10">
-                        <Trash2 className="h-4 w-4" />
+                      <Button variant="ghost" size="sm" onClick={() => removeAsset(asset.id)} aria-label={asset.name ? `Delete ${asset.name}` : "Delete this asset"} className="text-destructive hover:text-destructive hover:bg-destructive/10 min-h-[44px] min-w-[44px]">
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </Button>
                     </td>
                   </tr>)}

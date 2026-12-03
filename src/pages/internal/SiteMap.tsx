@@ -45,7 +45,7 @@ const protectedRoutes: RouteInfo[] = [
   { path: "/learn", name: "Financial Tips", description: "Educational content and financial literacy resources", icon: Lightbulb, tags: ["education"] },
   { path: "/data", name: "Data Management", description: "Backup, restore, clear data, and delete account", icon: Database, tags: ["settings"] },
   { path: "/account", name: "Account Settings", description: "Profile editing and account preferences", icon: User, tags: ["settings"] },
-  { path: "/household", name: "Household", description: "Multi-user household management with role-based invitations", icon: Users, tags: ["collaboration"] },
+  { path: "/household", name: "Household (coming soon)", description: "Coming soon: share a budget and debt plan with a partner or family member", icon: Users, tags: ["collaboration"] },
   
 ];
 
@@ -55,7 +55,7 @@ const features = [
   { name: "Shadow Cost Calculator", description: "Shows purchase costs in work hours, not just dollars", tags: ["behavioral"] },
   { name: "Behavioral Coaching", description: "Supportive vocabulary, victory celebrations, and level-up system", tags: ["gamification"] },
   { name: "CSV Import Wizard", description: "Column mapping, category suggestions, and duplicate detection", tags: ["data"] },
-  { name: "Household Sharing", description: "Invite family members with role-based access control", tags: ["collaboration"] },
+  { name: "Household Sharing (coming soon)", description: "Coming soon: invite a partner or family member to share your plan", tags: ["collaboration"] },
   { name: "Stripe Billing", description: "Subscription management with checkout, portal, and webhooks", tags: ["billing"] },
 ];
 

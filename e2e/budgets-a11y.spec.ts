@@ -149,3 +149,13 @@ test('the category manager has no WCAG A/AA violations', async ({ page }) => {
   await expectNoViolations(page, 'the category manager', 'button-name');
   await expectTargetsAtLeast24px(page, 'the category manager');
 });
+
+test('a new asset has a named delete button', async ({ page }) => {
+  await openBudgets(page);
+  await page.getByRole('button', { name: /add asset/i }).click();
+  const del = page.getByRole('button', { name: 'Delete New Asset', exact: true }).filter({ visible: true }).last();
+  await expect(del).toBeVisible();
+  const box = await del.boundingBox();
+  expect(box!.width).toBeGreaterThanOrEqual(44);
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+});

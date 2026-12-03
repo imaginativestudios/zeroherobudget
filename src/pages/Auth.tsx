@@ -25,9 +25,9 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
+    <main className="min-h-screen bg-background flex items-center justify-center">
       <AuthModal open={open} onOpenChange={handleOpenChange} defaultMode="login" />
-    </div>
+    </main>
   );
 };
 

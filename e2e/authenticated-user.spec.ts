@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { seedDemoData } from './fixtures/demo.fixture';
 import { loginUser, TEST_USER, clearLocalStorage } from './fixtures/auth.fixture';
 
 test.describe('Authenticated User Flow', () => {
@@ -20,11 +21,16 @@ test.describe('Authenticated User Flow', () => {
 
   test('protected routes redirect unauthenticated users', async ({ page }) => {
     await page.goto('/household');
-    
-    // Should redirect to auth or show login prompt
-    await expect(
-      page.getByLabel(/email/i)
-    ).toBeVisible({ timeout: 5000 });
+
+    // Signed out: sign-in prompt. Never the old management screen.
+    await expect(page.getByLabel(/email/i)).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('button', { name: /invite/i })).toHaveCount(0);
+  });
+
+  test('household page shows the coming soon card in demo mode', async ({ page }) => {
+    await seedDemoData(page);
+    await page.goto('/household');
+    await expect(page.getByRole('heading', { name: 'Household sharing is coming soon' })).toBeVisible();
   });
 
   test('session persists across page reload', async ({ page }) => {

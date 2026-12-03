@@ -13,7 +13,7 @@ export default function DebtStrategiesGuide() {
         path="/learn/debt-strategies"
       />
       <header className="border-b border-border">
-        <div className="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-4 px-4 lg:px-8">
+        <div className="mx-auto flex min-h-20 max-w-6xl flex-wrap items-center justify-between gap-4 px-4 lg:px-8">
           <Link to="/" aria-label="Zero Hero home" className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <Logo variant="dark" className="h-8 dark:hidden" />
             <Logo className="hidden h-8 dark:block" />

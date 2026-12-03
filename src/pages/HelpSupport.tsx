@@ -47,12 +47,14 @@ const HelpSupport = () => {
           <Link to="/" className="flex items-center space-x-2">
             <Logo className="h-8" variant="dark" />
           </Link>
-          <Link to="/">
-            <Button variant="outline" size="sm">
-              <Home className="mr-2 h-4 w-4" />
-              Back to Home
+          <nav aria-label="Main">
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/">
+                <Home className="mr-2 h-4 w-4" aria-hidden="true" />
+                Back to Home
+              </Link>
             </Button>
-          </Link>
+          </nav>
         </div>
       </header>
 
@@ -159,10 +161,10 @@ const HelpSupport = () => {
               <div>
                 <h3 className="text-xl font-semibold text-foreground mb-2 flex items-center gap-2">
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold">4</span>
-                  Inviting Household Members
+                  Inviting Household Members (coming soon)
                 </h3>
                 <p className="text-muted-foreground ml-10">
-                  Visit the Household page to invite family members or partners. They&apos;ll receive an email invitation to join your household and collaborate on your shared financial goals.
+                  Household sharing is coming soon. Soon you&apos;ll be able to invite a partner or family member to share a budget and debt plan. For now, each person uses their own account.
                 </p>
               </div>
 
@@ -243,10 +245,10 @@ const HelpSupport = () => {
                   <div className="rounded-lg bg-primary/10 p-3">
                     <Users className="h-6 w-6 text-primary" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">Household Collaboration</h3>
+                  <h3 className="text-lg font-semibold text-foreground">Household Collaboration (coming soon)</h3>
                 </div>
                 <p className="text-muted-foreground">
-                  Invite family members to collaborate on shared finances. Assign roles (Owner, Admin, Member, Viewer) with different permission levels.
+                  Coming soon: share a budget and debt plan with a partner or family member. For now, each person uses their own account.
                 </p>
               </div>
 
@@ -300,7 +302,7 @@ const HelpSupport = () => {
                 <AccordionItem value="item-4">
                   <AccordionTrigger>Can I use Zero Hero with my family?</AccordionTrigger>
                   <AccordionContent>
-                    Absolutely! Zero Hero includes household collaboration features. You can invite family members, assign different roles (Owner, Admin, Member, Viewer), and work together on shared financial goals. All household members can view and contribute to budgets, debts, and transactions based on their permission level.
+                    Not yet. Household sharing is coming soon. For now, each person uses their own account.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -439,7 +441,6 @@ const HelpSupport = () => {
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground ml-7 space-y-1">
                   <li>Check that you've selected the correct date range</li>
-                  <li>Verify you're viewing the correct household (if you have multiple)</li>
                   <li>Clear any active filters that might be hiding transactions</li>
                   <li>Refresh the page to reload data</li>
                   <li>Try accessing from a different browser or device</li>

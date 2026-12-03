@@ -472,6 +472,28 @@ export type Database = {
         }
         Relationships: []
       }
+      rate_limits: {
+        Row: {
+          bucket: string
+          identifier: string
+          request_count: number
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          bucket: string
+          identifier: string
+          request_count?: number
+          window_start: string
+        }
+        Update: {
+          bucket?: string
+          identifier?: string
+          request_count?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
       referral_notification_receipts: {
         Row: {
           created_at: string
@@ -831,6 +853,18 @@ export type Database = {
     }
     Functions: {
       accept_invitation: { Args: { invitation_token: string }; Returns: Json }
+      check_rate_limit: {
+        Args: {
+          p_bucket: string
+          p_identifier: string
+          p_max: number
+          p_window_seconds: number
+        }
+        Returns: {
+          allowed: boolean
+          retry_after: number
+        }[]
+      }
       claim_referral_notifications: {
         Args: Record<PropertyKey, never>
         Returns: {

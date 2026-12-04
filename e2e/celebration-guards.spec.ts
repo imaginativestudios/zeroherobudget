@@ -4,9 +4,30 @@ test('achievements wait for debts and seed old unlocks without celebrating', asy
   await page.goto('/');
   const result = await page.evaluate(async () => {
     const load = (path: string) => import(/* @vite-ignore */ path);
-    const source = await fetch('/src/main.tsx').then(response => response.text());
-    const reactDomPath = source.match(/from "([^"]*react-dom_client[^"]*)"/)?.[1] ?? '/node_modules/.vite/deps/react-dom_client.js';
-    const reactPath = reactDomPath.replace('react-dom_client', 'react');
+
+    // Read each dependency's URL out of a module that actually imports it,
+    // rather than deriving one from the other. Vite rewrites bare specifiers to
+    // its pre-bundled deps and appends a cache-busting hash; under Vite 5 every
+    // dep shared one hash, so turning the react-dom URL into the react URL by
+    // string replacement happened to work. Vite 8 gives each dep its own hash,
+    // so that surgery produced a URL that 404s:
+    //   "Failed to fetch dynamically imported module: .../react.js?v=5a96a6a7"
+    const resolveDep = async (modulePath: string, pattern: RegExp) => {
+      const source = await fetch(modulePath).then((response) => response.text());
+      const match = source.match(pattern);
+      if (!match) throw new Error(`could not resolve a dep URL from ${modulePath}`);
+      return match[1];
+    };
+    const reactDomPath = await resolveDep(
+      '/src/main.tsx',
+      /from "([^"]*react-dom_client[^"]*)"/,
+    );
+    // useAchievements imports React hooks, so its transformed source carries the
+    // correctly hashed react URL. It is also the module under test here.
+    const reactPath = await resolveDep(
+      '/src/hooks/useAchievements.ts',
+      /from "([^"]*\/react\.js[^"]*)"/,
+    );
     const reactModule = await load(reactPath);
     const React = reactModule.default ?? reactModule;
     const reactDomModule = await load(reactDomPath);

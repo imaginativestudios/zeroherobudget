@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { seedDemoData } from './fixtures/demo.fixture';
+import { waitForFonts } from './fixtures/layout.fixture';
 
 test.setTimeout(90_000);
 
@@ -53,6 +54,8 @@ test('the onboarding annual badge matches the price table', async ({ page }) => 
     expect(body, `stale hardcoded -$10 at ${width}px`).not.toMatch(/-\$10\b/);
     expect(body, `real saving missing at ${width}px`).toMatch(/Save \$21/);
 
+    // Overlap is a measurement; fallback-font metrics would change it.
+    await waitForFonts(page);
     const badge = await page.locator('span:has-text("Save $21")').first().boundingBox();
     const annual = await page.getByRole('button', { name: /^Annual$/ }).first().boundingBox();
     const overlaps =

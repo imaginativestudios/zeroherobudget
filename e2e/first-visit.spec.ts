@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { seedDemoData } from './fixtures/demo.fixture';
+import { waitForFonts } from './fixtures/layout.fixture';
 
 test.describe('calmer first visit and demo exit', () => {
   test.setTimeout(90000);
@@ -40,6 +41,8 @@ test.describe('calmer first visit and demo exit', () => {
       const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
       const cta = hero.getByRole('button', { name: 'Get Started Free', exact: true });
       await expect(cta).toBeVisible({ timeout: 30000 });
+      // Everything below measures layout, so fonts must be settled first.
+      await waitForFonts(page);
       const ctaBox = (await cta.boundingBox())!;
       expect(ctaBox.width).toBeLessThan(width / 2);
       if (width === 1024) {

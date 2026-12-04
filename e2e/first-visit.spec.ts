@@ -12,7 +12,11 @@ test.describe('calmer first visit and demo exit', () => {
   test('signed out on / shows no install banner, no Zoe, and the price up front', async ({ page }) => {
     await page.goto('/');
     const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
-    await expect(hero.getByRole('button', { name: 'Sign In', exact: true })).toBeVisible({ timeout: 30000 });
+    // Sign In lives in the header nav, not the hero. The hero holds the two
+    // starting paths -- Get Started Free and Explore the demo -- and this
+    // assertion still looked for Sign In inside it.
+    const headerNav = page.getByRole('navigation', { name: 'Main' });
+    await expect(headerNav.getByRole('button', { name: 'Sign In', exact: true })).toBeVisible({ timeout: 30000 });
     const pricing = hero.getByRole('region', { name: 'Plan pricing' });
     await expect(pricing.getByText('$10/mo or $99/yr', { exact: true })).toBeVisible();
     await expect(pricing.getByText('Free', { exact: true })).toBeVisible();
@@ -61,7 +65,10 @@ test.describe('calmer first visit and demo exit', () => {
   test('hero trust link opens data privacy and header Sign In opens login', async ({ page }) => {
     await page.goto('/');
     const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
-    await hero.getByRole('button', { name: 'Sign In', exact: true }).click();
+    // The test name already says "header Sign In"; the locator did not.
+    await page.getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Sign In', exact: true })
+      .click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByRole('dialog').getByRole('button', { name: 'Sign In', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');

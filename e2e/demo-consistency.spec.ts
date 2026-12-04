@@ -38,7 +38,17 @@ test('dashboard and Debt Strategy show the same 25-month payoff', async ({ page 
   await loadDemo(page);
   await page.goto('/dashboard');
   await expect(page.getByText('25 months', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText('25 months away')).toBeVisible();
+  // The redesigned dashboard surfaces the payoff length in several places --
+  // the welcome card, the summary line and a screen-reader description -- so a
+  // bare getByText('25 months away') now matches three elements and trips
+  // strict mode. Since this test is about consistency, assert that every
+  // "<n> months away" on the page agrees rather than picking one of them.
+  const monthsAway = await page.getByText(/\d+ months away/).allTextContents();
+  expect(monthsAway.length, 'dashboard should state the payoff length').toBeGreaterThan(0);
+  for (const text of monthsAway) {
+    expect(text, 'every mention of the payoff length must agree').toMatch(/\b25 months away/);
+  }
+  await expect(page.getByText('25 months away').first()).toBeVisible();
   await page.goto('/debts');
   await expect(page.getByText('Extra Budget: $399')).toBeVisible();
   // Equal months: neither strategy gets a Faster badge

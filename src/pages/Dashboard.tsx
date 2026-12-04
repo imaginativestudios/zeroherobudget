@@ -47,6 +47,9 @@ import { formatCurrency } from "@/lib/constants";
 import { generateFinancialInsights, type InsightData } from "@/lib/insights";
 import { simulatePayoff } from "@/lib/debtCalculations";
 import { useAuth } from "@/hooks/useAuth";
+import { useMilestoneCelebrations } from "@/hooks/useMilestoneCelebrations";
+import { claimMilestone } from "@/lib/celebrate";
+import { DEMO_USER_ID } from "@/lib/constants";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, Legend, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
 import { CustomPieLegend, CustomLineLegend } from "@/components/charts/CustomChartLegend";
 import { CHART_COLORS, STANDARD_TOOLTIP_STYLE, currencyFormatter } from "@/lib/chartConfig";
@@ -275,19 +278,66 @@ export const Dashboard = () => {
   // Auth
   const { user } = useAuth();
 
-  // Debt Victory Observer - detect newly paid off debts
+  const accountId = user?.id ?? DEMO_USER_ID;
+  const paidDebtIds = useMemo(() => debts.filter(d => d.balance === 0).map(d => d.id), [debts]);
+
+  // Emergency fund milestone: confetti once per account, never on a plain visit.
+  useMilestoneCelebrations({
+    ready: !isLoadingDebts && !isLoadingExpenses,
+    emergencyFund: heroProfile.moat_current || 0,
+    plannedBudget: totalExpenses,
+    paidDebtIds,
+  });
+
+  // Debt Victory Observer - detect debts paid off while the dashboard is open.
+  // The first pass after load only records what is already paid, and each debt
+  // is claimed once per account, so refreshes and remounts never replay it.
+  const paidObserverReadyRef = useRef(false);
   useEffect(() => {
-    const currentPaidOff = new Set(debts.filter(d => d.balance === 0).map(d => d.id));
-    const newlyVanquished = [...currentPaidOff].find(id => !previousPaidOffRef.current.has(id));
-    
-    if (newlyVanquished && previousPaidOffRef.current.size > 0) {
-      const debtName = debts.find(d => d.id === newlyVanquished)?.name || 'Debt';
-      setVictoryDebtName(debtName);
-      setVictoryModalOpen(true);
+    if (isLoadingDebts) return;
+    const currentPaidOff = new Set(paidDebtIds);
+    if (paidObserverReadyRef.current) {
+      const newlyPaid = [...currentPaidOff].find(id => !previousPaidOffRef.current.has(id));
+      if (newlyPaid && claimMilestone(accountId, `debt-paid:${newlyPaid}`)) {
+        const debtName = debts.find(d => d.id === newlyPaid)?.name || 'Debt';
+        setVictoryDebtName(debtName);
+        setVictoryModalOpen(true);
+      }
     }
-    
+    paidObserverReadyRef.current = true;
     previousPaidOffRef.current = currentPaidOff;
-  }, [debts]);
+  }, [paidDebtIds, isLoadingDebts, accountId, debts]);
+
+  // Debt-free date for the welcome card: the same schedule the Payoff Strategy
+  // card uses, shown with the full month name.
+  const hasActiveDebts = debts.some(d => d.balance > 0);
+  const payoffMonthsAway = schedule.clearsDebt && schedule.timeline.length > 0 ? schedule.timeline.length : undefined;
+  const debtFreeLabel = useMemo(() => {
+    if (!payoffMonthsAway) return null;
+    const now = new Date();
+    return format(new Date(now.getFullYear(), now.getMonth() + payoffMonthsAway - 1, 1), 'MMMM yyyy');
+  }, [payoffMonthsAway]);
+  const monthsAwayText = payoffMonthsAway
+    ? `${payoffMonthsAway} month${payoffMonthsAway === 1 ? '' : 's'} away`
+    : '';
+
+  // Zoe's one-line reason for the next priority, from fixed templates only.
+  const nextPriorityReason = useMemo(() => {
+    const boss = dashboardState.currentBoss;
+    if (boss) {
+      if (!boss.name) return null;
+      if (dashboardState.strategy === 'Avalanche') {
+        if (!(boss.interest_rate > 0)) return null;
+        return `${boss.name} charges the most interest at ${boss.interest_rate}%, so every extra dollar here saves the most.`;
+      }
+      if (!(boss.minimum_payment > 0)) return null;
+      return `${boss.name} is your smallest balance, so clearing it first gives you a quick win and frees ${formatCurrency(boss.minimum_payment)} a month for the next one.`;
+    }
+    if ((heroProfile.moat_current || 0) < 1000) {
+      return "A $1,000 cushion comes first, so a surprise bill doesn't land on a credit card.";
+    }
+    return null;
+  }, [dashboardState.currentBoss, dashboardState.strategy, heroProfile.moat_current]);
 
   // Check if user is new (no meaningful data)
   const isNewUser = useMemo(() => {
@@ -411,8 +461,8 @@ export const Dashboard = () => {
         transition={{ duration: 0.4 }}
         className="p-6 sm:p-8 rounded-xl bg-white dark:bg-card border border-border/60 shadow-sm"
       >
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          {/* Left: Welcome + Consistency */}
+        <div className="flex flex-col gap-6">
+          {/* Greeting */}
           <div className="space-y-2">
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
               Welcome, {greetingName}
@@ -421,17 +471,63 @@ export const Dashboard = () => {
               Here's where your money stands this month.
             </p>
           </div>
-          
-          {/* Right: Next Target */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className="text-left sm:text-right">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Next priority</p>
-              <p className="text-lg font-semibold text-primary">
-                {dashboardState.currentBoss 
-                  ? `Pay off ${dashboardState.currentBoss.name}` 
-                  : 'Build your emergency fund'}
-              </p>
+
+          {/* Debt-free date */}
+          {hasActiveDebts ? (
+            debtFreeLabel && (
+              <div data-testid="hero-debt-free-date">
+                <p className="sr-only">{`Debt-free by ${debtFreeLabel}, ${monthsAwayText}`}</p>
+                <div aria-hidden="true">
+                  <p className="text-sm font-semibold text-foreground">Debt-free by</p>
+                  <p className="font-sans font-bold text-[40px] lg:text-[56px] leading-tight tracking-tight text-foreground">
+                    {debtFreeLabel}
+                  </p>
+                  <p className="mt-1 text-base text-foreground">{monthsAwayText}.</p>
+                </div>
+              </div>
+            )
+          ) : (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <p className="text-base font-semibold text-foreground">Add your debts to see your debt-free date</p>
+              <Button variant="outline" className="min-h-[44px] rounded-xl font-semibold" onClick={() => setQuickAddDebtOpen(true)}>
+                <CreditCard className="h-4 w-4" aria-hidden="true" />
+                Add Debt
+              </Button>
             </div>
+          )}
+
+          {/* Next priority */}
+          <div className="space-y-2">
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Next priority</p>
+            <p className="text-lg font-semibold text-primary">
+              {dashboardState.currentBoss 
+                ? `Pay off ${dashboardState.currentBoss.name}` 
+                : 'Build your emergency fund'}
+            </p>
+            {nextPriorityReason && (
+              <div className="flex items-start gap-2 max-w-2xl" data-testid="zoe-priority-reason">
+                <span
+                  aria-hidden="true"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary"
+                >
+                  Z
+                </span>
+                <p className="text-sm text-foreground">
+                  <span className="font-bold">Zoe</span>{' '}
+                  {nextPriorityReason}{' '}
+                  <Link
+                    to="/debts"
+                    className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                  >
+                    Change plan
+                  </Link>
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Actions */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <Button 
               variant="outline" 
               size="lg" 

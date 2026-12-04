@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import confetti from 'canvas-confetti';
+import { prefersReducedMotion } from '@/lib/celebrate';
 import { cn } from '@/lib/utils';
 
 interface DebtVictoryModalProps {
@@ -35,7 +36,7 @@ export function DebtVictoryModal({
 }: DebtVictoryModalProps) {
   // Trigger confetti when modal opens
   useEffect(() => {
-    if (open) {
+    if (open && !prefersReducedMotion()) {
       // First burst
       confetti({
         particleCount: 100,

@@ -23,7 +23,6 @@ import { calculateOneTimePaymentImpact, translateToHumanTime } from '@/lib/debtI
 import { useHeroProfile } from '@/hooks/useHeroProfile';
 import { useLocalTransactions } from '@/hooks/useLocalTransactions';
 import { cn } from '@/lib/utils';
-import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
 import { haptics } from '@/lib/haptics';
 
@@ -100,13 +99,7 @@ export function StrikePaymentModal({
     haptics.success();
     
     if (newBalance === 0) {
-      // Debt completely paid off!
-      confetti({
-        particleCount: 150,
-        spread: 100,
-        origin: { y: 0.6 },
-        colors: ['#0D7377', '#FF6B35', '#14919B', '#FFD700'],
-      });
+      // Debt completely paid off! The dashboard's victory modal celebrates it once.
       toast.success('DEBT PAID OFF!', {
         description: `${debt.name} has been completely eliminated!`,
         icon: '🎉',
@@ -114,12 +107,6 @@ export function StrikePaymentModal({
       });
     } else {
       // Regular payment
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.6 },
-        colors: ['#0D7377', '#14919B'],
-      });
       toast.success('Strike Landed!', {
         description: `$${paymentAmount.toLocaleString()} dealt to ${debt.name}`,
         icon: '⚡',

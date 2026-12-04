@@ -26,7 +26,6 @@ import { useAuth } from '@/hooks/useAuth';
 import { useSubscriptionStatus } from '@/hooks/useSubscriptionStatus';
 import { useBetaAccess } from '@/hooks/useBetaAccess';
 import { Badge } from '@/components/ui/badge';
-import confetti from 'canvas-confetti';
 import type { Expense } from '@/hooks/useLocalExpenses';
 import type { Debt } from '@/hooks/useLocalDebts';
 import type { Transaction } from '@/hooks/useLocalTransactions';
@@ -198,12 +197,6 @@ export function GettingStartedChecklist({
   // Celebrate when all tasks complete
   useEffect(() => {
     if (allComplete && !hasShownCelebration) {
-      // Fire confetti
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 }
-      });
       setHasShownCelebration(true);
       
       // Auto-hide after celebration

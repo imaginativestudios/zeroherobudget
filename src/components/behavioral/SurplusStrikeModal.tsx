@@ -7,6 +7,7 @@
 
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';
+import { prefersReducedMotion } from '@/lib/celebrate';
 import { Zap, Target, Calendar, PartyPopper } from 'lucide-react';
 import {
   Dialog,
@@ -34,7 +35,7 @@ interface SurplusStrikeModalProps {
 export function SurplusStrikeModal({ data, onDismiss, onStrike }: SurplusStrikeModalProps) {
   // Trigger confetti when modal opens
   useEffect(() => {
-    if (data) {
+    if (data && !prefersReducedMotion()) {
       // Fire confetti from both sides
       const count = 100;
       const defaults = {

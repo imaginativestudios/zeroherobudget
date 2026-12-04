@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Trophy, Check, Sparkles, CreditCard, Loader2, Building2, Shield, Lock } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { format, addDays } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -39,55 +38,12 @@ const CheckoutSuccess = () => {
   } = useSubscriptionStatus();
   
   const [isPortalLoading, setIsPortalLoading] = useState(false);
-  const [hasConfettiFired, setHasConfettiFired] = useState(false);
 
   // Refresh subscription status on mount
   useEffect(() => {
     checkSubscription();
   }, [checkSubscription]);
 
-  // Fire confetti when subscription is confirmed
-  useEffect(() => {
-    if (subscribed && !hasConfettiFired) {
-      setHasConfettiFired(true);
-      
-      // Check for reduced motion preference
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) return;
-
-      // Celebration burst
-      const duration = 3000;
-      const animationEnd = Date.now() + duration;
-      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
-
-      const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
-
-      const interval = setInterval(() => {
-        const timeLeft = animationEnd - Date.now();
-        if (timeLeft <= 0) {
-          clearInterval(interval);
-          return;
-        }
-
-        const particleCount = 50 * (timeLeft / duration);
-
-        confetti({
-          ...defaults,
-          particleCount,
-          origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
-          colors: ['#0D7377', '#F4A259', '#FFD700', '#10B981'],
-        });
-        confetti({
-          ...defaults,
-          particleCount,
-          origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
-          colors: ['#0D7377', '#F4A259', '#FFD700', '#10B981'],
-        });
-      }, 250);
-
-      return () => clearInterval(interval);
-    }
-  }, [subscribed, hasConfettiFired]);
 
   const handleManageSubscription = async () => {
     setIsPortalLoading(true);

@@ -7,6 +7,7 @@
 
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';
+import { prefersReducedMotion } from '@/lib/celebrate';
 import {
   Dialog,
   DialogContent,
@@ -46,7 +47,7 @@ export function LevelUpModal({
 }: LevelUpModalProps) {
   // Trigger golden confetti on open
   useEffect(() => {
-    if (open) {
+    if (open && !prefersReducedMotion()) {
       // Golden confetti burst
       confetti({
         particleCount: 80,

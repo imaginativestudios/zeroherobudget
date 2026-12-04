@@ -2,8 +2,6 @@ import { useMemo, useEffect, useRef, useState } from 'react';
 import { useUserLocalStorage } from './useUserLocalStorage';
 import { useAuth } from './useAuth';
 import { DEMO_USER_ID } from '@/lib/demoDataLoader';
-import confetti from 'canvas-confetti';
-import { playAchievementUnlockSound } from '@/lib/soundEffects';
 import { safeLocalStorage } from '@/lib/safeStorage';
 
 export interface Achievement {
@@ -180,63 +178,7 @@ export function useAchievements(currentStats: DebtStats, isReady: boolean) {
       setCelebratedIds(previous => [...new Set([...(previous ?? []), ...newlyUnlocked])]);
       setUnlockTimestamps(previous => ({ ...newTimestamps, ...previous }));
       
-      // Trigger confetti for each newly unlocked achievement
-      newlyUnlocked.forEach((id, index) => {
-        setTimeout(() => {
-          const achievement = achievements.find(a => a.id === id);
-          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          
-          // Different confetti patterns based on achievement importance
-          if (achievement?.id === 'freedom') {
-            // Epic confetti for debt freedom
-            playAchievementUnlockSound('epic');
-            if (reducedMotion) return;
-            const duration = 3000;
-            const end = Date.now() + duration;
-            
-            (function frame() {
-              confetti({
-                particleCount: 5,
-                angle: 60,
-                spread: 55,
-                origin: { x: 0 },
-                colors: ['#0f766e', '#e8a317', '#fbbf24']
-              });
-              confetti({
-                particleCount: 5,
-                angle: 120,
-                spread: 55,
-                origin: { x: 1 },
-                colors: ['#0f766e', '#e8a317', '#fbbf24']
-              });
-              
-              if (Date.now() < end) {
-                requestAnimationFrame(frame);
-              }
-            }());
-          } else if (achievement?.id === 'halfway-hero' || achievement?.id === 'three-quarters') {
-            // Medium celebration for major milestones
-            playAchievementUnlockSound('milestone');
-            if (reducedMotion) return;
-            confetti({
-              particleCount: 100,
-              spread: 70,
-              origin: { y: 0.6 },
-              colors: ['#0f766e', '#e8a317', '#fbbf24']
-            });
-          } else {
-            // Standard celebration
-            playAchievementUnlockSound('basic');
-            if (reducedMotion) return;
-            confetti({
-              particleCount: 50,
-              spread: 60,
-              origin: { y: 0.7 },
-              colors: ['#0f766e', '#e8a317']
-            });
-          }
-        }, index * 300); // Stagger multiple unlocks
-      });
+      // No confetti or sound here: milestone celebrations live in useMilestoneCelebrations.
     }
     
   }, [ready, accountId, initialDebt, achievements, unlockedIds, celebratedIds, setCelebratedIds, setUnlockedIds, setUnlockTimestamps, unlockTimestamps]);

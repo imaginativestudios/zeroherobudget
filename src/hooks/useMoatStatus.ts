@@ -17,9 +17,8 @@ import {
   calculateRecoveryState,
   calculateRepairPlan,
 } from '@/lib/debtInsights';
-import { soundEffects, playAchievementUnlockSound } from '@/lib/soundEffects';
+import { soundEffects } from '@/lib/soundEffects';
 import { haptics } from '@/lib/haptics';
-import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
 import { safeLocalStorage, safeSessionStorage } from '@/lib/safeStorage';
 
@@ -156,32 +155,6 @@ export function useMoatStatus(): MoatStatusResult {
     // Haptic feedback
     haptics.success();
     
-    // Epic sound for fortress restoration
-    playAchievementUnlockSound('epic');
-    
-    // Epic confetti - 2.5 second side-burst celebration
-    const duration = 2500;
-    const animationEnd = Date.now() + duration;
-    const colors = ['#0D7377', '#14919B', '#10B981', '#FFD700', '#22C55E'];
-    
-    const frame = () => {
-      confetti({ 
-        particleCount: 4, 
-        angle: 60, 
-        spread: 55, 
-        origin: { x: 0, y: 0.6 }, 
-        colors 
-      });
-      confetti({ 
-        particleCount: 4, 
-        angle: 120, 
-        spread: 55, 
-        origin: { x: 1, y: 0.6 }, 
-        colors 
-      });
-      if (Date.now() < animationEnd) requestAnimationFrame(frame);
-    };
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame();
     
     toast.success('Emergency fund restored', {
       description: 'Your emergency fund is back to its full target amount.',

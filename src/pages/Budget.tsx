@@ -17,6 +17,7 @@ import { GroupableExpenses } from "@/components/budget/GroupableExpenses";
 import { BudgetOverviewCard } from "@/components/budget/BudgetOverviewCard";
 import { cn } from "@/lib/utils";
 import { totalPlannedExpenses, plannedLeftover } from "@/lib/budgetMath";
+import { useMilestoneCelebrations } from "@/hooks/useMilestoneCelebrations";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
 import { CustomPieLegend, CustomBarLegend } from "@/components/charts/CustomChartLegend";
 import { CATEGORY_COLORS, getCategoryColor, STANDARD_TOOLTIP_STYLE, currencyFormatter } from "@/lib/chartConfig";
@@ -103,6 +104,7 @@ export const Budget = () => {
   const { actuals: monthlyActuals, transactionCount } =
     getMonthlyActualsBreakdown(selectedMonth, expenses);
   const totalExpenses = totalPlannedExpenses(expenses);
+  useMilestoneCelebrations({ ready: !isLoadingExpenses, plannedBudget: totalExpenses });
   const totalActual = Object.values(monthlyActuals).reduce((sum, actual) => sum + actual, 0);
   const totalAssets = assets.reduce((sum, asset) => sum + (asset.value || 0), 0);
   const leftover = plannedLeftover(income, expenses);

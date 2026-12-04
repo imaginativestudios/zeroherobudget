@@ -16,11 +16,11 @@ import { useUserLocalStorage } from '@/hooks/useUserLocalStorage';
 import { formatCurrency } from '@/lib/constants';
 import { useExpenses, useIncome } from '@/hooks/useLocalSettings';
 import { plannedLeftover } from '@/lib/budgetMath';
-import { soundEffects } from '@/lib/soundEffects';
 import { haptics } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
+import { prefersReducedMotion } from '@/lib/celebrate';
 
 interface ShadowImpactCardProps {
   amount: number;
@@ -98,11 +98,10 @@ export function ShadowImpactCard({
     setHasChosen(true);
     
     // Celebratory feedback
-    soundEffects.heroChoice();
     haptics.success();
     
     // Fire confetti
-    confetti({
+    if (!prefersReducedMotion()) confetti({
       particleCount: 60,
       spread: 70,
       origin: { y: 0.7 },

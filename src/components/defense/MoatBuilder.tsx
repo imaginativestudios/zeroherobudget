@@ -36,9 +36,7 @@ import { useHeroProfile } from '@/hooks/useHeroProfile';
 import { calculateMoatHealth, MOAT_MILESTONES, type CastleLevel } from '@/lib/moatCalculations';
 import { cn } from '@/lib/utils';
 import { FundLevelBadge } from './FortressLevelBadge';
-import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
-import { soundEffects, playAchievementUnlockSound } from '@/lib/soundEffects';
 import { haptics } from '@/lib/haptics';
 
 interface MoatBuilderProps {
@@ -67,51 +65,6 @@ export function MoatBuilder({
     // Haptic feedback
     haptics.success();
     
-    // Tiered confetti based on milestone
-    if (milestone === 100) {
-      // Epic celebration - continuous from both sides
-      const duration = 2 * 1000;
-      const animationEnd = Date.now() + duration;
-      const colors = ['#0D7377', '#FF6B35', '#14919B', '#FFD700', '#10B981'];
-      
-      const frame = () => {
-        confetti({ 
-          particleCount: 4, 
-          angle: 60, 
-          spread: 55, 
-          origin: { x: 0 }, 
-          colors 
-        });
-        confetti({ 
-          particleCount: 4, 
-          angle: 120, 
-          spread: 55, 
-          origin: { x: 1 }, 
-          colors 
-        });
-        if (Date.now() < animationEnd) requestAnimationFrame(frame);
-      };
-      frame();
-      playAchievementUnlockSound('epic');
-    } else if (milestone === 75 || milestone === 50) {
-      // Milestone celebration
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#0D7377', '#FF6B35', '#14919B'],
-      });
-      playAchievementUnlockSound('milestone');
-    } else {
-      // Basic celebration for 25%
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.6 },
-        colors: ['#0D7377', '#14919B'],
-      });
-      soundEffects.moatMilestone();
-    }
     
     // Toast notification
     toast.success(milestoneData.title, {

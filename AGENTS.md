@@ -9,6 +9,7 @@
 
 ## Celebrations and offline updates
 - Evaluate achievements only after account storage and debts load; persist monotonic celebration receipts before effects to prevent remount and concurrent-hook replays.
+- Confetti fires only through `src/lib/celebrate` for real milestones (debt paid off, $1,000 emergency fund, first budget), claimed once per account before firing and seeded silently on first sight; reduced motion skips it, so visits and refreshes never celebrate.
 - Register the app-shell worker only through the guarded update hook; fetch navigation HTML network-first and exclude OAuth callbacks from caching.
 
 ## Legal footers

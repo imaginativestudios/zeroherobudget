@@ -21,6 +21,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
+import { useCountAnimation } from '@/hooks/useCountAnimation';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { formatCurrency } from '@/lib/utils';
 import { FUNCTIONAL_COPY, CARD_SUBTEXTS } from '@/lib/functionalVocabulary';
@@ -95,6 +96,18 @@ export function PayoffStrategyCard({
       hasChanges: simulatedStrategy !== strategy || simulatedExtra[0] > 0,
     };
   }, [debtItems, leftover, strategy, simulatedStrategy, simulatedExtra]);
+
+  // Count the simulated date and months to their new values (about 300ms) so
+  // people see the date move. Reduced motion jumps straight there.
+  const animatedNewMonths = useCountAnimation(simulatedImpact?.newMonths ?? 0, 300);
+  const animatedMonthsSaved = (simulatedImpact ? simulatedImpact.newMonths + simulatedImpact.monthsSaved : 0) - animatedNewMonths;
+  const animatedNewDate = useMemo(() => {
+    if (!simulatedImpact || animatedNewMonths <= 0) return simulatedImpact?.newDate ?? '';
+    if (animatedNewMonths === simulatedImpact.newMonths) return simulatedImpact.newDate;
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth() + animatedNewMonths - 1, 1)
+      .toLocaleString(undefined, { month: 'short', year: 'numeric' });
+  }, [simulatedImpact, animatedNewMonths]);
 
   // Calculate max slider value based on leftover
   const maxExtraPayment = Math.max(500, Math.min(2000, leftover * 2));
@@ -261,12 +274,12 @@ export function PayoffStrategyCard({
                         With these changes:
                       </p>
                       <p className="text-lg font-bold text-primary mb-1">
-                        {simulatedImpact.newDate}
+                        {animatedNewDate}
                       </p>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                         {simulatedImpact.monthsSaved > 0 && (
-                          <span className="text-success font-medium">
-                            -{simulatedImpact.monthsSaved} month{simulatedImpact.monthsSaved !== 1 ? 's' : ''}
+                          <span className="text-success font-medium tabular-nums">
+                            -{Math.max(0, animatedMonthsSaved)} month{Math.max(0, animatedMonthsSaved) !== 1 ? 's' : ''}
                           </span>
                         )}
                         {simulatedImpact.interestSaved > 0 && (

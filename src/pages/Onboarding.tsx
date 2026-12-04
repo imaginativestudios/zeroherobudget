@@ -19,9 +19,7 @@ import { AhaMomentStep } from '@/components/onboarding/AhaMomentStep';
 import { PricingStep } from '@/components/onboarding/PricingStep';
 import { useOnboardingState } from '@/hooks/useOnboardingState';
 import { Clock, Compass, Target, ArrowRight, ArrowLeft, Loader2, Shield, AlertCircle } from 'lucide-react';
-import { soundEffects, playAchievementUnlockSound } from '@/lib/soundEffects';
 import { haptics } from '@/lib/haptics';
-import confetti from 'canvas-confetti';
 
 const stepIcons = {
   1: Clock,
@@ -121,34 +119,7 @@ export default function Onboarding() {
   // Trigger ceremony effects when step 6 is reached
   useEffect(() => {
     if (currentStep === 6) {
-      // Epic confetti burst
-      const duration = 3000;
-      const end = Date.now() + duration;
-
-      const frame = () => {
-        confetti({
-          particleCount: 3,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0, y: 0.7 },
-          colors: ['#F5A623', '#0D7377', '#FFD700'],
-        });
-        confetti({
-          particleCount: 3,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1, y: 0.7 },
-          colors: ['#F5A623', '#0D7377', '#FFD700'],
-        });
-
-        if (Date.now() < end) {
-          requestAnimationFrame(frame);
-        }
-      };
-      frame();
-
-      // Sound and haptics
-      playAchievementUnlockSound('epic');
+      // No confetti or sound here: celebrations are reserved for real milestones.
       haptics.success();
     }
   }, [currentStep]);
@@ -244,7 +215,6 @@ export default function Onboarding() {
   };
 
   const handleEnterDashboard = () => {
-    soundEffects.heroChoice();
     haptics.medium();
     enterDashboard();
   };

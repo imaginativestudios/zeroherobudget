@@ -11,8 +11,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import confetti from 'canvas-confetti';
-import { prefersReducedMotion } from '@/lib/celebrate';
+import { confettiColors, prefersReducedMotion } from '@/lib/celebrate';
 import { cn } from '@/lib/utils';
+
+// Celebration palette, built from the app's semantic color tokens.
+const GOLD_COLORS = ['--accent-light', '--accent'];
+const TEAL_COLORS = ['--primary', '--primary-light'];
+const VICTORY_COLORS = [...GOLD_COLORS, ...TEAL_COLORS];
 
 interface DebtVictoryModalProps {
   open: boolean;
@@ -42,7 +47,7 @@ export function DebtVictoryModal({
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#FFD700', '#FF6B35', '#0D7377', '#14919B'],
+        colors: confettiColors(VICTORY_COLORS),
       });
       
       // Second burst (delayed)
@@ -52,14 +57,14 @@ export function DebtVictoryModal({
           angle: 60,
           spread: 55,
           origin: { x: 0 },
-          colors: ['#FFD700', '#FF6B35'],
+          colors: confettiColors(GOLD_COLORS),
         });
         confetti({
           particleCount: 50,
           angle: 120,
           spread: 55,
           origin: { x: 1 },
-          colors: ['#0D7377', '#14919B'],
+          colors: confettiColors(TEAL_COLORS),
         });
       }, 250);
     }

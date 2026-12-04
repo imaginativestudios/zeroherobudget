@@ -20,7 +20,10 @@ import { haptics } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
-import { prefersReducedMotion } from '@/lib/celebrate';
+import { confettiColors, prefersReducedMotion } from '@/lib/celebrate';
+
+// Celebration palette, built from the app's semantic color tokens.
+const IMPACT_COLORS = ['--accent-light', '--accent', '--primary', '--primary-light'];
 
 interface ShadowImpactCardProps {
   amount: number;
@@ -105,7 +108,7 @@ export function ShadowImpactCard({
       particleCount: 60,
       spread: 70,
       origin: { y: 0.7 },
-      colors: ['#FFD700', '#FFA500', '#0D7377', '#14B8A6'],
+      colors: confettiColors(IMPACT_COLORS),
     });
     
     // Show success toast

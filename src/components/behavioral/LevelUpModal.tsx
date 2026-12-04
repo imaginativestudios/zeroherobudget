@@ -7,7 +7,7 @@
 
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { prefersReducedMotion } from '@/lib/celebrate';
+import { confettiColors, prefersReducedMotion } from '@/lib/celebrate';
 import {
   Dialog,
   DialogContent,
@@ -18,6 +18,10 @@ import {
 import { Button } from '@/components/ui/button';
 import { Trophy, Target, TrendingUp, Sparkles } from 'lucide-react';
 import { formatTriggerCurrency } from '@/lib/debtInsights';
+
+// Golden palette for the strategy upgrade celebration, from semantic tokens.
+const GOLD_COLORS = ['--accent-light', '--accent', '--accent-dark'];
+const LEVEL_UP_COLORS = [...GOLD_COLORS, '--warning'];
 
 interface HighestInterestDebt {
   name: string;
@@ -53,7 +57,7 @@ export function LevelUpModal({
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#FFD700', '#FFA500', '#FF6B35', '#DAA520'],
+        colors: confettiColors(LEVEL_UP_COLORS),
       });
       
       // Second burst after a short delay
@@ -62,13 +66,13 @@ export function LevelUpModal({
           particleCount: 50,
           spread: 100,
           origin: { y: 0.5, x: 0.3 },
-          colors: ['#FFD700', '#FFA500', '#FF6B35'],
+          colors: confettiColors(GOLD_COLORS),
         });
         confetti({
           particleCount: 50,
           spread: 100,
           origin: { y: 0.5, x: 0.7 },
-          colors: ['#FFD700', '#FFA500', '#FF6B35'],
+          colors: confettiColors(GOLD_COLORS),
         });
       }, 200);
     }

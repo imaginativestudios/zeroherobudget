@@ -23,10 +23,12 @@ test('achievements wait for debts and seed old unlocks without celebrating', asy
       /from "([^"]*react-dom_client[^"]*)"/,
     );
     // useAchievements imports React hooks, so its transformed source carries the
-    // correctly hashed react URL. It is also the module under test here.
+    // dev server's own specifier for React. It is also the module under test
+    // here. That specifier is currently "/@oj-deps/react__oj_named.mjs?v=...";
+    // the double underscore keeps it distinct from the react-dom specifier.
     const reactPath = await resolveDep(
       '/src/hooks/useAchievements.ts',
-      /from "([^"]*\/react\.js[^"]*)"/,
+      /from "([^"]*\/react__[^"]*)"/,
     );
     const reactModule = await load(reactPath);
     const React = reactModule.default ?? reactModule;
@@ -86,4 +88,47 @@ test('celebration sound helpers stay silent by default and honor the account set
   });
   expect(result.off).toBe(0);
   expect(result.on).toBeGreaterThan(0);
+});
+
+test('confetti colors resolve from the app semantic color tokens', async ({ page }) => {
+  await page.goto('/');
+  const result = await page.evaluate(async () => {
+    const { confettiColors } = await import(/* @vite-ignore */ '/src/lib/celebrate.ts');
+
+    // Independent HSL to hex conversion, so the module's own math is being
+    // checked against a second implementation rather than against itself.
+    const hexFromToken = (token: string) => {
+      const [h, s, l] = getComputedStyle(document.documentElement)
+        .getPropertyValue(token)
+        .trim()
+        .split(/\s+/)
+        .map((part) => parseFloat(part));
+      const sat = s / 100;
+      const light = l / 100;
+      const channel = (n: number) => {
+        const k = (n + h / 30) % 12;
+        const a = sat * Math.min(light, 1 - light);
+        return light - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      };
+      const toHex = (v: number) =>
+        Math.round(255 * v).toString(16).padStart(2, '0');
+      return `#${toHex(channel(0))}${toHex(channel(8))}${toHex(channel(4))}`;
+    };
+
+    const palette = confettiColors(['--accent-light', '--accent', '--primary', '--primary-light']);
+    return {
+      palette,
+      expected: ['--accent-light', '--accent', '--primary', '--primary-light'].map(hexFromToken),
+      unknownType: typeof confettiColors(['--not-a-real-token']),
+      mixedLength: confettiColors(['--not-a-real-token', '--accent'])?.length,
+    };
+  });
+
+  expect(result.palette).toEqual(result.expected);
+  expect(result.palette).toHaveLength(4);
+  result.palette?.forEach((color) => expect(color).toMatch(/^#[0-9a-f]{6}$/));
+  // An unresolvable token leaves the palette to the library's own defaults
+  // instead of handing canvas-confetti an empty color list.
+  expect(result.unknownType).toBe('undefined');
+  expect(result.mixedLength).toBe(1);
 });

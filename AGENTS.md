@@ -42,3 +42,6 @@
 ## Pay entry
 - Onboarding accepts yearly salary or hourly; salary converts to `hourly_wage` via `src/lib/payRate` (salary / 2080, cents) and `pay_type`/`annual_salary` are display-only, so every time-value calculation keeps reading `hourly_wage`.
 - Payment field wording comes from `src/lib/debtTypes` (`paymentLabel`): cards say minimum, loans say monthly; storage stays `minimum_payment` so payoff math is untouched.
+
+## Celebration colors
+- Confetti components pass semantic token names (for example `--accent`) to `confettiColors` in `src/lib/celebrate.ts` instead of raw hex, because canvas needs literal values; the helper reads the live document, so palettes follow the active theme and an unresolvable token falls back to the library's own defaults rather than an empty list.

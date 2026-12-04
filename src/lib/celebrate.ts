@@ -53,3 +53,39 @@ export function fireMilestoneConfetti(): void {
   if (prefersReducedMotion()) return;
   confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
 }
+
+/**
+ * Confetti draws on a canvas, so it needs literal color values rather than
+ * Tailwind classes. This turns a semantic color token (a raw HSL triplet in
+ * index.css, like "175 77% 26%") into the hex string canvas-confetti expects.
+ */
+function hslTripletToHex(triplet: string): string | null {
+  const [h, s, l] = triplet.trim().split(/\s+/).map((part) => parseFloat(part));
+  if (h === undefined || s === undefined || l === undefined) return null;
+  if (Number.isNaN(h) || Number.isNaN(s) || Number.isNaN(l)) return null;
+  const saturation = s / 100;
+  const lightness = l / 100;
+  const channel = (n: number) => {
+    const k = (n + h / 30) % 12;
+    const a = saturation * Math.min(lightness, 1 - lightness);
+    return lightness - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+  };
+  const toHex = (value: number) =>
+    Math.max(0, Math.min(255, Math.round(255 * value))).toString(16).padStart(2, '0');
+  return `#${toHex(channel(0))}${toHex(channel(8))}${toHex(channel(4))}`;
+}
+
+/**
+ * Resolve semantic token names (for example '--accent') to hex colors for
+ * confetti, read from the live document so the palette follows the active
+ * theme. Returns undefined when nothing resolves, which lets the confetti
+ * library fall back to its own defaults instead of an empty palette.
+ */
+export function confettiColors(tokens: string[]): string[] | undefined {
+  if (typeof document === 'undefined') return undefined;
+  const styles = getComputedStyle(document.documentElement);
+  const colors = tokens
+    .map((token) => hslTripletToHex(styles.getPropertyValue(token) ?? ''))
+    .filter((color): color is string => color !== null);
+  return colors.length > 0 ? colors : undefined;
+}

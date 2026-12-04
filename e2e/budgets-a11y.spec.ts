@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { seedDemoData } from './fixtures/demo.fixture';
+import { waitForFonts } from './fixtures/layout.fixture';
 
 /**
  * Accessible names and target sizes on /budgets.
@@ -108,6 +109,8 @@ async function expectNoViolations(page: Page, where: string, mustHaveRun: string
 
 /** WCAG 2.5.8 target size. axe has no rule for it, so this stays a measurement. */
 async function expectTargetsAtLeast24px(page: Page, where: string) {
+  // Target size is a measurement, so fonts must be settled.
+  await waitForFonts(page);
   const small = await page.evaluate(() => {
     const els = [...document.querySelectorAll('button,[role="button"],[role="switch"],a')];
     return els

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { seedDemoData } from './fixtures/demo.fixture';
+import { waitForFonts } from './fixtures/layout.fixture';
 
 /**
  * No route may scroll horizontally at 320px, the narrowest viewport the review
@@ -20,6 +21,8 @@ const APP = ['/dashboard', '/budgets', '/debts', '/transactions', '/accounts', '
 async function overflowOf(page: import('@playwright/test').Page, route: string) {
   await page.goto(route, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(700);
+  // Fallback-font text is wider, which can read as overflow that is not real.
+  await waitForFonts(page);
   return page.evaluate(() => {
     const d = document.documentElement;
     const culprits: string[] = [];

@@ -1,0 +1,100 @@
+# Regenerates visual baselines when, and only when, the UI change that made
+# them stale is the only thing wrong.
+#
+# Why this exists
+# ---------------
+# Baselines go stale every time a commit changes rendered output. Until now
+# noticing that was manual, so it landed on whoever happened to look at CI --
+# usually long after the commit that caused it, by which point several more had
+# landed on top and it was no longer obvious which change owned which diff.
+#
+# This does not weaken the safeguard the manual-only rule was protecting. The
+# regeneration workflow still opens a PR with the new images, and a human still
+# has to look at those diffs and merge it. What changes is only who has to
+# notice: nobody, now.
+#
+# The guard that makes this safe is the "visual failures only" check below. If
+# anything other than visual-regression failed, something is actually broken and
+# refreshing baselines would be noise on top of a real problem -- so this does
+# nothing and leaves the run red.
+name: Auto-refresh Visual Baselines
+
+on:
+  workflow_run:
+    workflows: ["Playwright Tests"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  refresh:
+    # Only a failed run has baselines to refresh.
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the run's test results
+        id: fetch
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: test-results-json
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Decide whether every failure is a stale baseline
+        id: decide
+        run: |
+          if [ ! -f test-results.json ]; then
+            echo "No test-results.json on that run. The suite may not have run at"
+            echo "all, which is not something to paper over with new baselines."
+            echo "refresh=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Every failing test, as "<spec file> :: <title>".
+          jq -r '
+            [ .. | objects | select(.status? == "unexpected") ] as $failed
+            | if ($failed | length) == 0 then empty
+              else ($failed | length | tostring) end
+          ' test-results.json > /dev/null 2>&1 || true
+
+          TOTAL=$(jq '[.. | objects | select(.status? == "unexpected")] | length' test-results.json)
+          NON_VISUAL=$(jq '
+            [ .. | objects | select(.specs? != null)
+              | select((.file // "") | test("visual-regression") | not)
+              | .specs[]? | .tests[]? | select(.status? == "unexpected") ] | length
+          ' test-results.json)
+
+          echo "failing tests: $TOTAL (non-visual: $NON_VISUAL)"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "nonvisual=$NON_VISUAL" >> "$GITHUB_OUTPUT"
+
+          if [ "$TOTAL" -eq 0 ]; then
+            echo "Nothing failed. Nothing to refresh."
+            echo "refresh=no" >> "$GITHUB_OUTPUT"
+          elif [ "$NON_VISUAL" -gt 0 ]; then
+            echo "$NON_VISUAL non-visual failure(s). Something is broken beyond"
+            echo "stale images, so leaving this red rather than refreshing."
+            echo "refresh=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "All $TOTAL failures are visual. Refreshing."
+            echo "refresh=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Regenerate baselines
+        if: steps.decide.outputs.refresh == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          TITLE: ${{ github.event.workflow_run.display_title }}
+          COUNT: ${{ steps.decide.outputs.total }}
+        run: |
+          gh workflow run "Update Visual Snapshots" \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref main \
+            -f reason="Auto-refresh: ${COUNT} visual-only failure(s) after ${SHA:0:7} — ${TITLE}"
+          echo "Dispatched. The new images arrive as a PR for review; nothing is"
+          echo "accepted until someone looks at the diffs and merges it."

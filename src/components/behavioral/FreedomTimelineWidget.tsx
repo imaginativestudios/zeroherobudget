@@ -47,7 +47,7 @@ export function FreedomTimelineWidget({ debts, extraBudget, strategy }: FreedomT
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg font-bold">
             <PartyPopper className="h-5 w-5 text-accent" aria-hidden="true" />
-            Freedom Timeline
+            Freedom timeline
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -55,7 +55,7 @@ export function FreedomTimelineWidget({ debts, extraBudget, strategy }: FreedomT
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/20 mb-3">
               <Flag className="h-8 w-8 text-accent" />
             </div>
-            <h3 className="text-2xl font-bold text-accent">Debt Free!</h3>
+            <h3 className="text-2xl font-bold text-accent">Debt free!</h3>
             <p className="text-muted-foreground mt-1">
               You've achieved financial freedom!
             </p>
@@ -78,7 +78,7 @@ export function FreedomTimelineWidget({ debts, extraBudget, strategy }: FreedomT
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg font-bold">
             <Calendar className="h-5 w-5 text-primary" aria-hidden="true" />
-            Freedom Timeline
+            Freedom timeline
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -105,7 +105,7 @@ export function FreedomTimelineWidget({ debts, extraBudget, strategy }: FreedomT
       <CardHeader className="p-6 pb-2">
         <CardTitle className="flex items-center gap-2 text-sm font-medium">
           <Calendar className="h-5 w-5 text-primary" aria-hidden="true" />
-          Freedom Timeline
+          Freedom timeline
         </CardTitle>
       </CardHeader>
       <CardContent className="p-6 pt-0 space-y-4">

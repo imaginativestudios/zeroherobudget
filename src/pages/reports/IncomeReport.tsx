@@ -87,7 +87,7 @@ export const IncomeReport = () => {
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-foreground flex items-center gap-3">
               <DollarSign className="h-6 w-6 sm:h-8 sm:w-8 text-accent" />
-              Monthly Income Report
+              Monthly income report
             </h1>
             <p className="text-muted-foreground mt-2">
               Income analysis for {formatMonthDisplay(selectedMonth)}
@@ -118,7 +118,7 @@ export const IncomeReport = () => {
       <Card>
         <CardHeader>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <CardTitle className="text-lg">Select Month</CardTitle>
+            <CardTitle className="text-lg">Select month</CardTitle>
             <Select value={selectedMonth} onValueChange={setSelectedMonth}>
               <SelectTrigger className="w-48">
                 <SelectValue />
@@ -145,7 +145,7 @@ export const IncomeReport = () => {
         <CardHeader>
           <CardTitle className="text-lg sm:text-xl text-foreground flex items-center gap-2 sm:gap-3">
             <DollarSign className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
-            Total Income - {formatMonthDisplay(selectedMonth)}
+            Total income - {formatMonthDisplay(selectedMonth)}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -167,7 +167,7 @@ export const IncomeReport = () => {
             <CardHeader>
               <CardTitle className="text-lg sm:text-xl text-foreground flex items-center gap-2 sm:gap-3">
                 <DollarSign className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
-                Income by Category
+                Income by category
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -207,7 +207,7 @@ export const IncomeReport = () => {
           <Card>
             <CardHeader>
               <CardTitle className="text-lg sm:text-xl text-foreground">
-                Income Transactions
+                Income transactions
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -247,7 +247,7 @@ export const IncomeReport = () => {
           <CardContent className="py-8">
             <div className="text-center text-muted-foreground">
               <DollarSign className="h-12 w-12 mx-auto mb-4 opacity-50" />
-              <h3 className="text-lg font-medium mb-2">No Income Transactions</h3>
+              <h3 className="text-lg font-medium mb-2">No income transactions</h3>
               <p className="mb-4">
                 No income transactions recorded for {formatMonthDisplay(selectedMonth)}. 
                 Charts and detailed analysis will populate once you enter or upload transactions.

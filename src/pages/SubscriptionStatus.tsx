@@ -61,7 +61,7 @@ export default function SubscriptionStatus() {
     <div className="container max-w-3xl py-8 space-y-6">
       <header className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Subscription Status</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Subscription status</h1>
           <p className="text-muted-foreground mt-1">Your current plan and billing details.</p>
         </div>
         <Button

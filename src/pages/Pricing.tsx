@@ -287,7 +287,7 @@ const Pricing = () => {
         ) : (
           /* New Subscriber View */
           <div className="space-y-10">
-            <h2 className="text-center text-2xl md:text-3xl font-bold text-foreground">Choose Your Strategy</h2>
+            <h2 className="text-center text-2xl md:text-3xl font-bold text-foreground">Choose your strategy</h2>
             {/* Interval Toggle */}
             <motion.div
               className="flex justify-center"
@@ -448,7 +448,7 @@ const Pricing = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.7 }}
         >
-          <h2 className="text-2xl font-bold text-foreground mb-4">Simple, Transparent Pricing</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-4">Simple, transparent pricing</h2>
           <div className="max-w-2xl mx-auto space-y-4 text-muted-foreground">
             <p>
               No hidden fees, no surprise charges. Choose monthly for flexibility or annual for savings.

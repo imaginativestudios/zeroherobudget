@@ -64,7 +64,7 @@ export function InitializeMissionCard() {
             <Target className="w-10 h-10 text-primary" />
           </motion.div>
           <CardTitle className="text-2xl sm:text-3xl font-bold text-foreground">
-            Get Started
+            Get started
           </CardTitle>
         </CardHeader>
         

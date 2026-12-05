@@ -67,7 +67,7 @@ export function SurplusStrikeModal({ data, onDismiss, onStrike }: SurplusStrikeM
             <PartyPopper className="h-8 w-8 text-success" />
           </div>
           <DialogTitle className="text-2xl text-center">
-            Victory! Unspent Surplus Detected!
+            Victory! Unspent surplus detected!
           </DialogTitle>
           <DialogDescription className="text-center text-base">
             You have{' '}

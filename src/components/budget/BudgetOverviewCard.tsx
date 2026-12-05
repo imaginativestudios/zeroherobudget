@@ -158,7 +158,7 @@ export function BudgetOverviewCard({
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg sm:text-xl text-foreground flex items-center gap-2 sm:gap-3">
             <Target className="h-4 w-4 sm:h-5 sm:w-5 text-primary" aria-hidden="true" />
-            Budget Overview
+            Budget overview
           </CardTitle>
           <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-muted-foreground">
             <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -347,7 +347,7 @@ export function BudgetOverviewCard({
             <div className="flex items-center justify-between border-t pt-4">
               <h3 className="text-sm font-medium flex items-center gap-2">
                 <Lightbulb className="h-4 w-4 text-warning" aria-hidden="true" />
-                Budget Tips
+                Budget tips
               </h3>
               <CollapsibleTrigger asChild>
                 <Button variant="ghost" size="sm" className="h-8 px-2">

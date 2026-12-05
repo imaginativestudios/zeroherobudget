@@ -204,7 +204,7 @@ export const DebtSnowball = () => {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Debt Payoff Plan</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Debt payoff plan</h1>
               <p className="text-sm text-muted-foreground mt-1">Your payoff order and debt-free date</p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -280,7 +280,7 @@ export const DebtSnowball = () => {
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-3">
               <Target className="h-5 w-5 text-accent" aria-hidden="true" />
-              Payoff Strategy
+              Payoff strategy
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -314,14 +314,14 @@ export const DebtSnowball = () => {
                 {
                   key: "Snowball" as const,
                   icon: Snowflake,
-                  title: "Snowball Method",
+                  title: "Snowball method",
                   desc: "Pay off smallest balances first, then roll payments into larger debts.",
                   best: "Quick psychological wins and staying motivated.",
                 },
                 {
                   key: "Avalanche" as const,
                   icon: Flame,
-                  title: "Avalanche Method",
+                  title: "Avalanche method",
                   desc: "Pay off highest interest rate debts first to minimize total interest.",
                   best: "Saving the most money mathematically.",
                 },
@@ -361,7 +361,7 @@ export const DebtSnowball = () => {
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <Zap className="h-5 w-5 text-success" />
-                  Potential Savings
+                  Potential savings
                 </CardTitle>
                 <CardDescription>
                   Comparing your current {strategy} plan vs. the Avalanche method
@@ -405,7 +405,7 @@ export const DebtSnowball = () => {
         <Card>
           <CardHeader>
             <CardTitle className="text-base sm:text-lg flex items-center gap-2">
-              Your Debts — Priority Order
+              Your debts — priority order
               <UITooltip>
                 <TooltipTrigger asChild>
                   <Info className="h-4 w-4 text-muted-foreground cursor-help" />
@@ -563,7 +563,7 @@ export const DebtSnowball = () => {
           <CardHeader>
             <CardTitle className="text-base sm:text-lg flex items-center gap-2">
               <TrendingDown className="h-5 w-5 text-accent" aria-hidden="true" />
-              Debt Balance Over Time
+              Debt balance over time
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -616,7 +616,7 @@ export const DebtSnowball = () => {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Lightbulb className="h-5 w-5 text-warning" />
-                Your Coach Says
+                Your coach says
               </CardTitle>
               <CardDescription>
                 Personalized tips based on your debt profile

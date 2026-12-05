@@ -87,7 +87,7 @@ export function AhaMomentStep({ hourlyWage, payType, annualSalary, debt, onConti
         transition={{ delay: 0.15 }}
       >
         <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
-          Your Freedom Path
+          Your freedom path
         </h1>
         <p className="text-muted-foreground">
           Based on what you told us, here's your path to financial freedom
@@ -160,7 +160,7 @@ export function AhaMomentStep({ hourlyWage, payType, annualSalary, debt, onConti
           <div className="bg-primary/10 rounded-xl p-6 border border-primary/20 text-center">
             <Sparkles className="h-10 w-10 text-primary mx-auto mb-3" />
             <h3 className="text-lg font-bold text-foreground mb-2">
-              You're Starting Strong!
+              You're starting strong!
             </h3>
             <p className="text-muted-foreground">
               You can add debts later, or focus on building your emergency fund first.

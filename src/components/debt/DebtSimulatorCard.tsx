@@ -65,7 +65,7 @@ export function DebtSimulatorCard({
         <CardHeader className="pb-3">
           <CardTitle className="text-xl flex items-center gap-2">
             <Zap className="h-5 w-5 text-primary" />
-            Debt Payoff Simulator
+            Debt payoff simulator
           </CardTitle>
           <CardDescription>
             Add your debts below to unlock the simulator and see how extra payments accelerate your freedom
@@ -93,7 +93,7 @@ export function DebtSimulatorCard({
       <CardHeader className="pb-3">
         <CardTitle className="text-xl flex items-center gap-2">
           <Zap className="h-5 w-5 text-primary" />
-          Debt Payoff Simulator
+          Debt payoff simulator
         </CardTitle>
         <CardDescription>
           See how extra payments and strategy changes accelerate your freedom
@@ -108,7 +108,7 @@ export function DebtSimulatorCard({
             <div className="flex items-center gap-2">
               <div className="h-2 w-2 rounded-full bg-muted-foreground" />
               <h3 className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">
-                Your Current Path
+                Your current path
               </h3>
             </div>
 
@@ -163,7 +163,7 @@ export function DebtSimulatorCard({
                 "font-semibold text-sm uppercase tracking-wider",
                 hasImpact ? "text-primary" : "text-muted-foreground"
               )}>
-                What If
+                What if
               </h3>
             </div>
 

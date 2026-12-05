@@ -49,7 +49,7 @@ export function ImportPreview({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-xl font-semibold mb-2">Review Import</h2>
+        <h2 className="text-xl font-semibold mb-2">Review import</h2>
         <p className="text-muted-foreground">
           Review the data before importing {getImportTypeLabel(importType).toLowerCase()}
         </p>

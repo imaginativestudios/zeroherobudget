@@ -10,13 +10,13 @@ import { useLocalAccounts } from './useLocalAccounts';
 // beside the steps they label and the rest of the module is gone. Subtexts are
 // plain statements of why each step comes where it does.
 const STEP_COPY = {
-  step1: { title: 'Establish Your Budget',        subtext: 'You cannot plan what you have not written down.' },
-  step2: { title: 'Build Starter Fund',           subtext: 'Build the safety net before you attack the debt.' },
-  step3: { title: 'Eliminate Consumer Debt',      subtext: 'Clearing debt frees up money every single month.' },
-  step4: { title: 'Save 3-6 Months Expenses',     subtext: 'Three to six months of expenses means a bad month stays a bad month.' },
-  step5: { title: 'Start Building Wealth',        subtext: 'Idle cash earns nothing. Move it somewhere that pays.' },
-  step6: { title: 'Invest for the Future',        subtext: 'Invest early; time does most of the work.' },
-  step7: { title: 'Financial Freedom',            subtext: 'The goal is choosing how you spend your time.' },
+  step1: { title: 'Establish your budget',        subtext: 'You cannot plan what you have not written down.' },
+  step2: { title: 'Build starter fund',           subtext: 'Build the safety net before you attack the debt.' },
+  step3: { title: 'Eliminate consumer debt',      subtext: 'Clearing debt frees up money every single month.' },
+  step4: { title: 'Save 3-6 months expenses',     subtext: 'Three to six months of expenses means a bad month stays a bad month.' },
+  step5: { title: 'Start building wealth',        subtext: 'Idle cash earns nothing. Move it somewhere that pays.' },
+  step6: { title: 'Invest for the future',        subtext: 'Invest early; time does most of the work.' },
+  step7: { title: 'Financial freedom',            subtext: 'The goal is choosing how you spend your time.' },
 } as const;
 
 export interface JourneyStep {

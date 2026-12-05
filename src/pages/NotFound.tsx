@@ -38,7 +38,7 @@ const NotFound = () => {
         </h1>
         
         <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-          Oops! Page Not Found
+          Oops! Page not found
         </h2>
         
         <p className="text-lg text-white/80 mb-8 max-w-md w-full mx-auto break-words">

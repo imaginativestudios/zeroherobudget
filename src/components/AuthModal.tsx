@@ -374,7 +374,7 @@ export function AuthModal({
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </Button>
-                  <DialogTitle className="text-xl font-bold">Sign In</DialogTitle>
+                  <DialogTitle className="text-xl font-bold">Sign in</DialogTitle>
                 </div>
                 <DialogDescription className="text-left pl-10">
                   Welcome back! Enter your credentials to continue.
@@ -685,7 +685,7 @@ export function AuthModal({
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
-                <DialogTitle className="text-xl font-bold">Reset Password</DialogTitle>
+                <DialogTitle className="text-xl font-bold">Reset password</DialogTitle>
               </div>
               <DialogDescription className="text-left pl-10">
                 Enter your email and we'll send you a link to reset your password.
@@ -728,7 +728,7 @@ export function AuthModal({
         {view === 'reset-sent' && (
           <>
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold text-center">Check Your Email</DialogTitle>
+              <DialogTitle className="text-xl font-bold text-center">Check your email</DialogTitle>
               <DialogDescription className="text-center">
                 We've sent a password reset link to <strong>{email}</strong>. 
                 Click the link in the email to reset your password.
@@ -768,7 +768,7 @@ export function AuthModal({
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                 <Mail className="h-8 w-8 text-primary" />
               </div>
-              <DialogTitle className="text-xl font-bold text-center">Check Your Email</DialogTitle>
+              <DialogTitle className="text-xl font-bold text-center">Check your email</DialogTitle>
               <DialogDescription className="text-center space-y-2">
                 <div className="flex items-center justify-center gap-2 text-primary font-medium">
                   <CheckCircle2 className="h-4 w-4" />

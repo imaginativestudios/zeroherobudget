@@ -116,7 +116,7 @@ export default function SiteMap() {
         {/* Header */}
         <div className="text-center mb-12">
           <Logo variant="dark" className="h-8 mx-auto mb-4" />
-          <h1 className="text-3xl font-bold text-foreground mb-2">Site Map & Features</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Site map & features</h1>
           <p className="text-muted-foreground max-w-lg mx-auto">
             Complete overview of Zero Hero's pages, features, and capabilities.
           </p>

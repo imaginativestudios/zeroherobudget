@@ -154,7 +154,7 @@ const AdminBetaCodes = () => {
       <div className="border-b bg-card">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Beta Invite Codes</h1>
+            <h1 className="text-2xl font-bold text-foreground">Beta invite codes</h1>
             <p className="text-sm text-muted-foreground">Generate and manage tester access codes</p>
           </div>
           <Button variant="outline" onClick={handleSignOut}>
@@ -168,7 +168,7 @@ const AdminBetaCodes = () => {
         <div className="grid gap-4 md:grid-cols-3">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Codes</CardTitle>
+              <CardTitle className="text-sm font-medium">Total codes</CardTitle>
               <Ticket className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -186,7 +186,7 @@ const AdminBetaCodes = () => {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Redemptions</CardTitle>
+              <CardTitle className="text-sm font-medium">Total redemptions</CardTitle>
               <RefreshCw className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -197,7 +197,7 @@ const AdminBetaCodes = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>Create New Code</CardTitle>
+            <CardTitle>Create new code</CardTitle>
             <CardDescription>
               Format: ZH-XXXX-XXXX · 3–64 chars, letters/numbers/dashes/underscores.
             </CardDescription>
@@ -267,7 +267,7 @@ const AdminBetaCodes = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>All Codes</CardTitle>
+            <CardTitle>All codes</CardTitle>
             <CardDescription>Manage existing beta invite codes</CardDescription>
           </CardHeader>
           <CardContent>

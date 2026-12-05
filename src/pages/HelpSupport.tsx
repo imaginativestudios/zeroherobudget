@@ -68,7 +68,7 @@ const HelpSupport = () => {
             </div>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-            Help & Support
+            Help & support
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Everything you need to get started and make the most of Zero Hero
@@ -82,7 +82,7 @@ const HelpSupport = () => {
             className="bg-card border border-border rounded-lg p-6 text-left hover:bg-muted/50 transition-colors h-full"
           >
             <BookOpen className="h-6 w-6 text-primary mb-3" aria-hidden="true" />
-            <h3 className="font-semibold text-foreground mb-1">Getting Started</h3>
+            <h3 className="font-semibold text-foreground mb-1">Getting started</h3>
             <p className="text-sm text-muted-foreground">Learn the basics</p>
           </button>
           <button
@@ -106,7 +106,7 @@ const HelpSupport = () => {
             className="bg-card border border-border rounded-lg p-6 text-left hover:bg-muted/50 transition-colors h-full"
           >
             <Shield className="h-6 w-6 text-primary mb-3" aria-hidden="true" />
-            <h3 className="font-semibold text-foreground mb-1">Data Privacy</h3>
+            <h3 className="font-semibold text-foreground mb-1">Data privacy</h3>
             <p className="text-sm text-muted-foreground">How your data is stored</p>
           </Link>
           <button
@@ -114,7 +114,7 @@ const HelpSupport = () => {
             className="bg-card border border-border rounded-lg p-6 text-left hover:bg-muted/50 transition-colors h-full"
           >
             <Mail className="h-6 w-6 text-primary mb-3" aria-hidden="true" />
-            <h3 className="font-semibold text-foreground mb-1">Contact Us</h3>
+            <h3 className="font-semibold text-foreground mb-1">Contact us</h3>
             <p className="text-sm text-muted-foreground">Get in touch</p>
           </button>
         </div>
@@ -124,14 +124,14 @@ const HelpSupport = () => {
           <div className="bg-card border border-border rounded-lg p-6 md:p-8 space-y-6">
             <div className="flex items-center gap-3">
               <BookOpen className="h-8 w-8 text-primary" />
-              <h2 className="text-3xl font-bold text-foreground">Getting Started</h2>
+              <h2 className="text-3xl font-bold text-foreground">Getting started</h2>
             </div>
             
             <div className="space-y-6">
               <div>
                 <h3 className="text-xl font-semibold text-foreground mb-2 flex items-center gap-2">
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold">1</span>
-                  Creating Your Account
+                  Creating your account
                 </h3>
                 <p className="text-muted-foreground ml-10">
                   Click the "Get Started" button on the home page and sign up with your email address. You'll receive a confirmation email to verify your account.
@@ -141,7 +141,7 @@ const HelpSupport = () => {
               <div>
                 <h3 className="text-xl font-semibold text-foreground mb-2 flex items-center gap-2">
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold">2</span>
-                  Setting Up Your Budget
+                  Setting up your budget
                 </h3>
                 <p className="text-muted-foreground ml-10">
                   Navigate to the Budget page and start adding your monthly expenses. Organize them by category (Housing, Utilities, Food, etc.) and set planned amounts for each item. You can drag and drop to reorder items within categories.
@@ -151,7 +151,7 @@ const HelpSupport = () => {
               <div>
                 <h3 className="text-xl font-semibold text-foreground mb-2 flex items-center gap-2">
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold">3</span>
-                  Adding Your Debts
+                  Adding your debts
                 </h3>
                 <p className="text-muted-foreground ml-10">
                   Go to the Debt Strategy page and add all your debts including credit cards, student loans, and personal loans. Enter the balance, interest rate, and minimum payment for each. Zero Hero will calculate the optimal payoff strategy.
@@ -161,7 +161,7 @@ const HelpSupport = () => {
               <div>
                 <h3 className="text-xl font-semibold text-foreground mb-2 flex items-center gap-2">
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold">4</span>
-                  Inviting Household Members (coming soon)
+                  Inviting household members (coming soon)
                 </h3>
                 <p className="text-muted-foreground ml-10">
                   Household sharing is coming soon. Soon you&apos;ll be able to invite a partner or family member to share a budget and debt plan. For now, each person uses their own account.
@@ -188,7 +188,7 @@ const HelpSupport = () => {
           <div className="bg-card border border-border rounded-lg p-6 md:p-8 space-y-6">
             <div className="flex items-center gap-3">
               <Target className="h-8 w-8 text-primary" />
-              <h2 className="text-3xl font-bold text-foreground">Key Features</h2>
+              <h2 className="text-3xl font-bold text-foreground">Key features</h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -209,7 +209,7 @@ const HelpSupport = () => {
                   <div className="rounded-lg bg-primary/10 p-3">
                     <TrendingDown className="h-6 w-6 text-primary" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">Debt Strategy</h3>
+                  <h3 className="text-lg font-semibold text-foreground">Debt strategy</h3>
                 </div>
                 <p className="text-muted-foreground">
                   Pay off your debts using Snowball or Avalanche methods. See projected payoff dates and interest saved.
@@ -221,7 +221,7 @@ const HelpSupport = () => {
                   <div className="rounded-lg bg-primary/10 p-3">
                     <CreditCard className="h-6 w-6 text-primary" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">Subscription Management</h3>
+                  <h3 className="text-lg font-semibold text-foreground">Subscription management</h3>
                 </div>
                 <p className="text-muted-foreground">
                   Track all your recurring subscriptions in one place. Get alerts for upcoming renewals and identify unnecessary expenses.
@@ -245,7 +245,7 @@ const HelpSupport = () => {
                   <div className="rounded-lg bg-primary/10 p-3">
                     <Users className="h-6 w-6 text-primary" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">Household Collaboration (coming soon)</h3>
+                  <h3 className="text-lg font-semibold text-foreground">Household collaboration (coming soon)</h3>
                 </div>
                 <p className="text-muted-foreground">
                   Coming soon: share a budget and debt plan with a partner or family member. For now, each person uses their own account.
@@ -272,11 +272,11 @@ const HelpSupport = () => {
           <div className="bg-card border border-border rounded-lg p-6 md:p-8 space-y-6">
             <div className="flex items-center gap-3">
               <MessageCircleQuestion className="h-8 w-8 text-primary" />
-              <h2 className="text-3xl font-bold text-foreground">Frequently Asked Questions</h2>
+              <h2 className="text-3xl font-bold text-foreground">Frequently asked questions</h2>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">General Questions</h3>
+              <h3 className="text-lg font-semibold text-foreground">General questions</h3>
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="item-1">
                   <AccordionTrigger>What is Zero Hero?</AccordionTrigger>
@@ -321,7 +321,7 @@ const HelpSupport = () => {
                 </AccordionItem>
               </Accordion>
 
-              <h3 className="text-lg font-semibold text-foreground mt-8">Account & Billing</h3>
+              <h3 className="text-lg font-semibold text-foreground mt-8">Account & billing</h3>
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="account-1">
                   <AccordionTrigger>How do I create an account?</AccordionTrigger>
@@ -352,7 +352,7 @@ const HelpSupport = () => {
                 </AccordionItem>
               </Accordion>
 
-              <h3 className="text-lg font-semibold text-foreground mt-8">Data & Privacy</h3>
+              <h3 className="text-lg font-semibold text-foreground mt-8">Data & privacy</h3>
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="privacy-1">
                   <AccordionTrigger>Is my financial data secure?</AccordionTrigger>
@@ -391,7 +391,7 @@ const HelpSupport = () => {
           <div className="bg-card border border-border rounded-lg p-6 md:p-8 space-y-6">
             <div className="flex items-center gap-3">
               <Wrench className="h-8 w-8 text-primary" />
-              <h2 className="text-3xl font-bold text-foreground">Troubleshooting Tips</h2>
+              <h2 className="text-3xl font-bold text-foreground">Troubleshooting tips</h2>
             </div>
 
             <div className="space-y-6">
@@ -471,7 +471,7 @@ const HelpSupport = () => {
           <div className="bg-card border border-border rounded-lg p-6 md:p-8 space-y-6">
             <div className="flex items-center gap-3">
               <Mail className="h-8 w-8 text-primary" />
-              <h2 className="text-3xl font-bold text-foreground">Contact Support</h2>
+              <h2 className="text-3xl font-bold text-foreground">Contact support</h2>
             </div>
 
             <div className="space-y-4">
@@ -481,7 +481,7 @@ const HelpSupport = () => {
 
               <div className="bg-muted/50 rounded-lg p-6 space-y-4">
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Email Support</h3>
+                  <h3 className="font-semibold text-foreground mb-1">Email support</h3>
                   <p className="text-muted-foreground">
                     <a href="mailto:info@zeroherobudget.com" className="text-primary hover:underline">
                       info@zeroherobudget.com
@@ -490,14 +490,14 @@ const HelpSupport = () => {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Response Time</h3>
+                  <h3 className="font-semibold text-foreground mb-1">Response time</h3>
                   <p className="text-muted-foreground">
                     We typically respond within 24 hours on business days. Premium members receive priority support with response times under 4 hours.
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Before Contacting Support</h3>
+                  <h3 className="font-semibold text-foreground mb-1">Before contacting support</h3>
                   <p className="text-muted-foreground">
                     Please include your account email, a detailed description of the issue, and any relevant screenshots. This helps us resolve your issue faster.
                   </p>

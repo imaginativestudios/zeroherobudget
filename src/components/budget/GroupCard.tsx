@@ -276,7 +276,7 @@ export function GroupCard({
       <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Group</AlertDialogTitle>
+            <AlertDialogTitle>Delete group</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to delete the group "{groupName}"? This action cannot be undone.
             </AlertDialogDescription>

@@ -181,7 +181,7 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
           transition={{ delay: 0.15 }}
         >
           <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
-            Choose Your Plan
+            Choose your plan
           </h1>
           <p className="text-muted-foreground">
             Budgeting, debt payoff and reports are free. Add optional bank linking with a subscription.

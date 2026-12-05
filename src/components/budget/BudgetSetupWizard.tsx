@@ -203,7 +203,7 @@ export function BudgetSetupWizard({ onComplete, onSkip }: BudgetSetupWizardProps
         <div className="mx-auto w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-2">
           <Rocket className="h-6 w-6 text-primary" />
         </div>
-        <CardTitle className="text-xl sm:text-2xl">Set Up Your Budget</CardTitle>
+        <CardTitle className="text-xl sm:text-2xl">Set up your budget</CardTitle>
         <CardDescription className="text-sm sm:text-base max-w-md mx-auto">
           We've prepared common budget categories to get you started. Toggle items on or off, edit names and amounts, then hit start.
         </CardDescription>

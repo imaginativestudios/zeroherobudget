@@ -121,7 +121,7 @@ export function Accounts() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Balance</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Total balance</CardTitle>
           </CardHeader>
           <CardContent>
             <p className={cn(
@@ -135,7 +135,7 @@ export function Accounts() {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Active Accounts</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Active accounts</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold text-foreground">{activeCount}</p>
@@ -145,7 +145,7 @@ export function Accounts() {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Account Types</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Account types</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-1">
@@ -169,7 +169,7 @@ export function Accounts() {
       {accounts.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle>All Accounts</CardTitle>
+            <CardTitle>All accounts</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
@@ -313,7 +313,7 @@ export function Accounts() {
       <AlertDialog open={!!deleteConfirm} onOpenChange={(open) => !open && setDeleteConfirm(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Account?</AlertDialogTitle>
+            <AlertDialogTitle>Delete account?</AlertDialogTitle>
             <AlertDialogDescription>
               This will permanently delete "{deleteConfirm?.name}". Transactions linked to this account will lose their account reference.
             </AlertDialogDescription>

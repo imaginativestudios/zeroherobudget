@@ -82,7 +82,7 @@ export default function JoinBeta() {
             <div className="mx-auto h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
               <FlaskConical className="h-6 w-6 text-primary" aria-hidden="true" />
             </div>
-            <CardTitle className="text-2xl">Join the Beta</CardTitle>
+            <CardTitle className="text-2xl">Join the beta</CardTitle>
             <CardDescription>
               Have an invite code? Enter it below to unlock early access to Zero Hero.
             </CardDescription>

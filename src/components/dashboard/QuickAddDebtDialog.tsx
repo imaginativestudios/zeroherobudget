@@ -97,7 +97,7 @@ export function QuickAddDebtDialog({ open, onOpenChange, onDebtAdded }: QuickAdd
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add New Debt</DialogTitle>
+          <DialogTitle>Add new debt</DialogTitle>
           <DialogDescription>
             Quickly add a debt to track. You can edit details later.
           </DialogDescription>

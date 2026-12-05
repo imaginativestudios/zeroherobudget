@@ -42,7 +42,7 @@ export function ImportColumnMapping({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-xl font-semibold mb-2">Map Your Columns</h2>
+        <h2 className="text-xl font-semibold mb-2">Map your columns</h2>
         <p className="text-muted-foreground">
           Match your CSV columns to the required fields
         </p>
@@ -76,7 +76,7 @@ export function ImportColumnMapping({
       {sampleData.length > 0 && (
         <Card className="bg-muted/30">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Preview: First 3 rows from your file</CardTitle>
+            <CardTitle className="text-sm font-medium">Preview: first 3 rows from your file</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">

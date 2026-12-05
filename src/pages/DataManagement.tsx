@@ -164,7 +164,7 @@ export default function DataManagement() {
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Data Management</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Data management</h1>
         <p className="text-muted-foreground mt-2">
           Import, export, and manage your financial data
         </p>
@@ -211,7 +211,7 @@ export default function DataManagement() {
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2">
             <Database className="h-5 w-5" aria-hidden="true" />
-            Your Data Summary
+            Your data summary
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -222,7 +222,7 @@ export default function DataManagement() {
             </div>
             <div className="text-center p-3 bg-muted/30 rounded-lg">
               <p className="text-2xl font-bold">{dataStats.expenses}</p>
-              <p className="text-xs text-muted-foreground">Budget Items</p>
+              <p className="text-xs text-muted-foreground">Budget items</p>
             </div>
             <div className="text-center p-3 bg-muted/30 rounded-lg">
               <p className="text-2xl font-bold">{dataStats.debts}</p>
@@ -240,7 +240,7 @@ export default function DataManagement() {
       <div className="space-y-4">
         <div className="flex items-center gap-3">
           <Upload className="h-5 w-5 text-primary" aria-hidden="true" />
-          <h2 className="text-lg font-semibold">Import Data</h2>
+          <h2 className="text-lg font-semibold">Import data</h2>
         </div>
         <p className="text-sm text-muted-foreground">
           Import your financial data from CSV files. Our wizard will help you map columns and validate data.
@@ -255,7 +255,7 @@ export default function DataManagement() {
           />
           <ImportCard
             icon={DollarSign}
-            title="Budget Items"
+            title="Budget items"
             description="Import your budget categories and planned amounts"
             onClick={() => openImportWizard('expenses')}
           />
@@ -274,7 +274,7 @@ export default function DataManagement() {
       <div className="space-y-4">
         <div className="flex items-center gap-3">
           <Download className="h-5 w-5 text-primary" aria-hidden="true" />
-          <h2 className="text-lg font-semibold">Export Data</h2>
+          <h2 className="text-lg font-semibold">Export data</h2>
         </div>
         <p className="text-sm text-muted-foreground">
           Export your data as CSV files for use in spreadsheets or other applications.
@@ -288,7 +288,7 @@ export default function DataManagement() {
             disabled={dataStats.transactions === 0}
           />
           <ExportCard
-            title="Budget Items"
+            title="Budget items"
             count={dataStats.expenses}
             onClick={() => handleExportCSV('expenses')}
             disabled={dataStats.expenses === 0}
@@ -314,7 +314,7 @@ export default function DataManagement() {
       <div className="space-y-4">
         <div className="flex items-center gap-3">
           <FileJson className="h-5 w-5 text-primary" aria-hidden="true" />
-          <h2 className="text-lg font-semibold">Backup & Restore</h2>
+          <h2 className="text-lg font-semibold">Backup & restore</h2>
         </div>
         <p className="text-sm text-muted-foreground">
           Create a complete backup of all your data or restore from a previous backup.
@@ -325,7 +325,7 @@ export default function DataManagement() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Download className="h-5 w-5" aria-hidden="true" />
-                Create Backup
+                Create backup
               </CardTitle>
               <CardDescription>
                 Download all your data as a single JSON file
@@ -380,7 +380,7 @@ export default function DataManagement() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Upload className="h-5 w-5" aria-hidden="true" />
-                Restore Backup
+                Restore backup
               </CardTitle>
               <CardDescription>
                 Restore your data from a backup file

@@ -40,7 +40,10 @@ test.describe('budget income entry', () => {
     await expect(page.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible();
 
     await page.goto('/dashboard');
-    await expect(page.getByRole('link', { name: /Monthly income \$4,000/ })).toBeVisible({ timeout: 30000 });
+    // Target the income figure's own edit link. Since the dashboard card title
+    // became sentence case ("Monthly income"), the card's report link shares the
+    // "Monthly income $4,000" prefix, so the shorter pattern matched both.
+    await expect(page.getByRole('link', { name: /^Monthly income \$4,000, edit/ })).toBeVisible({ timeout: 30000 });
   });
 
   test('typing into a 0 field never keeps a leading zero', async ({ page }) => {

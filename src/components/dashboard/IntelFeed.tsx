@@ -50,7 +50,7 @@ export function IntelFeed({
       {/* Section Header */}
       <div className="flex items-center gap-3 mb-2">
         <Compass className="h-5 w-5 text-primary" aria-hidden="true" />
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">Payoff Outlook</h2>
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">Payoff outlook</h2>
       </div>
       
       <p className="text-sm text-muted-foreground mb-6" role="status" aria-live="polite">
@@ -79,7 +79,7 @@ export function IntelFeed({
         )}
       </motion.div>
 
-      {/* Freedom Timeline */}
+      {/* Freedom timeline */}
       {canShowFreedom && debts.length > 0 && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}

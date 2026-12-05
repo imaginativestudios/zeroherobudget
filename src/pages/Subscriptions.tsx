@@ -235,7 +235,7 @@ export function Subscriptions() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         <Card className="h-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Monthly Spend</CardTitle>
+            <CardTitle className="text-sm font-medium">Monthly spend</CardTitle>
             <CreditCard className="h-5 w-5 text-accent" aria-hidden="true" />
           </CardHeader>
           <CardContent>
@@ -248,7 +248,7 @@ export function Subscriptions() {
 
         <Card className="h-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Active Subscriptions</CardTitle>
+            <CardTitle className="text-sm font-medium">Active subscriptions</CardTitle>
             <Play className="h-5 w-5 text-accent" aria-hidden="true" />
           </CardHeader>
           <CardContent>
@@ -261,7 +261,7 @@ export function Subscriptions() {
 
         <Card className="h-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Upcoming Renewals</CardTitle>
+            <CardTitle className="text-sm font-medium">Upcoming renewals</CardTitle>
             <Calendar className="h-5 w-5 text-accent" aria-hidden="true" />
           </CardHeader>
           <CardContent>
@@ -321,7 +321,7 @@ export function Subscriptions() {
       {/* Subscriptions Table */}
       <Card>
         <CardHeader>
-          <CardTitle>All Subscriptions</CardTitle>
+          <CardTitle>All subscriptions</CardTitle>
         </CardHeader>
         <CardContent className="p-0 sm:p-6">
           {filteredSubscriptions.length === 0 ? (

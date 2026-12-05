@@ -127,7 +127,7 @@ export default function Wealth() {
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <TrendingUp className="h-7 w-7 text-primary" aria-hidden="true" />
-            Wealth Optimizer
+            Wealth optimizer
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base">
             Cash sitting in checking earns nothing. Move the surplus to savings.

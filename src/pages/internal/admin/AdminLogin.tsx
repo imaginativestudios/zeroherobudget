@@ -64,7 +64,7 @@ const AdminLogin = () => {
           <div className="space-y-2 text-center">
             <div className="flex items-center justify-center gap-2">
               <Shield className="h-6 w-6 text-primary" />
-              <CardTitle className="text-2xl">Admin Login</CardTitle>
+              <CardTitle className="text-2xl">Admin login</CardTitle>
             </div>
             <CardDescription>
               Sign in to access the admin dashboard

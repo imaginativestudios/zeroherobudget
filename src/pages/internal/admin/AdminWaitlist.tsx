@@ -128,7 +128,7 @@ const AdminWaitlist = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Admin Dashboard</h1>
+              <h1 className="text-2xl font-bold text-foreground">Admin dashboard</h1>
               <p className="text-sm text-muted-foreground">Waitlist Management</p>
             </div>
             <Button variant="outline" onClick={handleSignOut}>
@@ -144,7 +144,7 @@ const AdminWaitlist = () => {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Signups</CardTitle>
+              <CardTitle className="text-sm font-medium">Total signups</CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -166,7 +166,7 @@ const AdminWaitlist = () => {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">This Week</CardTitle>
+              <CardTitle className="text-sm font-medium">This week</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -177,7 +177,7 @@ const AdminWaitlist = () => {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Growth Rate</CardTitle>
+              <CardTitle className="text-sm font-medium">Growth rate</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -192,7 +192,7 @@ const AdminWaitlist = () => {
         {/* Signup Trend Chart */}
         <Card>
           <CardHeader>
-            <CardTitle>Signup Trend (Last 7 Days)</CardTitle>
+            <CardTitle>Signup trend (last 7 days)</CardTitle>
             <CardDescription>Daily signup activity</CardDescription>
           </CardHeader>
           <CardContent>
@@ -223,7 +223,7 @@ const AdminWaitlist = () => {
         {/* Subscribers Table */}
         <Card>
           <CardHeader>
-            <CardTitle>Recent Subscribers</CardTitle>
+            <CardTitle>Recent subscribers</CardTitle>
             <CardDescription>All waitlist signups</CardDescription>
           </CardHeader>
           <CardContent>

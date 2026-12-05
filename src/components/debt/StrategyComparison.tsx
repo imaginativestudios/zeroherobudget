@@ -214,7 +214,7 @@ export function StrategyComparison({
           <CardHeader>
             <div className="flex items-center gap-2">
               <Snowflake className="h-5 w-5 text-chart-1" />
-              <CardTitle>Snowball Strategy</CardTitle>
+              <CardTitle>Snowball strategy</CardTitle>
             </div>
             <CardDescription>Smallest balance first</CardDescription>
           </CardHeader>
@@ -270,7 +270,7 @@ export function StrategyComparison({
           <CardHeader>
             <div className="flex items-center gap-2">
               <Flame className="h-5 w-5 text-chart-4" />
-              <CardTitle>Avalanche Strategy</CardTitle>
+              <CardTitle>Avalanche strategy</CardTitle>
             </div>
             <CardDescription>Highest interest rate first</CardDescription>
           </CardHeader>
@@ -327,7 +327,7 @@ export function StrategyComparison({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingDown className="h-5 w-5" />
-            Balance Reduction Timeline
+            Balance reduction timeline
           </CardTitle>
           <CardDescription>Compare how each strategy reduces your total debt over time</CardDescription>
         </CardHeader>
@@ -375,7 +375,7 @@ export function StrategyComparison({
       {/* Per-Debt Payoff Comparison Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Payoff Order Comparison</CardTitle>
+          <CardTitle>Payoff order comparison</CardTitle>
           <CardDescription>See when each debt gets paid off under each strategy</CardDescription>
         </CardHeader>
         <CardContent>
@@ -438,7 +438,7 @@ export function StrategyComparison({
       {/* Total Cost Breakdown */}
       <Card>
         <CardHeader>
-          <CardTitle>Total Cost Breakdown</CardTitle>
+          <CardTitle>Total cost breakdown</CardTitle>
           <CardDescription>Compare the total amount you'll pay (principal + interest)</CardDescription>
         </CardHeader>
         <CardContent>
@@ -496,7 +496,7 @@ export function StrategyComparison({
           <CardHeader>
             <div className="flex items-center gap-2">
               <Snowflake className="h-5 w-5 text-chart-1" />
-              <CardTitle className="text-lg">When to Choose Snowball</CardTitle>
+              <CardTitle className="text-lg">When to choose snowball</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
@@ -525,7 +525,7 @@ export function StrategyComparison({
           <CardHeader>
             <div className="flex items-center gap-2">
               <Flame className="h-5 w-5 text-chart-4" />
-              <CardTitle className="text-lg">When to Choose Avalanche</CardTitle>
+              <CardTitle className="text-lg">When to choose avalanche</CardTitle>
             </div>
           </CardHeader>
           <CardContent>

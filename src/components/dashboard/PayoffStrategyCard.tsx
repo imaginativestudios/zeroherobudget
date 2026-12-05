@@ -155,7 +155,7 @@ export function PayoffStrategyCard({
                 <div className="p-3 rounded-lg bg-muted/50 border border-border">
                   {/* Total Debt Display */}
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs text-muted-foreground">Total Debt</span>
+                    <span className="text-xs text-muted-foreground">Total debt</span>
                     <span className="text-lg font-bold text-destructive">
                       {formatCurrency(totalDebt)}
                     </span>

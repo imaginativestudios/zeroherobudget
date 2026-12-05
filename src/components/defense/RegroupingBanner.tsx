@@ -100,7 +100,7 @@ export function RegroupingBanner({ className }: RegroupingBannerProps) {
             </div>
             <div className="flex-1">
               <h3 className="font-semibold text-foreground">
-                Emergency Fund
+                Emergency fund
               </h3>
               <p className="text-sm text-muted-foreground mt-1">
                 Your emergency fund protected you from new debt. Now, let's focus on 

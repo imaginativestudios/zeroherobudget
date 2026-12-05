@@ -5,35 +5,51 @@ test('achievements wait for debts and seed old unlocks without celebrating', asy
   const result = await page.evaluate(async () => {
     const load = (path: string) => import(/* @vite-ignore */ path);
 
-    // Read each dependency's URL out of a module that actually imports it,
-    // rather than deriving one from the other. Vite rewrites bare specifiers to
-    // its pre-bundled deps and appends a cache-busting hash; under Vite 5 every
-    // dep shared one hash, so turning the react-dom URL into the react URL by
-    // string replacement happened to work. Vite 8 gives each dep its own hash,
-    // so that surgery produced a URL that 404s:
-    //   "Failed to fetch dynamically imported module: .../react.js?v=5a96a6a7"
-    const resolveDep = async (modulePath: string, pattern: RegExp) => {
+    // Resolve a dependency by what it exports, not by what its URL looks like.
+    // The dev server's specifier for React has already changed twice:
+    //   /node_modules/.vite/deps/react.js?v=<hash>   standard Vite, and CI
+    //   /@oj-deps/react__oj_named.mjs?v=<hash>       the sandbox dev server
+    // Each time a pattern was hardcoded here it broke in the other place --
+    // first on Vite 8, then on CI. Importing each candidate and asking whether
+    // it exports what we need cannot drift, because it never looks at the URL.
+    //
+    // Only non-/src/ specifiers are tried: those are dependencies. Importing
+    // the app's own modules could run initialisation we do not want here, and
+    // app vs dependency is a structural distinction rather than a guess at the
+    // bundler's naming.
+    const loadByExport = async (
+      modulePath: string,
+      hasExport: (module: Record<string, unknown>) => boolean,
+      wanted: string,
+    ) => {
       const source = await fetch(modulePath).then((response) => response.text());
-      const match = source.match(pattern);
-      if (!match) throw new Error(`could not resolve a dep URL from ${modulePath}`);
-      return match[1];
+      const specifiers = [...source.matchAll(/from "([^"]+)"/g)]
+        .map((match) => match[1])
+        .filter((specifier) => !specifier.startsWith('/src/'));
+      for (const specifier of specifiers) {
+        try {
+          const module = await load(specifier);
+          const candidate = (module.default ?? module) as Record<string, unknown>;
+          if (candidate && hasExport(candidate)) return candidate;
+        } catch {
+          // Not importable from here; try the next specifier.
+        }
+      }
+      throw new Error(
+        `no module exporting ${wanted} among: ${specifiers.join(', ') || '(none)'}`,
+      );
     };
-    const reactDomPath = await resolveDep(
-      '/src/main.tsx',
-      /from "([^"]*react-dom_client[^"]*)"/,
-    );
-    // useAchievements imports React hooks, so its transformed source carries the
-    // dev server's own specifier for React. It is also the module under test
-    // here. That specifier is currently "/@oj-deps/react__oj_named.mjs?v=...";
-    // the double underscore keeps it distinct from the react-dom specifier.
-    const reactPath = await resolveDep(
+
+    const React = await loadByExport(
       '/src/hooks/useAchievements.ts',
-      /from "([^"]*\/react__[^"]*)"/,
+      (module) => typeof module.createElement === 'function',
+      'createElement',
     );
-    const reactModule = await load(reactPath);
-    const React = reactModule.default ?? reactModule;
-    const reactDomModule = await load(reactDomPath);
-    const ReactDOM = reactDomModule.default ?? reactDomModule;
+    const ReactDOM = await loadByExport(
+      '/src/main.tsx',
+      (module) => typeof module.createRoot === 'function',
+      'createRoot',
+    );
     const { useAchievements } = await load('/src/hooks/useAchievements.ts');
     const { DEMO_USER_ID } = await load('/src/lib/demoDataLoader.ts');
     const key = (name: string) => `${DEMO_USER_ID}_${name}`;

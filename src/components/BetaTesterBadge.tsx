@@ -15,7 +15,7 @@ export function BetaTesterBadge() {
   if (!user) return null;
 
   const handleSubmit = () => {
-    const subject = encodeURIComponent("Zero Hero Beta Feedback");
+    const subject = encodeURIComponent("Zero Hero Feedback");
     const body = encodeURIComponent(
       `Page: ${window.location.origin}${location.pathname}\nBrowser: ${navigator.userAgent}\n\nFeedback:\n${feedback}`
     );

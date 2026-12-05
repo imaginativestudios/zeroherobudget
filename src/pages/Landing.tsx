@@ -57,12 +57,12 @@ export default function Landing() {
     {
       icon: Heart,
       title: 'Your emergency fund first',
-      description: 'Your first goal: A $1,000 emergency fund. This safety net protects 80% of people from falling back into debt.',
+      description: "Your first goal: a $1,000 emergency fund, so a surprise bill doesn't send you back to the credit card.",
     },
     {
       icon: Zap,
       title: 'Prices in hours, not just dollars',
-      description: 'We calculate the true cost of purchases—in hours of work, not just dollars.',
+      description: 'We show the true cost of purchases in hours of work, not just dollars.',
     },
     {
       icon: Sprout,

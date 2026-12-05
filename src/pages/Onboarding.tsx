@@ -476,7 +476,7 @@ export default function Onboarding() {
                       <MoatSelector value={data.moatTarget} onChange={setMoatTarget} />
 
                       <HeroTip>
-                        A $1,000 emergency fund protects 80% of people from falling back into debt when life happens.
+                        A $1,000 emergency fund gives you a cushion, so a surprise bill doesn't send you back to the credit card.
                       </HeroTip>
 
                       {!isDemoMode && (

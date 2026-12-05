@@ -35,7 +35,7 @@ const ComingSoon = () => {
       icon: Heart,
       title: 'The Sanctuary',
       quote: '"Build a safe haven before the storm."',
-      description: 'Your first goal: A $1,000 emergency fund. This safety net protects 80% of people from falling back into debt.',
+      description: "Your first goal: a $1,000 emergency fund, so a surprise bill doesn't send you back to the credit card.",
     },
     {
       icon: Zap,

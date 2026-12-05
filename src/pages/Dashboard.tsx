@@ -23,7 +23,6 @@ import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { DashboardEmptyState } from "@/components/DashboardEmptyState";
 import { MoatBuilder } from "@/components/defense/MoatBuilder";
 import { RegroupingBanner } from "@/components/defense/RegroupingBanner";
-import { DebtVictoryModal } from "@/components/behavioral/DebtVictoryModal";
 // HeroTipsFeed removed - consolidated into simpler dashboard
 import { DebtItem } from '@/lib/debtCalculations';
 import { calculateMoatHealth } from '@/lib/moatCalculations';
@@ -48,8 +47,7 @@ import { generateFinancialInsights, type InsightData } from "@/lib/insights";
 import { simulatePayoff } from "@/lib/debtCalculations";
 import { useAuth } from "@/hooks/useAuth";
 import { useMilestoneCelebrations } from "@/hooks/useMilestoneCelebrations";
-import { claimMilestone } from "@/lib/celebrate";
-import { DEMO_USER_ID } from "@/lib/constants";
+import { reclaimedWorkHours } from "@/lib/workHours";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, Legend, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
 import { CustomPieLegend, CustomLineLegend } from "@/components/charts/CustomChartLegend";
 import { CHART_COLORS, STANDARD_TOOLTIP_STYLE, currencyFormatter } from "@/lib/chartConfig";
@@ -95,13 +93,10 @@ export const Dashboard = () => {
   const [strategy, setStrategy] = useStrategy();
   const [assets] = useAssets();
   const [optimizeDialogOpen, setOptimizeDialogOpen] = useState(false);
-  const [victoryModalOpen, setVictoryModalOpen] = useState(false);
-  const [victoryDebtName, setVictoryDebtName] = useState('');
   const [quickAddDebtOpen, setQuickAddDebtOpen] = useState(false);
   const [draftBudgetOpen, setDraftBudgetOpen] = useState(false);
   const [draftResult, setDraftResult] = useState<BudgetDraft | null>(null);
   const [isDrafting, setIsDrafting] = useState(false);
-  const previousPaidOffRef = useRef<Set<string>>(new Set());
   const { toast } = useToast();
 
   // Secondary data (transactions for charts) loads after
@@ -278,7 +273,6 @@ export const Dashboard = () => {
   // Auth
   const { user } = useAuth();
 
-  const accountId = user?.id ?? DEMO_USER_ID;
   const paidDebtIds = useMemo(() => debts.filter(d => d.balance === 0).map(d => d.id), [debts]);
 
   // Emergency fund milestone: confetti once per account, never on a plain visit.
@@ -288,25 +282,6 @@ export const Dashboard = () => {
     plannedBudget: totalExpenses,
     paidDebtIds,
   });
-
-  // Debt Victory Observer - detect debts paid off while the dashboard is open.
-  // The first pass after load only records what is already paid, and each debt
-  // is claimed once per account, so refreshes and remounts never replay it.
-  const paidObserverReadyRef = useRef(false);
-  useEffect(() => {
-    if (isLoadingDebts) return;
-    const currentPaidOff = new Set(paidDebtIds);
-    if (paidObserverReadyRef.current) {
-      const newlyPaid = [...currentPaidOff].find(id => !previousPaidOffRef.current.has(id));
-      if (newlyPaid && claimMilestone(accountId, `debt-paid:${newlyPaid}`)) {
-        const debtName = debts.find(d => d.id === newlyPaid)?.name || 'Debt';
-        setVictoryDebtName(debtName);
-        setVictoryModalOpen(true);
-      }
-    }
-    paidObserverReadyRef.current = true;
-    previousPaidOffRef.current = currentPaidOff;
-  }, [paidDebtIds, isLoadingDebts, accountId, debts]);
 
   // Debt-free date for the welcome card: the same schedule the Payoff Strategy
   // card uses, shown with the full month name.
@@ -320,6 +295,10 @@ export const Dashboard = () => {
   const monthsAwayText = payoffMonthsAway
     ? `${payoffMonthsAway} month${payoffMonthsAway === 1 ? '' : 's'} away`
     : '';
+  const workHours = reclaimedWorkHours(schedule.totalInterest, heroProfile.hourly_wage, heroProfile.pay_type, heroProfile.annual_salary);
+  const payoffSentence = workHours === null
+    ? monthsAwayText
+    : `${monthsAwayText}, about ${workHours.toLocaleString('en-US')} work hours you get back`;
 
   // Zoe's one-line reason for the next priority, from fixed templates only.
   const nextPriorityReason = useMemo(() => {
@@ -474,16 +453,22 @@ export const Dashboard = () => {
 
           {/* Debt-free date */}
           {hasActiveDebts ? (
-            debtFreeLabel && (
+            debtFreeLabel ? (
               <div data-testid="hero-debt-free-date">
-                <p className="sr-only">{`Debt-free by ${debtFreeLabel}, ${monthsAwayText}`}</p>
+                <p className="sr-only">{`Debt-free by ${debtFreeLabel}, ${payoffSentence}.`}</p>
                 <div aria-hidden="true">
                   <p className="text-sm font-semibold text-foreground">Debt-free by</p>
-                  <p className="font-sans font-bold text-[40px] lg:text-[56px] leading-tight tracking-tight text-foreground">
+                  <p className="font-bold text-[40px] lg:text-[56px] leading-tight tracking-normal text-foreground">
                     {debtFreeLabel}
                   </p>
-                  <p className="mt-1 text-base text-foreground">{monthsAwayText}.</p>
+                  <p className="mt-1 text-base text-foreground">{payoffSentence}.</p>
                 </div>
+              </div>
+            ) : (
+              <div className="space-y-2 text-foreground" data-testid="hero-no-payoff-date">
+                <p className="font-bold">No debt-free date yet</p>
+                <p>Your current payments don't pay these debts off. Add an extra payment to see your date.</p>
+                <Link to="/debts" className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">Change plan</Link>
               </div>
             )
           ) : (
@@ -650,15 +635,6 @@ export const Dashboard = () => {
         isLoading={isDrafting}
         currentExpenses={localExpenses.map(e => ({ id: e.id, name: e.name, amount: e.amount }))}
         onApply={handleApplyDraft}
-      />
-
-      {/* Debt Victory Modal */}
-      <DebtVictoryModal
-        open={victoryModalOpen}
-        onOpenChange={setVictoryModalOpen}
-        debtName={victoryDebtName}
-        nextDebt={debts.filter(d => d.balance > 0)[0] ? { name: debts.filter(d => d.balance > 0)[0].name, balance: debts.filter(d => d.balance > 0)[0].balance } : null}
-        onViewBattlePlan={() => { setVictoryModalOpen(false); navigate('/debts'); }}
       />
 
       {/* Financial Overview Section */}

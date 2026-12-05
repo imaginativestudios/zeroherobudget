@@ -3,6 +3,7 @@ import { useAuth } from "./useAuth";
 import { LoadPriority } from "./useProgressiveLoad";
 import { DEMO_USER_ID } from "@/lib/constants";
 import { safeLocalStorage } from '@/lib/safeStorage';
+import { celebrateDebtChanges } from '@/lib/debtMilestones';
 
 const PRIORITY_STORAGE_CHANGED = 'priority-local-storage-changed';
 
@@ -140,6 +141,7 @@ export function usePriorityLocalStorage<T>(
     window.dispatchEvent(new CustomEvent(PRIORITY_STORAGE_CHANGED, {
       detail: { key: userKey, value: next },
     }));
+    if (key === 'debts') celebrateDebtChanges(effectiveUserId, current, next);
   };
 
   return [storedValue, setValue, isLoading];

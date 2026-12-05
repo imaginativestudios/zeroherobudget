@@ -1,4 +1,5 @@
 # Footer and trademark updates
+- [x] Close Dashboard personality gaps: shared hours, matching h1 font, incomplete-plan message, and page-wide debt celebrations; 11 regression checks and demo Transactions payoff passed, phone/desktop verified. Existing profiles have no suitable receipt field, so receipts remain browser-local; real signed-in and payment-modal flows are unverified. No schema changes or publishing.
 - [x] Clarify public calculator search wording, add a verified two-card example and a visible homepage link; four calculator tests and phone/desktop checks passed, calculations/design preserved, not published.
 - [x] Fix stale Dashboard budget readers with account-key synchronization; nine checks passed for inline edits, payoff dates, multi-row drafts and existing demo math. Real-account verification unavailable on user-managed Supabase; design unchanged and not published.
 - [x] Fix sidebar ScrollArea width and soften active shadow only in Layout.tsx; Dashboard, Budget and Data Management verified at 1280px with demo data, equal 24px insets excluding the border, unclipped badge and preserved title spacing. Preview build passed.

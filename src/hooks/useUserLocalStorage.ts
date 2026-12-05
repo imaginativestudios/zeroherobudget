@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, type SetStateAction } from 'react';
 import { useAuth } from './useAuth';
 import { DEMO_USER_ID } from '@/lib/demoDataLoader';
 import { safeLocalStorage } from '@/lib/safeStorage';
+import { celebrateDebtChanges } from '@/lib/debtMilestones';
 
 export function useUserLocalStorage<T>(key: string, initialValue: T): [T, (value: SetStateAction<T>) => void, boolean] {
   const { user } = useAuth();
@@ -62,6 +63,7 @@ export function useUserLocalStorage<T>(key: string, initialValue: T): [T, (value
         console.error(`Error setting localStorage key "${key}":`, error);
       }
       if (!saved) console.warn(`Could not save "${key}"; keeping it for this visit only.`);
+      if (key === 'debts') celebrateDebtChanges(effectiveUserId, currentValue, nextValue);
       return nextValue;
     });
   };

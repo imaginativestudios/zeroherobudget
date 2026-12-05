@@ -10,6 +10,8 @@
 ## Celebrations and offline updates
 - Evaluate achievements only after account storage and debts load; persist monotonic celebration receipts before effects to prevent remount and concurrent-hook replays.
 - Confetti fires only through `src/lib/celebrate` for real milestones (debt paid off, $1,000 emergency fund, first budget), claimed once per account before firing and seeded silently on first sight; reduced motion skips it, so visits and refreshes never celebrate.
+- Detect debt payoff transitions in both account debt-store writers and show one app-shell celebration; write-time claims prevent page-dependent and duplicate celebrations.
+- Onboarding and Dashboard convert interest to whole work hours through `src/lib/workHours`, resolving salary with the existing pay-rate helper so both use the same conversion.
 - Register the app-shell worker only through the guarded update hook; fetch navigation HTML network-first and exclude OAuth callbacks from caching.
 
 ## Legal footers

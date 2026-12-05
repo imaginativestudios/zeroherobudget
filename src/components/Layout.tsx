@@ -1,4 +1,5 @@
 import { LegalFooterNotice } from '@/components/LegalFooterNotice';
+import { DebtMilestoneCelebration } from '@/components/DebtMilestoneCelebration';
 import { Rocket, Home, DollarSign, Target, TrendingDown, Receipt, CreditCard, Users, Menu, X, LogOut, Trophy, Compass, Lightbulb, Keyboard, Database, Shield, Loader2, Settings, Cloud, Scroll, BarChart3, Heart, Wallet } from "lucide-react";
 import { Link, useLocation, Navigate, useNavigate } from "react-router-dom";
 import { useState, useMemo } from "react";
@@ -374,6 +375,7 @@ export const Layout = ({ children }: LayoutProps) => {
       
       {/* Mobile Bottom Navigation */}
       <MobileBottomNav />
+      <DebtMilestoneCelebration />
       
       {/* Keyboard Shortcuts Dialog */}
       <KeyboardShortcutsDialog

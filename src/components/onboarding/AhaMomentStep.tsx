@@ -5,7 +5,8 @@ import { Calendar, Clock, Sparkles, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { HeroTip } from './HeroTip';
-import { calculateFreedomImpact, translateToHumanTime } from '@/lib/debtInsights';
+import { calculateFreedomImpact } from '@/lib/debtInsights';
+import { reclaimedWorkHours } from '@/lib/workHours';
 import { DebtItem } from '@/lib/debtCalculations';
 
 interface AhaMomentStepProps {
@@ -54,11 +55,7 @@ export function AhaMomentStep({ hourlyWage, payType, annualSalary, debt, onConti
     clearsDebt = impact.baselineClearsDebt;
     
     // Translate to hours using their hourly wage
-    const humanTime = translateToHumanTime(
-      impact.baselineInterest, 
-      hourlyWage || 25
-    );
-    hoursReclaimed = Math.round(humanTime.hours);
+    hoursReclaimed = reclaimedWorkHours(impact.baselineInterest, hourlyWage || 25, payType, annualSalary) ?? 0;
   }
   
   const wage = hourlyWage || 25;

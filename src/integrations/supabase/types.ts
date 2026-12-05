@@ -865,6 +865,7 @@ export type Database = {
           retry_after: number
         }[]
       }
+      claim_beta_invite_use: { Args: { p_invite_id: string }; Returns: boolean }
       claim_referral_notifications: {
         Args: Record<PropertyKey, never>
         Returns: {

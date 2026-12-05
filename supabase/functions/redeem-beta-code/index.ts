@@ -60,7 +60,15 @@ serve(async (req) => {
       });
     }
 
-    // Try to authenticate the caller and flip their profile flag
+    // Atomically claim one use; concurrent requests cannot all pass the limit.
+    const { data: claimed, error: claimErr } = await admin.rpc("claim_beta_invite_use", { p_invite_id: invite.id });
+    if (claimErr || claimed !== true) {
+      return new Response(JSON.stringify({ valid: false, error: "This code has reached its limit" }), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const authHeader = req.headers.get("Authorization");
     let userGranted = false;
     if (authHeader) {
@@ -79,12 +87,6 @@ serve(async (req) => {
         if (!updateErr) userGranted = true;
       }
     }
-
-    // Increment usage counter
-    await admin
-      .from("beta_invite_codes")
-      .update({ used_count: invite.used_count + 1 })
-      .eq("id", invite.id);
 
     return new Response(
       JSON.stringify({ valid: true, userGranted }),

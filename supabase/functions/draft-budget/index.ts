@@ -57,7 +57,12 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    const { income, expenses, debts, transactions, subscriptions } = await req.json();
+    const { income: rawIncome, expenses, debts, transactions, subscriptions } = await req.json();
+    // Only a finite, non-negative number may reach the AI instructions.
+    const parsedIncome = typeof rawIncome === "number" ? rawIncome : Number.NaN;
+    const income = Number.isFinite(parsedIncome) && parsedIncome >= 0 && parsedIncome < 1e9
+      ? Math.round(parsedIncome * 100) / 100
+      : 0;
 
     // Validate input lengths
     if (expenses?.length > 200 || debts?.length > 100 || transactions?.length > 500 || subscriptions?.length > 100) {

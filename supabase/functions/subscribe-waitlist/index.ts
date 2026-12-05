@@ -9,7 +9,6 @@ import { buildCors } from "../_shared/cors.ts";
 import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
-const audienceId = Deno.env.get("RESEND_AUDIENCE_ID");
 
 // Initialize Supabase client with service role key for database writes
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -134,19 +133,8 @@ const handler = async (req: Request): Promise<Response> => {
       }
     }
 
-    // Add contact to Resend Audience
-    if (audienceId) {
-      try {
-        const audienceResponse = await resend.contacts.create({
-          email: email,
-          audienceId: audienceId,
-        });
-        console.log("Contact added to audience:", audienceResponse);
-      } catch (audienceError: any) {
-        // Log but don't fail the request if audience addition fails
-        console.error("Failed to add contact to audience:", audienceError);
-      }
-    }
+    // Addresses are not added to the mailing audience here: nothing proves the
+    // visitor controls this address, so audience sync must happen elsewhere.
 
     // If email failed but we got this far, still return success for DB entry
     if (emailResponse.error) {

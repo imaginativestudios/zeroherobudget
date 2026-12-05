@@ -60,6 +60,15 @@ const handler = async (req: Request): Promise<Response> => {
 
     const userId = claimsData.user.id;
 
+    // Household sharing is coming soon. Until invitations are gated behind an
+    // owner check, a per-user send limit and recipient consent, this function
+    // does not send mail to caller-chosen addresses.
+    void userId;
+    return new Response(
+      JSON.stringify({ error: "Household sharing is coming soon" }),
+      { status: 403, headers: { "Content-Type": "application/json", ...corsHeaders } }
+    );
+
     const { inviteeEmail, inviteUrl: rawInviteUrl, invitationId }: SendInvitationRequest = await req.json();
 
     // Only allow invitation links that point at our own accept-invite page.

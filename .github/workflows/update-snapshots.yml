@@ -1,10 +1,20 @@
 # Generates Playwright visual-regression baselines on Linux and opens a PR.
 name: Update Visual Snapshots
 
-# Manual only. Baselines are deliberate artefacts: regenerating them accepts
-# whatever the UI currently looks like, so it must never happen automatically
-# on push, or a visual regression would silently rewrite its own baseline and
-# the entire visual suite would stop detecting anything.
+# Baselines are deliberate artefacts: regenerating them accepts whatever the UI
+# currently looks like. So the images this produces always arrive as a PR, and
+# a human has to look at the diffs and merge it. That is the safeguard, and it
+# is unchanged -- nothing here writes to main.
+#
+# What did change: this no longer has to be remembered. Auto-refresh Visual
+# Baselines dispatches it when a run on main fails on visual tests and nothing
+# else, so a stale baseline no longer sits around waiting for someone to notice
+# CI is red. It deliberately does nothing when a non-visual test failed, because
+# then something is actually broken and new images would be noise on top of it.
+#
+# If baselines are regenerated and the same visual test still fails, that is a
+# real failure rather than drift, and it will keep failing in front of a human
+# rather than being refreshed away.
 on:
   workflow_dispatch:
     inputs:

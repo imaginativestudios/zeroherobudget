@@ -33,7 +33,7 @@ const PrivacyPolicy = () => {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
             <Shield className="h-8 w-8 text-primary" />
           </div>
-          <h1 className="text-4xl font-bold mb-4">Privacy Policy</h1>
+          <h1 className="text-4xl font-bold mb-4">Privacy policy</h1>
           <p className="text-muted-foreground">
             Last Updated: December 3, 2026
           </p>
@@ -58,10 +58,10 @@ const PrivacyPolicy = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
               <Database className="h-6 w-6 text-primary" />
-              Information We Collect
+              Information we collect
             </h2>
             
-            <h3 className="text-xl font-semibold mt-6 mb-3">Account Information</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Account information</h3>
             <p className="text-foreground/80 leading-relaxed mb-2">
               When you create an account, we store:
             </p>
@@ -71,7 +71,7 @@ const PrivacyPolicy = () => {
               <li>Your password (encrypted — we can never see it)</li>
             </ul>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Financial Data</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Financial data</h3>
             <p className="text-foreground/80 leading-relaxed mb-2">
               When you use Zero Hero, you enter or import the following financial information:
             </p>
@@ -83,7 +83,7 @@ const PrivacyPolicy = () => {
               <li>Linked bank account summaries (name, type, last 4 digits, balance)</li>
             </ul>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Usage Data</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Usage data</h3>
             <p className="text-foreground/80 leading-relaxed mb-2">
               We collect basic, anonymous usage data to improve the app:
             </p>
@@ -98,7 +98,7 @@ const PrivacyPolicy = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
               <UserCheck className="h-6 w-6 text-primary" />
-              How We Use Your Information
+              How we use your information
             </h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               We use your information to:
@@ -116,10 +116,10 @@ const PrivacyPolicy = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
               <Lock className="h-6 w-6 text-primary" />
-              Data Storage and Security
+              Data storage and security
             </h2>
             
-            <h3 className="text-xl font-semibold mt-6 mb-3">Where Your Data Lives</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Where your data lives</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               Zero Hero uses a <strong>hybrid storage model</strong>:
             </p>
@@ -128,7 +128,7 @@ const PrivacyPolicy = () => {
               <li><strong>On our servers (Supabase):</strong> When you're signed in, your transactions and linked account summaries are stored in our database so they're available across your devices. We also store your account profile (email, name), subscription status, and a basic household record that's set up for household sharing, which is coming soon.</li>
             </ul>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Security Measures</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Security measures</h3>
             <ul className="list-disc list-inside space-y-2 text-foreground/80 ml-4">
               <li>Passwords are hashed and salted — we can never read them</li>
               <li>All data in transit is encrypted with HTTPS/TLS</li>
@@ -145,7 +145,7 @@ const PrivacyPolicy = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
               <Link2 className="h-6 w-6 text-primary" />
-              Bank Account Linking
+              Bank account linking
             </h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               Zero Hero offers optional bank account linking through{" "}
@@ -166,7 +166,7 @@ const PrivacyPolicy = () => {
 
           {/* Data Sharing and Third Parties */}
           <section id="data-sharing" className="bg-card border border-border rounded-lg p-6 scroll-mt-24">
-            <h2 className="text-2xl font-semibold mb-4">Data Sharing and Third Parties</h2>
+            <h2 className="text-2xl font-semibold mb-4">Data sharing and third parties</h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               We do not sell, trade, or rent your personal information. We share data only with the service providers below, and only what each needs to do its job:
             </p>
@@ -186,7 +186,7 @@ const PrivacyPolicy = () => {
 
           {/* How We Use AI */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">How We Use AI</h2>
+            <h2 className="text-2xl font-semibold mb-4">How we use AI</h2>
             <ul className="list-disc list-inside space-y-2 text-foreground/80 ml-4">
               <li><strong>Which features use AI:</strong> Budget drafting, transaction categorization, and the Zoe chat assistant.</li>
               <li><strong>What is sent:</strong> Financial figures and category names only, in pseudonymous form.</li>
@@ -197,7 +197,7 @@ const PrivacyPolicy = () => {
 
           {/* Your Rights */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Your Rights</h2>
+            <h2 className="text-2xl font-semibold mb-4">Your rights</h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               You have the right to:
             </p>
@@ -233,7 +233,7 @@ const PrivacyPolicy = () => {
 
           {/* Data Retention */}
           <section id="data-retention" className="bg-card border border-border rounded-lg p-6 scroll-mt-24">
-            <h2 className="text-2xl font-semibold mb-4">Data Retention</h2>
+            <h2 className="text-2xl font-semibold mb-4">Data retention</h2>
             <p className="text-foreground/80 leading-relaxed">
               We keep your account and financial data on our servers as long as your account exists. When you delete your account,
               your data is removed from our systems, except where we're legally required to retain it. The data saved in your
@@ -244,7 +244,7 @@ const PrivacyPolicy = () => {
 
           {/* Children's Privacy */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Children's Privacy</h2>
+            <h2 className="text-2xl font-semibold mb-4">Children's privacy</h2>
             <p className="text-foreground/80 leading-relaxed">
               Zero Hero is not intended for anyone under 18. We do not knowingly collect data from children. 
               If you believe we have, please contact us so we can delete it.
@@ -253,7 +253,7 @@ const PrivacyPolicy = () => {
 
           {/* Changes to This Policy */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Changes to This Policy</h2>
+            <h2 className="text-2xl font-semibold mb-4">Changes to this policy</h2>
             <p className="text-foreground/80 leading-relaxed">
               We may update this policy from time to time. We'll update the "Last Updated" date at the top and notify you 
               of significant changes. Continued use of Zero Hero after changes means you accept the updated policy.
@@ -264,7 +264,7 @@ const PrivacyPolicy = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
               <Mail className="h-6 w-6 text-primary" />
-              Contact Us
+              Contact us
             </h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               Questions about this policy? Reach out:

@@ -1,5 +1,5 @@
 /**
- * Hidden Costs Summary Card
+ * Hidden costs summary card
  * 
  * Shows the monthly total of discretionary spending vs its true cost with debt interest.
  */
@@ -21,7 +21,7 @@ export function ShadowBudgetSummary() {
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
             <Ghost className="h-4 w-4 text-muted-foreground" />
-            Hidden Costs
+            Hidden costs
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -52,7 +52,7 @@ export function ShadowBudgetSummary() {
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
             <Ghost className="h-4 w-4 text-muted-foreground" />
-            Hidden Costs
+            Hidden costs
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -70,7 +70,7 @@ export function ShadowBudgetSummary() {
         <CardTitle className="text-sm font-medium flex items-center justify-between">
           <span className="flex items-center gap-2">
             <Ghost className="h-4 w-4 text-muted-foreground" />
-            Hidden Costs
+            Hidden costs
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info className="h-3 w-3 text-muted-foreground cursor-help" />

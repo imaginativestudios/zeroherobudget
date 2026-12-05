@@ -664,7 +664,7 @@ export default function Onboarding() {
                   className="bg-muted/50 rounded-xl p-4 text-left space-y-2 mb-8"
                 >
                   <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide mb-3">
-                    Your Goals
+                    Your goals
                   </h3>
                   {data.moatTarget && (
                     <p className="text-foreground">

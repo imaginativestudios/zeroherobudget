@@ -49,7 +49,7 @@ export function DraftBudgetSheet({ open, onOpenChange, draft, isLoading, current
               <Sparkles className="h-4 w-4 text-primary" />
             </div>
             <div>
-              <SheetTitle className="text-base">Budget Coach</SheetTitle>
+              <SheetTitle className="text-base">Budget coach</SheetTitle>
               <SheetDescription className="text-xs">AI-powered suggestions</SheetDescription>
             </div>
           </div>

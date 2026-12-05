@@ -97,13 +97,13 @@ export const Reports = () => {
     href: "/reports/income",
     color: "text-success"
   }, {
-    title: "Available for Debt",
+    title: "Available for debt",
     description: "See your surplus funds available for debt payments",
     icon: Target,
     href: "/reports/available",
     color: "text-warning"
   }, {
-    title: "Net Worth",
+    title: "Net worth",
     description: "Monitor your assets, debts, and overall net worth",
     icon: TrendingUp,
     href: "/reports/net-worth",

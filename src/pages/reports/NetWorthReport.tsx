@@ -129,7 +129,7 @@ export const NetWorthReport = () => {
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-foreground flex items-center gap-3">
               <Scale className="h-6 w-6 sm:h-8 sm:w-8 text-accent" />
-              Net Worth Report
+              Net worth report
             </h1>
             <p className="text-muted-foreground mt-2">
               What you own minus what you owe, and where it is heading
@@ -162,7 +162,7 @@ export const NetWorthReport = () => {
           <CardHeader>
             <CardTitle className="text-base text-muted-foreground flex items-center gap-2">
               <TrendingUp className="h-4 w-4" />
-              Total Assets
+              Total assets
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -176,7 +176,7 @@ export const NetWorthReport = () => {
           <CardHeader>
             <CardTitle className="text-base text-muted-foreground flex items-center gap-2">
               <TrendingDown className="h-4 w-4" />
-              Total Debt
+              Total debt
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -190,7 +190,7 @@ export const NetWorthReport = () => {
           <CardHeader>
             <CardTitle className="text-base text-muted-foreground flex items-center gap-2">
               <Scale className="h-4 w-4" />
-              Net Worth
+              Net worth
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -255,11 +255,11 @@ export const NetWorthReport = () => {
             <CardHeader>
               <CardTitle className="text-lg sm:text-xl text-foreground flex items-center gap-2 sm:gap-3">
                 <Scale className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
-                Net Worth Projection
+                Net worth projection
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <CustomLineLegend items={[{ label: "Net Worth", color: "hsl(var(--primary))" }]} />
+              <CustomLineLegend items={[{ label: "Net worth", color: "hsl(var(--primary))" }]} />
               <div className="h-80 sm:h-96 lg:h-[400px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={netWorthProjection} margin={{ left: 20, right: 20, top: 20, bottom: 20 }}>
@@ -284,7 +284,7 @@ export const NetWorthReport = () => {
                     <Line 
                       type="monotone" 
                       dataKey="netWorth" 
-                      name="Net Worth" 
+                      name="Net worth" 
                       strokeWidth={3} 
                       dot={{ fill: "hsl(var(--primary))", strokeWidth: 2, r: 4 }}
                       activeDot={{ r: 6, fill: "hsl(var(--primary))", strokeWidth: 2 }}
@@ -302,7 +302,7 @@ export const NetWorthReport = () => {
       <Card>
         <CardHeader>
           <CardTitle className="text-lg sm:text-xl text-foreground">
-            Assets Breakdown
+            Assets breakdown
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -328,7 +328,7 @@ export const NetWorthReport = () => {
                   </TableRow>
                 ))}
                 <TableRow className="border-t-2">
-                  <TableCell className="font-bold">Total Assets</TableCell>
+                  <TableCell className="font-bold">Total assets</TableCell>
                   <TableCell className="text-right font-bold text-success">
                     {formatCurrency(totalAssets)}
                   </TableCell>
@@ -345,7 +345,7 @@ export const NetWorthReport = () => {
         <Card>
           <CardHeader>
             <CardTitle className="text-lg sm:text-xl text-foreground">
-              Debts Breakdown
+              Debts breakdown
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -373,7 +373,7 @@ export const NetWorthReport = () => {
                     </TableRow>
                   ))}
                   <TableRow className="border-t-2">
-                    <TableCell className="font-bold">Total Debt</TableCell>
+                    <TableCell className="font-bold">Total debt</TableCell>
                     <TableCell></TableCell>
                     <TableCell className="text-right font-bold text-destructive">
                       {formatCurrency(totalDebt)}

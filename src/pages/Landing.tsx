@@ -66,7 +66,7 @@ export default function Landing() {
     },
     {
       icon: Sprout,
-      title: 'Growth Over Guilt',
+      title: 'Growth over guilt',
       description: 'Over budget one month? That is data, not a verdict. We show you what changed and what to do next.',
     },
   ];
@@ -75,7 +75,7 @@ export default function Landing() {
   const howItWorksSteps = [
     {
       level: 1,
-      title: 'Establish Your Budget',
+      title: 'Establish your budget',
       quote: 'You cannot plan what you have not written down.',
       milestones: [
         'Complete onboarding',
@@ -85,7 +85,7 @@ export default function Landing() {
     },
     {
       level: 2,
-      title: 'Build Your Starter Fund',
+      title: 'Build your starter fund',
       quote: 'Build the safety net before you attack the debt.',
       milestones: [
         'Save $1,000 emergency fund',
@@ -95,7 +95,7 @@ export default function Landing() {
     },
     {
       level: 3,
-      title: 'Eliminate Consumer Debt',
+      title: 'Eliminate consumer debt',
       quote: 'Clearing debt frees up money every single month.',
       milestones: [
         'Pay off your first debt',
@@ -105,7 +105,7 @@ export default function Landing() {
     },
     {
       level: 4,
-      title: 'Financial Freedom',
+      title: 'Financial freedom',
       quote: 'The goal is choosing how you spend your time.',
       milestones: [
         'All consumer debts eliminated',
@@ -183,7 +183,7 @@ export default function Landing() {
 
           <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-12 text-center md:px-10 md:pt-16 lg:px-8 lg:pt-24">
             <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:text-[72px] lg:tracking-[-1.5px]">
-              From Balances Due to<br />a More Balanced You
+              From balances due to{' '}<br />a more balanced you
             </motion.h1>
             <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] md:max-w-[600px] md:text-[19px] lg:mt-6 lg:max-w-[720px] lg:text-[22px]">
               Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
@@ -357,7 +357,7 @@ export default function Landing() {
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-foreground">
-                See It In Action
+                See it in action
               </h2>
               <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
                 Manage your finances from any device. Beautiful, intuitive, and designed for clarity.
@@ -428,7 +428,7 @@ export default function Landing() {
               viewport={{ once: true }}
               className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
             >
-              Ready to Take Control?
+              Ready to take control?
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}

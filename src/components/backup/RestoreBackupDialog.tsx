@@ -123,7 +123,7 @@ export function RestoreBackupDialog({ open, onOpenChange, onRestoreComplete }: R
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Restore from Backup</DialogTitle>
+          <DialogTitle>Restore from backup</DialogTitle>
           <DialogDescription>
             {step === 'upload' && 'Upload a backup file to restore your data'}
             {step === 'configure' && 'Configure what to restore from the backup'}
@@ -215,7 +215,7 @@ export function RestoreBackupDialog({ open, onOpenChange, onRestoreComplete }: R
               <div className="space-y-2">
                 {[
                   { key: 'transactions', label: 'Transactions', count: backup.metadata.transactionCount },
-                  { key: 'expenses', label: 'Budget Items', count: backup.metadata.expenseCount },
+                  { key: 'expenses', label: 'Budget items', count: backup.metadata.expenseCount },
                   { key: 'debts', label: 'Debts', count: backup.metadata.debtCount },
                   { key: 'subscriptions', label: 'Subscriptions', count: backup.metadata.subscriptionCount },
                   { key: 'accounts', label: 'Accounts', count: backup.metadata.accountCount },
@@ -253,7 +253,7 @@ export function RestoreBackupDialog({ open, onOpenChange, onRestoreComplete }: R
             <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mb-6">
               <Check className="h-8 w-8 text-green-500" />
             </div>
-            <h3 className="text-xl font-semibold mb-2">Restore Complete!</h3>
+            <h3 className="text-xl font-semibold mb-2">Restore complete!</h3>
             <p className="text-muted-foreground mb-4">
               Your data has been restored successfully.
             </p>

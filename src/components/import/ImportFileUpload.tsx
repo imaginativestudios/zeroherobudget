@@ -125,7 +125,7 @@ export function ImportFileUpload({ importType, onFileSelect }: ImportFileUploadP
       )}
 
       <div className="bg-muted/50 rounded-lg p-4">
-        <h3 className="font-medium mb-2">CSV Format Tips</h3>
+        <h3 className="font-medium mb-2">CSV format tips</h3>
         <ul className="text-sm text-muted-foreground space-y-1">
           <li>• First row should contain column headers</li>
           <li>• Common formats like Excel exports work great</li>

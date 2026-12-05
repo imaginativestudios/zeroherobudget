@@ -47,3 +47,12 @@
 
 ## Celebration colors
 - Confetti components pass semantic token names (for example `--accent`) to `confettiColors` in `src/lib/celebrate.ts` instead of raw hex, because canvas needs literal values; the helper reads the live document, so palettes follow the active theme and an unresolvable token falls back to the library's own defaults rather than an empty list.
+
+## Heading case
+- Headings, card titles and dialog titles are sentence case: capitalise the first word and proper nouns only, so "Link a bank account", not "Link a Bank Account". The site mixed both conventions, sometimes on the same page -- the landing page carried "How it works" directly above "See It In Action".
+- Proper nouns keep their capitals: Zero Hero, Zoe, Plaid, Stripe, and acronyms such as CSV, PDF, APR, AI. So "Bank connections via Plaid" and "CSV format tips".
+- A new clause inside a heading starts with a capital, so "Level up! You're ready for the next step" and "Step 1: Establish your budget". Lowercase after a colon is also fine ("Preview: first 3 rows from your file"); the check only reports capitals that cannot be justified, never missing ones.
+- Deliberately all-caps eyebrow labels (NEXT PRIORITY) are left alone; they are a typographic device, not a heading.
+- Sentence case rather than title case because it needs no list of which small words stay lowercase, so there is nothing to disagree about, and it is what the plain-language copy already uses.
+- Budget category and group names are exempt: they are data matched against values already stored in users' budgets, so "Savings & Investments" stays as it is even where it renders as a heading. The check reads them from `src/lib/categoryRegistry` rather than keeping its own list.
+- e2e/heading-case.spec.ts checks the rendered headings on every public and app route, so this does not drift back.

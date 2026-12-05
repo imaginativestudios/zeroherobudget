@@ -28,7 +28,7 @@ export default function Journey() {
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Trophy className="h-5 w-5 text-amber-500" aria-hidden="true" />
-                Overall Progress
+                Overall progress
               </CardTitle>
               <CardDescription>
                 {completedSteps} of {totalSteps} steps complete
@@ -64,7 +64,7 @@ export default function Journey() {
         <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20 shadow-royal">
           <CardContent className="py-8 text-center">
             <Trophy className="h-12 w-12 text-amber-500 mx-auto mb-4" aria-hidden="true" />
-            <h3 className="text-xl font-bold mb-2">Financial Freedom Achieved</h3>
+            <h3 className="text-xl font-bold mb-2">Financial freedom achieved</h3>
             <p className="text-muted-foreground">
               You've reached every milestone. You now own your time.
             </p>

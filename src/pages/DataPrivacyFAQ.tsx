@@ -158,7 +158,7 @@ export default function DataPrivacyFAQ() {
           <CardHeader>
             <CardTitle className="flex items-center gap-3">
               <CheckCircle2 className="h-6 w-6 text-primary" />
-              The Short Answer
+              The short answer
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -181,7 +181,7 @@ export default function DataPrivacyFAQ() {
           <section>
             <div className="flex items-center gap-3 mb-4">
               <HardDrive className="h-6 w-6 text-primary" />
-              <h2 className="text-2xl font-bold text-foreground">How Your Data is Stored</h2>
+              <h2 className="text-2xl font-bold text-foreground">How your data is stored</h2>
             </div>
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="where-stored">
@@ -236,7 +236,7 @@ export default function DataPrivacyFAQ() {
           <section>
             <div className="flex items-center gap-3 mb-4">
               <RefreshCw className="h-6 w-6 text-primary" />
-              <h2 className="text-2xl font-bold text-foreground">Data Persistence</h2>
+              <h2 className="text-2xl font-bold text-foreground">Data persistence</h2>
             </div>
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="close-browser">
@@ -288,7 +288,7 @@ export default function DataPrivacyFAQ() {
           <section>
             <div className="flex items-center gap-3 mb-4">
               <AlertTriangle className="h-6 w-6 text-warning" />
-              <h2 className="text-2xl font-bold text-foreground">When You Could Lose Data</h2>
+              <h2 className="text-2xl font-bold text-foreground">When you could lose data</h2>
             </div>
             
             <Card className="mb-4 border-warning/30 bg-warning/5">
@@ -362,7 +362,7 @@ export default function DataPrivacyFAQ() {
           <section>
             <div className="flex items-center gap-3 mb-4">
               <Shield className="h-6 w-6 text-primary" />
-              <h2 className="text-2xl font-bold text-foreground">Protecting Your Data</h2>
+              <h2 className="text-2xl font-bold text-foreground">Protecting your data</h2>
             </div>
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="how-backup">
@@ -420,7 +420,7 @@ export default function DataPrivacyFAQ() {
           <section>
             <div className="flex items-center gap-3 mb-4">
               <Link2 className="h-6 w-6 text-primary" />
-              <h2 className="text-2xl font-bold text-foreground">Bank Account Linking</h2>
+              <h2 className="text-2xl font-bold text-foreground">Bank account linking</h2>
             </div>
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="what-happens-link">
@@ -494,7 +494,7 @@ export default function DataPrivacyFAQ() {
           <CardHeader>
             <CardTitle className="flex items-center gap-3">
               <Globe className="h-6 w-6 text-primary" />
-              Your Data Lifecycle
+              Your data lifecycle
             </CardTitle>
           </CardHeader>
           <CardContent>

@@ -170,7 +170,7 @@ export function LinkedAccountsList({ refreshSignal = 0 }: { refreshSignal?: numb
             <Building2 className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-foreground">Link Bank Account</h3>
+            <h3 className="text-lg font-semibold text-foreground">Link bank account</h3>
             <p className="text-sm text-muted-foreground">Securely connect your checking or savings account</p>
           </div>
         </div>
@@ -219,7 +219,7 @@ export function LinkedAccountsList({ refreshSignal = 0 }: { refreshSignal?: numb
       )}
 
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-foreground">Linked Bank Accounts</h3>
+        <h3 className="text-lg font-semibold text-foreground">Linked bank accounts</h3>
         <div className="flex items-center gap-2">
           {user && linkedAccounts.length > 0 && (
             <Button

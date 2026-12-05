@@ -79,7 +79,7 @@ export const Achievements = () => {
           <CardHeader>
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <TrendingUp className="h-5 w-5" />
-              Debt Reduction
+              Debt reduction
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -99,7 +99,7 @@ export const Achievements = () => {
           <CardHeader>
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <Target className="h-5 w-5" />
-              Debts Eliminated
+              Debts eliminated
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -120,7 +120,7 @@ export const Achievements = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-accent" />
-            Achievement Timeline
+            Achievement timeline
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -169,7 +169,7 @@ export const Achievements = () => {
           <CardContent className="pt-6">
             <div className="text-center space-y-2">
               <Trophy className="h-12 w-12 mx-auto text-accent" />
-              <h3 className="text-lg font-semibold">Keep Going</h3>
+              <h3 className="text-lg font-semibold">Keep going</h3>
               <p className="text-muted-foreground">
                 {unlockedCount === 0 
                   ? "Begin your path to financial clarity. Each milestone marks your growth."
@@ -186,7 +186,7 @@ export const Achievements = () => {
           <CardContent className="pt-6">
             <div className="text-center space-y-2">
               <Trophy className="h-16 w-16 mx-auto text-accent animate-pulse" />
-              <h3 className="text-2xl font-bold">Financial Freedom Achieved</h3>
+              <h3 className="text-2xl font-bold">Financial freedom achieved</h3>
               <p className="text-muted-foreground text-lg">
                 You've reached every milestone. You now own your time.
               </p>

@@ -108,7 +108,7 @@ export function CategoryManager() {
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
         <SheetHeader className="mb-4">
-          <SheetTitle>Budget Categories</SheetTitle>
+          <SheetTitle>Budget categories</SheetTitle>
         </SheetHeader>
 
         {/* Search + Reset */}

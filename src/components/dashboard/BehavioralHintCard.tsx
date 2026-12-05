@@ -98,7 +98,7 @@ export function BehavioralHintCard({
               <button className="flex items-center justify-between w-full text-left group">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Lightbulb className="h-5 w-5 text-primary" />
-                  Financial Insights
+                  Financial insights
                 </CardTitle>
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <span className="text-xs">

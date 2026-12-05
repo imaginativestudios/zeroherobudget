@@ -237,7 +237,7 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
               <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mb-6">
                 <Check className="h-8 w-8 text-green-500" />
               </div>
-              <h2 className="text-2xl font-semibold mb-2">Import Complete!</h2>
+              <h2 className="text-2xl font-semibold mb-2">Import complete!</h2>
               <p className="text-muted-foreground mb-6">
                 Successfully imported {importedCount} {getImportTypeLabel(importType).toLowerCase()}
               </p>

@@ -164,7 +164,7 @@ const AccountSettings = () => {
     <div className="container mx-auto px-4 pb-16 space-y-6">
       {/* Page Header */}
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Account Settings</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Account settings</h1>
         <p className="text-muted-foreground">
           Manage your profile, subscription, and account preferences
         </p>
@@ -340,7 +340,7 @@ const AccountSettings = () => {
       {(subscribed || isTrialing) && (
         <Card>
           <CardHeader>
-            <CardTitle>Billing History</CardTitle>
+            <CardTitle>Billing history</CardTitle>
             <CardDescription>View invoices and payment history</CardDescription>
           </CardHeader>
           <CardContent>
@@ -357,7 +357,7 @@ const AccountSettings = () => {
 
       {/* Quick Links Section */}
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold">Quick Links</h2>
+        <h2 className="text-xl font-semibold">Quick links</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {quickLinks.map((link) => (
             <Card key={link.href} className="hover:bg-accent/50 transition-colors h-full">
@@ -430,7 +430,7 @@ const AccountSettings = () => {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Mail className="h-5 w-5" aria-hidden="true" />
-              Email Delivery Logs
+              Email delivery logs
             </CardTitle>
             <CardDescription>
               Track email delivery status for debugging

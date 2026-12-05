@@ -143,7 +143,7 @@ export const AvailableForDebtReport = () => {
       <Card>
         <CardHeader>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <CardTitle className="text-lg">Select Month for Snapshot</CardTitle>
+            <CardTitle className="text-lg">Select month for snapshot</CardTitle>
             <Select value={selectedMonth} onValueChange={setSelectedMonth}>
               <SelectTrigger className="w-48">
                 <SelectValue />
@@ -169,7 +169,7 @@ export const AvailableForDebtReport = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base text-muted-foreground">Monthly Income</CardTitle>
+            <CardTitle className="text-base text-muted-foreground">Monthly income</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-success">
@@ -193,7 +193,7 @@ export const AvailableForDebtReport = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base text-muted-foreground">Available for Debt</CardTitle>
+            <CardTitle className="text-base text-muted-foreground">Available for debt</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-primary">
@@ -257,7 +257,7 @@ export const AvailableForDebtReport = () => {
                     <Line 
                       type="monotone" 
                       dataKey="available" 
-                      name="Available for Debt" 
+                      name="Available for debt" 
                       strokeWidth={3} 
                       dot={{ fill: "hsl(var(--accent))", strokeWidth: 2, r: 4 }}
                       activeDot={{ r: 6, fill: "hsl(var(--accent))", strokeWidth: 2 }}
@@ -279,7 +279,7 @@ export const AvailableForDebtReport = () => {
       {/* Calculation Explanation */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">How This is Calculated</CardTitle>
+          <CardTitle className="text-lg">How this is calculated</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm text-muted-foreground">
           <p>

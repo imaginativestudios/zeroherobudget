@@ -277,7 +277,7 @@ const ColorPaletteGuide = () => {
             </div>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-            Color Palette Guide
+            Color palette guide
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Comprehensive color system for Zero Hero with accessibility ratings and usage guidelines
@@ -318,7 +318,7 @@ const ColorPaletteGuide = () => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <div className="h-px flex-1 bg-border" />
-            <h2 className="text-2xl font-bold text-foreground">Core Brand Colors</h2>
+            <h2 className="text-2xl font-bold text-foreground">Core brand colors</h2>
             <div className="h-px flex-1 bg-border" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -332,7 +332,7 @@ const ColorPaletteGuide = () => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <div className="h-px flex-1 bg-border" />
-            <h2 className="text-2xl font-bold text-foreground">Semantic Colors</h2>
+            <h2 className="text-2xl font-bold text-foreground">Semantic colors</h2>
             <div className="h-px flex-1 bg-border" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -346,7 +346,7 @@ const ColorPaletteGuide = () => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <div className="h-px flex-1 bg-border" />
-            <h2 className="text-2xl font-bold text-foreground">Pricing Tier Colors</h2>
+            <h2 className="text-2xl font-bold text-foreground">Pricing tier colors</h2>
             <div className="h-px flex-1 bg-border" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -360,7 +360,7 @@ const ColorPaletteGuide = () => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <div className="h-px flex-1 bg-border" />
-            <h2 className="text-2xl font-bold text-foreground">Surface & Text Colors</h2>
+            <h2 className="text-2xl font-bold text-foreground">Surface & text colors</h2>
             <div className="h-px flex-1 bg-border" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -374,7 +374,7 @@ const ColorPaletteGuide = () => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <div className="h-px flex-1 bg-border" />
-            <h2 className="text-2xl font-bold text-foreground">Chart Colors</h2>
+            <h2 className="text-2xl font-bold text-foreground">Chart colors</h2>
             <div className="h-px flex-1 bg-border" />
           </div>
           <Card>
@@ -494,7 +494,7 @@ const ColorPaletteGuide = () => {
         {/* File Locations */}
         <Card>
           <CardHeader>
-            <CardTitle>Color Definitions</CardTitle>
+            <CardTitle>Color definitions</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid md:grid-cols-2 gap-4">

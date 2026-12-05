@@ -233,7 +233,7 @@ export function GettingStartedChecklist({
                       Setup Complete!
                     </span>
                   ) : (
-                    'Getting Started'
+                    'Getting started'
                   )}
                 </CardTitle>
                 <p className="text-sm text-muted-foreground">

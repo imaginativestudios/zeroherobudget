@@ -143,7 +143,7 @@ export function LevelUpModal({
               EXPERT STRATEGY ADVANTAGE
             </div>
             <p className="text-sm text-muted-foreground mb-3">
-              By switching to the <span className="font-semibold text-foreground">Avalanche Method</span>, 
+              By switching to the <span className="font-semibold text-foreground">Avalanche method</span>, 
               you tackle high-interest debts first—the mathematically optimal approach.
             </p>
             <div className="text-center py-2">

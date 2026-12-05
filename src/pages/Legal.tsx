@@ -44,7 +44,7 @@ const Legal = () => {
         <div className="text-center mb-12">
           <Shield className="h-12 w-12 mx-auto text-primary mb-4" aria-hidden="true" />
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3">
-            Legal & Privacy
+            Legal & privacy
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             How we protect your data, what you agree to, and how bank connections work.
@@ -85,7 +85,7 @@ const Legal = () => {
             <div className="bg-card border border-border rounded-xl p-6 sm:p-8">
               <h2 className="text-xl sm:text-2xl font-bold text-card-foreground mb-4 flex items-center gap-3">
                 <Heart className="h-6 w-6 text-primary" aria-hidden="true" />
-                Our Privacy Promise
+                Our privacy promise
               </h2>
               <p className="text-muted-foreground mb-6 text-base sm:text-lg">
                 Your financial data belongs to you. Here's how we keep it that way.
@@ -100,7 +100,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">How Your Data Is Stored</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">How your data is stored</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       When you're signed in, your transactions and linked accounts are stored in our Supabase-hosted database and available on any device. Budgets, debts, subscriptions, and settings are saved only in this browser. Signing out doesn't delete anything. Demo-mode data stays on this device.
                     </p>
@@ -115,7 +115,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">No Selling Your Data</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">No selling your data</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       We don't sell, trade, or share your data with advertisers. We only use anonymous usage metrics to improve the app experience.
                     </p>
@@ -130,7 +130,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">Payments Handled by Stripe</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">Payments handled by Stripe</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       Subscription payments are processed securely through Stripe. We never store your credit card number.
                     </p>
@@ -145,7 +145,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">Bank Connections via Plaid</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">Bank connections via Plaid</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       If you choose to link a bank account, the connection is handled by{" "}
                       <a href="https://plaid.com/legal/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Plaid</a>, 
@@ -192,7 +192,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">Not Financial Advice</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">Not financial advice</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       Zero Hero is a budgeting and debt tracking tool — not a financial advisor. Features like payoff projections and budget suggestions are estimates based on what you enter. Always consult a qualified professional for financial decisions.
                     </p>
@@ -207,7 +207,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">You're in Control</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">You're in control</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       You are responsible for the accuracy of the data you enter and for any financial decisions you make. Zero Hero is not liable for outcomes based on app data.
                     </p>
@@ -222,7 +222,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">Provided As-Is</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">Provided as-is</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       The software is provided "as is" without warranty. We work hard to keep things running smoothly, but bugs can happen.
                     </p>
@@ -257,7 +257,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">How It Works</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">How it works</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       When you link a bank account, you log in directly through{" "}
                       <a href="https://plaid.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Plaid</a>, 
@@ -274,7 +274,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">What We Store</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">What we store</h3>
                     <p className="text-muted-foreground text-sm sm:text-base mb-2">
                       After you connect, we receive the following account information. Signed-in data is stored in your account; demo-mode data stays on this device:
                     </p>
@@ -295,7 +295,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">What We Don't Store</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">What we don't store</h3>
                     <ul className="list-disc list-inside text-muted-foreground text-sm sm:text-base space-y-1 ml-1">
                       <li>Your bank username or password</li>
                       <li>Full account or routing numbers</li>
@@ -312,7 +312,7 @@ const Legal = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-card-foreground mb-2">Disconnect Anytime</h3>
+                    <h3 className="font-semibold text-card-foreground mb-2">Disconnect anytime</h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
                       You can unlink any bank account at any time. When you do, its data is removed from your account and device.
                     </p>
@@ -328,7 +328,7 @@ const Legal = () => {
                   <Shield className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-card-foreground mb-2 text-sm">Plaid's Privacy Policy</h3>
+                  <h3 className="font-semibold text-card-foreground mb-2 text-sm">Plaid's privacy policy</h3>
                   <p className="text-muted-foreground text-sm">
                     Plaid has its own privacy policy governing how they handle your bank data. You can review it at{" "}
                     <a href="https://plaid.com/legal/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">plaid.com/legal</a>.

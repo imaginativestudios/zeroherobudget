@@ -14,7 +14,7 @@ export function ConsentScreen({ onConsent, onCancel }: ConsentScreenProps) {
         <div className="mx-auto w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
           <Shield className="h-7 w-7 text-primary" />
         </div>
-        <h2 className="text-xl font-semibold text-foreground">Link a Bank Account</h2>
+        <h2 className="text-xl font-semibold text-foreground">Link a bank account</h2>
         <p className="text-muted-foreground text-sm">
           Before we connect, here's exactly how your data is handled.
         </p>

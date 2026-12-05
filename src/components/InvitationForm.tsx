@@ -144,7 +144,7 @@ export function InvitationForm() {
         {!invitationToken ? (
           <form onSubmit={handleSubmit}>
             <DialogHeader>
-              <DialogTitle>Invite New Member</DialogTitle>
+              <DialogTitle>Invite new member</DialogTitle>
               <DialogDescription>
                 Create an invitation for someone to join your household. They'll receive a link to accept the invitation.
               </DialogDescription>

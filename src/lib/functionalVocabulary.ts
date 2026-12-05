@@ -39,12 +39,12 @@ export const FUNCTIONAL_COPY = {
   shadowPath: 'Debt Strategy',
   strike: 'Extra Payment',
   clearShadow: 'Pay Debt',
-  strategy: 'Payoff Strategy',
+  strategy: 'Payoff strategy',
   
   // Emergency Fund Terms
-  emergencyFund: 'Emergency Fund',
-  moat: 'Emergency Fund',
-  sanctuary: 'Emergency Fund',
+  emergencyFund: 'Emergency fund',
+  moat: 'Emergency fund',
+  sanctuary: 'Emergency fund',
   protected: 'Protected',
   moatVulnerable: 'Fund Vulnerable',
   moatBuilding: 'Fund Building',

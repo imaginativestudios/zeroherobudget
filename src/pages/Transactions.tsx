@@ -418,7 +418,7 @@ const [expenses] = useExpenses();
               </DialogTrigger>
               <DialogContent className="max-h-[90vh] p-0">
                 <DialogHeader className="p-6 pb-3">
-                  <DialogTitle>Log Transaction</DialogTitle>
+                  <DialogTitle>Log transaction</DialogTitle>
                   <DialogDescription>Record your income or expense</DialogDescription>
                 </DialogHeader>
                 <ScrollArea className="max-h-[calc(90vh-100px)] px-6 pb-6">
@@ -610,7 +610,7 @@ const [expenses] = useExpenses();
       <Card className="shadow-royal">
         <CardHeader>
           <CardTitle className="text-xl">
-            {formatMonthDisplay(selectedMonth)} Summary
+            {formatMonthDisplay(selectedMonth)} summary
             {selectedAccount !== 'all' && ` - ${accounts.find(a => a.id === selectedAccount)?.name}`}
           </CardTitle>
         </CardHeader>
@@ -680,7 +680,7 @@ const [expenses] = useExpenses();
                             </DialogTrigger>
                             <DialogContent className="max-h-[90vh] p-0">
                               <DialogHeader className="p-6 pb-3">
-                                <DialogTitle>Edit Transaction</DialogTitle>
+                                <DialogTitle>Edit transaction</DialogTitle>
                                 <DialogDescription>Update transaction details</DialogDescription>
                               </DialogHeader>
                               <ScrollArea className="max-h-[calc(90vh-100px)] px-6 pb-6">

@@ -42,7 +42,7 @@ export function StrategyPivotDialog({
             <Trophy className="h-8 w-8 text-primary-foreground" />
           </div>
           <DialogTitle className="text-2xl text-center">
-            Level Up! You're Ready for the Next Step
+            Level up! You're ready for the next step
           </DialogTitle>
           <DialogDescription className="text-center text-base">
             You've proven incredible financial discipline!

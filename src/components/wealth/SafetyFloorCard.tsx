@@ -26,7 +26,7 @@ export function SafetyFloorCard({
       <CardHeader className="pb-3">
         <CardTitle className="text-lg flex items-center gap-2">
           <Shield className="h-5 w-5 text-primary" aria-hidden="true" />
-          Safety Floor
+          Safety floor
         </CardTitle>
         <CardDescription>
           How much do you want to keep in checking for peace of mind?
@@ -65,7 +65,7 @@ export function SafetyFloorCard({
             <p className="font-bold text-foreground">{formatCurrency(checkingBalance)}</p>
           </div>
           <div className="rounded-lg bg-muted/50 p-3 space-y-1">
-            <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Safety Floor</p>
+            <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Safety floor</p>
             <p className="font-bold text-foreground">{formatCurrency(safetyFloor)}</p>
           </div>
           <div className="rounded-lg bg-primary/10 border border-primary/20 p-3 space-y-1">

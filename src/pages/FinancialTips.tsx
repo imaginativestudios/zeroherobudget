@@ -21,10 +21,10 @@ type TipCategory = {
 const categories: TipCategory[] = [
   {
     id: "emergency",
-    title: "Emergency Fund",
+    title: "Emergency fund",
     icon: AlertTriangle,
     description: "Build your financial safety net",
-    tips: allFinancialTips.filter(t => t.category === "Emergency Fund")
+    tips: allFinancialTips.filter(t => t.category === "Emergency fund")
   },
   {
     id: "budgeting",
@@ -98,7 +98,7 @@ export default function FinancialTips() {
             <Lightbulb className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Financial Tips</h1>
+            <h1 className="text-3xl font-bold tracking-tight">Financial tips</h1>
             <p className="text-muted-foreground mt-1">Plain-English guides to budgeting and debt</p>
           </div>
         </div>

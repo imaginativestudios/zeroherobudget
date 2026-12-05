@@ -53,7 +53,7 @@ const IconStyleGuide = () => {
       color: "text-primary",
       examples: [
         { icon: BookOpen, label: "Getting Started" },
-        { icon: Mail, label: "Contact Us" },
+        { icon: Mail, label: "Contact us" },
         { icon: Calendar, label: "Transactions" },
       ]
     },
@@ -128,7 +128,7 @@ const IconStyleGuide = () => {
             </div>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-            Icon Style Guide
+            Icon style guide
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Standardized icon patterns for consistent UI across Zero Hero
@@ -211,7 +211,7 @@ const IconStyleGuide = () => {
 
         {/* Visual Examples */}
         <div className="space-y-8">
-          <h2 className="text-2xl font-bold text-foreground">Visual Examples</h2>
+          <h2 className="text-2xl font-bold text-foreground">Visual examples</h2>
           
           {iconPatterns.map((pattern) => (
             <Card key={pattern.name}>

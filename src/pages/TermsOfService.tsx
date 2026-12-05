@@ -31,7 +31,7 @@ const TermsOfService = () => {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
             <FileText className="h-8 w-8 text-primary" />
           </div>
-          <h1 className="text-4xl font-bold mb-4">Terms of Service</h1>
+          <h1 className="text-4xl font-bold mb-4">Terms of service</h1>
           <p className="text-muted-foreground">Last Updated: December 3, 2026</p>
         </div>
 
@@ -41,7 +41,7 @@ const TermsOfService = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
               <Scale className="h-6 w-6 text-primary" />
-              Agreement to Terms
+              Agreement to terms
             </h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               These Terms of Service ("Terms") constitute a legally binding agreement between you and Zero Hero 
@@ -77,9 +77,9 @@ const TermsOfService = () => {
 
           {/* Account Registration and Security */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Account Registration and Security</h2>
+            <h2 className="text-2xl font-semibold mb-4">Account registration and security</h2>
             
-            <h3 className="text-xl font-semibold mt-6 mb-3">Account Creation</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Account creation</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               To access certain features of the Service, you must create an account. You agree to:
             </p>
@@ -91,7 +91,7 @@ const TermsOfService = () => {
               <li>Notify us immediately of any unauthorized access or security breach</li>
             </ul>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Account Responsibilities</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Account responsibilities</h3>
             <p className="text-foreground/80 leading-relaxed">
               You are solely responsible for maintaining the security of your account. Zero Hero will not be 
               liable for any loss or damage arising from your failure to comply with these security obligations. 
@@ -103,7 +103,7 @@ const TermsOfService = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
               <Shield className="h-6 w-6 text-primary" />
-              Acceptable Use Policy
+              Acceptable use policy
             </h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               You agree to use the Service only for lawful purposes and in accordance with these Terms. 
@@ -127,7 +127,7 @@ const TermsOfService = () => {
 
           {/* Service Description */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Service Description</h2>
+            <h2 className="text-2xl font-semibold mb-4">Service description</h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               Zero Hero provides a debt elimination and budget management platform that includes:
             </p>
@@ -141,7 +141,7 @@ const TermsOfService = () => {
               <li>Optional bank account linking via Plaid for importing balances and transactions (part of a paid subscription)</li>
             </ul>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Bank Account Linking</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Bank account linking</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               You may optionally link bank accounts through Plaid, a third-party financial service provider. 
               By using this feature:
@@ -164,7 +164,7 @@ const TermsOfService = () => {
           <section className="bg-card border border-border rounded-lg p-6">
             <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
               <AlertTriangle className="h-6 w-6 text-amber-500" />
-              Financial Information Disclaimer
+              Financial information disclaimer
             </h2>
             <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-4 mb-4">
               <p className="text-foreground/90 font-semibold mb-2">IMPORTANT NOTICE</p>
@@ -186,9 +186,9 @@ const TermsOfService = () => {
 
           {/* Intellectual Property */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Intellectual Property Rights</h2>
+            <h2 className="text-2xl font-semibold mb-4">Intellectual property rights</h2>
             
-            <h3 className="text-xl font-semibold mt-6 mb-3">Our Rights</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Our rights</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               The Service, including all content, features, functionality, software, designs, text, graphics, 
               logos, and other materials, is owned by Zero Hero and is protected by copyright, trademark, 
@@ -196,7 +196,7 @@ const TermsOfService = () => {
               lease any part of the Service without our express written permission.
             </p>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Your Content</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Your content</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               You retain ownership of any financial data, information, or content you submit to the Service 
               ("User Content"). By submitting User Content, you grant us a limited, non-exclusive, royalty-free 
@@ -211,16 +211,16 @@ const TermsOfService = () => {
 
           {/* Payment Terms */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Payment Terms</h2>
+            <h2 className="text-2xl font-semibold mb-4">Payment terms</h2>
             
-            <h3 className="text-xl font-semibold mt-6 mb-3">Subscription Plans</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Subscription plans</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               Budgeting, debt payoff and reports are free for everyone. Linking a bank account through Plaid, 
               with automatic transaction sync, requires a paid Zero Hero subscription or an active free trial. 
               Paid plans are $10 per month or $99 per year.
             </p>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Free Trial</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Free trial</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               First-time subscribers get a 7-day free trial. You add a payment card when you start the trial. 
               Unless you cancel before the trial ends, your subscription starts automatically and your card is 
@@ -228,7 +228,7 @@ const TermsOfService = () => {
               you won't be charged.
             </p>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Billing and Renewal</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Billing and renewal</h3>
             <ul className="list-disc list-inside space-y-2 text-foreground/80 ml-4">
               <li>Subscription fees are billed in advance on a recurring basis (monthly or annually)</li>
               <li>Your subscription renews automatically, and your card on file is charged at the start of each billing period until you cancel.</li>
@@ -252,14 +252,14 @@ const TermsOfService = () => {
               Termination
             </h2>
             
-            <h3 className="text-xl font-semibold mt-6 mb-3">Termination by You</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Termination by you</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               You may terminate your account at any time by contacting us or using the account deletion feature 
               in your settings. Upon termination, your access to the Service will cease, and your data will be 
               deleted in accordance with our Privacy Policy.
             </p>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Termination by Us</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Termination by us</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               We reserve the right to suspend or terminate your account and access to the Service at any time, 
               with or without notice, for any reason, including but not limited to:
@@ -275,7 +275,7 @@ const TermsOfService = () => {
 
           {/* Limitation of Liability */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Limitation of Liability</h2>
+            <h2 className="text-2xl font-semibold mb-4">Limitation of liability</h2>
             <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4 mb-4">
               <p className="text-foreground/90 font-semibold mb-2 uppercase tracking-wider">Important Legal Notice</p>
               <p className="text-foreground/80 leading-relaxed text-sm">
@@ -303,7 +303,7 @@ const TermsOfService = () => {
 
           {/* Disclaimer of Warranties */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Disclaimer of Warranties</h2>
+            <h2 className="text-2xl font-semibold mb-4">Disclaimer of warranties</h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER 
               EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO:
@@ -340,9 +340,9 @@ const TermsOfService = () => {
 
           {/* Dispute Resolution */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Dispute Resolution and Arbitration</h2>
+            <h2 className="text-2xl font-semibold mb-4">Dispute resolution and arbitration</h2>
             
-            <h3 className="text-xl font-semibold mt-6 mb-3">Informal Resolution</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Informal resolution</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               If you have any dispute with us, you agree to first contact us and attempt to resolve the 
               dispute informally by contacting us at{" "}
@@ -351,14 +351,14 @@ const TermsOfService = () => {
               </a>
             </p>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Governing Law</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Governing law</h3>
             <p className="text-foreground/80 leading-relaxed mb-4">
               These Terms are governed by the laws of the State of Connecticut, without regard to its conflict 
               of law rules. Any dispute that isn't resolved informally will be brought only in the state or 
               federal courts located in Connecticut, and you agree to their jurisdiction.
             </p>
 
-            <h3 className="text-xl font-semibold mt-6 mb-3">Class Action Waiver</h3>
+            <h3 className="text-xl font-semibold mt-6 mb-3">Class action waiver</h3>
             <p className="text-foreground/80 leading-relaxed">
               You agree that any disputes will be resolved on an individual basis and not as part of a 
               class action, consolidated action, or representative action.
@@ -367,7 +367,7 @@ const TermsOfService = () => {
 
           {/* Changes to Terms */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Changes to These Terms</h2>
+            <h2 className="text-2xl font-semibold mb-4">Changes to these terms</h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               We reserve the right to modify these Terms at any time. We will notify you of material changes by:
             </p>
@@ -395,7 +395,7 @@ const TermsOfService = () => {
 
           {/* Entire Agreement */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Entire Agreement</h2>
+            <h2 className="text-2xl font-semibold mb-4">Entire agreement</h2>
             <p className="text-foreground/80 leading-relaxed">
               These Terms, together with our Privacy Policy and any other legal notices published by us on 
               the Service, constitute the entire agreement between you and Zero Hero regarding your use of 
@@ -405,7 +405,7 @@ const TermsOfService = () => {
 
           {/* Contact Information */}
           <section className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Contact Information</h2>
+            <h2 className="text-2xl font-semibold mb-4">Contact information</h2>
             <p className="text-foreground/80 leading-relaxed mb-4">
               If you have any questions about these Terms, please contact us:
             </p>

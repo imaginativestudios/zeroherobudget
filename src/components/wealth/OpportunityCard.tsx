@@ -95,7 +95,7 @@ export function OpportunityCard({
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Confirm Sweep Transfer</AlertDialogTitle>
+              <AlertDialogTitle>Confirm sweep transfer</AlertDialogTitle>
               <AlertDialogDescription asChild>
                 <div className="space-y-2">
                   <p>This will log a transfer of <strong>{formatCurrency(lazyCash)}</strong>:</p>

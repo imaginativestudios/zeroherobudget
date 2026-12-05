@@ -226,7 +226,7 @@ export function SubscriptionsReport() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">This Month Actual</CardTitle>
+            <CardTitle className="text-sm font-medium">This month actual</CardTitle>
             <CreditCard className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -239,7 +239,7 @@ export function SubscriptionsReport() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Monthly Commitment</CardTitle>
+            <CardTitle className="text-sm font-medium">Monthly commitment</CardTitle>
             <CreditCard className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -252,7 +252,7 @@ export function SubscriptionsReport() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Active Subscriptions</CardTitle>
+            <CardTitle className="text-sm font-medium">Active subscriptions</CardTitle>
             <CreditCard className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -271,7 +271,7 @@ export function SubscriptionsReport() {
         {/* Spending Trend */}
         <Card>
           <CardHeader>
-            <CardTitle>6-Month Spending Trend</CardTitle>
+            <CardTitle>6-month spending trend</CardTitle>
           </CardHeader>
           <CardContent>
             <CustomBarLegend items={[{ label: "Monthly Spending", color: "hsl(var(--primary))" }]} />
@@ -355,7 +355,7 @@ export function SubscriptionsReport() {
       {/* Subscriptions Table */}
       <Card>
         <CardHeader>
-          <CardTitle>All Subscriptions</CardTitle>
+          <CardTitle>All subscriptions</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>

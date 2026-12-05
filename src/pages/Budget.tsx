@@ -318,7 +318,7 @@ export const Budget = () => {
       <Card ref={budgetSectionRef} className="shadow-royal hover-lift">
         <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-4">
           <div className="flex items-center gap-3">
-            <CardTitle className="text-lg sm:text-xl text-foreground">Monthly Budget</CardTitle>
+            <CardTitle className="text-lg sm:text-xl text-foreground">Monthly budget</CardTitle>
             <span
               role="status"
               aria-live="polite"
@@ -400,7 +400,7 @@ export const Budget = () => {
       {/* Assets Section */}
       <Card className="shadow-royal hover-lift">
         <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-4">
-          <CardTitle className="text-lg sm:text-xl text-foreground">Assets (for Net Worth)</CardTitle>
+          <CardTitle className="text-lg sm:text-xl text-foreground">Assets (for net worth)</CardTitle>
         </CardHeader>
         <CardContent className="p-4 sm:p-6 pt-0">
           {/* Mobile Card Layout */}
@@ -476,7 +476,7 @@ export const Budget = () => {
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg text-foreground flex items-center gap-3">
                     <BarChart3 className="h-5 w-5 text-primary" />
-                    Budget Visualizations
+                    Budget visualizations
                   </CardTitle>
                   <ChevronDown className={cn(
                     "h-5 w-5 text-muted-foreground transition-transform",
@@ -494,7 +494,7 @@ export const Budget = () => {
                 <div>
                   <h3 className="text-base font-medium mb-4 flex items-center gap-2">
                     <PieChartIcon className="h-4 w-4 text-primary" />
-                    Planned Spending by Category
+                    Planned Spending by category
                   </h3>
                   <ResponsiveContainer width="100%" height={400}>
                     <PieChart>

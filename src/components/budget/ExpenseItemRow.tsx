@@ -210,7 +210,7 @@ export function ExpenseItemRow({
       <AlertDialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Expense</AlertDialogTitle>
+            <AlertDialogTitle>Delete expense</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to delete "{expense.name}"? This action cannot be undone.
             </AlertDialogDescription>

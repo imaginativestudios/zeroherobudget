@@ -219,7 +219,7 @@ export function GroupableExpenses({
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add New Group</DialogTitle>
+              <DialogTitle>Add new group</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <Input

@@ -247,7 +247,7 @@ export function validateImport(parsedRows: ParsedRow[]): ValidationResult {
 export function getImportTypeLabel(type: ImportType): string {
   switch (type) {
     case 'transactions': return 'Transactions';
-    case 'expenses': return 'Budget Items';
+    case 'expenses': return 'Budget items';
     case 'debts': return 'Debts';
   }
 }

@@ -72,7 +72,7 @@ export const PaymentScheduleTable = ({ schedule, strategy }: PaymentScheduleTabl
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm text-muted-foreground">Months to Pay Off</CardTitle>
+            <CardTitle className="text-sm text-muted-foreground">Months to pay off</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold text-foreground">{schedule.summary.totalMonths}</p>
@@ -82,7 +82,7 @@ export const PaymentScheduleTable = ({ schedule, strategy }: PaymentScheduleTabl
         
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm text-muted-foreground">Total Interest</CardTitle>
+            <CardTitle className="text-sm text-muted-foreground">Total interest</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold text-destructive">{formatCurrency(schedule.summary.totalInterest)}</p>
@@ -92,7 +92,7 @@ export const PaymentScheduleTable = ({ schedule, strategy }: PaymentScheduleTabl
         
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm text-muted-foreground">Total Paid</CardTitle>
+            <CardTitle className="text-sm text-muted-foreground">Total paid</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold text-foreground">{formatCurrency(schedule.summary.totalPaid)}</p>

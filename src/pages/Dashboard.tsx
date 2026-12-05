@@ -201,7 +201,7 @@ export const Dashboard = () => {
   const netWorth = totalAssets - totalDebt;
   const monthlySubscriptionSpend = getTotalMonthlySpend();
 
-  // Prepare debt items for Freedom Timeline Widget
+  // Prepare debt items for Freedom timeline Widget
   const debtItems: DebtItem[] = useMemo(() => 
     debts.map(d => ({
       id: d.id,
@@ -607,7 +607,7 @@ export const Dashboard = () => {
         />
       </motion.div>
 
-      {/* Financial Insights - Monthly Surplus, Spending Impact, Freedom Timeline */}
+      {/* Financial insights - Monthly Surplus, Spending Impact, Freedom timeline */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -645,7 +645,7 @@ export const Dashboard = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="space-y-6"
         >
-          <h2 className="pt-8 text-xs font-semibold text-muted-foreground tracking-widest uppercase">Financial Overview</h2>
+          <h2 className="pt-8 text-xs font-semibold text-muted-foreground tracking-widest uppercase">Financial overview</h2>
           <div 
             className={cn(
               "grid gap-6 items-stretch",
@@ -667,7 +667,7 @@ export const Dashboard = () => {
             <>
               {dashboardState.canShowIncomeCard && (
                 <FinancialCard
-                  title="Monthly Income"
+                  title="Monthly income"
                   amount={income}
                   icon={DollarSign}
                   trend="up"
@@ -678,7 +678,7 @@ export const Dashboard = () => {
               )}
               {dashboardState.canShowExpenseCard && (
                 <FinancialCard
-                  title="Planned Expenses"
+                  title="Planned expenses"
                   amount={totalExpenses}
                   icon={TrendingUp}
                   trend="neutral"
@@ -689,7 +689,7 @@ export const Dashboard = () => {
               )}
               {dashboardState.canShowAvailableCard && (
                 <FinancialCard
-                  title="Available for Debt"
+                  title="Available for debt"
                   amount={leftover}
                   icon={Target}
                   trend="up"
@@ -700,7 +700,7 @@ export const Dashboard = () => {
               )}
               {dashboardState.canShowNetWorthCard && (
                 <FinancialCard
-                  title="Net Worth"
+                  title="Net worth"
                   amount={netWorth}
                   icon={AlertTriangle}
                   trend={netWorth >= 0 ? "up" : "down"}
@@ -724,7 +724,7 @@ export const Dashboard = () => {
           className="space-y-6"
         >
           <h2 className="pt-8 text-xs font-semibold text-muted-foreground tracking-widest uppercase">
-            Insights &amp; Progress
+            Insights &amp; progress
           </h2>
 
           <Tabs defaultValue={dashboardState.canShowAnalytics ? "analytics" : "achievements"} className="w-full">
@@ -747,13 +747,13 @@ export const Dashboard = () => {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6 items-stretch">
-                  {/* Spending by Category Chart */}
+                  {/* Spending by category Chart */}
                   {dashboardState.canShowSpendingChart && (
                     <Card className="overflow-hidden h-full shadow-royal hover-lift bg-white dark:bg-card">
                       <CardHeader className="p-6">
                         <CardTitle className="text-sm font-medium flex items-center gap-2">
                           <BarChart3 className="h-5 w-5 text-primary" aria-hidden="true" />
-                          Spending by Category
+                          Spending by category
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="p-6 pt-0">
@@ -802,7 +802,7 @@ export const Dashboard = () => {
                     </Card>
                   )}
 
-                  {/* Debt Payoff Projection - Full Width */}
+                  {/* Debt payoff projection - Full Width */}
                   {dashboardState.canShowDebtProjection && (
                     <Card className={cn(
                       "overflow-hidden h-full shadow-royal hover-lift bg-white dark:bg-card",
@@ -811,7 +811,7 @@ export const Dashboard = () => {
                       <CardHeader className="p-6">
                         <CardTitle className="text-sm font-medium flex items-center gap-2">
                           <TrendingDown className="h-5 w-5 text-primary" />
-                          Debt Payoff Projection
+                          Debt payoff projection
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="p-6 pt-0">

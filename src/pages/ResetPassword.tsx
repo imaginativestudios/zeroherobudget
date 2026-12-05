@@ -110,7 +110,7 @@ const ResetPassword = () => {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <Logo variant="dark" className="h-8 mx-auto mb-4" />
-            <h1 className="text-xl sm:text-2xl font-semibold leading-none tracking-tight min-w-0 truncate text-balance">Invalid Reset Link</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold leading-none tracking-tight min-w-0 truncate text-balance">Invalid reset link</h1>
             <CardDescription>
               This password reset link is invalid or has expired.
             </CardDescription>
@@ -137,7 +137,7 @@ const ResetPassword = () => {
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="h-8 w-8 text-primary" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-semibold leading-none tracking-tight min-w-0 truncate text-balance">Password Updated!</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold leading-none tracking-tight min-w-0 truncate text-balance">Password updated!</h1>
             <CardDescription>
               Your password has been successfully changed. You can now sign in with your new password.
             </CardDescription>
@@ -164,7 +164,7 @@ const ResetPassword = () => {
             <KeyRound className="h-8 w-8 text-primary" />
           </div>
           <Logo variant="dark" className="h-8 mx-auto mb-4" />
-          <h1 className="text-xl sm:text-2xl font-semibold leading-none tracking-tight min-w-0 truncate text-balance">Set New Password</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold leading-none tracking-tight min-w-0 truncate text-balance">Set new password</h1>
           <CardDescription>
             Enter your new password below.
           </CardDescription>

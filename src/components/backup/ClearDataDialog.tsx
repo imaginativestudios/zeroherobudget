@@ -60,7 +60,7 @@ export function ClearDataDialog({
 
   const dataTypes = [
     { key: 'transactions' as const, label: 'Transactions', icon: FileText, count: dataStats.transactions },
-    { key: 'expenses' as const, label: 'Budget Items', icon: DollarSign, count: dataStats.expenses },
+    { key: 'expenses' as const, label: 'Budget items', icon: DollarSign, count: dataStats.expenses },
     { key: 'debts' as const, label: 'Debts', icon: Target, count: dataStats.debts },
     { key: 'subscriptions' as const, label: 'Subscriptions', icon: CreditCard, count: dataStats.subscriptions },
     { key: 'accounts' as const, label: 'Accounts', icon: Wallet, count: null },

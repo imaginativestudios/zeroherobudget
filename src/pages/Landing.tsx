@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { AuthModal } from '@/components/AuthModal';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
+import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
 import { DeviceMockups } from '@/components/DeviceMockups';
 import { ArrowRight, Shield, TrendingDown, Target, Heart, Zap, Sprout, ChevronRight, PlayCircle, Building2, CreditCard, Lock, EyeOff } from 'lucide-react';
 import { loadDemoData } from '@/lib/demoDataLoader';
@@ -140,9 +141,7 @@ export default function Landing() {
   return (
     <>
       <SEO
-        title="Zero Hero: AI Debt Coach and Debt Payoff Planner"
-        description="Pay off debt with a plan. Zero Hero drafts your budget, picks snowball or avalanche, and shows your debt-free date. Budgeting is free."
-        path="/"
+        {...PUBLIC_ROUTE_META['/']} path="/"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',

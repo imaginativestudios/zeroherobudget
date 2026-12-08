@@ -56,3 +56,6 @@
 - Sentence case rather than title case because it needs no list of which small words stay lowercase, so there is nothing to disagree about, and it is what the plain-language copy already uses.
 - Budget category and group names are exempt: they are data matched against values already stored in users' budgets, so "Savings & Investments" stays as it is even where it renders as a heading. The check reads them from `src/lib/categoryRegistry` rather than keeping its own list.
 - e2e/heading-case.spec.ts checks the rendered headings on every public and app route, so this does not drift back.
+
+## Share previews
+- Title and description for every public page live in `src/lib/publicRouteMeta.ts`; pages spread them into `<SEO>` and `vite-route-head.ts` writes a per-path HTML copy at build (excluded from the service worker precache), because link-preview crawlers do not run JavaScript. Add a public page to that map, not as literals in the page.

@@ -4,6 +4,7 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 import istanbul from "vite-plugin-istanbul";
+import { routeHead, routeHeadFiles } from "./vite-route-head";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -67,6 +68,8 @@ export default defineConfig(({ mode }) => ({
         // navigateFallback also null an offline navigation had nothing to serve
         // -- while /install advertised "Works Offline".
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Per-page HTML copies exist only for link-preview crawlers; the app shell is index.html.
+        globIgnores: ['**/node_modules/**/*', ...routeHeadFiles],
         navigateFallback: '/index.html',
         // The OAuth callback must reach the network, never the SPA shell.
         navigateFallbackDenylist: [/^\/~oauth/],
@@ -109,7 +112,8 @@ export default defineConfig(({ mode }) => ({
           }
         ]
       }
-    })
+    }),
+    routeHead(),
   ].filter(Boolean),
   resolve: {
     alias: {

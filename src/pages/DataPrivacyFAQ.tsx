@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Logo } from "@/components/Logo";
 import { SEO } from "@/components/SEO";
+import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
 import {
   HardDrive,
   Shield,
@@ -31,9 +32,7 @@ export default function DataPrivacyFAQ() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Data Privacy FAQ — Zero Hero"
-        description="Learn how Zero Hero stores and protects your financial data, what syncs with your account, what stays in your browser, and how deletion works."
-        path="/data-privacy"
+        {...PUBLIC_ROUTE_META['/data-privacy']} path="/data-privacy"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "FAQPage",

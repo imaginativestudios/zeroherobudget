@@ -10,6 +10,7 @@ import { useSubscriptionStatus } from '@/hooks/useSubscriptionStatus';
 import { toast } from '@/hooks/use-toast';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
+import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
 import { STRIPE_PRICES, type PricingInterval } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import SparklesIcon from '@/components/icons/SparklesIcon';
@@ -116,9 +117,7 @@ const Pricing = () => {
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-background relative overflow-hidden">
       <SEO
-        title="Pricing — Zero Hero"
-        description={`Budgeting is free on Zero Hero. Premium adds bank sync for $${STRIPE_PRICES.monthly.amount}/mo or $${STRIPE_PRICES.annual.amount}/yr, with a 7-day free trial. Cancel anytime.`}
-        path="/pricing"
+        {...PUBLIC_ROUTE_META['/pricing']} path="/pricing"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Product",

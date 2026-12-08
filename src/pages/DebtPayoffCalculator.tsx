@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Home, Plus, Trash2, TrendingDown } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
+import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -34,7 +35,7 @@ export default function DebtPayoffCalculator() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEO title="Debt Snowball and Avalanche Calculator | Zero Hero" description="Free debt snowball and avalanche calculator. Compare your debt-free date, payoff time and interest with extra payments. No sign-up or bank login." path="/debt-payoff-calculator" />
+      <SEO {...PUBLIC_ROUTE_META['/debt-payoff-calculator']} path="/debt-payoff-calculator" />
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex min-h-20 max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 lg:px-8">
           <Link to="/" aria-label="Zero Hero home" className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">

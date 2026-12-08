@@ -2,15 +2,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Home, TrendingDown } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
+import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
 import { Button } from '@/components/ui/button';
 
 export default function DebtStrategiesGuide() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEO
-        title="Debt Snowball vs. Debt Avalanche: Which Strategy Is Your Path to Freedom? | Zero Hero"
-        description="Compare debt snowball and avalanche: smallest balance or highest interest first, payment rollover, and how to choose a plan you can keep. Try the free calculator."
-        path="/learn/debt-strategies"
+        {...PUBLIC_ROUTE_META['/learn/debt-strategies']} path="/learn/debt-strategies"
       />
       <header className="border-b border-border">
         <div className="mx-auto flex min-h-20 max-w-6xl flex-wrap items-center justify-between gap-4 px-4 lg:px-8">

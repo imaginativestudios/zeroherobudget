@@ -182,58 +182,47 @@ export default function Landing() {
         {/* Desktop: copy in the left half, photo filling the right half at full height.
             Below lg the same photo sits in the flow as a full-width band after the main button. */}
         <section aria-label="Welcome to Zero Hero" className="relative overflow-hidden bg-primary-dark text-primary-foreground lg:min-h-[calc(100vh-4.5rem)] [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
-          <div className="relative flex flex-col px-5 pb-24 pt-12 text-center md:px-10 md:pt-16 lg:min-h-[calc(100vh-4.5rem)] lg:w-1/2 lg:justify-center lg:py-6 lg:pl-10 lg:pr-8 lg:text-left xl:pl-[72px] xl:pr-12">
+          <div className="relative flex flex-col px-5 pt-12 text-center md:px-10 md:pt-16 lg:min-h-[calc(100vh-4.5rem)] lg:w-1/2 lg:justify-center lg:py-12 lg:pl-10 lg:pr-8 lg:text-left xl:pl-[72px] xl:pr-12">
             <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:mx-0 lg:text-[40px] xl:text-[48px] 2xl:text-[60px]">
               From balances due to{' '}<br />a more balanced you
             </motion.h1>
-            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] md:max-w-[600px] md:text-[19px] lg:mx-0 lg:mt-3 lg:max-w-none lg:text-[17px] xl:text-[19px]">
+            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] text-primary-foreground/90 md:max-w-[600px] md:text-[19px] lg:mx-0 lg:max-w-[560px] lg:text-[17px] xl:text-[19px]">
               Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
             </motion.p>
 
-            <motion.div {...heroMotion} className="mt-8 flex items-center justify-center lg:mt-6 lg:justify-start">
+            {/* The two starting paths as one pair: sign up first, demo second. */}
+            <motion.div {...heroMotion} className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
               <Button
                 size="lg"
                 variant="inverse"
-                className="h-14 sm:h-14 w-full rounded-xl bg-primary-foreground px-8 text-lg font-semibold text-primary-dark hover:bg-primary-foreground hover:text-primary-dark focus-visible:ring-primary-dark md:w-auto md:px-10 lg:px-8"
+                className="h-14 sm:h-14 w-full rounded-xl bg-primary-foreground px-8 text-lg font-semibold text-primary-dark hover:bg-primary-foreground hover:text-primary-dark hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:ring-primary-dark sm:w-auto lg:px-5 lg:text-base xl:px-8 xl:text-lg"
                 onClick={startForFree}
               >
                 Get Started Free
                 <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
               </Button>
-            </motion.div>
-            <p className="mx-auto mt-3 max-w-[720px] text-center text-[14px] font-normal leading-[1.5] text-primary-foreground md:text-[16px] lg:mx-0 lg:mt-2 lg:text-left lg:text-[14px]">
-              Make your own plan with your real numbers. Free to start, with guided setup.
-            </p>
-
-            <motion.div {...heroMotion} className="relative -mx-5 mt-8 aspect-[4/3] md:-mx-10 md:mt-12 md:aspect-[3/2] lg:absolute lg:inset-y-0 lg:left-full lg:m-0 lg:aspect-auto lg:w-full">
-              <img
-                src={heroPhoto.url}
-                alt="A woman on her sofa in the evening with the Zero Hero dashboard open on her laptop"
-                width={1152}
-                height={1440}
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover object-[center_35%] md:object-[center_30%] lg:object-center"
-              />
-            </motion.div>
-
-            <motion.div {...heroMotion} className="mt-8 flex justify-center md:mt-12 lg:mt-3 lg:justify-start">
-              <Button variant="link" onClick={exploreDemo} className={`${heroLink} w-full px-0 text-[16px] font-semibold hover:text-primary-foreground md:w-auto md:text-[18px] lg:text-[16px]`}>
-                <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+              <Button
+                size="lg"
+                variant="inverse-outline"
+                onClick={exploreDemo}
+                className="h-14 sm:h-14 w-full rounded-xl border border-primary-foreground/60 px-8 text-lg font-semibold text-primary-foreground hover:border-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:ring-primary-foreground sm:w-auto lg:px-5 lg:text-base xl:px-8 xl:text-lg"
+              >
+                <PlayCircle className="mr-2 h-5 w-5" aria-hidden="true" />
                 Explore the demo
               </Button>
             </motion.div>
-            <p className="mt-3 text-center text-[14px] font-normal leading-[1.5] text-primary-foreground md:text-[16px] lg:mt-0 lg:text-left lg:text-[14px]">
-              Look around with sample data. No sign-up needed.
+            <p className="mx-auto mt-3 max-w-[560px] text-[14px] font-normal leading-[1.5] text-primary-foreground/80 lg:mx-0">
+              Free to start, with guided setup. The demo uses sample data, no sign-up needed.
             </p>
 
-            <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-6 flex w-full flex-col gap-0 rounded-xl border border-primary-foreground/20 bg-primary-foreground/[0.07] px-4 py-3 text-left text-sm font-medium md:mt-8 md:max-w-[656px] md:flex-row md:flex-wrap md:items-center md:gap-x-6 md:rounded-2xl md:px-6 md:py-4 md:text-base lg:mx-0 lg:mt-4 lg:max-w-[560px] lg:px-5 lg:py-2 lg:text-sm">
+            <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-8 flex w-full max-w-[656px] flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm font-medium lg:mx-0 lg:mt-10 lg:max-w-[560px] lg:justify-start">
               {[
                 { icon: Lock, text: 'Your bank login stays with Plaid' },
                 { icon: Shield, text: 'Encrypted connection' },
                 { icon: EyeOff, text: 'We never sell your data' },
               ].map(({ icon: Icon, text }) => (
-                <div key={text} className="flex items-center gap-3 py-1 lg:py-0.5">
-                  <Icon className="h-[18px] w-[18px] shrink-0 text-accent" aria-hidden="true" />
+                <div key={text} className="flex items-center gap-2 py-1">
+                  <Icon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                   <span>{text}</span>
                 </div>
               ))}
@@ -242,24 +231,40 @@ export default function Landing() {
               </Link>
             </motion.div>
 
-            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-6 grid w-full max-w-[656px] rounded-2xl border border-primary-foreground/[0.32] bg-primary-foreground/[0.07] px-5 py-6 text-left md:mt-8 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8 md:px-8 lg:mx-0 lg:mt-4 lg:max-w-[560px] lg:gap-4 lg:px-5 lg:py-3">
-              <div className="flex items-center justify-between border-b border-primary-foreground/[0.32] pb-3 md:block md:border-b-0 md:border-r md:pb-0 md:pr-8 lg:pr-4">
-                <p className="text-sm font-semibold uppercase tracking-[1.2px]">Budgeting</p>
-                <p className="text-[17px] font-bold md:mt-1 md:text-[22px] lg:text-[18px]">Free</p>
-                <p className="hidden text-sm md:block">Budget and debt plan</p>
-              </div>
-              <div className="flex items-start justify-between gap-3 pt-3 md:block md:border-r md:border-primary-foreground/[0.32] md:pt-0 md:pr-8 lg:pr-4">
-                <p className="text-sm font-semibold uppercase tracking-[1.2px]">Bank linking</p>
-                <div className="text-right md:text-left">
-                  <p className="whitespace-nowrap text-[17px] font-bold md:mt-1 md:text-[22px] lg:text-[18px]">$10/mo or $99/yr</p>
-                  <p className="text-sm">after a 7-day free trial</p>
-                </div>
-              </div>
-              <Link to="/pricing" className={`${heroLink} mt-4 text-base font-semibold md:mt-0 lg:text-sm`}>See pricing</Link>
+            {/* The price stays up front, as one quiet line instead of a card. */}
+            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-2 flex w-full max-w-[656px] flex-wrap items-center justify-center gap-x-2 text-sm text-primary-foreground/80 lg:mx-0 lg:max-w-[560px] lg:justify-start">
+              <span>Budgeting</span>
+              <span className="font-semibold text-primary-foreground">Free</span>
+              <span aria-hidden="true">·</span>
+              <span>Bank linking</span>
+              <span className="whitespace-nowrap font-semibold text-primary-foreground">$10/mo or $99/yr</span>
+              <span>after a 7-day free trial</span>
+              <Link to="/pricing" className={`${heroLink} ml-2 font-semibold`}>See pricing</Link>
             </motion.div>
 
             <motion.div {...heroMotion} className="mt-4 flex justify-center lg:justify-start">
               <ProductHuntBadge theme="dark" />
+            </motion.div>
+
+            {/* Below lg the photo closes the section, after all the copy and actions. */}
+            <motion.div {...heroMotion} className="relative -mx-5 mt-10 aspect-[4/3] md:-mx-10 md:mt-12 md:aspect-[3/2] lg:absolute lg:inset-y-0 lg:left-full lg:m-0 lg:aspect-auto lg:w-full">
+              <img
+                src={heroPhoto.url}
+                alt="A woman on her sofa in the evening with the Zero Hero dashboard open on her laptop"
+                width={1152}
+                height={1440}
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-[center_35%] md:object-[center_30%] lg:object-center"
+              />
+              {/* Blends the photo into the teal: from the top on small screens, from the left on desktop. */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary-dark to-transparent lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-40 lg:bg-gradient-to-r" />
+              <div className="absolute bottom-8 left-10 hidden rounded-xl border border-border bg-background/95 px-4 py-3 text-left text-foreground shadow-lg md:block lg:bottom-10 lg:left-12">
+                <p className="text-xs font-semibold uppercase tracking-[1.2px] text-muted-foreground">Sample plan</p>
+                <p className="mt-1 flex items-center gap-2 text-base font-semibold">
+                  <Target className="h-4 w-4 text-primary" aria-hidden="true" />
+                  Debt-free by December 2028
+                </p>
+              </div>
             </motion.div>
           </div>
           {/* Keeps the scroll cue over the copy half, and out of the way on short desktop screens. */}

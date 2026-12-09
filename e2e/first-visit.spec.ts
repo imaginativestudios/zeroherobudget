@@ -24,8 +24,7 @@ test.describe('calmer first visit and demo exit', () => {
     await expect(hero.getByRole('region', { name: 'Data protection' }).getByRole('link', { name: 'How we protect your data' })).toHaveAttribute('href', '/data-privacy');
     await expect(page.getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '/pricing');
     // The two starting paths, in order: sign up first, demo second.
-    await expect(hero.getByText('Make your own plan with your real numbers. Free to start, with guided setup.')).toBeVisible();
-    await expect(hero.getByText('Look around with sample data. No sign-up needed.')).toBeVisible();
+    await expect(hero.getByText('Free to start, with guided setup. The demo uses sample data, no sign-up needed.')).toBeVisible();
     await expect(hero.getByRole('button', { name: 'Explore the demo', exact: true })).toHaveCount(1);
     // Hold for 5 seconds, past the old 3s install banner and 1.5s Zoe timers.
     await page.waitForTimeout(5000);

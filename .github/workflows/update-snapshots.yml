@@ -27,6 +27,15 @@ permissions:
   contents: write
   pull-requests: write
 
+# One regeneration per branch at a time, newest wins. Auto-refresh dispatches
+# this once per failed run on main, so merging two PRs back to back used to
+# start two identical runs and open two identical PRs (#67/#68). A newer
+# dispatch on the same ref already contains everything the older one would
+# capture, so the older one is cancelled rather than queued.
+concurrency:
+  group: update-snapshots-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   update-snapshots:
     timeout-minutes: 45

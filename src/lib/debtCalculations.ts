@@ -328,11 +328,13 @@ export function compareStrategies(
     new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
 
   let coachMessage: string;
-  if (interestSaved > 0) {
-    coachMessage = `Hey! If we stick to the Avalanche method, I can save you ${formatMoney(interestSaved)} in interest.`;
+  if (currentStrategy === 'Avalanche') {
+    coachMessage = `You're on Avalanche, the order that pays the least interest. Keep going, you've got this!`;
+  } else if (interestSaved >= 1) {
+    coachMessage = `You're on Snowball. Switching to Avalanche would save about ${formatMoney(interestSaved)} in interest${monthsSaved > 0 ? ` and finish ${monthsSaved} month${monthsSaved !== 1 ? 's' : ''} sooner` : ''}. Snowball's quick wins are a good reason to stay if they keep you going.`;
   } else if (monthsSaved > 0) {
-    coachMessage = `Great news! The Avalanche method gets you debt-free ${monthsSaved} month${monthsSaved !== 1 ? 's' : ''} sooner.`;
-  } else if (currentStrategy !== optimizedStrategy && monthsSaved === 0 && Math.round(interestSaved * 100) === 0) {
+    coachMessage = `You're on Snowball. Switching to Avalanche would finish ${monthsSaved} month${monthsSaved !== 1 ? 's' : ''} sooner. Snowball's quick wins are a good reason to stay if they keep you going.`;
+  } else if (monthsSaved === 0 && Math.round(interestSaved * 100) === 0) {
     coachMessage = `Snowball and Avalanche finish at the same time with the same interest. Pick the one that keeps you motivated.`;
   } else {
     coachMessage = `You're already on the optimal path. Keep going, you've got this!`;

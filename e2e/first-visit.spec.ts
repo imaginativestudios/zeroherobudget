@@ -56,6 +56,17 @@ test.describe('calmer first visit and demo exit', () => {
     });
   }
 
+  test('hero product window plays the demo video on request', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
+    await expect(page.locator('video')).toHaveCount(0);
+    await hero.getByRole('button', { name: /Watch the demo/ }).click();
+    const dialog = page.getByRole('dialog', { name: 'Zero Hero product demo' });
+    await expect(dialog.locator('video')).toHaveAttribute('src', /zero-hero-product-demo\.mp4$/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('video')).toHaveCount(0);
+  });
+
   test('hero demo link opens the sample dashboard', async ({ page }) => {
     await page.goto('/');
     const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });

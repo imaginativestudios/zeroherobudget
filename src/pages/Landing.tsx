@@ -12,6 +12,7 @@ import { loadDemoData } from '@/lib/demoDataLoader';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollCue } from '@/components/ScrollCue';
 import { ProductHuntBadge } from '@/components/ProductHuntBadge';
+import { HeroShowcase } from '@/components/HeroShowcase';
 import { motion, useReducedMotion } from 'framer-motion';
 
 export default function Landing() {
@@ -180,7 +181,7 @@ export default function Landing() {
         <section aria-label="Welcome to Zero Hero" className="relative min-h-[calc(100vh-3.5rem)] overflow-hidden bg-primary-dark md:min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-4.5rem)] text-primary-foreground [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
 
 
-          <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-12 text-center md:px-10 md:pt-16 lg:px-8 lg:pt-24">
+          <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-12 text-center md:px-10 md:pt-16 lg:px-8">
             <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:text-[72px] lg:tracking-[-1.5px]">
               From balances due to{' '}<br />a more balanced you
             </motion.h1>
@@ -188,7 +189,7 @@ export default function Landing() {
               Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
             </motion.p>
 
-            <motion.div {...heroMotion} className="mt-8 flex items-center justify-center lg:mt-12">
+            <motion.div {...heroMotion} className="mt-8 flex items-center justify-center">
               <Button
                 size="lg"
                 variant="inverse"
@@ -219,7 +220,11 @@ export default function Landing() {
               </Link>
             </motion.div>
 
-            <motion.div {...heroMotion} className="mt-6 flex justify-center md:mt-8">
+            <motion.div {...heroMotion} className="mt-8 md:mt-12">
+              <HeroShowcase />
+            </motion.div>
+
+            <motion.div {...heroMotion} className="mt-8 flex justify-center md:mt-12">
               <Button variant="link" onClick={exploreDemo} className={`${heroLink} w-full px-0 text-[16px] font-semibold hover:text-primary-foreground md:w-auto md:text-[18px]`}>
                 <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
                 Explore the demo

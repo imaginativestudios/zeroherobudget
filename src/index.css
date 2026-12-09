@@ -36,7 +36,10 @@ All colors MUST be HSL.
     --accent-light: 32 90% 75%; /* Lighter sandy orange variant */
     --accent-dark: 32 85% 45%; /* Darker orange for hover states & text on white - WCAG AA compliant */
 
-    --destructive: 0 75% 55%; /* Improved contrast from 60% to 55% */
+    --destructive: 0 75% 46%; /* 55% (#e23636) measured 4.36:1 on white and 3.78:1
+                                 on bg-destructive/10 -- under AA for the small
+                                 "Over budget" text. 46% (#cd1d1d) gives 5.54:1 on
+                                 white, 5.29:1 on muted cards, 4.69:1 on /10 tints. */
     --destructive-foreground: 0 0% 100%;
 
     --success: 160 60% 30%; /* Teal-green. 35% measured 3.55:1 on the tinted

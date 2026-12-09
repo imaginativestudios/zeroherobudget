@@ -13,7 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ScrollCue } from '@/components/ScrollCue';
 import { ProductHuntBadge } from '@/components/ProductHuntBadge';
 import { DemoVideoPreview } from '@/components/DemoVideoPreview';
-import heroPhoto from '@/assets/product/home-evening-realistic.webp';
+import heroPhoto from '@/assets/product/home-evening-glass.webp.asset.json';
 import { motion, useReducedMotion } from 'framer-motion';
 
 export default function Landing() {
@@ -249,7 +249,7 @@ export default function Landing() {
             {/* Below lg the photo closes the section, after all the copy and actions. */}
             <motion.div {...heroMotion} className="relative -mx-5 mt-10 aspect-[4/3] md:-mx-10 md:mt-12 md:aspect-[3/2] lg:absolute lg:inset-y-0 lg:left-full lg:m-0 lg:aspect-auto lg:w-full">
               <img
-                src={heroPhoto}
+                src={heroPhoto.url}
                 alt="A woman on her sofa in the evening with the Zero Hero dashboard open on her laptop"
                 width={1152}
                 height={1440}

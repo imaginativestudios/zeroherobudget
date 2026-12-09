@@ -61,7 +61,6 @@ const handler = async (req: Request): Promise<Response> => {
     const userAgent = req.headers.get("user-agent") || "unknown";
 
     // Insert into database (upsert to handle duplicates gracefully).
-    // We need the row back (specifically unsubscribe_token) whether new or existing.
     await supabase
       .from("waitlist_signups")
       .upsert(
@@ -76,11 +75,11 @@ const handler = async (req: Request): Promise<Response> => {
 
     const { data: signupData, error: dbError } = await supabase
       .from("waitlist_signups")
-      .select("id, unsubscribe_token")
+      .select("id")
       .eq("email", email)
       .maybeSingle();
 
-    if (dbError || !signupData?.unsubscribe_token) {
+    if (dbError || !signupData?.id) {
       console.error("Failed to load signup row:", dbError);
       return new Response(
         JSON.stringify({ error: "Unable to process your request. Please try again later." }),
@@ -96,26 +95,19 @@ const handler = async (req: Request): Promise<Response> => {
       metadata: { source: 'coming_soon', ip_address: ipAddress },
     });
 
-    // Per-signup unguessable unsubscribe URL (token, not email)
-    const unsubscribeUrl = `${supabaseUrl}/functions/v1/unsubscribe-waitlist?token=${signupData.unsubscribe_token}`;
-
-    // Render React Email template
+    // The public signup flow must never read or deliver the stored unsubscribe
+    // token. Visitors can leave the waitlist by replying to this message.
     const emailHtml = await renderAsync(
-      React.createElement(WaitlistWelcomeEmail, { email, unsubscribeUrl })
+      React.createElement(WaitlistWelcomeEmail, { email })
     );
 
-    // Send welcome email with List-Unsubscribe headers for Gmail/Yahoo compliance
     const emailResponse = await resend.emails.send({
       from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
       replyTo: "info@zeroherobudget.com",
       to: [email],
       subject: "Zero Hero - You're on the waitlist",
-      headers: {
-        "List-Unsubscribe": `<${unsubscribeUrl}>`,
-        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      },
       html: emailHtml,
-      text: `Zero Hero Waitlist\n\nThanks for signing up. We'll email you when we launch.\n\n- The Zero Hero Team\n\nTo unsubscribe: ${unsubscribeUrl}`,
+      text: `Zero Hero Waitlist\n\nThanks for signing up. We'll email you when we launch.\n\n- The Zero Hero Team\n\nQuestions or want to leave the waitlist? Reply to this email.`,
     });
 
     // Update email log based on response

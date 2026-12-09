@@ -4,7 +4,6 @@ import {
   Head,
   Heading,
   Html,
-  Link,
   Preview,
   Section,
   Text,
@@ -13,10 +12,9 @@ import * as React from 'npm:react@18.3.1';
 
 interface WaitlistWelcomeEmailProps {
   email: string;
-  unsubscribeUrl: string;
 }
 
-export const WaitlistWelcomeEmail = ({ email, unsubscribeUrl }: WaitlistWelcomeEmailProps) => (
+export const WaitlistWelcomeEmail = ({ email }: WaitlistWelcomeEmailProps) => (
   <Html>
     <Head />
     <Preview>You're on the Zero Hero waitlist</Preview>
@@ -60,11 +58,8 @@ export const WaitlistWelcomeEmail = ({ email, unsubscribeUrl }: WaitlistWelcomeE
           <Text style={footerText}>
             © 2026 Zero Hero. From balances due to a more balanced you.
           </Text>
-          <Text style={unsubscribeText}>
-            <Link href={unsubscribeUrl} style={unsubscribeLink}>
-              Unsubscribe
-            </Link>
-            {' '}from waitlist emails
+          <Text style={footerText}>
+            Questions or want to leave the waitlist? Reply to this email.
           </Text>
         </Section>
       </Container>
@@ -158,16 +153,4 @@ const footerText = {
   color: '#9CA3AF',
   fontSize: '12px',
   margin: '0',
-};
-
-const unsubscribeText = {
-  color: '#9CA3AF',
-  fontSize: '11px',
-  marginTop: '12px',
-  marginBottom: '0',
-};
-
-const unsubscribeLink = {
-  color: '#9CA3AF',
-  textDecoration: 'underline',
 };

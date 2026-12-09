@@ -91,8 +91,27 @@ Deno.serve(async (req) => {
     let totalAdded = 0;
     let totalModified = 0;
     let totalRemoved = 0;
+    let syncedItems = 0;
+    const scheduledAccess = new Map<string, boolean>();
 
     for (const item of items) {
+      // Scheduled sync must stop when an account's beta or paid access ends.
+      // User-initiated sync was already authorized above, so only cron needs
+      // this per-item check.
+      if (isCron) {
+        let allowed = scheduledAccess.get(item.user_id);
+        if (allowed === undefined) {
+          const { data: ownerData, error: ownerError } = await supabaseAdmin.auth.admin.getUserById(item.user_id);
+          if (ownerError) console.error("Scheduled sync access lookup failed");
+          allowed = !ownerError && !!ownerData.user
+            ? await hasBankLinkingAccess(item.user_id, ownerData.user.email ?? null)
+            : false;
+          scheduledAccess.set(item.user_id, allowed);
+        }
+        if (!allowed) continue;
+      }
+      syncedItems += 1;
+
       // Look up account_id mapping for this item
       const { data: accs } = await supabaseAdmin
         .from("accounts")
@@ -220,7 +239,7 @@ Deno.serve(async (req) => {
 
     return new Response(
       JSON.stringify({
-        items: items.length,
+        items: syncedItems,
         added: totalAdded,
         modified: totalModified,
         removed: totalRemoved,

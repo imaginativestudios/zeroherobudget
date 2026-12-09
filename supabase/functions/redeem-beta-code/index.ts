@@ -60,7 +60,50 @@ serve(async (req) => {
       });
     }
 
-    // Atomically claim one use; concurrent requests cannot all pass the limit.
+    const authHeader = req.headers.get("Authorization");
+    let userId: string | null = null;
+    if (authHeader?.startsWith("Bearer ")) {
+      const userClient = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_ANON_KEY")!,
+        { global: { headers: { Authorization: authHeader } } },
+      );
+      const { data: userData } = await userClient.auth.getUser();
+      userId = userData?.user?.id ?? null;
+    }
+
+    // Signed-out visitors may validate a code for device-only beta access, but
+    // only an authenticated account can permanently consume one of its uses.
+    if (!userId) {
+      return new Response(
+        JSON.stringify({ valid: true, userGranted: false }),
+        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    // Administrators can issue invitations, but cannot award paid access to
+    // their own account by creating and redeeming one themselves.
+    const { data: adminRole, error: roleError } = await admin
+      .from("user_roles")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("role", "admin")
+      .maybeSingle();
+    if (roleError) {
+      return new Response(JSON.stringify({ valid: false, error: "Something went wrong" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (adminRole) {
+      return new Response(JSON.stringify({ valid: false, error: "Administrators cannot redeem beta invitations" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Atomically claim one account-bound use; concurrent requests cannot all
+    // pass the limit.
     const { data: claimed, error: claimErr } = await admin.rpc("claim_beta_invite_use", { p_invite_id: invite.id });
     if (claimErr || claimed !== true) {
       return new Response(JSON.stringify({ valid: false, error: "This code has reached its limit" }), {
@@ -69,27 +112,13 @@ serve(async (req) => {
       });
     }
 
-    const authHeader = req.headers.get("Authorization");
-    let userGranted = false;
-    if (authHeader) {
-      const userClient = createClient(
-        Deno.env.get("SUPABASE_URL")!,
-        Deno.env.get("SUPABASE_ANON_KEY")!,
-        { global: { headers: { Authorization: authHeader } } },
-      );
-      const { data: userData } = await userClient.auth.getUser();
-      const userId = userData?.user?.id;
-      if (userId) {
-        const { error: updateErr } = await admin
-          .from("profiles")
-          .update({ beta_access: true })
-          .eq("id", userId);
-        if (!updateErr) userGranted = true;
-      }
-    }
+    const { error: updateErr } = await admin
+      .from("profiles")
+      .update({ beta_access: true })
+      .eq("id", userId);
 
     return new Response(
-      JSON.stringify({ valid: true, userGranted }),
+      JSON.stringify({ valid: true, userGranted: !updateErr }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (_err) {

@@ -73,15 +73,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    // New bank links require an active/trialing subscription (or beta access).
-    if (!itemId) {
-      const allowed = await hasBankLinkingAccess(userId, userData.user.email ?? null);
-      if (!allowed) {
-        return new Response(JSON.stringify({ error: "subscription_required" }), {
-          status: 402,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
+    // New links and reconnections both require an active/trialing subscription
+    // (or beta access); update mode must never bypass the entitlement check.
+    const allowed = await hasBankLinkingAccess(userId, userData.user.email ?? null);
+    if (!allowed) {
+      return new Response(JSON.stringify({ error: "subscription_required" }), {
+        status: 402,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const linkBody: Record<string, unknown> = {

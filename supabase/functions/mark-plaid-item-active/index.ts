@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCors } from "../_shared/cors.ts";
+import { hasBankLinkingAccess } from "../_shared/bankAccess.ts";
 
 Deno.serve(async (req) => {
   const corsHeaders = buildCors(req);
@@ -22,6 +23,9 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: userErr } = await supabaseAuth.auth.getUser();
     if (userErr || !userData?.user) return json(401, { error: "Unauthorized" });
+    if (!(await hasBankLinkingAccess(userData.user.id, userData.user.email ?? null))) {
+      return json(402, { error: "subscription_required" });
+    }
 
     const body = await req.json().catch(() => null);
     const itemId = body?.item_id;

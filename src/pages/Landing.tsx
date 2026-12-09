@@ -7,13 +7,13 @@ import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
 import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
 import { DeviceMockups } from '@/components/DeviceMockups';
-import { ArrowRight, Shield, TrendingDown, Target, Heart, Zap, Sprout, ChevronRight, PlayCircle, Building2, CreditCard, Lock, EyeOff } from 'lucide-react';
+import { ArrowRight, Shield, TrendingDown, Heart, Zap, Sprout, ChevronRight, PlayCircle, Building2, CreditCard, Lock, EyeOff } from 'lucide-react';
 import { loadDemoData } from '@/lib/demoDataLoader';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollCue } from '@/components/ScrollCue';
 import { ProductHuntBadge } from '@/components/ProductHuntBadge';
 import { DemoVideoPreview } from '@/components/DemoVideoPreview';
-import heroPhoto from '@/assets/product/home-evening-portrait.webp.asset.json';
+import heroPhoto from '@/assets/product/home-evening-realistic.webp';
 import { motion, useReducedMotion } from 'framer-motion';
 
 export default function Landing() {
@@ -183,7 +183,7 @@ export default function Landing() {
             Below lg the same photo sits in the flow as a full-width band after the main button. */}
         <section aria-label="Welcome to Zero Hero" className="relative overflow-hidden bg-primary-dark text-primary-foreground lg:min-h-[calc(100vh-4.5rem)] [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
           <div className="relative flex flex-col px-5 pt-12 text-center md:px-10 md:pt-16 lg:min-h-[calc(100vh-4.5rem)] lg:w-1/2 lg:justify-center lg:py-12 lg:pl-10 lg:pr-8 lg:text-left xl:pl-[72px] xl:pr-12">
-            <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:mx-0 lg:text-[40px] xl:text-[48px] 2xl:text-[60px]">
+            <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-semibold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:mx-0 lg:text-[40px] xl:text-[48px] 2xl:text-[60px]">
               From balances due to{' '}<br />a more balanced you
             </motion.h1>
             <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] text-primary-foreground/90 md:max-w-[600px] md:text-[19px] lg:mx-0 lg:max-w-[560px] lg:text-[17px] xl:text-[19px]">
@@ -249,26 +249,19 @@ export default function Landing() {
             {/* Below lg the photo closes the section, after all the copy and actions. */}
             <motion.div {...heroMotion} className="relative -mx-5 mt-10 aspect-[4/3] md:-mx-10 md:mt-12 md:aspect-[3/2] lg:absolute lg:inset-y-0 lg:left-full lg:m-0 lg:aspect-auto lg:w-full">
               <img
-                src={heroPhoto.url}
+                src={heroPhoto}
                 alt="A woman on her sofa in the evening with the Zero Hero dashboard open on her laptop"
                 width={1152}
                 height={1440}
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-[center_35%] md:object-[center_30%] lg:object-center"
               />
-              {/* Blends the photo into the teal: from the top on small screens, from the left on desktop. */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary-dark to-transparent lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-40 lg:bg-gradient-to-r" />
-              <div className="absolute bottom-8 left-10 hidden rounded-xl border border-border bg-background/95 px-4 py-3 text-left text-foreground shadow-lg md:block lg:bottom-10 lg:left-12">
-                <p className="text-xs font-semibold uppercase tracking-[1.2px] text-muted-foreground">Sample plan</p>
-                <p className="mt-1 flex items-center gap-2 text-base font-semibold">
-                  <Target className="h-4 w-4 text-primary" aria-hidden="true" />
-                  Debt-free by December 2028
-                </p>
-              </div>
+              {/* Small screens keep a soft top blend; desktop uses a clean split at the halfway point. */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary-dark to-transparent lg:hidden" />
             </motion.div>
           </div>
-          {/* Keeps the scroll cue over the copy half, and out of the way on short desktop screens. */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-1/2 lg:[@media(max-height:899px)]:hidden">
+          {/* Centers the scroll cue across the full hero, and keeps it out of the way on short desktop screens. */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:[@media(max-height:899px)]:hidden">
             <ScrollCue targetId="principles-section" />
           </div>
         </section>

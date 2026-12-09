@@ -35,7 +35,7 @@ test.describe('calmer first visit and demo exit', () => {
   });
 
   for (const width of [768, 1024]) {
-    test(`hero at ${width}px: Get Started Free is not full width${width === 1024 ? ' and trust strip is one line' : ''}`, async ({ page }) => {
+    test(`hero at ${width}px: Get Started Free is not full width${width === 1024 ? ' and copy sits left of a full-height photo' : ''}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto('/');
       const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
@@ -47,11 +47,14 @@ test.describe('calmer first visit and demo exit', () => {
       expect(ctaBox.width).toBeLessThan(width / 2);
       if (width === 1024) {
         const strip = hero.getByRole('region', { name: 'Data protection' });
+        // From 1024px the copy lives in the left half beside a full-height photo.
         const box = (await strip.boundingBox())!;
-        expect(box.height).toBeLessThan(64);
-        const lines = await strip.locator('span, a').evaluateAll((els) =>
-          els.map((el) => el.getClientRects().length));
-        expect(lines.every((n) => n === 1)).toBe(true);
+        expect(box.x + box.width).toBeLessThanOrEqual(width / 2);
+        const photo = (await hero.getByRole('img', { name: /Zero Hero dashboard open on her laptop/ }).boundingBox())!;
+        expect(photo.x).toBeGreaterThanOrEqual(width / 2 - 1);
+        expect(Math.round(photo.x + photo.width)).toBe(width);
+        const heroBox = (await hero.boundingBox())!;
+        expect(Math.round(photo.height)).toBe(Math.round(heroBox.height));
       }
     });
   }

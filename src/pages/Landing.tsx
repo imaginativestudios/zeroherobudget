@@ -13,9 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ScrollCue } from '@/components/ScrollCue';
 import { ProductHuntBadge } from '@/components/ProductHuntBadge';
 import { DemoVideoPreview } from '@/components/DemoVideoPreview';
-import heroWide from '@/assets/product/home-evening-wide.webp.asset.json';
-import heroLaptop from '@/assets/product/home-evening-laptop.webp.asset.json';
-import heroTall from '@/assets/product/home-evening-tall.webp.asset.json';
+import heroPhoto from '@/assets/product/home-evening-portrait.webp.asset.json';
 import { motion, useReducedMotion } from 'framer-motion';
 
 export default function Landing() {
@@ -181,25 +179,18 @@ export default function Landing() {
         </header>
         <main>
         {/* Hero Section */}
-        <section aria-label="Welcome to Zero Hero" className="relative min-h-[calc(100vh-3.5rem)] overflow-hidden bg-primary-dark md:min-h-[calc(100vh-4rem)] lg:flex lg:min-h-[calc(100vh-4.5rem)] lg:items-center text-primary-foreground [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
-          {/* Decorative lifestyle photo behind the text; the tint keeps white text at AA. */}
-          <picture aria-hidden="true" className="lg:hidden">
-            <source media="(max-width: 767px)" srcSet={heroTall.url} />
-            <img src={heroWide.url} alt="" width={1792} height={1008} decoding="async" className="absolute inset-0 h-full w-full object-cover object-[70%_center] md:object-center" />
-          </picture>
-          <div className="absolute inset-0 bg-primary-dark/80 lg:hidden" aria-hidden="true" />
-
-
-
-          <div className="relative mx-auto w-full max-w-6xl px-5 pb-24 pt-12 text-center md:px-10 md:pt-16 lg:grid lg:max-w-7xl lg:grid-cols-2 lg:gap-x-12 lg:px-8 lg:pt-12 lg:text-left [&>*]:lg:col-start-1">
-            <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:mx-0 lg:text-[44px] xl:text-[56px]">
+        {/* Desktop: copy in the left half, photo filling the right half at full height.
+            Below lg the same photo sits in the flow as a full-width band after the main button. */}
+        <section aria-label="Welcome to Zero Hero" className="relative overflow-hidden bg-primary-dark text-primary-foreground lg:min-h-[calc(100vh-4.5rem)] [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
+          <div className="relative flex flex-col px-5 pb-24 pt-12 text-center md:px-10 md:pt-16 lg:min-h-[calc(100vh-4.5rem)] lg:w-1/2 lg:justify-center lg:py-6 lg:pl-10 lg:pr-8 lg:text-left xl:pl-[72px] xl:pr-12">
+            <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-bold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:mx-0 lg:text-[40px] xl:text-[48px] 2xl:text-[60px]">
               From balances due to{' '}<br />a more balanced you
             </motion.h1>
-            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] md:max-w-[600px] md:text-[19px] lg:mx-0 lg:mt-6 lg:max-w-none">
+            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] md:max-w-[600px] md:text-[19px] lg:mx-0 lg:mt-3 lg:max-w-none lg:text-[17px] xl:text-[19px]">
               Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
             </motion.p>
 
-            <motion.div {...heroMotion} className="mt-8 flex items-center justify-center lg:justify-start">
+            <motion.div {...heroMotion} className="mt-8 flex items-center justify-center lg:mt-6 lg:justify-start">
               <Button
                 size="lg"
                 variant="inverse"
@@ -210,69 +201,71 @@ export default function Landing() {
                 <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
               </Button>
             </motion.div>
-            <p className="mx-auto mt-3 max-w-[720px] text-center text-[14px] font-normal leading-[1.5] text-primary-foreground md:text-[16px] lg:mx-0 lg:text-left">
+            <p className="mx-auto mt-3 max-w-[720px] text-center text-[14px] font-normal leading-[1.5] text-primary-foreground md:text-[16px] lg:mx-0 lg:mt-2 lg:text-left lg:text-[14px]">
               Make your own plan with your real numbers. Free to start, with guided setup.
             </p>
 
-            <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-6 flex w-full flex-col lg:order-1 lg:!col-span-2 gap-0 rounded-xl border border-primary-foreground/20 bg-primary-foreground/[0.07] px-4 py-3 text-left text-sm font-medium md:mt-8 md:max-w-[656px] md:rounded-2xl md:px-6 md:py-4 md:text-base lg:w-fit lg:max-w-none lg:flex-row lg:items-center lg:gap-4 lg:rounded-full lg:px-5 lg:py-3 xl:gap-6 xl:px-6">
+            <motion.div {...heroMotion} className="relative -mx-5 mt-8 aspect-[4/3] md:-mx-10 md:mt-12 md:aspect-[3/2] lg:absolute lg:inset-y-0 lg:left-full lg:m-0 lg:aspect-auto lg:w-full">
+              <img
+                src={heroPhoto.url}
+                alt="A woman on her sofa in the evening with the Zero Hero dashboard open on her laptop"
+                width={1152}
+                height={1440}
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-[center_35%] md:object-[center_30%] lg:object-center"
+              />
+            </motion.div>
+
+            <motion.div {...heroMotion} className="mt-8 flex justify-center md:mt-12 lg:mt-3 lg:justify-start">
+              <Button variant="link" onClick={exploreDemo} className={`${heroLink} w-full px-0 text-[16px] font-semibold hover:text-primary-foreground md:w-auto md:text-[18px] lg:text-[16px]`}>
+                <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                Explore the demo
+              </Button>
+            </motion.div>
+            <p className="mt-3 text-center text-[14px] font-normal leading-[1.5] text-primary-foreground md:text-[16px] lg:mt-0 lg:text-left lg:text-[14px]">
+              Look around with sample data. No sign-up needed.
+            </p>
+
+            <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-6 flex w-full flex-col gap-0 rounded-xl border border-primary-foreground/20 bg-primary-foreground/[0.07] px-4 py-3 text-left text-sm font-medium md:mt-8 md:max-w-[656px] md:flex-row md:flex-wrap md:items-center md:gap-x-6 md:rounded-2xl md:px-6 md:py-4 md:text-base lg:mx-0 lg:mt-4 lg:max-w-[560px] lg:px-5 lg:py-2 lg:text-sm">
               {[
                 { icon: Lock, text: 'Your bank login stays with Plaid' },
                 { icon: Shield, text: 'Encrypted connection' },
                 { icon: EyeOff, text: 'We never sell your data' },
               ].map(({ icon: Icon, text }) => (
-                <div key={text} className="flex items-center gap-3 py-1 lg:py-0">
+                <div key={text} className="flex items-center gap-3 py-1 lg:py-0.5">
                   <Icon className="h-[18px] w-[18px] shrink-0 text-accent" aria-hidden="true" />
                   <span>{text}</span>
                 </div>
               ))}
-              <Link to="/data-privacy" className={`${heroLink} relative font-semibold lg:min-h-0 lg:border-l lg:border-primary-foreground/20 lg:pl-4 xl:pl-6 lg:after:absolute lg:after:inset-x-0 lg:after:top-1/2 lg:after:h-11 lg:after:-translate-y-1/2 lg:after:content-['']`}>
+              <Link to="/data-privacy" className={`${heroLink} font-semibold`}>
                 How we protect your data
               </Link>
             </motion.div>
 
-            <motion.div {...heroMotion} className="mt-6 flex justify-center md:mt-8 lg:mt-6 lg:justify-start">
-              <Button variant="link" onClick={exploreDemo} className={`${heroLink} w-full px-0 text-[16px] font-semibold hover:text-primary-foreground md:w-auto md:text-[18px]`}>
-                <PlayCircle className="h-[18px] w-[18px]" aria-hidden="true" />
-                Explore the demo
-              </Button>
-            </motion.div>
-            <p className="mt-3 text-center text-[14px] font-normal leading-[1.5] text-primary-foreground md:text-[16px] lg:mt-1 lg:text-left">
-              Look around with sample data. No sign-up needed.
-            </p>
-
-            {/* Desktop only: the photo fills the right column beside the copy. */}
-            <motion.div {...heroMotion} className="relative hidden lg:!col-start-2 lg:row-span-6 lg:row-start-1 lg:block">
-              <img
-                src={heroLaptop.url}
-                alt="A woman on her sofa in the evening with the Zero Hero dashboard open on her laptop"
-                width={1260}
-                height={1008}
-                decoding="async"
-                className="absolute inset-0 h-full w-full rounded-2xl object-cover shadow-2xl"
-              />
-            </motion.div>
-
-            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-6 grid w-full max-w-[656px] lg:order-2 lg:!col-span-2 rounded-2xl border border-primary-foreground/[0.32] bg-primary-foreground/[0.07] px-5 py-6 text-left md:mt-8 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8 md:px-8">
-              <div className="flex items-center justify-between border-b border-primary-foreground/[0.32] pb-3 md:block md:border-b-0 md:border-r md:pb-0 md:pr-8">
+            <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-6 grid w-full max-w-[656px] rounded-2xl border border-primary-foreground/[0.32] bg-primary-foreground/[0.07] px-5 py-6 text-left md:mt-8 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8 md:px-8 lg:mx-0 lg:mt-4 lg:max-w-[560px] lg:gap-4 lg:px-5 lg:py-3">
+              <div className="flex items-center justify-between border-b border-primary-foreground/[0.32] pb-3 md:block md:border-b-0 md:border-r md:pb-0 md:pr-8 lg:pr-4">
                 <p className="text-sm font-semibold uppercase tracking-[1.2px]">Budgeting</p>
-                <p className="text-[17px] font-bold md:mt-1 md:text-[22px]">Free</p>
+                <p className="text-[17px] font-bold md:mt-1 md:text-[22px] lg:text-[18px]">Free</p>
                 <p className="hidden text-sm md:block">Budget and debt plan</p>
               </div>
-              <div className="flex items-start justify-between gap-3 pt-3 md:block md:border-r md:border-primary-foreground/[0.32] md:pt-0 md:pr-8">
+              <div className="flex items-start justify-between gap-3 pt-3 md:block md:border-r md:border-primary-foreground/[0.32] md:pt-0 md:pr-8 lg:pr-4">
                 <p className="text-sm font-semibold uppercase tracking-[1.2px]">Bank linking</p>
                 <div className="text-right md:text-left">
-                  <p className="whitespace-nowrap text-[17px] font-bold md:mt-1 md:text-[22px]">$10/mo or $99/yr</p>
+                  <p className="whitespace-nowrap text-[17px] font-bold md:mt-1 md:text-[22px] lg:text-[18px]">$10/mo or $99/yr</p>
                   <p className="text-sm">after a 7-day free trial</p>
                 </div>
               </div>
-              <Link to="/pricing" className={`${heroLink} mt-4 text-base font-semibold md:mt-0`}>See pricing</Link>
+              <Link to="/pricing" className={`${heroLink} mt-4 text-base font-semibold md:mt-0 lg:text-sm`}>See pricing</Link>
             </motion.div>
 
-            <motion.div {...heroMotion} className="mt-4 flex justify-center lg:order-3 lg:!col-span-2">
+            <motion.div {...heroMotion} className="mt-4 flex justify-center lg:justify-start">
               <ProductHuntBadge theme="dark" />
             </motion.div>
           </div>
-          <ScrollCue targetId="principles-section" />
+          {/* Keeps the scroll cue over the copy half, and out of the way on short desktop screens. */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-1/2 lg:[@media(max-height:899px)]:hidden">
+            <ScrollCue targetId="principles-section" />
+          </div>
         </section>
 
         {/* Principles Section */}

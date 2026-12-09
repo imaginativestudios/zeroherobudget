@@ -58,16 +58,17 @@ test.describe('calmer first visit and demo exit', () => {
     });
   }
 
-  test('See it in action preview plays the demo video on request', async ({ page }) => {
+  test('See it in action has a visitor-controlled inline demo video', async ({ page }) => {
     await page.goto('/');
     const hero = page.getByRole('region', { name: 'Welcome to Zero Hero', exact: true });
-    await expect(page.locator('video')).toHaveCount(0);
-    await expect(hero.getByRole('button', { name: /Watch the demo/ })).toHaveCount(0);
-    await page.getByRole('button', { name: /Watch the demo/ }).click();
-    const dialog = page.getByRole('dialog', { name: 'Zero Hero product demo' });
-    await expect(dialog.locator('video')).toHaveAttribute('src', /zero-hero-product-demo\.mp4$/);
-    await page.keyboard.press('Escape');
-    await expect(page.locator('video')).toHaveCount(0);
+    const video = page.locator('video[aria-label="Zero Hero product demo"]');
+    await expect(video).toHaveAttribute('src', /zero-hero-product-demo\.mp4$/);
+    await expect(video).toHaveAttribute('controls', '');
+    await expect(video).toHaveAttribute('playsinline', '');
+    await expect(video).toHaveAttribute('preload', 'metadata');
+    await expect(video).not.toHaveAttribute('autoplay', '');
+    await expect(hero.locator('video')).toHaveCount(0);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
   test('hero demo link opens the sample dashboard', async ({ page }) => {

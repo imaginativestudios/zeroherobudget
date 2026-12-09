@@ -6,7 +6,6 @@ import { AuthModal } from '@/components/AuthModal';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
 import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
-import { DeviceMockups } from '@/components/DeviceMockups';
 import { ArrowRight, Shield, TrendingDown, Heart, Zap, Sprout, ChevronRight, PlayCircle, Building2, CreditCard, Lock, EyeOff } from 'lucide-react';
 import { loadDemoData } from '@/lib/demoDataLoader';
 import { useToast } from '@/hooks/use-toast';
@@ -365,7 +364,7 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Demo Section with Device Mockups */}
+        {/* Inline product demo */}
         <section className="py-16 sm:py-24 bg-background/80 backdrop-blur-sm">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center mb-12 sm:mb-16">
@@ -377,12 +376,8 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="mb-12 px-0">
+            <div className="mx-auto max-w-5xl">
               <DemoVideoPreview />
-            </div>
-
-            <div className="max-w-5xl mx-auto [&>div]:flex-wrap sm:[&>div]:flex-nowrap">
-              <DeviceMockups />
             </div>
             <div className="mt-8 text-center">
               <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal py-3 text-base">

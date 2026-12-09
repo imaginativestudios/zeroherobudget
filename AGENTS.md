@@ -59,3 +59,6 @@
 
 ## Share previews
 - Title and description for every public page live in `src/lib/publicRouteMeta.ts`; pages spread them into `<SEO>` and `vite-route-head.ts` writes a per-path HTML copy at build (excluded from the service worker precache), because link-preview crawlers do not run JavaScript. Add a public page to that map, not as literals in the page.
+
+## Landing demo
+- Render the product demo inline with native controls, no autoplay, and metadata-only preload so visitors choose when playback and audio begin.

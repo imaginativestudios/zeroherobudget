@@ -1,4 +1,10 @@
 import { test as base, expect, Page } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+
+/** Local photo used in place of Lovable-hosted images during visual tests. */
+const LOVABLE_IMAGE_STAND_IN = fileURLToPath(
+  new URL('../../src/assets/product/home-evening-realistic.webp', import.meta.url),
+);
 
 type VisualTestOptions = {
   waitForFonts?: boolean;
@@ -28,6 +34,18 @@ export const test = base.extend<{
   locale: 'en-US',
   reducedMotion: 'reduce',
   visualPage: async ({ page }, use) => {
+    // Assets uploaded through Lovable (`*.asset.json` imports) are served from
+    // /__l5e/assets-v1/... by Lovable's hosting only; the Vite dev server CI
+    // runs against has no such route, so the landing hero photo rendered as a
+    // broken image with its alt text and would have been baked into baselines.
+    // Serve a local stand-in photo for image requests so captures show a real
+    // image. Anything else (the demo video) is aborted: its <video> keeps its
+    // local poster, which is all a screenshot shows anyway.
+    await page.route('**/__l5e/assets-v1/**', (route) =>
+      /\.(webp|png|jpe?g|avif|gif)$/i.test(new URL(route.request().url()).pathname)
+        ? route.fulfill({ path: LOVABLE_IMAGE_STAND_IN, contentType: 'image/webp' })
+        : route.abort(),
+    );
     // Freeze demo dates before seedDemoData's first navigation, without pausing timers.
     await page.clock.setFixedTime(new Date('2026-06-15T12:00:00Z'));
     // Keep randomly selected content reproducible across fresh pages and CI runs.

@@ -80,9 +80,9 @@ export default function Landing() {
       title: 'Establish your budget',
       quote: 'You cannot plan what you have not written down.',
       milestones: [
-        'Complete onboarding',
-        'Log your first month of transactions',
-        'Set spending categories',
+        'Add your income and debts, about two minutes',
+        'See your payoff order and debt-free date',
+        'Log transactions as the month goes',
       ],
     },
     {
@@ -232,12 +232,14 @@ export default function Landing() {
 
             {/* The price stays up front, as one quiet line instead of a card. */}
             <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-2 flex w-full max-w-[656px] flex-wrap items-center justify-center gap-x-2 text-sm text-primary-foreground/80 lg:mx-0 lg:max-w-[560px] lg:justify-start">
-              <span>Budgeting</span>
+              <span>Budgeting and payoff plan</span>
               <span className="font-semibold text-primary-foreground">Free</span>
               <span aria-hidden="true">·</span>
               <span>Bank linking</span>
               <span className="whitespace-nowrap font-semibold text-primary-foreground">$10/mo or $99/yr</span>
               <span>after a 7-day free trial</span>
+              <span aria-hidden="true">·</span>
+              <span>Card required for trial. Cancel before day 7 and you won't be charged.</span>
               <Link to="/pricing" className={`${heroLink} ml-2 font-semibold`}>See pricing</Link>
             </motion.div>
 
@@ -281,10 +283,10 @@ export default function Landing() {
               {principles.map((principle, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={reducedMotion ? false : { y: 12 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.15 }}
+                  transition={{ duration: 0.18, delay: reducedMotion ? 0 : idx * 0.04 }}
                   className="bg-card border border-border rounded-xl p-6 sm:p-8 hover:shadow-royal transition-all duration-300 hover:scale-[1.02]"
                 >
                   <principle.icon className="w-10 h-10 sm:w-12 sm:h-12 text-primary mb-4" aria-hidden="true" />
@@ -320,10 +322,10 @@ export default function Landing() {
               {howItWorksSteps.map((level, idx) => (
                 <motion.div
                   key={level.level}
-                  initial={{ opacity: 0, x: idx % 2 === 0 ? -30 : 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={reducedMotion ? false : { x: idx % 2 === 0 ? -12 : 12 }}
+                  whileInView={{ x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  transition={{ duration: 0.18, delay: reducedMotion ? 0 : idx * 0.04 }}
                   className={`relative flex items-start gap-4 sm:gap-8 mb-8 sm:mb-12 ${
                     idx % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'
                   }`}

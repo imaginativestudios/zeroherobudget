@@ -23,10 +23,10 @@ test.describe('Stripe Checkout Integration', () => {
     await page.goto('/pricing');
     await page.getByRole('button', { name: /monthly/i }).click();
     await expect(page.getByText('$10', { exact: true })).toBeVisible();
-    await expect(page.getByText('Free for 7 days, then $10/month. Cancel anytime.', { exact: true })).toBeVisible();
+    await expect(page.getByText("Card required to start. Free for 7 days, then $10/month. Cancel before day 7 and you won't be charged.", { exact: true })).toBeVisible();
     await page.getByRole('button', { name: /annual/i }).click();
     await expect(page.getByText('$99', { exact: true })).toBeVisible();
-    await expect(page.getByText('Free for 7 days, then $99/year. Cancel anytime.', { exact: true })).toBeVisible();
+    await expect(page.getByText("Card required to start. Free for 7 days, then $99/year. Cancel before day 7 and you won't be charged.", { exact: true })).toBeVisible();
   });
 
   test('trial period messaging is accurate', async ({ page }) => {

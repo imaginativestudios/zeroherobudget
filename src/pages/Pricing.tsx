@@ -347,7 +347,7 @@ const Pricing = () => {
                     <span className="text-sm text-muted-foreground">Forever</span>
                   </div>
                   <ul className="space-y-3 flex-1">
-                    {['Budgets and spending', 'Debt payoff strategies', 'Reports and achievements'].map((item) => (
+                    {['Budgets and spending', 'Payoff order and debt-free date', 'Reports and achievements'].map((item) => (
                       <li key={item} className="flex items-center gap-2 text-sm text-foreground">
                         <Check className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                         <span>{item}</span>
@@ -412,7 +412,7 @@ const Pricing = () => {
                       )}
                     </Button>
                     <p className="text-xs text-muted-foreground text-center">
-                      Free for 7 days, then ${selectedPrice.amount}/{selectedInterval === 'annual' ? 'year' : 'month'}. Cancel anytime.
+                      Card required to start. Free for 7 days, then ${selectedPrice.amount}/{selectedInterval === 'annual' ? 'year' : 'month'}. Cancel before day 7 and you won't be charged.
                     </p>
                   </div>
                 </CardContent>

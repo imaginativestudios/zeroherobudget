@@ -15,9 +15,9 @@ test.describe('Subscription Flow', () => {
   test('billing interval changes the displayed renewal amount', async ({ page }) => {
     await page.goto('/pricing');
     await page.getByRole('button', { name: /monthly/i }).click();
-    await expect(page.getByText('Free for 7 days, then $10/month. Cancel anytime.', { exact: true })).toBeVisible();
+    await expect(page.getByText("Card required to start. Free for 7 days, then $10/month. Cancel before day 7 and you won't be charged.", { exact: true })).toBeVisible();
     await page.getByRole('button', { name: /annual/i }).click();
-    await expect(page.getByText('Free for 7 days, then $99/year. Cancel anytime.', { exact: true })).toBeVisible();
+    await expect(page.getByText("Card required to start. Free for 7 days, then $99/year. Cancel before day 7 and you won't be charged.", { exact: true })).toBeVisible();
   });
 
   test('trial messaging is visible', async ({ page }) => {

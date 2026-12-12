@@ -14,6 +14,22 @@ Deno.test("profile updates cannot self-grant beta access, including administrato
   assertFalse(betaGuard.includes("has_role"));
 });
 
+Deno.test("profile guard triggers run as the caller so their trusted-role check means something", async () => {
+  // Inside SECURITY DEFINER, current_user is the owner (postgres), so the
+  // guards' "current_user IN ('postgres', ...)" bypass let every caller through.
+  const sql = await read("../migrations/20261212180200_profile_guards_security_invoker.sql");
+  for (const fn of [
+    "prevent_profile_subscription_field_changes",
+    "force_profile_privileged_defaults_on_insert",
+  ]) {
+    const start = sql.indexOf(`CREATE OR REPLACE FUNCTION public.${fn}()`);
+    assert(start >= 0, `${fn} is redefined`);
+    const header = sql.slice(start, sql.indexOf("AS $function$", start));
+    assertStringIncludes(header, "SECURITY INVOKER");
+    assertFalse(header.includes("SECURITY DEFINER"));
+  }
+});
+
 Deno.test("public waitlist email never reads or delivers unsubscribe tokens", async () => {
   const handler = await read("subscribe-waitlist/index.ts");
   const template = await read("subscribe-waitlist/_templates/waitlist-welcome.tsx");

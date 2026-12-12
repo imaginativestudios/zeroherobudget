@@ -42,6 +42,18 @@ Deno.test("administrators are rejected before beta invite consumption", async ()
   assert(claim > rejection);
 });
 
+Deno.test("administrators cannot remove their own roles to redeem beta invitations", async () => {
+  const sql = await read("../migrations/20261212152755_c60df882-4fe3-415e-9ba1-cb2c8ab17694.sql");
+  assertStringIncludes(sql, 'ALTER POLICY "Admins can delete roles" ON public.user_roles');
+  assertStringIncludes(sql, "public.has_role(auth.uid(), 'admin'::public.app_role) AND user_id <> auth.uid()");
+  // The migration exercises the real policy as an authenticated caller and
+  // rolls back its fixtures, checking denial for self and permission for others.
+  assertStringIncludes(sql, "SET LOCAL ROLE authenticated");
+  assertStringIncludes(sql, "IF removed_count <> 0 THEN");
+  assertStringIncludes(sql, "IF removed_count <> 1 THEN");
+  assertStringIncludes(sql, "EXCEPTION WHEN SQLSTATE 'Z0001' THEN");
+});
+
 Deno.test("bank reconnections cannot bypass the entitlement check", async () => {
   const source = await read("create-link-token/index.ts");
   const accessCheck = source.indexOf("await hasBankLinkingAccess");

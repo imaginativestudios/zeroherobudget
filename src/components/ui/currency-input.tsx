@@ -29,7 +29,9 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
     return (
       <div 
         className={cn(
-          "flex items-center rounded-md border border-input bg-background ring-offset-background",
+          "flex h-11 sm:h-10 w-full items-center rounded-xl border border-input/50 bg-muted/30 ring-offset-background transition-all duration-200",
+          "hover:border-border hover:bg-muted/50",
+          "focus-within:bg-background focus-within:border-primary/50",
           "focus-within:ring-2 focus-within:ring-inset focus-within:ring-primary/30 focus-within:ring-offset-0",
           variantClasses[variant],
           className
@@ -62,7 +64,9 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
             onBlur?.(e);
           }}
           className={cn(
-            "border-0 focus-visible:ring-0 focus-visible:ring-offset-0",
+            "h-full sm:h-full min-w-0 rounded-none border-0 bg-transparent",
+            "hover:border-0 hover:bg-transparent",
+            "focus-visible:rounded-none focus-visible:border-0 focus-visible:bg-transparent focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0",
             prefix && "pl-1",
             suffix && "pr-1"
           )}

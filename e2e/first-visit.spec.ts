@@ -26,6 +26,11 @@ test.describe('calmer first visit and demo exit', () => {
     // The two starting paths, in order: sign up first, demo second.
     await expect(hero.getByText('Free to start, with guided setup. The demo uses sample data, no sign-up needed.')).toBeVisible();
     await expect(hero.getByRole('button', { name: 'Explore the demo', exact: true })).toHaveCount(1);
+    // Sign-up is US only; visitors learn that here, not at the end of onboarding.
+    const usOnly = hero.getByTestId('us-only-notice');
+    await expect(usOnly).toHaveText('Zero Hero accounts are US only for now. Anyone can use the free debt calculator and the demo.');
+    await expect(usOnly.getByRole('link', { name: 'debt calculator', exact: true })).toHaveAttribute('href', '/debt-payoff-calculator');
+    await expect(usOnly.getByRole('button', { name: 'demo', exact: true })).toBeVisible();
     // Hold for 5 seconds, past the old 3s install banner and 1.5s Zoe timers.
     await page.waitForTimeout(5000);
     await expect(page.getByText(/Install Zero Hero/)).toHaveCount(0);

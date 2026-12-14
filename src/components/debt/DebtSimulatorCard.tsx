@@ -24,6 +24,9 @@ interface DebtSimulatorCardProps {
   debts: DebtItem[];
   currentStrategy: 'Snowball' | 'Avalanche';
   extraBudget: number;
+  /** Part of extraBudget that the user added to their plan from this simulator. */
+  planExtra?: number;
+  onRemovePlanExtra?: () => void;
   onApplyPlan?: (strategy: 'Snowball' | 'Avalanche', extraAmount: number) => void;
 }
 
@@ -31,6 +34,8 @@ export function DebtSimulatorCard({
   debts,
   currentStrategy,
   extraBudget,
+  planExtra = 0,
+  onRemovePlanExtra,
   onApplyPlan,
 }: DebtSimulatorCardProps) {
   const [simStrategy, setSimStrategy] = useState<'Snowball' | 'Avalanche'>(currentStrategy);
@@ -129,7 +134,7 @@ export function DebtSimulatorCard({
                 <span className="text-sm text-muted-foreground flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5" /> Time to Freedom
                 </span>
-                <span className="font-bold text-foreground">
+                <span className="font-bold text-foreground" data-testid="current-months">
                   {realityPlan.months > 0 ? `${realityPlan.months} months` : '—'}
                 </span>
               </div>
@@ -137,13 +142,32 @@ export function DebtSimulatorCard({
                 <span className="text-sm text-muted-foreground flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5" /> Debt-Free By
                 </span>
-                <span className="font-bold text-foreground">{realityPlan.debtFreeDate}</span>
+                <span className="font-bold text-foreground" data-testid="current-debt-free-date">{realityPlan.debtFreeDate}</span>
               </div>
             </div>
 
             <div className="text-xs text-muted-foreground pt-1 border-t border-border">
               Strategy: <span className="font-medium text-foreground capitalize">{currentStrategy}</span>
               {' · '}Extra: <span className="font-medium text-foreground">{formatCurrency(extraBudget)}/mo</span>
+              {planExtra > 0 && (
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1" data-testid="plan-extra">
+                  <span>
+                    Includes <span className="font-medium text-foreground">{formatCurrency(planExtra)}/mo</span> you added to your plan
+                  </span>
+                  {onRemovePlanExtra && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={onRemovePlanExtra}
+                      className="min-h-11 sm:min-h-9"
+                      aria-label={`Remove the extra ${formatCurrency(planExtra)} a month from your plan`}
+                    >
+                      Remove
+                    </Button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -295,7 +319,11 @@ export function DebtSimulatorCard({
         {hasImpact && onApplyPlan && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <Button
-              onClick={() => onApplyPlan(simStrategy, simExtra)}
+              onClick={() => {
+                onApplyPlan(simStrategy, simExtra);
+                // The applied amount is now part of the current path, so the what-if starts over.
+                setSimExtra(0);
+              }}
               variant="royal"
               className="w-full sm:w-auto"
             >

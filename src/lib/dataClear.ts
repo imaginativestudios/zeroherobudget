@@ -22,6 +22,7 @@ const LOCAL_STORAGE_KEYS = [
   // Settings & preferences
   'bdt_income',
   'bdt_strategy',
+  'bdt_plan_extra',
   'bdt_expenses',
   'bdt_assets',
   'bdt_debts',
@@ -107,6 +108,7 @@ export function clearSelectiveData(userId: string, options: ClearDataOptions): n
     // Income and strategy
     safeLocalStorage.removeItem(`${userId}_bdt_income`);
     safeLocalStorage.removeItem(`${userId}_bdt_strategy`);
+    safeLocalStorage.removeItem(`${userId}_bdt_plan_extra`);
     
     // Achievements
     safeLocalStorage.removeItem(`${userId}_achievements`);

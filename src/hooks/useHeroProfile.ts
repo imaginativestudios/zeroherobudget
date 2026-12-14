@@ -24,6 +24,10 @@ export interface OnboardingData {
   debtType?: string;
   moatTarget?: number;
   referral?: ReferralAnswer;
+  /** Further debts carried over from the public calculator, saved alongside the primary debt. */
+  additionalDebts?: { name: string; balance: number; apr: number; minimumPayment: number }[];
+  /** Extra monthly payment carried over from the public calculator, saved to the payoff plan. */
+  planExtra?: number;
 }
 
 export interface HeroProfile {

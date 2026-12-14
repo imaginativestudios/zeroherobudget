@@ -210,6 +210,15 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     expect(debts).toHaveLength(1);
     expect(debts[0]).toMatchObject({ name: 'Honda Civic loan', type: 'auto', minimum_payment: 75 });
   });
+  test('step 1 says accounts are US only and links the calculator and the demo', async ({ page }) => {
+    await page.goto('/onboarding');
+    const usOnly = page.getByTestId('us-only-notice');
+    await expect(usOnly).toHaveText('Zero Hero accounts are US only for now. Anyone can use the free debt calculator and the demo.');
+    await expect(usOnly.getByRole('link', { name: 'debt calculator', exact: true })).toHaveAttribute('href', '/debt-payoff-calculator');
+    await usOnly.getByRole('button', { name: 'demo', exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard$/);
+  });
+
   test('can skip Step 1 (hourly wage)', async ({ page }) => {
     await page.goto('/onboarding');
     

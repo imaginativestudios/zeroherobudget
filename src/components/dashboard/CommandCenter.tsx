@@ -44,6 +44,8 @@ interface CommandCenterProps {
   income: number;
   expenses: ExpenseWithId[];
   leftover: number;
+  /** Monthly amount the payoff plan uses: leftover plus any extra saved to the plan. Defaults to leftover. */
+  payoffExtra?: number;
   strategy: 'Snowball' | 'Avalanche';
   currentBoss: Debt | null;
   freedomDate: string;
@@ -61,6 +63,7 @@ export function CommandCenter({
   income,
   expenses,
   leftover,
+  payoffExtra,
   strategy,
   currentBoss,
   freedomDate,
@@ -316,7 +319,7 @@ export function CommandCenter({
         <PayoffStrategyCard
           debts={debts}
           debtItems={debtItems}
-          leftover={leftover}
+          leftover={payoffExtra ?? leftover}
           strategy={strategy}
           freedomDate={freedomDate}
           animationDelay={0.2}

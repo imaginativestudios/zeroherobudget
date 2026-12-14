@@ -1,10 +1,15 @@
 import type { OnboardingData } from '@/hooks/useHeroProfile';
 import { safeLocalStorage } from '@/lib/safeStorage';
+import { clearCalculatorHandoff } from '@/lib/calculatorHandoff';
+import { PLAN_EXTRA_KEY, cleanPlanExtra } from '@/lib/planExtra';
 
 // Only the account returned by signup can consume this draft; never adopt another
 // account's demo/profile data merely because it signs in on the same browser.
 export function stageOnboarding(userId: string, data: OnboardingData, free: boolean) {
   safeLocalStorage.setItem(`${userId}_pending_onboarding`, JSON.stringify({ data, free }));
+  // The calculator entries now travel with this account's draft, so the
+  // browser-session copy is no longer needed.
+  clearCalculatorHandoff();
 }
 
 export function applyPendingOnboarding(userId: string) {
@@ -46,6 +51,25 @@ export function applyPendingOnboarding(userId: string) {
         type: data.debtType || 'credit_card', created_at: now, updated_at: now,
       }]));
     }
+  }
+  // Debts and extra payment carried over from the public calculator.
+  const moreDebts = (data.additionalDebts ?? []).filter(debt => debt?.name && debt.balance > 0);
+  if (moreDebts.length) {
+    const key = `${userId}_debts`;
+    const debts = JSON.parse(safeLocalStorage.getItem(key) ?? '[]');
+    const now = new Date().toISOString();
+    // Stable ids keep a replay from adding the same debt twice.
+    const missing = moreDebts
+      .map((debt, index) => ({
+        id: `onboarding-${userId}-${index + 2}`, user_id: userId, name: debt.name, balance: debt.balance,
+        interest_rate: debt.apr ?? 0, minimum_payment: debt.minimumPayment || 25,
+        type: 'credit_card', created_at: now, updated_at: now,
+      }))
+      .filter(debt => !debts.some((existing: { id: string }) => existing.id === debt.id));
+    if (missing.length) safeLocalStorage.setItem(key, JSON.stringify([...debts, ...missing]));
+  }
+  if (cleanPlanExtra(data.planExtra) > 0) {
+    safeLocalStorage.setItem(`${userId}_${PLAN_EXTRA_KEY}`, JSON.stringify(cleanPlanExtra(data.planExtra)));
   }
   safeLocalStorage.removeItem(pendingKey);
 }

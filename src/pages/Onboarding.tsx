@@ -1,6 +1,9 @@
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+import { loadDemoData } from '@/lib/demoDataLoader';
+import { formatCurrency } from '@/lib/constants';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -89,7 +92,19 @@ export default function Onboarding() {
     enterDashboard,
     isCompleting,
     isDemoMode,
+    fromCalculator,
   } = useOnboardingState();
+  const navigate = useNavigate();
+
+  // Same entry as the landing page's Explore the demo button.
+  const exploreDemo = () => {
+    const result = loadDemoData();
+    if (result.loaded) {
+      navigate('/dashboard');
+      return;
+    }
+    toast.error('Demo not available', { description: result.summary });
+  };
 
   // Track slide direction for animations
   const [slideDirection, setSlideDirection] = useState(1);
@@ -113,6 +128,16 @@ export default function Onboarding() {
     data.payType === 'hourly' ? data.hourlyWage?.toString() || '' : ''
   );
   const [salaryInput, setSalaryInput] = useState(data.annualSalary?.toString() || '');
+
+  // What came over from the public calculator beyond the debt shown in the form.
+  const otherDebts = data.additionalDebts ?? [];
+  const calculatorNote = [
+    'We filled this in from the calculator.',
+    otherDebts.length > 0
+      ? `Your other ${otherDebts.length === 1 ? 'debt' : `${otherDebts.length} debts`} (${otherDebts.map(d => d.name).join(', ')}) will be saved with your plan.`
+      : '',
+    data.planExtra ? `So will your extra ${formatCurrency(data.planExtra)} a month.` : '',
+  ].filter(Boolean).join(' ');
 
   const StepIcon = currentStep <= 3 ? stepIcons[currentStep as 1 | 2 | 3] : Shield;
 
@@ -368,11 +393,30 @@ export default function Onboarding() {
                       <HeroTip>
                         We use this to show how many hours of work you buy back by paying less interest. A yearly salary counts as 40 hours a week.
                       </HeroTip>
+
+                      {!isDemoMode && (
+                        <p className="text-center text-xs text-muted-foreground" data-testid="us-only-notice">
+                          Zero Hero accounts are US only for now. Anyone can use the free{' '}
+                          <Link to="/debt-payoff-calculator" className="underline underline-offset-4 hover:text-foreground">
+                            debt calculator
+                          </Link>{' '}
+                          and the{' '}
+                          <button type="button" onClick={exploreDemo} className="underline underline-offset-4 hover:text-foreground">
+                            demo
+                          </button>
+                          .
+                        </p>
+                      )}
                     </div>
                   )}
 
                   {currentStep === 2 && (
                     <div className="space-y-4">
+                      {fromCalculator && !isDemoMode && (
+                        <p className="rounded-lg border border-border bg-muted/30 px-3 py-2 text-sm text-muted-foreground" data-testid="calculator-handoff-note">
+                          {calculatorNote}
+                        </p>
+                      )}
                       <div>
                         <Label id="debt-type-label" className="text-foreground">Debt type</Label>
                         <RadioGroup
@@ -610,7 +654,7 @@ export default function Onboarding() {
                 transition={slideTransition}
               >
                 <PricingStep
-                  setupData={{ hourlyWage: data.hourlyWage ?? undefined, payType: data.payType, annualSalary: data.annualSalary ?? undefined, debtName: data.primaryDebt?.name, debtBalance: data.primaryDebt?.balance, debtApr: data.primaryDebt?.apr, debtMinPayment: data.primaryDebt?.minimumPayment, debtType: data.primaryDebt?.type, moatTarget: data.moatTarget, referral: data.referral }}
+                  setupData={{ hourlyWage: data.hourlyWage ?? undefined, payType: data.payType, annualSalary: data.annualSalary ?? undefined, debtName: data.primaryDebt?.name, debtBalance: data.primaryDebt?.balance, debtApr: data.primaryDebt?.apr, debtMinPayment: data.primaryDebt?.minimumPayment, debtType: data.primaryDebt?.type, moatTarget: data.moatTarget, referral: data.referral, additionalDebts: data.additionalDebts?.length ? data.additionalDebts : undefined, planExtra: data.planExtra }}
                   onStartTrial={handlePricingStartTrial}
                   onSkipTrial={handlePricingSkip}
                 />

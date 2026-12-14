@@ -33,7 +33,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useIncome, useStrategy, useExpenses, useAssets } from "@/hooks/useLocalSettings";
+import { useIncome, useStrategy, useExpenses, useAssets, usePlanExtra } from "@/hooks/useLocalSettings";
+import { cleanPlanExtra } from "@/lib/planExtra";
 import { useLocalDebts } from "@/hooks/useLocalDebts";
 import { useLocalSubscriptions } from "@/hooks/useLocalSubscriptions";
 import { useLocalTransactions } from "@/hooks/useLocalTransactions";
@@ -137,6 +138,11 @@ export const Dashboard = () => {
   const totalExpenses = useMemo(() => totalPlannedExpenses(expenses), [expenses]);
   
   const leftover = useMemo(() => plannedLeftover(income, expenses), [income, expenses]);
+  // Payoff dates also count the extra monthly payment saved on the Debt payoff
+  // plan page, so the dashboard date matches that page. Budget figures keep
+  // using the plain leftover.
+  const [storedPlanExtra] = usePlanExtra();
+  const payoffExtra = leftover + cleanPlanExtra(storedPlanExtra);
   
   // Handler for inline expense editing in Command Center
   const handleExpenseChange = useCallback((id: string, newAmount: number) => {
@@ -186,7 +192,7 @@ export const Dashboard = () => {
       min: d.minimum_payment,
       apr: d.interest_rate,
       type: d.type as 'card' | 'loan'
-    })), leftover, strategy as "Snowball" | "Avalanche"), [debts, leftover, strategy]
+    })), payoffExtra, strategy as "Snowball" | "Avalanche"), [debts, payoffExtra, strategy]
   );
 
   // Calculate freedom date from schedule
@@ -572,6 +578,7 @@ export const Dashboard = () => {
           income={income || 0}
           expenses={expenses}
           leftover={leftover}
+          payoffExtra={payoffExtra}
           strategy={dashboardState.strategy}
           currentBoss={dashboardState.currentBoss}
           freedomDate={freedomDate}
@@ -617,7 +624,7 @@ export const Dashboard = () => {
           canShowShadowBudget={dashboardState.canShowShadowBudget}
           canShowFreedom={debtItems.length > 0}
           debts={debtItems}
-          extraBudget={leftover}
+          extraBudget={payoffExtra}
           strategy={dashboardState.strategy}
         />
       </motion.div>

@@ -1,9 +1,12 @@
 import { useMemo } from 'react';
 import { useUserLocalStorage } from './useUserLocalStorage';
 import { useLocalExpenses } from './useLocalExpenses';
+import { PLAN_EXTRA_KEY } from '@/lib/planExtra';
 
 // Export individual hooks for each setting
 export const useStrategy = () => useUserLocalStorage('bdt_strategy', 'Snowball');
+/** Extra monthly payment the user added to their payoff plan (per account, demo included). */
+export const usePlanExtra = () => useUserLocalStorage<number>(PLAN_EXTRA_KEY, 0);
 export const useAssets = () => useUserLocalStorage('bdt_assets', []);
 export const useGroupOrder = () => useUserLocalStorage('bdt_group_order', []);
 

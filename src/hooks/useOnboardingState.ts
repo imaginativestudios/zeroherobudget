@@ -9,6 +9,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { referralMetadata, type ReferralAnswer } from '@/lib/referralSource';
 import { safeLocalStorage } from '@/lib/safeStorage';
 import type { OnboardingDebtType } from '@/lib/debtTypes';
+import { readCalculatorHandoff, markCalculatorHandoffApplied, clearCalculatorHandoff, type HandoffDebt } from '@/lib/calculatorHandoff';
+import { usePlanExtra } from './useLocalSettings';
+import { cleanPlanExtra } from '@/lib/planExtra';
 
 export interface DebtEntry {
   name: string;
@@ -25,6 +28,10 @@ export interface OnboardingDataState {
   primaryDebt: DebtEntry | null;
   moatTarget: number;
   referral?: ReferralAnswer;
+  /** Other debts brought over from the public calculator; saved with the primary debt. */
+  additionalDebts?: HandoffDebt[];
+  /** Extra monthly payment brought over from the public calculator; saved to the payoff plan. */
+  planExtra?: number;
 }
 
 export interface UseOnboardingStateResult {
@@ -46,6 +53,8 @@ export interface UseOnboardingStateResult {
   isCompleting: boolean;
   isReturning: boolean;
   isDemoMode: boolean;
+  /** True when this visit was pre-filled from the public calculator. */
+  fromCalculator: boolean;
 }
 
 export function useOnboardingState(): UseOnboardingStateResult {
@@ -63,6 +72,15 @@ export function useOnboardingState(): UseOnboardingStateResult {
     setTrialStarted,
   } = useHeroProfile();
   const { addDebt } = useLocalDebts();
+  const [, setPlanExtra] = usePlanExtra();
+
+  // Entries from the public calculator ("Save your plan free"). Read once; a
+  // handoff already used for pre-fill is ignored so a refresh keeps edits.
+  const [handoff] = useState(() => (isDemoMode ? null : readCalculatorHandoff()));
+  const freshHandoff = handoff && !handoff.applied ? handoff : null;
+  useEffect(() => {
+    if (freshHandoff) markCalculatorHandoffApplied();
+  }, [freshHandoff]);
 
   // Check for returning user with saved progress
   const savedStep = profile.onboarding_step;
@@ -85,12 +103,14 @@ export function useOnboardingState(): UseOnboardingStateResult {
     if (canceled === 'true') {
       return 5; // Stay on pricing
     }
+    // A plan arriving from the calculator starts at the beginning, pre-filled.
+    if (freshHandoff) return 1;
     // Restore from saved progress
     return effectiveSavedStep || 1;
   });
 
   const [isCompleting, setIsCompleting] = useState(false);
-  const [isReturning, setIsReturning] = useState(!!effectiveSavedStep && effectiveSavedStep > 1);
+  const [isReturning, setIsReturning] = useState(!freshHandoff && !!effectiveSavedStep && effectiveSavedStep > 1);
 
   const [data, setData] = useState<OnboardingDataState>(() => {
     if (isDemoMode) {
@@ -109,7 +129,7 @@ export function useOnboardingState(): UseOnboardingStateResult {
         moatTarget: 1000,
       };
     }
-    return {
+    const saved: OnboardingDataState = {
       hourlyWage: effectiveSavedData?.hourlyWage || null,
       payType: effectiveSavedData?.payType ?? (effectiveSavedData?.hourlyWage ? 'hourly' : 'salary'),
       annualSalary: effectiveSavedData?.annualSalary ?? null,
@@ -122,6 +142,21 @@ export function useOnboardingState(): UseOnboardingStateResult {
       } : null,
       moatTarget: effectiveSavedData?.moatTarget || 1000,
       referral: effectiveSavedData?.referral,
+      additionalDebts: effectiveSavedData?.additionalDebts,
+      planExtra: effectiveSavedData?.planExtra,
+    };
+    if (!freshHandoff) return saved;
+    // The first debt entered in the calculator fills the debt step; the rest
+    // and the extra payment are saved with it when onboarding completes.
+    const [first, ...rest] = freshHandoff.debts;
+    return {
+      ...saved,
+      ...(freshHandoff.hourlyPay
+        ? { hourlyWage: freshHandoff.hourlyPay, payType: 'hourly' as const, annualSalary: null }
+        : {}),
+      primaryDebt: first ? { ...first, type: 'credit_card' } : saved.primaryDebt,
+      additionalDebts: rest,
+      planExtra: freshHandoff.extraPayment > 0 ? freshHandoff.extraPayment : undefined,
     };
   });
 
@@ -203,6 +238,8 @@ export function useOnboardingState(): UseOnboardingStateResult {
       debtType: currentData.primaryDebt?.type,
       moatTarget: currentData.moatTarget,
       referral: currentData.referral,
+      additionalDebts: currentData.additionalDebts?.length ? currentData.additionalDebts : undefined,
+      planExtra: currentData.planExtra,
     };
     saveOnboardingProgress(step, persistData);
   }, [saveOnboardingProgress, isDemoMode]);
@@ -268,9 +305,24 @@ export function useOnboardingState(): UseOnboardingStateResult {
       });
     }
 
+    // Debts and extra payment carried over from the public calculator
+    for (const debt of data.additionalDebts ?? []) {
+      if (!debt.name || !(debt.balance > 0)) continue;
+      addDebt({
+        name: debt.name,
+        balance: debt.balance,
+        interest_rate: debt.apr,
+        minimum_payment: debt.minimumPayment || 25,
+        type: 'credit_card',
+      });
+    }
+    // Signed-in accounts only: without one this would write into the demo profile.
+    if (user && cleanPlanExtra(data.planExtra) > 0) setPlanExtra(cleanPlanExtra(data.planExtra));
+    clearCalculatorHandoff();
+
     // Set moat target
     setProfileMoatTarget(data.moatTarget);
-  }, [data, addDebt, setProfileMoatTarget, setProfileHourlyWage]);
+  }, [data, addDebt, setProfileMoatTarget, setProfileHourlyWage, setPlanExtra, user]);
 
   const showCeremony = useCallback(() => {
     setIsCompleting(true);
@@ -337,5 +389,6 @@ export function useOnboardingState(): UseOnboardingStateResult {
     isCompleting,
     isReturning,
     isDemoMode,
+    fromCalculator: !!freshHandoff || !!data.additionalDebts?.length || cleanPlanExtra(data.planExtra) > 0,
   };
 }

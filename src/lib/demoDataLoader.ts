@@ -648,6 +648,8 @@ export function loadDemoData(): { loaded: boolean; summary: string } {
     
     // Strategy (key must match what DebtSnowball.tsx uses)
     safeLocalStorage.setItem(`${prefix}bdt_strategy`, JSON.stringify('Snowball'));
+    // The sample plan starts with no extra payment added from the simulator.
+    safeLocalStorage.removeItem(`${prefix}bdt_plan_extra`);
     
     // Consistency Streak (NEW) - for StreakTrackerWidget
     safeLocalStorage.setItem(`${prefix}bdt_consistency_streak`, JSON.stringify(DEMO_CONSISTENCY_STREAK));

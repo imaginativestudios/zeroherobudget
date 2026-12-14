@@ -213,6 +213,17 @@ export default function Landing() {
             <p className="mx-auto mt-3 max-w-[560px] text-[14px] font-normal leading-[1.5] text-primary-foreground/80 lg:mx-0">
               Free to start, with guided setup. The demo uses sample data, no sign-up needed.
             </p>
+            <p data-testid="us-only-notice" className="mx-auto mt-1 max-w-[560px] text-[14px] font-normal leading-[1.5] text-primary-foreground/80 lg:mx-0">
+              Zero Hero accounts are US only for now. Anyone can use the free{' '}
+              <Link to="/debt-payoff-calculator" className="text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
+                debt calculator
+              </Link>{' '}
+              and the{' '}
+              <button type="button" onClick={exploreDemo} className="text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
+                demo
+              </button>
+              .
+            </p>
 
             <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-8 flex w-full max-w-[656px] flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm font-medium lg:mx-0 lg:mt-10 lg:max-w-[560px] lg:justify-start">
               {[

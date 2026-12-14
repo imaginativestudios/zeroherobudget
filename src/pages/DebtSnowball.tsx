@@ -48,7 +48,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useExpenses, useIncome } from "@/hooks/useLocalSettings";
+import { useExpenses, useIncome, usePlanExtra } from "@/hooks/useLocalSettings";
+import { cleanPlanExtra, planUpdatedMessage } from "@/lib/planExtra";
 import { plannedLeftover } from "@/lib/budgetMath";
 import { SwipeablePageWrapper } from '@/components/SwipeablePageWrapper';
 import { generateDebtCoachTips } from "@/lib/debtInsights";
@@ -71,7 +72,12 @@ export const DebtSnowball = () => {
   // position outright.
   const [debtPendingDelete, setDebtPendingDelete] = useState<DebtItem | null>(null);
 
-  const leftover = plannedLeftover(income, expenses);
+  const budgetLeftover = plannedLeftover(income, expenses);
+  // The extra the user added from the simulator is part of the plan: every
+  // payoff figure on this page uses the budget leftover plus that amount.
+  const [storedPlanExtra, setPlanExtra] = usePlanExtra();
+  const planExtra = cleanPlanExtra(storedPlanExtra);
+  const leftover = budgetLeftover + planExtra;
 
   // Core calculations
   const currentPlan = useMemo(() =>
@@ -116,11 +122,25 @@ export const DebtSnowball = () => {
     [debts, leftover, strategy]
   );
 
-  const handleApplySimPlan = (simStrategy: "Snowball" | "Avalanche", _simExtra: number) => {
+  const handleApplySimPlan = (simStrategy: "Snowball" | "Avalanche", simExtra: number) => {
+    const added = cleanPlanExtra(simExtra);
+    const nextPlan = calculatePayoffPlan(debts, leftover + added, simStrategy);
+    const bothClear = currentPlan.debtFreeDate !== '—' && nextPlan.debtFreeDate !== '—';
     setStrategy(simStrategy);
-    toast.success(`Applied ${simStrategy} strategy!`, {
+    if (added > 0) setPlanExtra(planExtra + added);
+    toast.success(planUpdatedMessage({
+      added,
+      switchedTo: simStrategy !== strategy ? simStrategy : undefined,
+      debtFreeDate: nextPlan.debtFreeDate,
+      monthsSooner: bothClear ? currentPlan.months - nextPlan.months : 0,
+    }), {
       icon: <CheckCircle2 className="h-5 w-5 text-success" />,
     });
+  };
+
+  const handleRemovePlanExtra = () => {
+    setPlanExtra(0);
+    toast.success(`Removed ${formatCurrency(planExtra)} a month from your plan`);
   };
 
   const totalDebt = debts.filter(d => d.balance > 0).reduce((sum, d) => sum + d.balance, 0);
@@ -272,6 +292,8 @@ export const DebtSnowball = () => {
           debts={debts}
           currentStrategy={strategy as "Snowball" | "Avalanche"}
           extraBudget={leftover}
+          planExtra={planExtra}
+          onRemovePlanExtra={handleRemovePlanExtra}
           onApplyPlan={handleApplySimPlan}
         />
 

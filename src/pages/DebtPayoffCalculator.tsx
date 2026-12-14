@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { CurrencyInput } from '@/components/ui/currency-input';
 import { Label } from '@/components/ui/label';
+import { saveCalculatorHandoff } from '@/lib/calculatorHandoff';
 import { calculatePayoffPlan, type DebtItem, type PayoffPlan } from '@/lib/debtCalculations';
 
 const MAX_DEBTS = 10;
@@ -106,7 +107,7 @@ export default function DebtPayoffCalculator() {
               })}
             </div>
             <p className="text-sm text-muted-foreground">Estimates use monthly interest, fixed minimum payments, and your extra payment starting this month. They exclude fees, rate changes, and new borrowing. This is an estimate, not financial advice.</p>
-            <Button asChild size="lg" className="min-h-11"><Link to="/onboarding">Save your plan free<ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></Button>
+            <Button asChild size="lg" className="min-h-11"><Link to="/onboarding" onClick={() => saveCalculatorHandoff(debts, Number(extra), Number(hourlyPay))}>Save your plan free<ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></Button>
           </section>
         )}
         <section className="border-t border-border pt-12" aria-labelledby="guide-title">

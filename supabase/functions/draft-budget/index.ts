@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCors } from "../_shared/cors.ts";
 import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
-import { alignDraftToStrategy, extraLineName, parseStrategy, strategyReason, strategyTarget, type CoachDebt } from "./strategy.ts";
+import { alignDraftToStrategy, debtExtraFloor, extraLineName, keepDebtExtra, parseStrategy, strategyReason, strategyTarget, type CoachDebt, type ExistingLine } from "./strategy.ts";
 
 function escapeHtml(str: string): string {
   return str
@@ -75,8 +75,19 @@ serve(async (req) => {
       });
     }
 
-    const totalPlanned = (expenses || []).reduce((s: number, e: any) => s + (e.currentAmount || 0), 0);
+    const existingLines: ExistingLine[] = (Array.isArray(expenses) ? expenses : []).map((e: any) => ({
+      id: String(e?.id ?? ""),
+      name: String(e?.name || "").slice(0, 100),
+      category: String(e?.category || "").slice(0, 50),
+      currentAmount: Math.max(0, Number(e?.currentAmount) || 0),
+      isIncome: e?.isIncome === true,
+    }));
+    const totalPlanned = existingLines.reduce((s, e) => s + (e.isIncome ? 0 : e.currentAmount), 0);
     const unassigned = Math.max(0, (income || 0) - totalPlanned);
+    // Money already going to debt beyond minimums (unassigned income plus
+    // extra debt payment lines), worked out here from the budget itself.
+    // Accepting the draft must never lower it.
+    const debtFloor = Math.round(debtExtraFloor(income, existingLines));
 
     // Build 3-month category averages from transactions
     const now = new Date();
@@ -130,7 +141,7 @@ RULES:
 1. Allocate fixed bills first (Housing, Utilities, Insurance, Transportation).
 2. Use 3-month historical spending averages for variable categories (Groceries, Gas, Entertainment, Dining).
 3. ${targetDebt
-      ? `The user follows the ${strategy} payoff strategy (${strategyReason(strategy)}). Allocate 10% of any surplus to ONE new line with expenseId "new", category "Debt Payments" and the exact name "${targetLine}". Do not send extra money to any other debt. In that line's reasoning and in the summary, name the ${strategy} strategy.`
+      ? `The user follows the ${strategy} payoff strategy (${strategyReason(strategy)}). $${debtFloor} a month already goes to debt beyond minimum payments (unassigned income plus existing "Extra ... Payment" lines) and your draft must never reduce it. Leave existing "Extra ... Payment" lines at their current amounts, and put the rest of that $${debtFloor}, plus 10% of any surplus beyond it, on ONE new line with expenseId "new", category "Debt Payments" and the exact name "${targetLine}". Only money beyond that may go to savings. Do not send extra money to any other debt. If fixed bills leave less than $${debtFloor} for it, say so plainly in that line's reasoning and in the summary. In that line's reasoning and in the summary, name the ${strategy} strategy.`
       : "The user has no debt, so add no extra debt payment line."}
 4. Prioritize bills due soonest.
 5. Every dollar must have a job — total allocations should equal income (${income || 0}).
@@ -155,7 +166,7 @@ ${categoryAverages.length === 0 ? "No transaction history yet" : categoryAverage
 **Bills Due Within 14 Days:**
 ${upcomingBills.length === 0 ? "None" : upcomingBills.map((b: any) => `- ${b.name}: $${b.amount} due in ${b.daysUntilDue} days`).join("\n")}
 
-${targetDebt ? `\n**Extra payment target (${strategy}):** ${escapeHtml(targetDebt.name)}. Allocate 10% of surplus ($${Math.round(unassigned * 0.1)}) to the line "${targetLine}".` : ""}
+${targetDebt ? `\n**Extra payment target (${strategy}):** ${escapeHtml(targetDebt.name)}. Keep at least $${debtFloor} a month going to debt beyond minimums, using the line "${targetLine}".` : ""}
 
 Please draft budget allocations for ALL my categories. For each, suggest the right dollar amount and explain why.`;
 
@@ -242,7 +253,9 @@ Please draft budget allocations for ALL my categories. For each, suggest the rig
     }
 
     // Enforce the strategy target on the result, whatever the model named.
-    const parsed = alignDraftToStrategy(JSON.parse(toolCall.function.arguments), coachDebts, strategy);
+    const aligned = alignDraftToStrategy(JSON.parse(toolCall.function.arguments), coachDebts, strategy);
+    // Then make sure the money already going to debt was not reduced.
+    const parsed = keepDebtExtra(aligned, coachDebts, strategy, income, existingLines, debtFloor);
 
     return new Response(JSON.stringify(parsed), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

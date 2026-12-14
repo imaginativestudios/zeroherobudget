@@ -68,10 +68,87 @@ test('coach follows the chosen strategy in the local draft', async ({ page }) =>
   expect(drafts.avalanche.reasoning).toContain('Your Avalanche plan targets Amex next (highest interest rate first)');
 });
 
+test('coach never reduces the money already going to debt', async ({ page }) => {
+  await seedDemoData(page);
+  const out = await page.evaluate(async () => {
+    const { generateLocalDraft } = await import('/src/lib/budgetDraftEngine.ts');
+    const { monthlyDebtExtra } = await import('/src/lib/budgetMath.ts');
+    const today = new Date();
+    const soon = new Date(today.getTime() + 3 * 86400000).toISOString().slice(0, 10);
+    const debts = [
+      { name: 'Amex', balance: 3500, interest_rate: 23.99, minimum_payment: 90 },
+      { name: 'Chase Freedom', balance: 2800, interest_rate: 19.49, minimum_payment: 60 },
+    ];
+    const line = (id: string, name: string, category: string, amount: number) => ({ id, name, category, amount, is_income: false });
+    // Applies a draft the way Apply All does, then reads the shared number.
+    const run = (income: number, expenses: ReturnType<typeof line>[], extra: Record<string, unknown> = {}) => {
+      const draft = generateLocalDraft({ income, expenses, debts, transactions: [], subscriptions: [], strategy: 'Snowball', ...extra } as never);
+      const after = [
+        ...expenses.map((e) => ({ ...e, amount: draft.allocations.find((a: { expenseId: string }) => a.expenseId === e.id)?.suggestedAmount ?? e.amount })),
+        ...draft.allocations.filter((a: { expenseId: string }) => a.expenseId === 'new').map((a: { name: string; category: string; suggestedAmount: number }) => line('n', a.name, a.category, a.suggestedAmount)),
+      ];
+      const extraLine = draft.allocations.find((a: { expenseId: string; name: string }) => a.expenseId === 'new' && a.name.startsWith('Extra'));
+      return {
+        before: monthlyDebtExtra(income, expenses, 0).total,
+        after: monthlyDebtExtra(income, after, 0).total,
+        extra: extraLine?.suggestedAmount ?? 0,
+        reasoning: extraLine?.reasoning ?? '',
+        savings: draft.allocations.find((a: { category: string }) => a.category === 'Savings')?.suggestedAmount ?? 0,
+        food: draft.allocations.find((a: { name: string }) => a.name === 'Groceries')?.suggestedAmount,
+        summary: draft.summary,
+      };
+    };
+    const rent = line('r', 'Rent', 'Housing', 1000);
+    const spent = (amount: number) => ({ id: 't', date: today.toISOString().slice(0, 10), amount, category: 'Food', flow: 'out' });
+    return {
+      // $600 unassigned and an existing $100 extra line: $700 was going to debt.
+      kept: run(2000, [rent, line('g', 'Groceries', 'Food', 300), line('x', 'Extra Amex Payment', 'Debt Payments', 100)]),
+      // Spending history above the plan may not eat the debt money.
+      history: run(2000, [rent, line('g', 'Groceries', 'Food', 300)], { transactions: [spent(2400)] }),
+      // History below the plan frees money: all of the old amount stays, 10% of the rest is added.
+      freed: run(2000, [rent, line('g', 'Groceries', 'Food', 300)], { transactions: [spent(300)] }),
+      // A bill due soon takes most of it: the coach says so plainly.
+      short: run(1700, [rent, line('n1', 'Netflix', 'Entertainment', 10)], {
+        subscriptions: [{ name: 'Netflix', amount: 600, billing_cycle: 'monthly', next_billing_date: soon, is_active: true }],
+      }),
+    };
+  });
+
+  expect(out.kept.before).toBe(700);
+  expect(out.kept.after).toBe(700);
+  expect(out.kept.extra).toBe(600);
+  expect(out.kept.savings).toBe(0);
+  expect(out.kept.reasoning).toContain('This keeps the $600 a month that was already going to debt beyond minimums');
+  expect(out.kept.summary).toContain("I've kept the $600 a month already going to debt beyond minimums, pointed at Chase Freedom, the next debt in your Snowball plan");
+
+  expect(out.history.before).toBe(700);
+  expect(out.history.food).toBe(300);
+  expect(out.history.after).toBe(700);
+
+  expect(out.freed.food).toBeLessThan(300);
+  expect(out.freed.extra).toBe(700 + Math.floor((300 - out.freed.food!) * 0.1));
+  expect(out.freed.after).toBeGreaterThan(700);
+  expect(out.freed.savings).toBe(2000 - 1000 - out.freed.food! - out.freed.extra);
+
+  expect(out.short.before).toBe(690);
+  expect(out.short.after).toBe(100);
+  expect(out.short.savings).toBe(0);
+  expect(out.short.reasoning).toContain('$690 a month was going to debt beyond minimums, but your fixed bills now leave $100 for it, $590 less than before.');
+  expect(out.short.summary).toContain('Your fixed bills leave $100 a month for debt beyond minimums, down from $690 before this draft.');
+});
+
 test('after Apply All the dashboard, surplus card, simulator and coach agree', async ({ page }) => {
   test.setTimeout(90000);
   await seedDemoData(page);
   await page.goto('/dashboard');
+
+  // What was going to debt, and the debt-free date, before the coach.
+  const beforeText = await page.getByTestId('surplus-debt-extra').innerText();
+  const sharedBefore = Number(beforeText.replace(/,/g, '').match(/\$(\d+)/)?.[1]);
+  expect(sharedBefore).toBeGreaterThan(0);
+  const heroBefore = await page.getByTestId('hero-debt-free-date').locator('.sr-only').innerText();
+  const monthsBefore = Number(heroBefore.match(/(\d+) months away/)?.[1]);
+  expect(monthsBefore).toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Draft My Budget', exact: true }).click();
 
   // The coach targets the same debt as the Snowball plan and says so.
@@ -91,14 +168,15 @@ test('after Apply All the dashboard, surplus card, simulator and coach agree', a
     };
   }, ID);
   expect(stored.planned).toBe(5800);
-  expect(stored.extra).toBeGreaterThan(0);
-  const shared = `$${stored.extra}`;
+  // Accepting the coach never lowers the money going to debt.
+  expect(stored.extra).toBeGreaterThanOrEqual(sharedBefore);
+  const shared = `$${stored.extra.toLocaleString('en-US')}`;
 
   // Dashboard: Available for Debt and the surplus card show the same shared number.
   const available = page.locator('div').filter({ has: page.getByText('Available for Debt', { exact: true }) }).last();
   await expect(available).toContainText(shared);
   await expect(page.getByText('Left after essentials', { exact: true })).toBeVisible();
-  await expect(page.getByText('Monthly Surplus')).toHaveCount(0);
+  await expect(page.getByText('Monthly Surplus', { exact: true })).toHaveCount(0);
   await expect(page.getByTestId('surplus-debt-extra')).toHaveText(`Going to debt beyond minimums${shared}/mo`);
   const surplus = (await page.getByTestId('surplus-amount').innerText()).trim();
   await expect(page.getByText(`${surplus} is left after essentials and minimum debt payments. ${shared} of it is going to debt beyond minimums. The rest is planned for other spending and savings.`)).toBeVisible();
@@ -109,6 +187,8 @@ test('after Apply All the dashboard, surplus card, simulator and coach agree', a
   expect(await interest.innerText()).not.toBe('$0 interest');
   const heroDate = await page.getByTestId('hero-debt-free-date').locator('.sr-only').innerText();
   const months = Number(heroDate.match(/(\d+) months away/)?.[1]);
+  // The debt-free date is the same as before applying, or sooner.
+  expect(months).toBeLessThanOrEqual(monthsBefore);
 
   // Debt payoff plan: same extra, same length, same interest.
   await page.goto('/debts');

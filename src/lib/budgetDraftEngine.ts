@@ -2,6 +2,9 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Expense } from "@/hooks/useLocalExpenses";
 import type { Transaction } from "@/hooks/useLocalTransactions";
 import { strategyTargetDebt, strategyReason, type PayoffStrategy } from "@/lib/strategyTarget";
+import { isExtraDebtPaymentLine, monthlyDebtExtra } from "@/lib/budgetMath";
+
+const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 export interface BudgetAllocation {
   expenseId: string;
@@ -147,6 +150,33 @@ export function generateLocalDraft(input: DraftBudgetInput): BudgetDraft {
   fitToIncome(drafts.filter((d) => d.isFlexible), income - fixedTotal);
   fitToIncome(drafts, income);
 
+  // The budget part of the shared "going to debt beyond minimums" number
+  // before this draft (leftover plus extra debt payment lines). Accepting the
+  // draft must never lower it; the saved plan extra sits on top, untouched.
+  const targetDebt = strategyTargetDebt(debts, strategy);
+  const debtFloor = targetDebt ? monthlyDebtExtra(income, expenses, 0).total : 0;
+  const plannedTotal = () => drafts.reduce((sum, d) => sum + d.suggested, 0);
+  const keptExtra = drafts
+    .filter((d) => isExtraDebtPaymentLine(d.e))
+    .reduce((sum, d) => sum + d.suggested, 0);
+  const needed = Math.max(0, debtFloor - keptExtra);
+
+  // Flexible lines the history pushed above the user's plan give that raise
+  // back before the debt money shrinks. Only fixed bills may cut into it.
+  const gap = needed - (income - plannedTotal());
+  if (gap > 0) {
+    const raised = drafts.filter((d) => d.isFlexible && d.suggested > (d.e.amount || 0));
+    const totalRaise = raised.reduce((sum, d) => sum + d.suggested - (d.e.amount || 0), 0);
+    const giveBack = Math.min(gap, totalRaise);
+    if (giveBack > 0) {
+      raised.forEach((d) => {
+        const raise = d.suggested - (d.e.amount || 0);
+        d.suggested -= Math.min(raise, Math.ceil((raise * giveBack) / totalRaise));
+        d.reasoning = `${d.reasoning} Held closer to your plan so your extra debt payment does not shrink.`;
+      });
+    }
+  }
+
   drafts.forEach((d) => {
     remaining -= d.suggested;
     allocations.push({
@@ -158,41 +188,60 @@ export function generateLocalDraft(input: DraftBudgetInput): BudgetDraft {
     });
   });
 
-  // 2. Extra debt payment (10% of what remains), sent to the debt the user's
-  // chosen strategy targets next, so the coach, dashboard and payoff plan agree.
-  // The line name starts with "Extra" in Debt Payments, which is what the
-  // shared debt number in budgetMath counts as an extra debt payment.
-  const targetDebt = strategyTargetDebt(debts, strategy);
-  const extraDebtPayment = targetDebt && remaining > 0 ? Math.floor(remaining * 0.1) : 0;
+  // 2. Extra debt payment, sent to the debt the user's chosen strategy targets
+  // next, so the coach, dashboard and payoff plan agree. It first keeps what
+  // was already going to debt beyond minimums, then adds 10% of the surplus
+  // beyond that. The line name starts with "Extra" in Debt Payments, which is
+  // what the shared debt number in budgetMath counts as an extra debt payment.
+  const available = Math.max(0, remaining);
+  const kept = Math.min(needed, available);
+  const bonus = targetDebt ? Math.floor((available - kept) * 0.1) : 0;
+  const extraDebtPayment = targetDebt ? Math.floor(kept + bonus) : 0;
+  const shortBy = Math.max(0, Math.round(needed - kept));
+  const targets = targetDebt
+    ? `Your ${strategy} plan targets ${targetDebt.name} next (${strategyReason(strategy)}).`
+    : "";
 
   if (targetDebt && extraDebtPayment > 0) {
     remaining -= extraDebtPayment;
+    let why = "Putting 10% of your surplus here moves your debt-free date closer.";
+    if (shortBy > 0) {
+      why = `${usd(debtFloor)} a month was going to debt beyond minimums, but your fixed bills now leave ${usd(keptExtra + extraDebtPayment)} for it, ${usd(shortBy)} less than before.`;
+    } else if (needed > 0) {
+      why = `This keeps the ${usd(needed)} a month that was already going to debt beyond minimums${bonus > 0 ? `, plus ${usd(bonus)} more from your surplus` : ""}, so your debt-free date does not slip.`;
+    }
     allocations.push({
       expenseId: "new",
       name: `Extra ${targetDebt.name} Payment`,
       category: "Debt Payments",
       suggestedAmount: extraDebtPayment,
-      reasoning: `Your ${strategy} plan targets ${targetDebt.name} next (${strategyReason(strategy)}). Putting 10% of your surplus here moves your debt-free date closer.`,
+      reasoning: `${targets} ${why}`,
     });
   }
 
-  // 3. Distribute remaining to savings or emergency fund
+  // 3. Only money beyond the debt amount goes to savings or the emergency fund
   if (remaining > 0) {
     allocations.push({
       expenseId: "new",
       name: "Emergency Fund / Savings",
       category: "Savings",
       suggestedAmount: Math.floor(remaining),
-      reasoning: `$${Math.floor(remaining)} left unassigned. Building your safety net is a strong use of surplus dollars.`,
+      reasoning: `${usd(Math.floor(remaining))} left after your bills and debt payments. Building your safety net is a strong use of surplus dollars.`,
     });
     remaining = 0;
   }
 
   // Build summary
   const totalAllocated = allocations.reduce((s, a) => s + a.suggestedAmount, 0);
-  const debtNote = targetDebt && extraDebtPayment > 0
-    ? ` I've directed 10% of your surplus to ${targetDebt.name}, the next debt in your ${strategy} plan (${strategyReason(strategy)}).`
-    : "";
+  const nextDebt = targetDebt ? `${targetDebt.name}, the next debt in your ${strategy} plan (${strategyReason(strategy)})` : "";
+  let debtNote = "";
+  if (targetDebt && shortBy > 0) {
+    debtNote = ` Your fixed bills leave ${usd(keptExtra + extraDebtPayment)} a month for debt beyond minimums, down from ${usd(debtFloor)} before this draft.${extraDebtPayment > 0 ? ` It goes to ${nextDebt}.` : ""}`;
+  } else if (targetDebt && extraDebtPayment > 0 && needed > 0) {
+    debtNote = ` I've kept the ${usd(needed)} a month already going to debt beyond minimums${bonus > 0 ? ` and added ${usd(bonus)} more` : ""}, pointed at ${nextDebt}.`;
+  } else if (targetDebt && extraDebtPayment > 0) {
+    debtNote = ` I've directed 10% of your surplus to ${nextDebt}.`;
+  }
   const billNote = upcomingBills.length > 0
     ? ` ${upcomingBills.length} bill${upcomingBills.length !== 1 ? "s" : ""} due soon, and those are prioritized.`
     : "";

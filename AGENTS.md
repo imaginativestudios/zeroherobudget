@@ -64,7 +64,7 @@
 
 ## Money going to debt
 - One number, `monthlyDebtExtra` in `src/lib/budgetMath` (hook `useDebtExtra`): leftover + Debt Payments lines named "Extra ..." + `bdt_plan_extra`. All payoff and available-for-debt figures use its `total`.
-- The coach's extra payment goes to `strategyTargetDebt` (`src/lib/strategyTarget`), mirrored in `supabase/functions/draft-budget/strategy.ts`.
+- The coach's extra line targets `strategyTargetDebt` and keeps the pre-draft leftover + extra lines; mirrored in `draft-budget/strategy.ts`.
 
 ## Calculator to onboarding
 - Calculator entries reach onboarding only via sessionStorage (`src/lib/calculatorHandoff`); both completion writers save its debts and payment, so nothing leaves the browser before sign-up.

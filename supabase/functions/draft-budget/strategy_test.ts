@@ -1,5 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { alignDraftToStrategy, parseStrategy, strategyTarget } from "./strategy.ts";
+import { alignDraftToStrategy, debtExtraFloor, keepDebtExtra, parseStrategy, strategyTarget } from "./strategy.ts";
 
 const debts = [
   { name: "Best Egg Loan", balance: 14000, interestRate: 12 },
@@ -36,4 +36,73 @@ Deno.test("the extra debt line is renamed to the strategy target and names the s
   // Existing minimum-payment lines and savings are untouched.
   assertEquals(aligned.allocations.length, 3);
   assertEquals(aligned.allocations[0].suggestedAmount, 90);
+});
+
+const lines = [
+  { id: "r", name: "Rent", category: "Housing", currentAmount: 1000 },
+  { id: "g", name: "Groceries", category: "Food", currentAmount: 300 },
+  { id: "x", name: "Extra Amex Payment", category: "Debt Payments", currentAmount: 100 },
+  { id: "p", name: "Paycheck", category: "Income", currentAmount: 2000, isIncome: true },
+];
+const alloc = (expenseId: string, name: string, category: string, suggestedAmount: number) =>
+  ({ expenseId, name, category, suggestedAmount, reasoning: "Because." });
+const amount = (d: { allocations: { name: string; suggestedAmount: number }[] }, name: string) =>
+  d.allocations.find((a) => a.name === name)?.suggestedAmount;
+
+Deno.test("the floor is unassigned income plus existing extra debt lines", () => {
+  assertEquals(debtExtraFloor(2000, lines), 700);
+  assertEquals(debtExtraFloor(1000, lines), 100);
+});
+
+Deno.test("money already going to debt is kept; savings only gets what is beyond it", () => {
+  // The model sent 10% to debt and the rest to savings, and raised groceries.
+  const draft = {
+    summary: "Budget drafted.",
+    allocations: [
+      alloc("r", "Rent", "Housing", 1000),
+      alloc("g", "Groceries", "Food", 350),
+      alloc("x", "Extra Amex Payment", "Debt Payments", 100),
+      alloc("new", "Extra Chase Freedom Payment", "Debt Payments", 55),
+      alloc("new", "Emergency Fund / Savings", "Savings", 495),
+    ],
+  };
+  const kept = keepDebtExtra(draft, debts, "Snowball", 2000, lines, 700);
+  assertEquals(amount(kept, "Extra Chase Freedom Payment"), 600);
+  assertEquals(amount(kept, "Extra Amex Payment"), 100);
+  assertEquals(amount(kept, "Emergency Fund / Savings"), undefined);
+  assertEquals(amount(kept, "Groceries"), 300);
+  assertEquals(kept.allocations.reduce((s, a) => s + a.suggestedAmount, 0), 2000);
+  assertEquals(kept.summary.includes("I kept the $700 a month already going to debt beyond minimums"), true);
+  assertEquals(kept.summary.includes("Snowball"), true);
+});
+
+Deno.test("a draft that already keeps the debt money is left alone", () => {
+  const draft = {
+    summary: "Budget drafted.",
+    allocations: [
+      alloc("g", "Groceries", "Food", 200),
+      alloc("new", "Extra Chase Freedom Payment", "Debt Payments", 610),
+      alloc("new", "Emergency Fund / Savings", "Savings", 90),
+    ],
+  };
+  assertEquals(keepDebtExtra(draft, debts, "Snowball", 2000, lines, 700), draft);
+});
+
+Deno.test("when fixed bills leave less, the coach says so plainly", () => {
+  const draft = {
+    summary: "Budget drafted.",
+    allocations: [
+      alloc("r", "Rent", "Housing", 1500),
+      alloc("g", "Groceries", "Food", 300),
+      alloc("x", "Extra Amex Payment", "Debt Payments", 100),
+      alloc("new", "Emergency Fund / Savings", "Savings", 100),
+    ],
+  };
+  const kept = keepDebtExtra(draft, debts, "Snowball", 2000, lines, 700);
+  assertEquals(amount(kept, "Rent"), 1500);
+  assertEquals(amount(kept, "Extra Chase Freedom Payment"), 100);
+  assertEquals(amount(kept, "Emergency Fund / Savings"), undefined);
+  const extra = kept.allocations.find((a) => a.name === "Extra Chase Freedom Payment")!;
+  assertEquals(extra.reasoning.includes("$700 a month was going to debt beyond minimums, but your fixed bills now leave $200 for it, $500 less than before."), true);
+  assertEquals(kept.summary.includes("Your fixed bills leave $200 a month for debt beyond minimums, down from $700 before this draft."), true);
 });

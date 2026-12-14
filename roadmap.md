@@ -25,3 +25,4 @@
 - [x] One shared number for money going to debt (leftover, extra debt payment lines, saved plan extra) across dashboard, surplus card, plan, reports and triggers; coach targets the chosen strategy's next debt; dashboard payoff card no longer prints $0 interest. Not published.
 
 - [ ] On hold until after Product Hunt launch (Dec 15, 2026): "Since your last visit" dashboard card. Plan in .lovable/plan.md.
+- [x] Budget coach never reduces the money already going to debt: its extra debt line keeps at least the pre-draft amount, savings only gets what is beyond it, and a shortfall from fixed bills is stated plainly. Not published.

@@ -42,8 +42,8 @@ export function generateBehavioralHints(data: HintGeneratorData): BehavioralHint
     hints.push({
       id: 'moat-vulnerable',
       type: 'warning',
-      title: 'Build Your Safety Net',
-      message: `Your emergency fund is at ${data.moatProgress.toFixed(0)}%. Consider directing some of your ${formatCurrency(data.leftover)} monthly surplus here first for financial security.`,
+      title: 'Build your safety net',
+      message: `Your emergency fund is at ${data.moatProgress.toFixed(0)}%. Your plan sends ${formatCurrency(data.leftover)} a month to debt. If you want a cushion first, you can move some of it to your emergency fund.`,
       action: {
         label: 'View Emergency Fund',
         route: '/budgets',
@@ -72,8 +72,8 @@ export function generateBehavioralHints(data: HintGeneratorData): BehavioralHint
     hints.push({
       id: 'moat-complete-attack',
       type: 'tip',
-      title: 'Ready to Accelerate',
-      message: `Your emergency fund is secure! Your ${formatCurrency(data.leftover)} surplus can now aggressively target your ${formatCurrency(data.totalDebt)} in debt.`,
+      title: 'Ready to accelerate',
+      message: `Your emergency fund is secure. The ${formatCurrency(data.leftover)} a month in your plan is going to your ${formatCurrency(data.totalDebt)} in debt.`,
       action: {
         label: 'View Strategy',
         route: '/debts',
@@ -88,7 +88,7 @@ export function generateBehavioralHints(data: HintGeneratorData): BehavioralHint
       id: 'high-interest-warning',
       type: 'warning',
       title: 'High Interest Alert',
-      message: `You have debt at ${data.highestApr.toFixed(1)}% APR. High-interest debt grows quickly—consider Avalanche strategy to minimize interest.`,
+      message: `You have debt at ${data.highestApr.toFixed(1)}% APR. High-interest debt grows quickly. Consider Avalanche strategy to minimize interest.`,
       action: {
         label: 'Compare Strategies',
         route: '/debts',
@@ -117,8 +117,8 @@ export function generateBehavioralHints(data: HintGeneratorData): BehavioralHint
     hints.push({
       id: 'no-surplus',
       type: 'tip',
-      title: 'Find Extra Room',
-      message: 'Your budget is tight with no surplus for debt or savings. Look for expenses to trim or ways to boost income.',
+      title: 'Find extra room',
+      message: 'Your budget is tight with no extra money for debt or savings. Look for expenses to trim or ways to boost income.',
       action: {
         label: 'Review Budget',
         route: '/budgets',
@@ -144,7 +144,7 @@ export function generateBehavioralHints(data: HintGeneratorData): BehavioralHint
       id: 'moat-halfway',
       type: 'celebration',
       title: 'Halfway There!',
-      message: 'Your emergency fund is over 50% complete. Great discipline—keep building that safety net!',
+      message: 'Your emergency fund is over 50% complete. Great discipline. Keep building that safety net!',
       priority: 2,
     });
   }
@@ -154,8 +154,8 @@ export function generateBehavioralHints(data: HintGeneratorData): BehavioralHint
     hints.push({
       id: 'balanced-approach',
       type: 'tip',
-      title: 'Balanced Approach',
-      message: `Consider splitting your ${formatCurrency(data.leftover)} surplus between emergency fund and debt payoff for optimal progress.`,
+      title: 'Balanced approach',
+      message: `Your plan sends ${formatCurrency(data.leftover)} a month to debt. You could split that amount between your emergency fund and debt.`,
       priority: 3,
     });
   }

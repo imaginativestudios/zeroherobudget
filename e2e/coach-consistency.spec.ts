@@ -3,8 +3,28 @@ import { seedDemoData } from './fixtures/demo.fixture';
 import { monthlyDebtExtra, isExtraDebtPaymentLine } from '../src/lib/budgetMath';
 import { strategyTargetDebt } from '../src/lib/strategyTarget';
 import { calculateSurplusPower } from '../src/lib/debtInsights';
+import { generateBehavioralHints } from '../src/lib/behavioralHints';
 
 const ID = 'demo-hero-00000000';
+
+test('debt plan hints describe the shared amount without surplus or em dashes', () => {
+  const base = {
+    moatProgress: 10, moatTarget: 1000, moatCurrent: 100, leftover: 421,
+    totalDebt: 54000, highestApr: 24, strategy: 'Snowball' as const,
+    avalancheSavings: 0, survivalOverBudget: false, debtCount: 3, hasHighInterestDebt: true,
+  };
+  const messages = [0, 10, 50, 100].flatMap(moatProgress =>
+    generateBehavioralHints({ ...base, moatProgress, leftover: moatProgress === 0 ? 0 : 421 })
+  );
+  for (const hint of messages) {
+    expect(hint.message).not.toMatch(/surplus|\u2014|aggressively/i);
+  }
+  for (const id of ['moat-vulnerable', 'moat-complete-attack', 'balanced-approach']) {
+    expect(messages.find(hint => hint.id === id)?.message).toContain('$421 a month');
+  }
+  expect(messages.find(hint => hint.id === 'moat-vulnerable')?.action?.label).toBe('View Emergency Fund');
+  expect(messages.find(hint => hint.id === 'no-surplus')?.message).toContain('no extra money for debt or savings');
+});
 
 test('one shared number: leftover plus extra debt payment lines plus the saved plan extra', () => {
   const lines = [
@@ -175,6 +195,9 @@ test('after Apply All the dashboard, surplus card, simulator and coach agree', a
   // Dashboard: Available for Debt and the surplus card show the same shared number.
   const available = page.locator('div').filter({ has: page.getByText('Available for Debt', { exact: true }) }).last();
   await expect(available).toContainText(shared);
+  const safetyNet = page.locator('div.flex-1.space-y-2').filter({ has: page.getByText('Build your safety net', { exact: true }) });
+  await expect(safetyNet).toContainText(`Your plan sends ${shared} a month to debt.`);
+  await expect(safetyNet).not.toContainText(/surplus/i);
   await expect(page.getByText('Left after essentials', { exact: true })).toBeVisible();
   await expect(page.getByText('Monthly Surplus', { exact: true })).toHaveCount(0);
   await expect(page.getByTestId('surplus-debt-extra')).toHaveText(`Going to debt beyond minimums${shared}/mo`);

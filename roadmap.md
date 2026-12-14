@@ -22,4 +22,6 @@
 
 - [x] Visitor fixes: Apply This Plan saves the extra monthly payment to the plan with a remove control; public calculator entries pre-fill onboarding and save with the new account; US only notice on landing hero and onboarding step 1. Not published.
 
+- [x] One shared number for money going to debt (leftover, extra debt payment lines, saved plan extra) across dashboard, surplus card, plan, reports and triggers; coach targets the chosen strategy's next debt; dashboard payoff card no longer prints $0 interest. Not published.
+
 - [ ] On hold until after Product Hunt launch (Dec 15, 2026): "Since your last visit" dashboard card. Plan in .lovable/plan.md.

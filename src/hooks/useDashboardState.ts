@@ -5,12 +5,12 @@
  * to determine which UI elements should be visible.
  */
 
-import { plannedLeftover } from "@/lib/budgetMath";
+import { strategyTargetDebt } from '@/lib/strategyTarget';
 import { useMemo } from 'react';
 import { useLocalDebts, Debt } from './useLocalDebts';
 import { useLocalTransactions } from './useLocalTransactions';
 import { useHeroProfile } from './useHeroProfile';
-import { useStrategy, useIncome, useExpenses, useAssets } from './useLocalSettings';
+import { useStrategy, useIncome, useExpenses, useAssets, useDebtExtra } from './useLocalSettings';
 import { differenceInHours } from 'date-fns';
 
 export interface DashboardState {
@@ -68,6 +68,7 @@ export function useDashboardState(): DashboardState {
   const [income] = useIncome();
   const [expenses] = useExpenses();
   const [assets] = useAssets();
+  const debtExtraTotal = useDebtExtra().total;
 
   const dashboardState = useMemo(() => {
     // Calculate account age in hours using activity log's first entry
@@ -81,23 +82,11 @@ export function useDashboardState(): DashboardState {
     const activeDebtCount = activeDebts.length;
 
     // Get current boss based on strategy
-    let currentBoss: Debt | null = null;
-    if (activeDebts.length > 0) {
-      if (strategy === 'Avalanche') {
-        // Highest interest rate first
-        currentBoss = activeDebts.reduce((highest, debt) => 
-          debt.interest_rate > highest.interest_rate ? debt : highest
-        );
-      } else {
-        // Snowball: Lowest balance first
-        currentBoss = activeDebts.reduce((lowest, debt) => 
-          debt.balance < lowest.balance ? debt : lowest
-        );
-      }
-    }
+    // Same order as the payoff simulation, so every screen names the same debt.
+    const currentBoss: Debt | null = strategyTargetDebt(activeDebts, strategy);
 
     // Calculate totals for visibility checks
-    const leftover = plannedLeftover(income, expenses);
+    const leftover = debtExtraTotal;
 
     // Progressive disclosure conditions
     const hasNoDebts = debts.length === 0;
@@ -173,7 +162,7 @@ export function useDashboardState(): DashboardState {
       activeDebtCount,
       visibleFinancialCardCount,
     };
-  }, [debts, transactions, profile, strategy, income, expenses, assets, isLoadingDebts, isLoadingTransactions]);
+  }, [debts, transactions, profile, strategy, income, expenses, assets, debtExtraTotal, isLoadingDebts, isLoadingTransactions]);
 
   return dashboardState;
 }

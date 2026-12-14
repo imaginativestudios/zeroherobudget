@@ -1,12 +1,43 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { useAuth } from './useAuth';
+import { DEMO_USER_ID } from '@/lib/demoDataLoader';
+import { safeLocalStorage } from '@/lib/safeStorage';
 import { useUserLocalStorage } from './useUserLocalStorage';
 import { useLocalExpenses } from './useLocalExpenses';
-import { PLAN_EXTRA_KEY } from '@/lib/planExtra';
+import { PLAN_EXTRA_KEY, cleanPlanExtra } from '@/lib/planExtra';
+import { monthlyDebtExtra, type DebtExtra } from '@/lib/budgetMath';
 
 // Export individual hooks for each setting
 export const useStrategy = () => useUserLocalStorage('bdt_strategy', 'Snowball');
 /** Extra monthly payment the user added to their payoff plan (per account, demo included). */
-export const usePlanExtra = () => useUserLocalStorage<number>(PLAN_EXTRA_KEY, 0);
+const PLAN_EXTRA_EVENT = 'zh:plan-extra-changed';
+const subscribePlanExtra = (onChange: () => void) => {
+  window.addEventListener(PLAN_EXTRA_EVENT, onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener(PLAN_EXTRA_EVENT, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+};
+const readPlanExtra = (key: string): number => {
+  try {
+    return cleanPlanExtra(JSON.parse(safeLocalStorage.getItem(key) ?? '0'));
+  } catch {
+    return 0;
+  }
+};
+// Every mounted reader (plan page, dashboard, app-shell triggers) follows the
+// same stored value, so removing or applying the extra updates them together.
+export const usePlanExtra = (): [number, (value: number) => void] => {
+  const { user } = useAuth();
+  const key = `${user?.id ?? DEMO_USER_ID}_${PLAN_EXTRA_KEY}`;
+  const value = useSyncExternalStore(subscribePlanExtra, () => readPlanExtra(key));
+  const setValue = useCallback((next: number) => {
+    safeLocalStorage.setItem(key, JSON.stringify(cleanPlanExtra(next)));
+    window.dispatchEvent(new Event(PLAN_EXTRA_EVENT));
+  }, [key]);
+  return [value, setValue];
+};
 export const useAssets = () => useUserLocalStorage('bdt_assets', []);
 export const useGroupOrder = () => useUserLocalStorage('bdt_group_order', []);
 
@@ -41,4 +72,16 @@ export const useIncome = (): [number, (value: number | ((prev: number) => number
   );
   const fromLines = expenses.some(e => e.is_income && Number(e.amount) > 0);
   return [fromLines ? lineTotal : (Number(saved) || 0), setSaved, isLoading, fromLines];
+};
+
+/**
+ * Monthly money going to debt beyond minimums, with its parts: unassigned
+ * budget leftover, extra debt payment lines and the extra saved to the plan.
+ * Use `total` wherever a screen shows money for debt or a payoff figure.
+ */
+export const useDebtExtra = (): DebtExtra => {
+  const [income] = useIncome();
+  const [expenses] = useExpenses();
+  const [planExtra] = usePlanExtra();
+  return useMemo(() => monthlyDebtExtra(income, expenses, planExtra), [income, expenses, planExtra]);
 };

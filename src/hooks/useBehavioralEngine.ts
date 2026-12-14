@@ -13,7 +13,7 @@ import { format } from 'date-fns';
 import { useLocalExpenses } from './useLocalExpenses';
 import { useLocalDebts } from './useLocalDebts';
 import { useLocalTransactions } from './useLocalTransactions';
-import { useIncome } from './useLocalSettings';
+import { useIncome, useDebtExtra } from './useLocalSettings';
 import {
   calculateSurplusPower,
   calculateShadowCost,
@@ -48,13 +48,14 @@ export function useBehavioralEngine(): BehavioralEngineResult {
   const { debts, isLoading: debtsLoading } = useLocalDebts();
   const { transactions, isLoading: transactionsLoading } = useLocalTransactions();
   const [income] = useIncome();
+  const debtExtraTotal = useDebtExtra().total;
 
   const currentMonth = format(new Date(), 'yyyy-MM');
   const isLoading = expensesLoading || debtsLoading || transactionsLoading;
 
   const surplusPower = useMemo(() => {
-    return calculateSurplusPower(expenses, debts, income);
-  }, [expenses, debts, income]);
+    return calculateSurplusPower(expenses, debts, income, debtExtraTotal);
+  }, [expenses, debts, income, debtExtraTotal]);
 
   const highestInterestRate = useMemo(() => {
     return getHighestInterestRate(debts);

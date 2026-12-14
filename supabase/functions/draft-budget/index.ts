@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCors } from "../_shared/cors.ts";
 import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
+import { alignDraftToStrategy, extraLineName, parseStrategy, strategyReason, strategyTarget, type CoachDebt } from "./strategy.ts";
 
 function escapeHtml(str: string): string {
   return str
@@ -57,7 +58,9 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    const { income: rawIncome, expenses, debts, transactions, subscriptions } = await req.json();
+    const { income: rawIncome, expenses, debts, transactions, subscriptions, strategy: rawStrategy } = await req.json();
+    // Only the two known strategy names may reach the AI instructions.
+    const strategy = parseStrategy(rawStrategy);
     // Only a finite, non-negative number may reach the AI instructions.
     const parsedIncome = typeof rawIncome === "number" ? rawIncome : Number.NaN;
     const income = Number.isFinite(parsedIncome) && parsedIncome >= 0 && parsedIncome < 1e9
@@ -110,10 +113,15 @@ serve(async (req) => {
         daysUntilDue: Math.ceil((new Date(s.next_billing_date).getTime() - now.getTime()) / (24 * 60 * 60 * 1000)),
       }));
 
-    // High-interest debt info
-    const highInterestDebts = (debts || [])
-      .filter((d: any) => d.interestRate > 20 && d.balance > 0)
-      .sort((a: any, b: any) => b.interestRate - a.interestRate);
+    // The debt the user's chosen payoff strategy targets next. Extra debt money
+    // goes there, so the coach agrees with the dashboard and payoff plan.
+    const coachDebts: CoachDebt[] = (Array.isArray(debts) ? debts : []).map((d: any) => ({
+      name: String(d?.name || "").slice(0, 100),
+      balance: Number(d?.balance) || 0,
+      interestRate: Number(d?.interestRate) || 0,
+    }));
+    const targetDebt = strategyTarget(coachDebts, strategy);
+    const targetLine = targetDebt ? escapeHtml(extraLineName(targetDebt.name)) : "";
 
     const systemPrompt = `You are a supportive zero-based budget coach for the app "Zero Hero". 
 Your job is to suggest how to allocate every unassigned dollar to budget categories.
@@ -121,7 +129,9 @@ Your job is to suggest how to allocate every unassigned dollar to budget categor
 RULES:
 1. Allocate fixed bills first (Housing, Utilities, Insurance, Transportation).
 2. Use 3-month historical spending averages for variable categories (Groceries, Gas, Entertainment, Dining).
-3. If high-interest debt (>20% APR) exists, allocate 10% of any surplus to extra debt payments.
+3. ${targetDebt
+      ? `The user follows the ${strategy} payoff strategy (${strategyReason(strategy)}). Allocate 10% of any surplus to ONE new line with expenseId "new", category "Debt Payments" and the exact name "${targetLine}". Do not send extra money to any other debt. In that line's reasoning and in the summary, name the ${strategy} strategy.`
+      : "The user has no debt, so add no extra debt payment line."}
 4. Prioritize bills due soonest.
 5. Every dollar must have a job — total allocations should equal income (${income || 0}).
 6. For each allocation, provide a 1-sentence reasoning explaining WHY.
@@ -145,7 +155,7 @@ ${categoryAverages.length === 0 ? "No transaction history yet" : categoryAverage
 **Bills Due Within 14 Days:**
 ${upcomingBills.length === 0 ? "None" : upcomingBills.map((b: any) => `- ${b.name}: $${b.amount} due in ${b.daysUntilDue} days`).join("\n")}
 
-${highInterestDebts.length > 0 ? `\n**High-Interest Alert:** ${highInterestDebts[0].name} has ${highInterestDebts[0].interestRate}% APR. Consider allocating 10% of surplus ($${Math.round(unassigned * 0.1)}) to extra payments.` : ""}
+${targetDebt ? `\n**Extra payment target (${strategy}):** ${escapeHtml(targetDebt.name)}. Allocate 10% of surplus ($${Math.round(unassigned * 0.1)}) to the line "${targetLine}".` : ""}
 
 Please draft budget allocations for ALL my categories. For each, suggest the right dollar amount and explain why.`;
 
@@ -231,7 +241,8 @@ Please draft budget allocations for ALL my categories. For each, suggest the rig
       });
     }
 
-    const parsed = JSON.parse(toolCall.function.arguments);
+    // Enforce the strategy target on the result, whatever the model named.
+    const parsed = alignDraftToStrategy(JSON.parse(toolCall.function.arguments), coachDebts, strategy);
 
     return new Response(JSON.stringify(parsed), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

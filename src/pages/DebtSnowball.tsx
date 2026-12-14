@@ -48,9 +48,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useExpenses, useIncome, usePlanExtra } from "@/hooks/useLocalSettings";
+import { useDebtExtra, usePlanExtra } from "@/hooks/useLocalSettings";
 import { cleanPlanExtra, planUpdatedMessage } from "@/lib/planExtra";
-import { plannedLeftover } from "@/lib/budgetMath";
 import { SwipeablePageWrapper } from '@/components/SwipeablePageWrapper';
 import { generateDebtCoachTips } from "@/lib/debtInsights";
 import { cn } from "@/lib/utils";
@@ -58,8 +57,6 @@ import { cn } from "@/lib/utils";
 export const DebtSnowball = () => {
   const [debts, setDebts] = useDebtItems();
   const [strategy, setStrategy] = useUserLocalStorage("bdt_strategy", "Snowball");
-  const [income] = useIncome();
-  const [expenses] = useExpenses();
   const { transactions } = useTransactions();
   const [committedStrategy, setCommittedStrategy] = useUserLocalStorage<string | null>("bdt_committed_strategy", null);
 
@@ -72,12 +69,13 @@ export const DebtSnowball = () => {
   // position outright.
   const [debtPendingDelete, setDebtPendingDelete] = useState<DebtItem | null>(null);
 
-  const budgetLeftover = plannedLeftover(income, expenses);
-  // The extra the user added from the simulator is part of the plan: every
-  // payoff figure on this page uses the budget leftover plus that amount.
-  const [storedPlanExtra, setPlanExtra] = usePlanExtra();
-  const planExtra = cleanPlanExtra(storedPlanExtra);
-  const leftover = budgetLeftover + planExtra;
+  // Every payoff figure on this page uses the shared number for money going
+  // to debt beyond minimums (budget leftover, extra debt payment lines and the
+  // extra saved from the simulator).
+  const debtExtra = useDebtExtra();
+  const [, setPlanExtra] = usePlanExtra();
+  const planExtra = debtExtra.planExtra;
+  const leftover = debtExtra.total;
 
   // Core calculations
   const currentPlan = useMemo(() =>
@@ -293,6 +291,7 @@ export const DebtSnowball = () => {
           currentStrategy={strategy as "Snowball" | "Avalanche"}
           extraBudget={leftover}
           planExtra={planExtra}
+          budgetExtraLines={debtExtra.extraLines}
           onRemovePlanExtra={handleRemovePlanExtra}
           onApplyPlan={handleApplySimPlan}
         />

@@ -26,6 +26,8 @@ interface DebtSimulatorCardProps {
   extraBudget: number;
   /** Part of extraBudget that the user added to their plan from this simulator. */
   planExtra?: number;
+  /** Part of extraBudget that comes from extra debt payment lines in the budget. */
+  budgetExtraLines?: number;
   onRemovePlanExtra?: () => void;
   onApplyPlan?: (strategy: 'Snowball' | 'Avalanche', extraAmount: number) => void;
 }
@@ -35,6 +37,7 @@ export function DebtSimulatorCard({
   currentStrategy,
   extraBudget,
   planExtra = 0,
+  budgetExtraLines = 0,
   onRemovePlanExtra,
   onApplyPlan,
 }: DebtSimulatorCardProps) {
@@ -149,6 +152,11 @@ export function DebtSimulatorCard({
             <div className="text-xs text-muted-foreground pt-1 border-t border-border">
               Strategy: <span className="font-medium text-foreground capitalize">{currentStrategy}</span>
               {' · '}Extra: <span className="font-medium text-foreground">{formatCurrency(extraBudget)}/mo</span>
+              {budgetExtraLines > 0 && (
+                <div className="mt-2" data-testid="budget-extra-lines">
+                  Includes <span className="font-medium text-foreground">{formatCurrency(budgetExtraLines)}/mo</span> from extra debt payment lines in your budget
+                </div>
+              )}
               {planExtra > 0 && (
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1" data-testid="plan-extra">
                   <span>

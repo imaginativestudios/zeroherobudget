@@ -62,8 +62,9 @@
 ## Landing demo
 - Render the product demo inline with native controls, no autoplay, and metadata-only preload so visitors choose when playback and audio begin.
 
-## Plan extra payment
-- The simulator's applied extra is stored per account as `bdt_plan_extra` (`usePlanExtra`); payoff dates on the plan page and dashboard use leftover plus it, budget figures use plain leftover, so applying a plan never changes the budget.
+## Money going to debt
+- One number, `monthlyDebtExtra` in `src/lib/budgetMath` (hook `useDebtExtra`): leftover + Debt Payments lines named "Extra ..." + `bdt_plan_extra`. All payoff and available-for-debt figures use its `total`.
+- The coach's extra payment goes to `strategyTargetDebt` (`src/lib/strategyTarget`), mirrored in `supabase/functions/draft-budget/strategy.ts`.
 
 ## Calculator to onboarding
-- Calculator entries reach onboarding only via sessionStorage (`src/lib/calculatorHandoff`); both completion writers save the extra debts and payment from `OnboardingData`, so nothing leaves the browser before sign-up.
+- Calculator entries reach onboarding only via sessionStorage (`src/lib/calculatorHandoff`); both completion writers save its debts and payment, so nothing leaves the browser before sign-up.

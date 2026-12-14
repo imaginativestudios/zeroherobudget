@@ -33,8 +33,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useIncome, useStrategy, useExpenses, useAssets, usePlanExtra } from "@/hooks/useLocalSettings";
-import { cleanPlanExtra } from "@/lib/planExtra";
+import { useIncome, useStrategy, useExpenses, useAssets, useDebtExtra } from "@/hooks/useLocalSettings";
 import { useLocalDebts } from "@/hooks/useLocalDebts";
 import { useLocalSubscriptions } from "@/hooks/useLocalSubscriptions";
 import { useLocalTransactions } from "@/hooks/useLocalTransactions";
@@ -137,12 +136,9 @@ export const Dashboard = () => {
 
   const totalExpenses = useMemo(() => totalPlannedExpenses(expenses), [expenses]);
   
-  const leftover = useMemo(() => plannedLeftover(income, expenses), [income, expenses]);
-  // Payoff dates also count the extra monthly payment saved on the Debt payoff
-  // plan page, so the dashboard date matches that page. Budget figures keep
-  // using the plain leftover.
-  const [storedPlanExtra] = usePlanExtra();
-  const payoffExtra = leftover + cleanPlanExtra(storedPlanExtra);
+  // One shared number for money going to debt beyond minimums: budget
+  // leftover, extra debt payment lines and the extra saved to the plan.
+  const leftover = useDebtExtra().total;
   
   // Handler for inline expense editing in Command Center
   const handleExpenseChange = useCallback((id: string, newAmount: number) => {
@@ -161,6 +157,7 @@ export const Dashboard = () => {
         debts: debts.map(d => ({ name: d.name, balance: d.balance, interest_rate: d.interest_rate, minimum_payment: d.minimum_payment })),
         transactions,
         subscriptions,
+        strategy: strategy === 'Avalanche' ? 'Avalanche' : 'Snowball',
       }, !!user);
       setDraftResult(result);
     } catch (e) {
@@ -169,7 +166,7 @@ export const Dashboard = () => {
     } finally {
       setIsDrafting(false);
     }
-  }, [income, localExpenses, debts, transactions, subscriptions, toast]);
+  }, [income, localExpenses, debts, transactions, subscriptions, strategy, toast]);
 
   // Apply draft allocations
   const handleApplyDraft = useCallback((allocations: BudgetAllocation[]) => {
@@ -192,7 +189,7 @@ export const Dashboard = () => {
       min: d.minimum_payment,
       apr: d.interest_rate,
       type: d.type as 'card' | 'loan'
-    })), payoffExtra, strategy as "Snowball" | "Avalanche"), [debts, payoffExtra, strategy]
+    })), leftover, strategy as "Snowball" | "Avalanche"), [debts, leftover, strategy]
   );
 
   // Calculate freedom date from schedule
@@ -578,7 +575,6 @@ export const Dashboard = () => {
           income={income || 0}
           expenses={expenses}
           leftover={leftover}
-          payoffExtra={payoffExtra}
           strategy={dashboardState.strategy}
           currentBoss={dashboardState.currentBoss}
           freedomDate={freedomDate}
@@ -614,7 +610,7 @@ export const Dashboard = () => {
         />
       </motion.div>
 
-      {/* Financial insights - Monthly Surplus, Spending Impact, Freedom timeline */}
+      {/* Financial insights - Left after essentials, Spending Impact, Freedom timeline */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -624,7 +620,7 @@ export const Dashboard = () => {
           canShowShadowBudget={dashboardState.canShowShadowBudget}
           canShowFreedom={debtItems.length > 0}
           debts={debtItems}
-          extraBudget={payoffExtra}
+          extraBudget={leftover}
           strategy={dashboardState.strategy}
         />
       </motion.div>

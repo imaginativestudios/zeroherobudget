@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { EmptyChartNotice } from "@/components/EmptyChartNotice";
 import { useTransactions } from "@/hooks/useTransactions";
-import { useIncome, useExpenses } from "@/hooks/useLocalSettings";
+import { useIncome, useExpenses, useDebtExtra } from "@/hooks/useLocalSettings";
 import { totalPlannedExpenses } from "@/lib/budgetMath";
 import { formatCurrency } from "@/lib/constants";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ComposedChart, Bar } from 'recharts';
@@ -30,6 +30,8 @@ export const AvailableForDebtReport = () => {
   // Same budget and income as the Budget page
   const [income] = useIncome();
   const [expenses] = useExpenses();
+  // Planned figure: the same shared number the dashboard and payoff plan use.
+  const debtExtraTotal = useDebtExtra().total;
   const { getTotalActualSpending, getTransactionsByMonth } = useTransactions();
 
   // Calculate data for the last 12 months
@@ -71,10 +73,10 @@ export const AvailableForDebtReport = () => {
       actualSpending,
       plannedSpending: planned,
       available: Math.max(0, monthlyIncome - actualSpending),
-      plannedAvailable: Math.max(0, monthlyIncome - planned),
+      plannedAvailable: debtExtraTotal,
       hasActualSpending: actualSpending > 0
     };
-  }, [selectedMonth, income, expenses, getTotalActualSpending, getTransactionsByMonth]);
+  }, [selectedMonth, income, expenses, debtExtraTotal, getTotalActualSpending, getTransactionsByMonth]);
 
   const hasAnyTransactions = useMemo(() => 
     monthlyData.some(month => month.spending > 0 || month.income !== income),
@@ -293,6 +295,9 @@ export const AvailableForDebtReport = () => {
           </p>
           <p>
             • Negative amounts indicate spending exceeded income for that month
+          </p>
+          <p>
+            • <strong>Planned amount:</strong> For a month with no transactions, this shows your planned money for debt beyond minimum payments: budget leftover, plus extra debt payment lines, plus any extra you added to your plan. It matches the dashboard and your payoff plan.
           </p>
         </CardContent>
       </Card>

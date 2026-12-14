@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Expense } from "@/hooks/useLocalExpenses";
 import type { Transaction } from "@/hooks/useLocalTransactions";
+import { strategyTargetDebt, strategyReason, type PayoffStrategy } from "@/lib/strategyTarget";
 
 export interface BudgetAllocation {
   expenseId: string;
@@ -21,14 +22,17 @@ interface DraftBudgetInput {
   debts: Array<{ name: string; balance: number; interest_rate: number; minimum_payment: number }>;
   transactions: Transaction[];
   subscriptions: Array<{ name: string; amount: number; billing_cycle: string; next_billing_date?: string; is_active: boolean }>;
+  /** The payoff strategy the user chose; the extra payment goes to its next debt. */
+  strategy?: PayoffStrategy;
 }
 
 /**
  * Local rule-based budget draft engine (used when user is not authenticated / demo mode).
  * Follows the same rules as the AI edge function but without an API call.
  */
-function generateLocalDraft(input: DraftBudgetInput): BudgetDraft {
+export function generateLocalDraft(input: DraftBudgetInput): BudgetDraft {
   const { income, expenses, debts, transactions, subscriptions } = input;
+  const strategy: PayoffStrategy = input.strategy === 'Avalanche' ? 'Avalanche' : 'Snowball';
   const allocations: BudgetAllocation[] = [];
   let remaining = income;
 
@@ -154,21 +158,21 @@ function generateLocalDraft(input: DraftBudgetInput): BudgetDraft {
     });
   });
 
-  // 2. High-interest debt surplus allocation (10% of remaining if > 0)
-  const highInterestDebts = debts
-    .filter((d) => d.interest_rate > 20 && d.balance > 0)
-    .sort((a, b) => b.interest_rate - a.interest_rate);
+  // 2. Extra debt payment (10% of what remains), sent to the debt the user's
+  // chosen strategy targets next, so the coach, dashboard and payoff plan agree.
+  // The line name starts with "Extra" in Debt Payments, which is what the
+  // shared debt number in budgetMath counts as an extra debt payment.
+  const targetDebt = strategyTargetDebt(debts, strategy);
+  const extraDebtPayment = targetDebt && remaining > 0 ? Math.floor(remaining * 0.1) : 0;
 
-  if (highInterestDebts.length > 0 && remaining > 0) {
-    const extraDebtPayment = Math.floor(remaining * 0.1);
-    const topDebt = highInterestDebts[0];
+  if (targetDebt && extraDebtPayment > 0) {
     remaining -= extraDebtPayment;
     allocations.push({
       expenseId: "new",
-      name: `Extra ${topDebt.name} Payment`,
+      name: `Extra ${targetDebt.name} Payment`,
       category: "Debt Payments",
       suggestedAmount: extraDebtPayment,
-      reasoning: `${topDebt.name} has ${topDebt.interest_rate}% APR. Putting 10% of your surplus here saves you money long-term.`,
+      reasoning: `Your ${strategy} plan targets ${targetDebt.name} next (${strategyReason(strategy)}). Putting 10% of your surplus here moves your debt-free date closer.`,
     });
   }
 
@@ -186,8 +190,8 @@ function generateLocalDraft(input: DraftBudgetInput): BudgetDraft {
 
   // Build summary
   const totalAllocated = allocations.reduce((s, a) => s + a.suggestedAmount, 0);
-  const debtNote = highInterestDebts.length > 0
-    ? ` I've directed 10% of your surplus to your highest-interest debt (${highInterestDebts[0].name} at ${highInterestDebts[0].interest_rate}% APR).`
+  const debtNote = targetDebt && extraDebtPayment > 0
+    ? ` I've directed 10% of your surplus to ${targetDebt.name}, the next debt in your ${strategy} plan (${strategyReason(strategy)}).`
     : "";
   const billNote = upcomingBills.length > 0
     ? ` ${upcomingBills.length} bill${upcomingBills.length !== 1 ? "s" : ""} due soon, and those are prioritized.`
@@ -217,6 +221,7 @@ export async function generateBudgetDraft(input: DraftBudgetInput, isAuthenticat
         currentAmount: e.amount,
         isIncome: e.is_income,
       })),
+      strategy: input.strategy === 'Avalanche' ? 'Avalanche' : 'Snowball',
       debts: input.debts.map((d) => ({
         name: d.name,
         balance: d.balance,

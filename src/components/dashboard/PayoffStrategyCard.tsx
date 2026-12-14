@@ -57,11 +57,16 @@ export function PayoffStrategyCard({
   // Calculate current path (baseline)
   const currentPath = useMemo(() => {
     const activeDebtItems = debtItems.filter(d => d.balance > 0);
-    if (activeDebtItems.length === 0 || leftover <= 0) return null;
-    
+    if (activeDebtItems.length === 0) return null;
+
+    // Minimum payments alone still pay debt down and still cost interest, so
+    // the path is calculated even with $0 extra. Skipping it used to print
+    // "$0 interest" and a total equal to the balances.
     const result = simulatePayoff(activeDebtItems, leftover, strategy);
+    // A plan that never clears has no payoff length or interest total to report.
+    if (!result.clearsDebt) return null;
     const months = result.timeline.length;
-    
+
     return {
       months,
       totalInterest: result.totalInterest,
@@ -179,8 +184,8 @@ export function PayoffStrategyCard({
                   <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
                     <span>{currentPath?.months || '—'} months</span>
                     <span>•</span>
-                    <span className="text-destructive">
-                      {formatCurrency(currentPath?.totalInterest || 0)} interest
+                    <span className="text-destructive" data-testid="dashboard-plan-interest">
+                      {currentPath ? `${formatCurrency(currentPath.totalInterest)} interest` : 'Interest not available'}
                     </span>
                   </div>
                   
@@ -189,7 +194,7 @@ export function PayoffStrategyCard({
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-muted-foreground">Total You'll Pay</span>
                       <span className="font-medium">
-                        {formatCurrency(totalDebt + (currentPath?.totalInterest || 0))}
+                        {currentPath ? formatCurrency(totalDebt + currentPath.totalInterest) : '—'}
                       </span>
                     </div>
                   </div>

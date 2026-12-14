@@ -14,8 +14,7 @@ import { getSurvivalCategories, translateToHumanTime, calculateTrueCost } from '
 import { useLocalDebts } from '@/hooks/useLocalDebts';
 import { useUserLocalStorage } from '@/hooks/useUserLocalStorage';
 import { formatCurrency } from '@/lib/constants';
-import { useExpenses, useIncome } from '@/hooks/useLocalSettings';
-import { plannedLeftover } from '@/lib/budgetMath';
+import { useDebtExtra } from '@/hooks/useLocalSettings';
 import { haptics } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -47,12 +46,10 @@ export function ShadowImpactCard({
   const [hasChosen, setHasChosen] = useState(false);
   const { highestInterestRate } = useBehavioralEngine();
   const { debts } = useLocalDebts();
-  const [income] = useIncome();
-  const [expenses] = useExpenses();
   const [strategy] = useUserLocalStorage("bdt_strategy", "Snowball");
 
-  // Calculate leftover budget
-  const leftover = plannedLeftover(income, expenses);
+  // Shared number for money going to debt beyond minimums
+  const leftover = useDebtExtra().total;
 
   // Only show for expenses (outflow)
   if (flow !== 'out') {

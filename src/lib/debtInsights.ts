@@ -56,6 +56,8 @@ export interface SurplusPowerResult {
   survivalExpenses: number;
   debtMinimums: number;
   surplusPower: number;
+  /** Shared number: monthly money going to debt beyond minimums. */
+  debtExtra: number;
   surplusPercentage: number;
   isPositive: boolean;
   heroMessage: string;
@@ -441,12 +443,16 @@ export function getSurvivalCategories(): string[] {
 }
 
 /**
- * Calculate Surplus Power — money available for aggressive debt payoff
+ * What is left after essentials and minimum debt payments, before wants and
+ * savings. This is a different figure from the money going to debt, so the
+ * message names both: `debtExtra` is the shared number from
+ * `monthlyDebtExtra` in budgetMath.
  */
 export function calculateSurplusPower(
   expenses: Expense[],
   debts: Debt[],
-  monthlyIncome: number
+  monthlyIncome: number,
+  debtExtra: number = 0
 ): SurplusPowerResult {
   const incomeFromExpenses = expenses.filter(e => e.is_income).reduce((sum, e) => sum + e.amount, 0);
   const totalIncome = monthlyIncome > 0 ? monthlyIncome : incomeFromExpenses;
@@ -457,19 +463,25 @@ export function calculateSurplusPower(
   const surplusPower = totalIncome - survivalExpenses - debtMinimums;
   const surplusPercentage = totalIncome > 0 ? (surplusPower / totalIncome) * 100 : 0;
   const isPositive = surplusPower > 0;
+  const toDebt = Math.max(0, Math.round(debtExtra));
+  const left = `$${Math.round(surplusPower).toLocaleString('en-US')}`;
 
   let heroMessage: string;
   if (surplusPower <= 0) {
     heroMessage = "Your essential costs exceed your income. Let's find areas to cut or ways to boost income.";
-  } else if (surplusPercentage < 10) {
-    heroMessage = "Margins are tight. Every dollar of surplus counts, so review essentials before discretionary spending.";
-  } else if (surplusPercentage < 25) {
-    heroMessage = `You have $${surplusPower.toFixed(0)} in monthly surplus. Directing it to debt can shorten your payoff significantly.`;
   } else {
-    heroMessage = `Your $${surplusPower.toFixed(0)} surplus is ${surplusPercentage.toFixed(0)}% of income. You're well positioned to pay down debt quickly.`;
+    const opening = surplusPercentage < 10
+      ? `Margins are tight: ${left} is left after essentials and minimum debt payments.`
+      : `${left} is left after essentials and minimum debt payments.`;
+    const debtNote = debts.length === 0
+      ? ''
+      : toDebt > 0
+        ? ` $${toDebt.toLocaleString('en-US')} of it is going to debt beyond minimums. The rest is planned for other spending and savings.`
+        : ' None of it is going to debt beyond minimums yet. It is all planned for other spending and savings.';
+    heroMessage = `${opening}${debtNote}`;
   }
 
-  return { totalIncome, survivalExpenses, debtMinimums, surplusPower, surplusPercentage, isPositive, heroMessage };
+  return { totalIncome, survivalExpenses, debtMinimums, surplusPower, debtExtra: toDebt, surplusPercentage, isPositive, heroMessage };
 }
 
 /**

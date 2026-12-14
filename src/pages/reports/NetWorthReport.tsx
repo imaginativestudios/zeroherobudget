@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { useIncome, useExpenses, useStrategy, useAssets } from "@/hooks/useLocalSettings";
-import { plannedLeftover } from "@/lib/budgetMath";
+import { useStrategy, useAssets, useDebtExtra } from "@/hooks/useLocalSettings";
 import { formatCurrency } from "@/lib/constants";
 import { simulatePayoff } from "@/lib/debtCalculations";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, LineChart, Line, XAxis, YAxis, CartesianGrid } from 'recharts';
@@ -22,8 +21,6 @@ export const NetWorthReport = () => {
   const [assets] = useAssets();
   const [debts] = useDebtItems();
   // Same budget, income and strategy as the Budget page and Debt Strategy
-  const [income] = useIncome();
-  const [expenses] = useExpenses();
   const [strategy] = useStrategy();
 
   const totalAssets = useMemo(() => 
@@ -38,7 +35,8 @@ export const NetWorthReport = () => {
   
   const netWorth = totalAssets - totalDebt;
   
-  const leftover = plannedLeftover(income, expenses);
+  // Shared number for money going to debt beyond minimums.
+  const leftover = useDebtExtra().total;
 
   // Asset composition for pie chart
   const assetComposition = useMemo(() => 
@@ -52,7 +50,7 @@ export const NetWorthReport = () => {
   // Debt payoff projection for net worth trend
   const schedule = useMemo(() => {
     const activeDebts = debts.filter(d => d.balance > 0);
-    if (leftover > 0 && activeDebts.length > 0) {
+    if (activeDebts.length > 0) {
       return simulatePayoff(activeDebts, leftover, strategy as "Snowball" | "Avalanche");
     }
     return { timeline: [], totalInterest: 0, perDebt: [] };

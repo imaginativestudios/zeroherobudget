@@ -86,7 +86,7 @@ export function SurplusStrikeModal({ data, onDismiss, onStrike }: SurplusStrikeM
                 <Target className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Your smallest debt:</p>
+                <p className="text-sm text-muted-foreground">Your next debt to pay off:</p>
                 <p className="font-semibold text-foreground">
                   {data.smallestDebtName}
                 </p>

@@ -121,7 +121,7 @@ export const CARD_SUBTEXTS = {
   achievements: 'Progress',
   reports: 'Reports',
   leftToSpend: 'Left to spend',
-  surplus: 'Monthly surplus',
+  surplus: 'Left after essentials',
 };
 
 /**

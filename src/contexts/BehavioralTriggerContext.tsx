@@ -23,6 +23,8 @@ import {
   calculateShadowCost,
 } from '@/lib/debtInsights';
 import { ShadowCostToast } from '@/components/behavioral/ShadowCostToast';
+import { useDebtExtra, useStrategy } from '@/hooks/useLocalSettings';
+import { strategyTargetDebt } from '@/lib/strategyTarget';
 import { SurplusStrikeModal } from '@/components/behavioral/SurplusStrikeModal';
 
 interface ShadowCostTriggerData {
@@ -83,7 +85,11 @@ export function BehavioralTriggerProvider({ children }: BehavioralTriggerProvide
     location.pathname.startsWith('/budgets') ||
     location.pathname.startsWith('/debts');
 
-  const totalMinDebtPayment = debts.reduce((sum, d) => sum + d.minimum_payment, 0);
+  // Monthly debt payment: minimums plus the shared number for money going to
+  // debt beyond them, so trigger estimates match the payoff plan.
+  const debtExtraTotal = useDebtExtra().total;
+  const [strategy] = useStrategy();
+  const totalMinDebtPayment = debts.reduce((sum, d) => sum + d.minimum_payment, 0) + debtExtraTotal;
 
   // ============= TRIGGER A: Shadow Cost =============
   const triggerShadowCost = useCallback((transaction: Transaction) => {
@@ -135,8 +141,8 @@ export function BehavioralTriggerProvider({ children }: BehavioralTriggerProvide
     const surplusAmount = budgetCompliance.variance;
     if (surplusAmount < 20) return;
 
-    const sortedDebts = [...debts].sort((a, b) => a.balance - b.balance);
-    const smallestDebt = sortedDebts[0];
+    // The debt the chosen strategy targets next, as on the dashboard and plan.
+    const smallestDebt = strategyTargetDebt(debts, strategy);
     if (!smallestDebt) return;
 
     const daysAccelerated = calculateFreedomDateDelay(surplusAmount, totalMinDebtPayment);
@@ -150,7 +156,7 @@ export function BehavioralTriggerProvider({ children }: BehavioralTriggerProvide
       smallestDebtBalance: smallestDebt.balance,
       daysAccelerated,
     });
-  }, [isProtectedRoute, user, budgetCompliance.variance, debts, totalMinDebtPayment]);
+  }, [isProtectedRoute, user, budgetCompliance.variance, debts, totalMinDebtPayment, strategy]);
 
   // ============= Dismiss Handlers =============
   const dismissShadowCost = useCallback(() => setShadowCostData(null), []);

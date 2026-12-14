@@ -1,8 +1,9 @@
 /**
  * Surplus Power Card
  * 
- * Displays the monthly surplus with a short contextual message.
- * Shows Income - Survival - Debt Minimums = Surplus Power
+ * Shows what is left after essentials and minimum debt payments (income
+ * minus essentials minus debt minimums), and beside it the shared number for
+ * money going to debt, so the two figures cannot read as contradictory.
  */
 
 import { Zap, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
@@ -23,7 +24,7 @@ export function SurplusPowerCard() {
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
             <Zap className="h-4 w-4 text-warning" />
-            Monthly Surplus
+            Left after essentials
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -44,13 +45,13 @@ export function SurplusPowerCard() {
         <CardHeader className="p-6 pb-2">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
             <Zap className="h-5 w-5 text-warning" />
-            Monthly Surplus
+            Left after essentials
           </CardTitle>
         </CardHeader>
         <CardContent className="p-6 pt-0 space-y-3">
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Add your monthly income and we'll work out how much is left over for
-            debt payments after your bills.
+            Add your monthly income and we'll work out how much is left after
+            your essentials and minimum debt payments.
           </p>
           <Button variant="ghost" size="sm" asChild className="w-full justify-between">
             <Link to="/budgets">
@@ -63,7 +64,7 @@ export function SurplusPowerCard() {
     );
   }
 
-  const { surplusPower: amount, surplusPercentage, isPositive, heroMessage } = surplusPower;
+  const { surplusPower: amount, surplusPercentage, isPositive, heroMessage, debtExtra } = surplusPower;
 
   // Derive status from surplusPercentage
   const status = !isPositive ? 'negative' 
@@ -76,7 +77,7 @@ export function SurplusPowerCard() {
       color: 'text-success',
       bgColor: 'bg-success/10',
       icon: TrendingUp,
-      label: 'Strong Surplus',
+      label: 'Strong',
     },
     healthy: {
       color: 'text-success',
@@ -88,13 +89,13 @@ export function SurplusPowerCard() {
       color: 'text-warning',
       bgColor: 'bg-warning/10',
       icon: TrendingDown,
-      label: 'Tight Budget',
+      label: 'Tight budget',
     },
     negative: {
       color: 'text-destructive',
       bgColor: 'bg-destructive/10',
       icon: TrendingDown,
-      label: 'Needs Attention',
+      label: 'Needs attention',
     },
   };
 
@@ -107,7 +108,7 @@ export function SurplusPowerCard() {
         <CardTitle className="text-sm font-medium flex items-center justify-between">
           <span className="flex items-center gap-2">
             <Zap className="h-5 w-5 text-warning" />
-            Monthly Surplus
+            Left after essentials
           </span>
           <span className={cn('text-xs px-2 py-0.5 rounded-full', config.bgColor, config.color)}>
             {config.label}
@@ -116,10 +117,16 @@ export function SurplusPowerCard() {
       </CardHeader>
       <CardContent className="p-6 pt-0 space-y-3">
         <div className="flex items-baseline gap-2">
-          <span className={cn('text-3xl font-bold', config.color)}>
+          <span className={cn('text-3xl font-bold', config.color)} data-testid="surplus-amount">
             ${Math.abs(amount).toLocaleString()}
           </span>
           <StatusIcon className={cn('h-5 w-5', config.color)} />
+        </div>
+        <p className="text-xs text-muted-foreground">Before other spending and savings</p>
+
+        <div className="flex items-center justify-between rounded-lg border border-border bg-muted/30 px-3 py-2 text-sm" data-testid="surplus-debt-extra">
+          <span className="text-muted-foreground">Going to debt beyond minimums</span>
+          <span className="font-semibold text-foreground">${debtExtra.toLocaleString('en-US')}/mo</span>
         </div>
 
         <p className="text-sm text-muted-foreground leading-relaxed">

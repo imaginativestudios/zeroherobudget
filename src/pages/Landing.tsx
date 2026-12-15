@@ -266,8 +266,6 @@ export default function Landing() {
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-[center_35%] md:object-[center_30%] lg:object-center"
               />
-              {/* Small screens keep a soft top blend; desktop uses a clean split at the halfway point. */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary-dark to-transparent lg:hidden" />
             </motion.div>
           </div>
           {/* Centers the scroll cue across the full hero, and keeps it out of the way on short desktop screens. */}

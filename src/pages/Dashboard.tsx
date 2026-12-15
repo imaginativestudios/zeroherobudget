@@ -70,6 +70,7 @@ import { useBehavioralEngine } from "@/hooks/useBehavioralEngine";
 import { generateBudgetDraft, type BudgetDraft, type BudgetAllocation } from "@/lib/budgetDraftEngine";
 import { format, addMonths } from "date-fns";
 import { getSurvivalCategories } from "@/lib/debtInsights";
+import { strategyTargetDebt } from "@/lib/strategyTarget";
 import { simulatePayoff as simulatePayoffCalc } from "@/lib/debtCalculations";
 
 export const Dashboard = () => {
@@ -398,13 +399,21 @@ export const Dashboard = () => {
     if (debts.length === 0) return "Great job staying debt-free! Keep building your wealth.";
     if (leftover === 0) return "Find ways to increase available funds for faster debt payoff.";
     
-    const highInterestDebt = debts.find(d => d.interest_rate > 20);
-    if (highInterestDebt) {
-      return `Focus on paying off ${highInterestDebt.name} first due to its high ${highInterestDebt.interest_rate}% interest rate.`;
+    // Same target and reason as "Next priority", so the two never disagree.
+    const target = dashboardState.currentBoss;
+    if (target?.name) {
+      if (dashboardState.strategy === 'Avalanche') {
+        return `Focus on paying off ${target.name} first. Your Avalanche plan pays the highest interest rate first, and it charges ${target.interest_rate}%.`;
+      }
+      const avalancheTarget = strategyTargetDebt(debts, 'Avalanche');
+      const note = avalancheTarget?.name && avalancheTarget.id !== target.id && avalancheSavings > 0
+        ? ` With Avalanche, you'd pay ${avalancheTarget.name} first and save more on interest.`
+        : '';
+      return `Focus on paying off ${target.name} first. Your Snowball plan pays the smallest balance first.${note}`;
     }
-    
+
     return "You're making good progress on your debt payoff journey!";
-  }, [debts, leftover]);
+  }, [debts, leftover, dashboardState.currentBoss, dashboardState.strategy, avalancheSavings]);
 
   // Prepare legend data for pie chart
   const pieLegendData = useMemo(() => 
@@ -884,7 +893,7 @@ export const Dashboard = () => {
                                 </LineChart>
                               </ResponsiveContainer>
                             </div>
-                            <div className="mt-4">
+                            <div className="mt-4" data-testid="debt-payoff-insight">
                               <ChartInsight insight={debtInsight} type="info" />
                             </div>
                           </>

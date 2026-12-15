@@ -154,3 +154,25 @@ test('logging a final payment on Transactions celebrates once and saves the zero
   await expect(page.getByTestId('hero-debt-free-date')).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
+
+test('payoff projection advice names the same debt as Next priority for each strategy', async ({ page }) => {
+  await seedDemoData(page);
+  await page.evaluate(() => {
+    localStorage.setItem('zora_opened', 'true');
+    localStorage.setItem('zora_intro_dismissed', 'true');
+  });
+  for (const strategy of ['Snowball', 'Avalanche'] as const) {
+    const target = await page.evaluate(async (chosen) => {
+      localStorage.setItem('demo-hero-00000000_bdt_strategy', JSON.stringify(chosen));
+      const { strategyTargetDebt } = await import('/src/lib/strategyTarget.ts');
+      const debts = JSON.parse(localStorage.getItem('demo-hero-00000000_debts') ?? '[]');
+      return strategyTargetDebt(debts, chosen)?.name as string;
+    }, strategy);
+    await page.goto('/dashboard', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByText(`Pay off ${target}`, { exact: true })).toBeVisible();
+    const insight = page.getByTestId('debt-payoff-insight');
+    await expect(insight).toContainText(`Focus on paying off ${target} first.`);
+    await expect(insight).toContainText(strategy === 'Avalanche' ? 'highest interest rate first' : 'smallest balance first');
+    await expect(insight).not.toContainText('due to its high');
+  }
+});

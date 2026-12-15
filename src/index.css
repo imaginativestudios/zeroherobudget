@@ -635,3 +635,10 @@ All colors MUST be HSL.
   outline: none;
   box-shadow: none;
 }
+
+/* Focus and jump-to scrolling stop above the fixed phone tab bar (64px + safe area). */
+@media (max-width: 1023.98px) {
+  html {
+    scroll-padding-bottom: calc(64px + 16px + env(safe-area-inset-bottom, 0px));
+  }
+}

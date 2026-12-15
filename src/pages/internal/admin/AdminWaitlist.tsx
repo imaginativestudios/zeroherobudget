@@ -53,6 +53,7 @@ const AdminWaitlist = () => {
       const { data, error } = await supabase
         .from('waitlist_signups')
         .select('*')
+        .not('confirmed_at', 'is', null)
         .order('created_at', { ascending: false });
 
       if (error) throw error;

@@ -7,6 +7,7 @@ import { WaitlistWelcomeEmail } from "./_templates/waitlist-welcome.tsx";
 import { logEmail, updateEmailStatus } from "../_shared/emailLogger.ts";
 import { buildCors } from "../_shared/cors.ts";
 import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
+import { createWaitlistConfirmationToken, hashWaitlistConfirmationToken } from "../_shared/waitlistConfirmation.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -60,8 +61,39 @@ const handler = async (req: Request): Promise<Response> => {
     const ipAddress = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
     const userAgent = req.headers.get("user-agent") || "unknown";
 
-    // Insert into database (upsert to handle duplicates gracefully).
-    await supabase
+    // A confirmed address stays on the list without another email. The same
+    // generic response avoids revealing whether any particular address joined.
+    const { data: existingSignup, error: lookupError } = await supabase
+      .from("waitlist_signups")
+      .select("id, confirmed_at")
+      .eq("email", email)
+      .maybeSingle();
+
+    if (lookupError) {
+      console.error("Failed to check signup row");
+      return new Response(
+        JSON.stringify({ error: "Unable to process your request. Please try again later." }),
+        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (existingSignup?.confirmed_at) {
+      return new Response(
+        JSON.stringify({
+          success: true,
+          message: "If this address needs confirmation, we'll email a link.",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // New and pending signups receive a single-use, 24-hour confirmation link.
+    // Only its digest is stored. The address remains pending until the recipient
+    // proves control of the inbox by opening that link.
+    const confirmationToken = createWaitlistConfirmationToken();
+    const confirmationTokenHash = await hashWaitlistConfirmationToken(confirmationToken);
+    const confirmationExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+    const { data: signupData, error: dbError } = await supabase
       .from("waitlist_signups")
       .upsert(
         {
@@ -69,18 +101,16 @@ const handler = async (req: Request): Promise<Response> => {
           source: "coming_soon",
           ip_address: ipAddress,
           user_agent: userAgent,
+          confirmation_token_hash: confirmationTokenHash,
+          confirmation_expires_at: confirmationExpiresAt,
         },
-        { onConflict: "email", ignoreDuplicates: true }
-      );
-
-    const { data: signupData, error: dbError } = await supabase
-      .from("waitlist_signups")
+        { onConflict: "email" }
+      )
       .select("id")
-      .eq("email", email)
-      .maybeSingle();
+      .single();
 
     if (dbError || !signupData?.id) {
-      console.error("Failed to load signup row:", dbError);
+      console.error("Failed to save pending signup row");
       return new Response(
         JSON.stringify({ error: "Unable to process your request. Please try again later." }),
         { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
@@ -97,17 +127,18 @@ const handler = async (req: Request): Promise<Response> => {
 
     // The public signup flow must never read or deliver the stored unsubscribe
     // token. Visitors can leave the waitlist by replying to this message.
+    const confirmationUrl = `${supabaseUrl}/functions/v1/confirm-waitlist?token=${encodeURIComponent(confirmationToken)}`;
     const emailHtml = await renderAsync(
-      React.createElement(WaitlistWelcomeEmail, { email })
+      React.createElement(WaitlistWelcomeEmail, { email, confirmationUrl })
     );
 
     const emailResponse = await resend.emails.send({
       from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
       replyTo: "info@zeroherobudget.com",
       to: [email],
-      subject: "Zero Hero - You're on the waitlist",
+      subject: "Confirm your Zero Hero waitlist signup",
       html: emailHtml,
-      text: `Zero Hero Waitlist\n\nThanks for signing up. We'll email you when we launch.\n\n- The Zero Hero Team\n\nQuestions or want to leave the waitlist? Reply to this email.`,
+      text: `Zero Hero Waitlist\n\nConfirm your email address within 24 hours to join the waitlist:\n${confirmationUrl}\n\nIf you did not request this, ignore this email. Your address will not be added to the list.\n\n- The Zero Hero Team`,
     });
 
     // Update email log based on response
@@ -128,26 +159,21 @@ const handler = async (req: Request): Promise<Response> => {
     // Addresses are not added to the mailing audience here: nothing proves the
     // visitor controls this address, so audience sync must happen elsewhere.
 
-    // If email failed but we got this far, still return success for DB entry
     if (emailResponse.error) {
       return new Response(
-        JSON.stringify({ 
-          success: true, 
-          message: "Signed up to waitlist (email delivery pending)",
-          warning: "Email delivery may be delayed"
-        }),
+        JSON.stringify({ error: "Unable to send the confirmation email. Please try again later." }),
         {
-          status: 200,
+          status: 500,
           headers: { "Content-Type": "application/json", ...corsHeaders },
         }
       );
     }
 
     return new Response(
-      JSON.stringify({ 
-        success: true, 
-        message: "Successfully subscribed to waitlist",
-        emailId: emailResponse.data?.id 
+      JSON.stringify({
+        success: true,
+        message: "If this address needs confirmation, we'll email a link.",
+        emailId: emailResponse.data?.id
       }),
       {
         status: 200,

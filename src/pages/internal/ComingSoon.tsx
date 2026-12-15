@@ -21,7 +21,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { ScrollCue } from "@/components/ScrollCue";
 import { loadDemoData } from "@/lib/demoDataLoader";
-import { safeLocalStorage } from '@/lib/safeStorage';
 
 const ComingSoon = () => {
   const navigate = useNavigate();
@@ -84,23 +83,15 @@ const ComingSoon = () => {
 
       setSubmitted(true);
       toast({
-        title: "You're on the list! 🎉",
-        description: "Check your email for a confirmation message.",
+        title: "Check your inbox!",
+        description: "Click the link in our email to confirm your spot on the list.",
       });
     } catch (error: any) {
       console.error("Error subscribing to waitlist:", error);
-      
-      // Fallback to localStorage if edge function fails
-      const existingEmails = JSON.parse(safeLocalStorage.getItem("coming_soon_emails") || "[]");
-      if (!existingEmails.includes(email)) {
-        existingEmails.push(email);
-        safeLocalStorage.setItem("coming_soon_emails", JSON.stringify(existingEmails));
-      }
-
-      setSubmitted(true);
       toast({
-        title: "Thanks for your interest!",
-        description: "We'll notify you when Zero Hero launches.",
+        title: "Could not start signup",
+        description: "Please try again in a moment.",
+        variant: "destructive",
       });
     } finally {
       setIsLoading(false);
@@ -247,8 +238,8 @@ const ComingSoon = () => {
                     <Check className="h-6 w-6 text-accent" aria-hidden="true" />
                   </div>
                   <div className="text-left">
-                    <p className="font-semibold">You're on the list!</p>
-                    <p className="text-sm text-white/80">We'll be in touch soon.</p>
+                    <p className="font-semibold">Check your inbox!</p>
+                    <p className="text-sm text-white/80">Click the link in our email to confirm your spot.</p>
                   </div>
                 </div>
               </div>

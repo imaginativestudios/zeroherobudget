@@ -23,7 +23,7 @@ export default function Unavailable() {
       });
       if (error) throw error;
       setSubmitted(true);
-      toast.success("You're on the list — we'll email you when we expand.");
+      toast.success("Check your email to confirm your spot on the list.");
     } catch (err) {
       toast.error('Could not add you to the list. Please try again.');
     } finally {
@@ -48,9 +48,9 @@ export default function Unavailable() {
         <CardContent className="space-y-4">
           {submitted ? (
             <div className="rounded-lg bg-primary/5 border border-primary/20 p-4 text-center text-sm">
-              <p className="font-medium text-foreground">You're on the list.</p>
+              <p className="font-medium text-foreground">Check your inbox.</p>
               <p className="text-muted-foreground mt-1">
-                We'll reach out as soon as Zero Hero is available in your country.
+                Click the link in our email to confirm that you want launch updates.
               </p>
             </div>
           ) : (

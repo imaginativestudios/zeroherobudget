@@ -3,6 +3,11 @@ import {
   assertFalse,
   assertStringIncludes,
 } from "https://deno.land/std@0.190.0/testing/asserts.ts";
+import {
+  createWaitlistConfirmationToken,
+  hashWaitlistConfirmationToken,
+  isWaitlistConfirmationToken,
+} from "./waitlistConfirmation.ts";
 
 const functionsRoot = new URL("../", import.meta.url);
 const read = (path: string) => Deno.readTextFile(new URL(path, functionsRoot));
@@ -37,6 +42,70 @@ Deno.test("public waitlist email never reads or delivers unsubscribe tokens", as
   assertFalse(handler.includes("unsubscribeUrl"));
   assertFalse(handler.includes("List-Unsubscribe"));
   assertFalse(template.includes("unsubscribeUrl"));
+});
+
+Deno.test("waitlist confirmation tokens are random, URL-safe, and stored only as digests", async () => {
+  const token = createWaitlistConfirmationToken();
+  const otherToken = createWaitlistConfirmationToken();
+  assert(isWaitlistConfirmationToken(token));
+  assert(token !== otherToken);
+  assertFalse(isWaitlistConfirmationToken("not-a-token"));
+  const digest = await hashWaitlistConfirmationToken(token);
+  assert(/^[0-9a-f]{64}$/.test(digest));
+  assert(digest === await hashWaitlistConfirmationToken(token));
+  assert(digest !== await hashWaitlistConfirmationToken(otherToken));
+});
+
+Deno.test("waitlist addresses join only after confirming a valid time-limited token", async () => {
+  const subscribe = await read("subscribe-waitlist/index.ts");
+  const confirm = await read("confirm-waitlist/index.ts");
+  const template = await read("subscribe-waitlist/_templates/waitlist-welcome.tsx");
+  assertStringIncludes(subscribe, "confirmation_token_hash: confirmationTokenHash");
+  assertStringIncludes(subscribe, "confirmation_expires_at: confirmationExpiresAt");
+  assertStringIncludes(template, "confirmationUrl");
+  assertStringIncludes(template, "Your address will not be added to the list");
+  assertStringIncludes(confirm, '.gt("confirmation_expires_at", now)');
+  assertStringIncludes(confirm, '.is("confirmed_at", null)');
+  assertStringIncludes(confirm, "confirmation_token_hash: null");
+});
+
+Deno.test("former household members lose access to their former household rows", async () => {
+  const sql = await read("../migrations/20261215083756_ab659bd7-dff9-4ecd-96d5-96de856d29ca.sql");
+  const policies: [string, string][] = [
+    ["debts", "Users can view their own debts"],
+    ["expenses", "Users can view their own expenses"],
+    ["subscription_matches", "Users can view their own subscription matches"],
+    ["subscriptions", "Users can view their own subscriptions"],
+    ["transaction_categorization_history", "Users can view their own categorization history"],
+    ["transactions", "Users can view their own transactions"],
+    ["household_invitations", "Inviters can view their sent invitations"],
+  ];
+  for (const [table, policy] of policies) {
+    const start = sql.indexOf(`ALTER POLICY "${policy}" ON public.${table}`);
+    assert(start >= 0, `${table} policy is updated`);
+    const statement = sql.slice(start, sql.indexOf(";", start));
+    assertStringIncludes(statement, "private.user_in_household(household_id)");
+  }
+});
+
+Deno.test("caller-controlled debt names stay out of trusted budget coach instructions", async () => {
+  const source = await read("draft-budget/index.ts");
+  const systemStart = source.indexOf("const systemPrompt");
+  const systemEnd = source.indexOf("const userPrompt", systemStart);
+  const systemPrompt = source.slice(systemStart, systemEnd);
+  assert(systemStart >= 0 && systemEnd > systemStart);
+  assertFalse(systemPrompt.includes("targetLine"));
+  assertFalse(systemPrompt.includes("targetDebt.name"));
+  assertStringIncludes(systemPrompt, "extra payment target identified in the user message");
+});
+
+Deno.test("Plaid token exchange requires entitlement before contacting Plaid", async () => {
+  const source = await read("exchange-plaid-token/index.ts");
+  const accessCheck = source.indexOf("await hasBankLinkingAccess");
+  const exchange = source.indexOf("fetch(`${PLAID_BASE}/item/public_token/exchange`");
+  assert(accessCheck >= 0);
+  assert(exchange > accessCheck);
+  assertStringIncludes(source.slice(accessCheck, exchange), 'jsonError(402, "subscription_required")');
 });
 
 Deno.test("signed-out beta validation returns before consuming an invite use", async () => {

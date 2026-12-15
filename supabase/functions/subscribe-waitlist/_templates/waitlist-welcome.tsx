@@ -1,5 +1,6 @@
 import {
   Body,
+  Button,
   Container,
   Head,
   Heading,
@@ -12,12 +13,13 @@ import * as React from 'npm:react@18.3.1';
 
 interface WaitlistWelcomeEmailProps {
   email: string;
+  confirmationUrl: string;
 }
 
-export const WaitlistWelcomeEmail = ({ email }: WaitlistWelcomeEmailProps) => (
+export const WaitlistWelcomeEmail = ({ email, confirmationUrl }: WaitlistWelcomeEmailProps) => (
   <Html>
     <Head />
-    <Preview>You're on the Zero Hero waitlist</Preview>
+    <Preview>Confirm your Zero Hero waitlist signup</Preview>
     <Body style={main}>
       <Container style={container}>
         {/* Header with solid background */}
@@ -27,22 +29,23 @@ export const WaitlistWelcomeEmail = ({ email }: WaitlistWelcomeEmailProps) => (
 
         {/* Main content */}
         <Section style={content}>
-          <Heading style={h2}>You're on the list</Heading>
-          
+          <Heading style={h2}>Confirm your email</Heading>
+
           <Text style={paragraph}>
-            Thanks for signing up for the Zero Hero waitlist.
-          </Text>
-          
-          <Text style={paragraph}>
-            We'll send you an email when we're ready to welcome you.
+            We received a request to add {email} to the Zero Hero waitlist.
           </Text>
 
-          {/* What's Next Box */}
+          <Text style={paragraph}>
+            Click the button below within 24 hours to confirm your address and join the list.
+          </Text>
+
           <Section style={boxSection}>
-            <Text style={listItem}>- You'll be notified when we launch</Text>
-            <Text style={listItem}>- Early access to new features</Text>
-            <Text style={listItem}>- No spam, ever</Text>
+            <Button href={confirmationUrl} style={button}>Confirm my email</Button>
           </Section>
+
+          <Text style={paragraph}>
+            If you did not request this, you can ignore this email. Your address will not be added to the list.
+          </Text>
 
           <Section style={divider} />
 
@@ -118,10 +121,19 @@ const paragraph = {
 };
 
 const boxSection = {
-  backgroundColor: '#f9fafb',
-  borderRadius: '6px',
-  padding: '20px 24px',
   margin: '24px 0',
+  textAlign: 'center' as const,
+};
+
+const button = {
+  backgroundColor: '#0D7377',
+  borderRadius: '8px',
+  color: '#ffffff',
+  display: 'inline-block',
+  fontSize: '16px',
+  fontWeight: 'bold',
+  padding: '14px 24px',
+  textDecoration: 'none',
 };
 
 const listItem = {

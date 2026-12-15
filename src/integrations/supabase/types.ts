@@ -815,6 +815,9 @@ export type Database = {
       }
       waitlist_signups: {
         Row: {
+          confirmation_expires_at: string | null
+          confirmation_token_hash: string | null
+          confirmed_at: string | null
           created_at: string | null
           email: string
           id: string
@@ -826,6 +829,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          confirmation_expires_at?: string | null
+          confirmation_token_hash?: string | null
+          confirmed_at?: string | null
           created_at?: string | null
           email: string
           id?: string
@@ -836,6 +842,9 @@ export type Database = {
           user_agent?: string | null
         }
         Update: {
+          confirmation_expires_at?: string | null
+          confirmation_token_hash?: string | null
+          confirmed_at?: string | null
           created_at?: string | null
           email?: string
           id?: string

@@ -97,10 +97,10 @@ const EditableValue = ({
         setIsEditing(true);
       }}
       className={cn(
-        "font-semibold text-foreground px-2 py-1 -mx-2 -my-1 rounded-md",
-        "hover:bg-muted/50 focus-visible:bg-muted/50 cursor-text transition-colors",
-        "text-left inline-flex items-center",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
+        "inline-flex h-11 sm:h-10 max-w-full items-center rounded-xl border border-input/50 bg-muted/30 px-4 py-2",
+        "text-left text-base font-semibold text-foreground md:text-sm cursor-text transition-all duration-200",
+        "hover:border-border hover:bg-muted/50 focus-visible:bg-background focus-visible:border-primary/50",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/30 focus-visible:ring-offset-0",
         className
       )}
       aria-label={ariaLabel || `Edit value: ${displayValue}. Click to edit.`}

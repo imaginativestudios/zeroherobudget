@@ -35,6 +35,27 @@ test('demo welcome card leads with the debt-free date and Zoe explains the next 
   await expect(page.locator('body > canvas')).toHaveCount(0);
 });
 
+test('emergency fund priority scrolls to and focuses its dashboard goal', async ({ page }) => {
+  await seedDemoData(page);
+  await page.evaluate(() => {
+    localStorage.setItem('demo-hero-00000000_debts', '[]');
+    const key = 'demo-hero-00000000_bdt_hero_profile';
+    const profile = JSON.parse(localStorage.getItem(key) ?? '{}');
+    localStorage.setItem(key, JSON.stringify({ ...profile, onboarding_completed: false }));
+  });
+  await page.goto('/dashboard');
+  await expect(page.getByText('Build your emergency fund', { exact: true })).toBeVisible();
+  const zoe = page.getByTestId('zoe-priority-reason');
+  await expect(zoe).toBeVisible();
+  const adjustGoal = zoe.getByRole('button', { name: 'Adjust your goal', exact: true });
+  await expect(adjustGoal).toBeVisible();
+  await expect(zoe.getByRole('link', { name: 'Change plan', exact: true })).toHaveCount(0);
+  await adjustGoal.click();
+  const emergencyFund = page.getByTestId('emergency-fund-card');
+  await expect(emergencyFund).toBeFocused();
+  await expect(emergencyFund).toBeInViewport();
+});
+
 test('salary uses the same work-hours conversion as onboarding and missing pay omits hours', async ({ page }) => {
   await seedDemoData(page);
   const hours = await page.evaluate(async () => {

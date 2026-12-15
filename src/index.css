@@ -629,3 +629,9 @@ All colors MUST be HSL.
     border-radius: inherit;
   }
 }
+
+/* Recharts creates this class at runtime; keep its reset outside purged layers. */
+.recharts-surface:focus {
+  outline: none;
+  box-shadow: none;
+}

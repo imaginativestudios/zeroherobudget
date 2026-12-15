@@ -98,6 +98,7 @@ export const Dashboard = () => {
   const [draftResult, setDraftResult] = useState<BudgetDraft | null>(null);
   const [isDrafting, setIsDrafting] = useState(false);
   const { toast } = useToast();
+  const emergencyFundCardRef = useRef<HTMLDivElement>(null);
 
   // Secondary data (transactions for charts) loads after
   const { transactions, isLoading: isLoadingTransactions, reload: reloadTransactions } = useLocalTransactions('secondary');
@@ -303,6 +304,13 @@ export const Dashboard = () => {
     ? monthsAwayText
     : `${monthsAwayText}, about ${workHours.toLocaleString('en-US')} work hours you get back`;
 
+  const handleAdjustGoal = useCallback(() => {
+    const card = emergencyFundCardRef.current;
+    if (!card) return;
+    card.scrollIntoView({ block: 'center' });
+    card.focus({ preventScroll: true });
+  }, []);
+
   // Zoe's one-line reason for the next priority, from fixed templates only.
   const nextPriorityReason = useMemo(() => {
     const boss = dashboardState.currentBoss;
@@ -503,12 +511,23 @@ export const Dashboard = () => {
                 <p className="text-sm text-foreground">
                   <span className="font-bold">Zoe</span>{' '}
                   {nextPriorityReason}{' '}
-                  <Link
-                    to="/debts"
-                    className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                  >
-                    Change plan
-                  </Link>
+                  {dashboardState.currentBoss ? (
+                    <Link
+                      to="/debts"
+                      className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                    >
+                      Change plan
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleAdjustGoal}
+                      aria-controls="emergency-fund-card"
+                      className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                    >
+                      Adjust your goal
+                    </button>
+                  )}
                 </p>
               </div>
             )}
@@ -595,13 +614,21 @@ export const Dashboard = () => {
         className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6"
       >
         {/* Emergency Fund Card */}
-        <EmergencyFundCard
-          current={heroProfile.moat_current || 0}
-          target={heroProfile.moat_target || 1000}
-          onCurrentChange={setMoatCurrent}
-          onTargetChange={setMoatTarget}
-          animationDelay={0.1}
-        />
+        <div
+          id="emergency-fund-card"
+          ref={emergencyFundCardRef}
+          tabIndex={-1}
+          data-testid="emergency-fund-card"
+          className="h-full rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <EmergencyFundCard
+            current={heroProfile.moat_current || 0}
+            target={heroProfile.moat_target || 1000}
+            onCurrentChange={setMoatCurrent}
+            onTargetChange={setMoatTarget}
+            animationDelay={0.1}
+          />
+        </div>
         
         {/* Behavioral Hints Card */}
         <BehavioralHintCard

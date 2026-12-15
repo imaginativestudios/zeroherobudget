@@ -158,7 +158,6 @@ export function QuickAddDebtDialog({ open, onOpenChange, onDebtAdded }: QuickAdd
               prefix="$"
               value={balance}
               onChange={(e) => setBalance(e.target.value)}
-              variant="debt"
               aria-describedby={errors.balance ? 'balance-error' : undefined}
             />
             {errors.balance && (
@@ -174,7 +173,6 @@ export function QuickAddDebtDialog({ open, onOpenChange, onDebtAdded }: QuickAdd
               suffix="%"
               value={interestRate}
               onChange={(e) => setInterestRate(e.target.value)}
-              variant="debt"
             />
           </div>
           
@@ -186,7 +184,6 @@ export function QuickAddDebtDialog({ open, onOpenChange, onDebtAdded }: QuickAdd
               prefix="$"
               value={minimumPayment}
               onChange={(e) => setMinimumPayment(e.target.value)}
-              variant="debt"
             />
           </div>
           

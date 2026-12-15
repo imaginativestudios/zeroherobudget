@@ -183,7 +183,7 @@ export default function Landing() {
         <section aria-label="Welcome to Zero Hero" className="relative overflow-hidden bg-primary-dark text-primary-foreground lg:min-h-[calc(100vh-4.5rem)] [&_button]:duration-200 [&_button]:transition-[opacity,transform]">
           <div className="relative flex flex-col px-5 pt-12 text-center md:px-10 md:pt-16 lg:min-h-[calc(100vh-4.5rem)] lg:w-1/2 lg:justify-center lg:py-12 lg:pl-10 lg:pr-8 lg:text-left xl:pl-[72px] xl:pr-12">
             <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-semibold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:mx-0 lg:text-[40px] xl:text-[48px] 2xl:text-[60px]">
-              From balances due to{' '}<br />a more balanced you
+              From balances due to{' '}<br />a more balanced you.
             </motion.h1>
             <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] text-primary-foreground/90 md:max-w-[600px] md:text-[19px] lg:mx-0 lg:max-w-[560px] lg:text-[17px] xl:text-[19px]">
               Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.

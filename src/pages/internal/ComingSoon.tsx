@@ -142,7 +142,7 @@ const ComingSoon = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight"
           >
-            From Balances Due to a More Balanced You
+            From Balances Due to a More Balanced You.
           </motion.h1>
 
           {/* Subheadline */}

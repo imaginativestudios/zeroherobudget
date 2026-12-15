@@ -61,11 +61,13 @@ const handler = async (req: Request): Promise<Response> => {
     const ipAddress = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
     const userAgent = req.headers.get("user-agent") || "unknown";
 
-    // A confirmed address stays on the list without another email. The same
-    // generic response avoids revealing whether any particular address joined.
+    // Existing signups keep their current confirmation link. Only an expired
+    // pending row may be replaced, so another visitor cannot invalidate a live
+    // link or repeatedly trigger email to its owner. Every existing-address
+    // path uses the same generic response to avoid revealing list membership.
     const { data: existingSignup, error: lookupError } = await supabase
       .from("waitlist_signups")
-      .select("id, confirmed_at")
+      .select("id, confirmed_at, confirmation_expires_at")
       .eq("email", email)
       .maybeSingle();
 
@@ -77,7 +79,11 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    if (existingSignup?.confirmed_at) {
+    const now = new Date();
+    const hasLiveConfirmation = existingSignup?.confirmation_expires_at
+      ? new Date(existingSignup.confirmation_expires_at) > now
+      : Boolean(existingSignup);
+    if (existingSignup?.confirmed_at || hasLiveConfirmation) {
       return new Response(
         JSON.stringify({
           success: true,
@@ -87,27 +93,55 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    // New and pending signups receive a single-use, 24-hour confirmation link.
-    // Only its digest is stored. The address remains pending until the recipient
-    // proves control of the inbox by opening that link.
+    if (existingSignup) {
+      // The expiry predicate prevents a concurrent request from deleting a new
+      // live signup after this expired row was observed.
+      const { error: cleanupError } = await supabase
+        .from("waitlist_signups")
+        .delete()
+        .eq("id", existingSignup.id)
+        .is("confirmed_at", null)
+        .lt("confirmation_expires_at", now.toISOString());
+
+      if (cleanupError) {
+        console.error("Failed to replace expired pending signup");
+        return new Response(
+          JSON.stringify({ error: "Unable to process your request. Please try again later." }),
+          { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+        );
+      }
+    }
+
+    // New signups, and pending signups whose old link has expired, receive a
+    // single-use, 24-hour confirmation link. Only its digest is stored. The
+    // address remains pending until the recipient proves inbox ownership.
     const confirmationToken = createWaitlistConfirmationToken();
     const confirmationTokenHash = await hashWaitlistConfirmationToken(confirmationToken);
-    const confirmationExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+    const confirmationExpiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
     const { data: signupData, error: dbError } = await supabase
       .from("waitlist_signups")
-      .upsert(
-        {
-          email,
-          source: "coming_soon",
-          ip_address: ipAddress,
-          user_agent: userAgent,
-          confirmation_token_hash: confirmationTokenHash,
-          confirmation_expires_at: confirmationExpiresAt,
-        },
-        { onConflict: "email" }
-      )
+      .insert({
+        email,
+        source: "coming_soon",
+        ip_address: ipAddress,
+        user_agent: userAgent,
+        confirmation_token_hash: confirmationTokenHash,
+        confirmation_expires_at: confirmationExpiresAt,
+      })
       .select("id")
       .single();
+
+    if (dbError?.code === "23505") {
+      // Another request created the address after our lookup. Keep the row that
+      // won the race untouched and do not send a duplicate email.
+      return new Response(
+        JSON.stringify({
+          success: true,
+          message: "If this address needs confirmation, we'll email a link.",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
 
     if (dbError || !signupData?.id) {
       console.error("Failed to save pending signup row");
@@ -160,6 +194,14 @@ const handler = async (req: Request): Promise<Response> => {
     // visitor controls this address, so audience sync must happen elsewhere.
 
     if (emailResponse.error) {
+      // A failed delivery must not strand a pending address: removing this new
+      // row lets its owner retry without permitting overwrites of live links.
+      const { error: cleanupError } = await supabase
+        .from("waitlist_signups")
+        .delete()
+        .eq("id", signupData.id)
+        .is("confirmed_at", null);
+      if (cleanupError) console.error("Failed to clean up undeliverable pending signup");
       return new Response(
         JSON.stringify({ error: "Unable to send the confirmation email. Please try again later." }),
         {

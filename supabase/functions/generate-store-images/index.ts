@@ -76,11 +76,32 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Image generation is the most expensive call we make, and this accepted
-    // any valid JWT. It exists to produce a handful of store assets.
+    const userId = claimsData.claims.sub;
+    if (typeof userId !== 'string') {
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Store artwork is an administrative operation. Check the protected role
+    // table through the caller's own client before spending money or rate-limit
+    // budget; a valid session alone is not sufficient.
+    const { data: isAdmin, error: roleError } = await supabase.rpc('has_role', {
+      _user_id: userId,
+      _role: 'admin',
+    });
+    if (roleError || isAdmin !== true) {
+      if (roleError) console.error('Failed to verify administrator role');
+      return new Response(
+        JSON.stringify({ error: 'Forbidden' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     const verdict = await checkRateLimit(
       { bucket: "generate-store-images", max: 5, windowSeconds: 3600 },
-      callerIdentity(req, claimsData.claims.sub as string | undefined),
+      callerIdentity(req, userId),
     );
     if (!verdict.allowed) {
       return tooManyRequests(verdict, corsHeaders);

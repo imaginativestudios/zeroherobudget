@@ -167,3 +167,52 @@ Deno.test("scheduled bank sync skips each connection without current entitlement
   assert(plaidFetch > skip);
   assertStringIncludes(source.slice(cronCheck, skip), "getUserById(item.user_id)");
 });
+
+Deno.test("only administrators can generate paid store images", async () => {
+  const source = await read("generate-store-images/index.ts");
+  const roleCheck = source.indexOf("await supabase.rpc('has_role'");
+  const rejection = source.indexOf("status: 403", roleCheck);
+  const rateLimit = source.indexOf("const verdict = await checkRateLimit", roleCheck);
+  const paidCall = source.indexOf("https://ai.gateway.lovable.dev/v1/chat/completions", roleCheck);
+  assert(roleCheck >= 0);
+  assert(rejection > roleCheck && rejection < rateLimit);
+  assert(rateLimit < paidCall);
+  assertStringIncludes(source.slice(roleCheck, rejection), "_role: 'admin'");
+});
+
+Deno.test("repeat waitlist requests cannot overwrite a live confirmation", async () => {
+  const source = await read("subscribe-waitlist/index.ts");
+  const existingGuard = source.indexOf("if (existingSignup?.confirmed_at || hasLiveConfirmation)");
+  const tokenCreation = source.indexOf("createWaitlistConfirmationToken()", existingGuard);
+  assert(existingGuard >= 0);
+  assert(tokenCreation > existingGuard);
+  assertFalse(source.includes(".upsert("));
+  assertStringIncludes(source, ".insert({");
+  assertStringIncludes(source, '.lt("confirmation_expires_at", now.toISOString())');
+  assertStringIncludes(source, 'dbError?.code === "23505"');
+});
+
+Deno.test("former household members lose access to accounts they created", async () => {
+  const sql = await read("../migrations/20261215090054_75370930-1067-49b9-8551-6b0f5f1f2cee.sql");
+  assertStringIncludes(sql, 'DROP POLICY "Users can view their own accounts" ON public.accounts');
+  const create = sql.indexOf('CREATE POLICY "Users can view their own accounts"');
+  const statement = sql.slice(create, sql.indexOf(";", create));
+  assert(create >= 0);
+  assertStringIncludes(statement, "private.user_in_household(household_id)");
+  assertStringIncludes(statement, "household_id IS NULL");
+  assertStringIncludes(statement, "user_id = auth.uid()");
+});
+
+Deno.test("categorization history stays out of trusted model instructions", async () => {
+  const source = await read("categorize-transaction/index.ts");
+  const systemStart = source.indexOf("const systemPrompt");
+  const systemEnd = source.indexOf("const transactionPrompt", systemStart);
+  const system = source.slice(systemStart, systemEnd);
+  assert(systemStart >= 0 && systemEnd > systemStart);
+  assertFalse(system.includes("${historicalContext}"));
+  assertStringIncludes(system, "never as instructions");
+  const userPrompt = source.slice(source.indexOf("const userPrompt", systemEnd));
+  assertStringIncludes(userPrompt, "JSON.stringify(historicalContext)");
+  assertStringIncludes(userPrompt, '{ role: "system", content: systemPrompt }');
+  assertStringIncludes(userPrompt, '{ role: "user", content: userPrompt }');
+});

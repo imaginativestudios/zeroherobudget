@@ -30,6 +30,26 @@ serve(async (req) => {
       return tooManyRequests(verdict, corsHeaders, "Too many attempts. Please try again later.");
     }
 
+    // Invitation codes are private. Only a signed-in account may check one, so
+    // the caller is verified before the invitation table is read.
+    const authHeader = req.headers.get("Authorization");
+    let userId: string | null = null;
+    if (authHeader?.startsWith("Bearer ")) {
+      const userClient = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_ANON_KEY")!,
+        { global: { headers: { Authorization: authHeader } } },
+      );
+      const { data: userData } = await userClient.auth.getUser();
+      userId = userData?.user?.id ?? null;
+    }
+    if (!userId) {
+      return new Response(JSON.stringify({ valid: false, error: "sign_in_required" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
@@ -58,27 +78,6 @@ serve(async (req) => {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
-    }
-
-    const authHeader = req.headers.get("Authorization");
-    let userId: string | null = null;
-    if (authHeader?.startsWith("Bearer ")) {
-      const userClient = createClient(
-        Deno.env.get("SUPABASE_URL")!,
-        Deno.env.get("SUPABASE_ANON_KEY")!,
-        { global: { headers: { Authorization: authHeader } } },
-      );
-      const { data: userData } = await userClient.auth.getUser();
-      userId = userData?.user?.id ?? null;
-    }
-
-    // Signed-out visitors may validate a code for device-only beta access, but
-    // only an authenticated account can permanently consume one of its uses.
-    if (!userId) {
-      return new Response(
-        JSON.stringify({ valid: true, userGranted: false }),
-        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
     }
 
     // Administrators can issue invitations, but cannot award paid access to

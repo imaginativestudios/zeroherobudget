@@ -108,13 +108,14 @@ Deno.test("Plaid token exchange requires entitlement before contacting Plaid", a
   assertStringIncludes(source.slice(accessCheck, exchange), 'jsonError(402, "subscription_required")');
 });
 
-Deno.test("signed-out beta validation returns before consuming an invite use", async () => {
+Deno.test("beta invitation codes are checked only for a signed-in caller", async () => {
   const source = await read("redeem-beta-code/index.ts");
   const signedOutReturn = source.indexOf("if (!userId)");
-  const claim = source.indexOf('admin.rpc("claim_beta_invite_use"');
+  const lookup = source.indexOf('.from("beta_invite_codes")');
   assert(signedOutReturn >= 0);
-  assert(claim > signedOutReturn);
-  assertStringIncludes(source.slice(signedOutReturn, claim), "userGranted: false");
+  assert(lookup > signedOutReturn);
+  assertStringIncludes(source.slice(signedOutReturn, lookup), "status: 401");
+  assertFalse(source.includes("userGranted: false"));
 });
 
 Deno.test("administrators are rejected before beta invite consumption", async () => {
@@ -180,16 +181,23 @@ Deno.test("only administrators can generate paid store images", async () => {
   assertStringIncludes(source.slice(roleCheck, rejection), "_role: 'admin'");
 });
 
-Deno.test("repeat waitlist requests cannot overwrite a live confirmation", async () => {
+Deno.test("waitlist signup never looks up, deletes or reveals a row by the submitted address", async () => {
   const source = await read("subscribe-waitlist/index.ts");
-  const existingGuard = source.indexOf("if (existingSignup?.confirmed_at || hasLiveConfirmation)");
-  const tokenCreation = source.indexOf("createWaitlistConfirmationToken()", existingGuard);
-  assert(existingGuard >= 0);
-  assert(tokenCreation > existingGuard);
   assertFalse(source.includes(".upsert("));
+  assertFalse(source.includes(".select(\"id, confirmed_at"));
+  assertFalse(source.includes('.eq("email"'));
+  assertFalse(source.includes("emailId"));
   assertStringIncludes(source, ".insert({");
-  assertStringIncludes(source, '.lt("confirmation_expires_at", now.toISOString())');
   assertStringIncludes(source, 'dbError?.code === "23505"');
+  // Expired pending rows are swept by age only, before the insert.
+  const sweep = source.indexOf('.lt("confirmation_expires_at", now.toISOString())');
+  const insert = source.indexOf(".insert({");
+  assert(sweep >= 0 && sweep < insert);
+  const sweepStatement = source.slice(source.lastIndexOf("await supabase", sweep), sweep);
+  assertStringIncludes(sweepStatement, '.is("confirmed_at", null)');
+  assertFalse(sweepStatement.includes(".eq("));
+  // Every accepted request gets the same reply.
+  assert(source.split("return genericResponse();").length - 1 === 3);
 });
 
 Deno.test("former household members lose access to accounts they created", async () => {

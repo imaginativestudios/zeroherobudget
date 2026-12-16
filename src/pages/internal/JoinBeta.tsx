@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Logo } from "@/components/Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { useBetaAccess } from "@/hooks/useBetaAccess";
+import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { z } from "zod";
 import { safeLocalStorage } from '@/lib/safeStorage';
@@ -26,6 +27,8 @@ export default function JoinBeta() {
   const [code, setCode] = useState(() => (searchParams.get("code") ?? "").trim().toUpperCase());
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
+  const { user } = useAuth();
 
   useEffect(() => {
     const fromUrl = (searchParams.get("code") ?? "").trim().toUpperCase();
@@ -35,10 +38,17 @@ export default function JoinBeta() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setNeedsSignIn(false);
 
     const parsed = codeSchema.safeParse(code);
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? "Invalid code");
+      return;
+    }
+
+    // Codes are only checked for a signed-in account.
+    if (!user) {
+      setNeedsSignIn(true);
       return;
     }
 
@@ -134,6 +144,20 @@ export default function JoinBeta() {
                     </p>
                   )}
                 </div>
+
+                {needsSignIn && (
+                  <p role="alert" className="text-sm text-foreground">
+                    Sign in or create an account first, then enter your code.{" "}
+                    <Link
+                      to={`/auth?returnTo=${encodeURIComponent(
+                        `/internal/join-beta${code.trim() ? `?code=${encodeURIComponent(code.trim())}` : ""}`,
+                      )}`}
+                      className="font-medium text-primary underline hover:text-primary/80"
+                    >
+                      Sign in
+                    </Link>
+                  </p>
+                )}
 
                 <Button type="submit" className="w-full" disabled={loading || !code.trim()}>
                   {loading ? (

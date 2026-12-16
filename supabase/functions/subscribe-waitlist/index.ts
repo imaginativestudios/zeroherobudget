@@ -61,58 +61,29 @@ const handler = async (req: Request): Promise<Response> => {
     const ipAddress = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
     const userAgent = req.headers.get("user-agent") || "unknown";
 
-    // Existing signups keep their current confirmation link. Only an expired
-    // pending row may be replaced, so another visitor cannot invalidate a live
-    // link or repeatedly trigger email to its owner. Every existing-address
-    // path uses the same generic response to avoid revealing list membership.
-    const { data: existingSignup, error: lookupError } = await supabase
-      .from("waitlist_signups")
-      .select("id, confirmed_at, confirmation_expires_at")
-      .eq("email", email)
-      .maybeSingle();
-
-    if (lookupError) {
-      console.error("Failed to check signup row");
-      return new Response(
-        JSON.stringify({ error: "Unable to process your request. Please try again later." }),
-        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
-    }
-
-    const now = new Date();
-    const hasLiveConfirmation = existingSignup?.confirmation_expires_at
-      ? new Date(existingSignup.confirmation_expires_at) > now
-      : Boolean(existingSignup);
-    if (existingSignup?.confirmed_at || hasLiveConfirmation) {
-      return new Response(
+    // One response for every accepted request, so the reply never shows whether
+    // an address is already on the list.
+    const genericResponse = () =>
+      new Response(
         JSON.stringify({
           success: true,
           message: "If this address needs confirmation, we'll email a link.",
         }),
         { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
-    }
 
-    if (existingSignup) {
-      // The expiry predicate prevents a concurrent request from deleting a new
-      // live signup after this expired row was observed.
-      const { error: cleanupError } = await supabase
-        .from("waitlist_signups")
-        .delete()
-        .eq("id", existingSignup.id)
-        .is("confirmed_at", null)
-        .lt("confirmation_expires_at", now.toISOString());
+    // Retention sweep: pending signups whose link has expired are removed by
+    // age alone. No row is looked up or deleted by the submitted address, so a
+    // caller cannot act on, or learn about, someone else's signup.
+    const now = new Date();
+    const { error: sweepError } = await supabase
+      .from("waitlist_signups")
+      .delete()
+      .is("confirmed_at", null)
+      .lt("confirmation_expires_at", now.toISOString());
+    if (sweepError) console.error("Failed to sweep expired pending signups");
 
-      if (cleanupError) {
-        console.error("Failed to replace expired pending signup");
-        return new Response(
-          JSON.stringify({ error: "Unable to process your request. Please try again later." }),
-          { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
-        );
-      }
-    }
-
-    // New signups, and pending signups whose old link has expired, receive a
+    // New signups, and addresses whose expired signup was swept, receive a
     // single-use, 24-hour confirmation link. Only its digest is stored. The
     // address remains pending until the recipient proves inbox ownership.
     const confirmationToken = createWaitlistConfirmationToken();
@@ -132,15 +103,10 @@ const handler = async (req: Request): Promise<Response> => {
       .single();
 
     if (dbError?.code === "23505") {
-      // Another request created the address after our lookup. Keep the row that
-      // won the race untouched and do not send a duplicate email.
-      return new Response(
-        JSON.stringify({
-          success: true,
-          message: "If this address needs confirmation, we'll email a link.",
-        }),
-        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
+      // The address already has a confirmed or live pending signup. The unique
+      // index rejects the insert, so that row stays untouched, no second email
+      // is sent, and the reply is the same as for a new address.
+      return genericResponse();
     }
 
     if (dbError || !signupData?.id) {
@@ -202,29 +168,12 @@ const handler = async (req: Request): Promise<Response> => {
         .eq("id", signupData.id)
         .is("confirmed_at", null);
       if (cleanupError) console.error("Failed to clean up undeliverable pending signup");
-      return new Response(
-        JSON.stringify({ error: "Unable to send the confirmation email. Please try again later." }),
-        {
-          status: 500,
-          headers: { "Content-Type": "application/json", ...corsHeaders },
-        }
-      );
+      // Same reply as every other path: a delivery failure must not tell a
+      // caller that the address was new to the list.
+      return genericResponse();
     }
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        message: "If this address needs confirmation, we'll email a link.",
-        emailId: emailResponse.data?.id
-      }),
-      {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json",
-          ...corsHeaders,
-        },
-      }
-    );
+    return genericResponse();
   } catch (error: any) {
     // Log detailed error server-side only
     console.error("Error in subscribe-waitlist function:", error);

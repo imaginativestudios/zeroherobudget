@@ -218,11 +218,13 @@ export default function Landing() {
               <Link to="/debt-payoff-calculator" className="text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
                 debt calculator
               </Link>{' '}
-              and the{' '}
-              <button type="button" onClick={exploreDemo} className="text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
-                demo
-              </button>
-              .
+              <span className="whitespace-nowrap">
+                and the{' '}
+                <button type="button" onClick={exploreDemo} className="text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
+                  demo
+                </button>
+                .
+              </span>
             </p>
 
             <motion.div {...heroMotion} aria-label="Data protection" role="region" className="mx-auto mt-8 flex w-full max-w-[656px] flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm font-medium lg:mx-0 lg:mt-10 lg:max-w-[560px] lg:justify-start">

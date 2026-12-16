@@ -393,7 +393,7 @@ const Pricing = () => {
                   <ul className="space-y-3 flex-1">
                     <li className="flex items-center gap-2 text-sm text-foreground">
                       <Check className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-                      <span>Everything in Free</span>
+                      <span>Everything in the free strategy</span>
                     </li>
                     <li className="flex items-center gap-2 text-sm text-foreground">
                       <Check className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />

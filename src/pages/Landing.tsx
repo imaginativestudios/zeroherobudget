@@ -246,7 +246,7 @@ export default function Landing() {
               <span>Budgeting and payoff plan</span>
               <span className="font-semibold text-primary-foreground">Free</span>
               <span className="hidden lg:block lg:basis-full" aria-hidden="true" />
-              <span className="whitespace-nowrap"><span aria-hidden="true">·</span>{' '}Bank linking</span>
+              <span className="whitespace-nowrap">Bank linking</span>
               <span className="whitespace-nowrap font-semibold text-primary-foreground">$10/mo or $99/yr</span>
               <span>after a 7-day free trial</span>
               <Link to="/pricing" className={`${heroLink} ml-2 font-semibold`}>See pricing</Link>

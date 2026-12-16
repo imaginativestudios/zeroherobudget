@@ -245,6 +245,7 @@ export default function Landing() {
             <motion.div {...heroMotion} role="region" aria-label="Plan pricing" className="mx-auto mt-2 flex w-full max-w-[656px] flex-wrap items-center justify-center gap-x-2 text-sm text-primary-foreground/80 lg:mx-0 lg:max-w-[560px] lg:justify-start">
               <span>Budgeting and payoff plan</span>
               <span className="font-semibold text-primary-foreground">Free</span>
+              <span className="hidden lg:block lg:basis-full" aria-hidden="true" />
               <span className="whitespace-nowrap"><span aria-hidden="true">·</span>{' '}Bank linking</span>
               <span className="whitespace-nowrap font-semibold text-primary-foreground">$10/mo or $99/yr</span>
               <span>after a 7-day free trial</span>

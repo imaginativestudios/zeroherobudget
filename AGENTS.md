@@ -68,6 +68,3 @@
 
 ## Calculator to onboarding
 - Calculator entries reach onboarding only via sessionStorage (`src/lib/calculatorHandoff`); both completion writers save its debts and payment, so nothing leaves the browser before sign-up.
-
-## Signup welcome email
-- `send-signup-welcome` identifies the caller from the token and claims `profiles.welcome_email_sent_at` (server-only column) before sending, releasing it on failure, so client calls can repeat without duplicate mail.

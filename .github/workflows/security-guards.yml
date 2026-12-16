@@ -1,0 +1,28 @@
+name: Database security guards
+
+# Fails if a migration undoes a database protection: profile guard triggers
+# back to SECURITY DEFINER, a self-insert/self-delete policy on profiles, or
+# check_rate_limit granted to users. See scripts/check-db-guards.mjs.
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/migrations/**', 'scripts/check-db-guards.mjs', '.github/workflows/security-guards.yml']
+  pull_request:
+    paths: ['supabase/migrations/**', 'scripts/check-db-guards.mjs', '.github/workflows/security-guards.yml']
+  schedule:
+    - cron: '41 11 * * *' # daily, 6:41 a.m. Eastern (winter)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/check-db-guards.mjs

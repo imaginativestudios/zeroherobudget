@@ -252,10 +252,6 @@ export default function Landing() {
               <span className="basis-full text-center lg:text-left">Card required for trial. Cancel before day 7 and you won't be charged.</span>
             </motion.div>
 
-            <motion.div {...heroMotion} className="mt-4 flex justify-center lg:justify-start">
-              <ProductHuntBadge theme="dark" />
-            </motion.div>
-
             {/* Below lg the photo closes the section, after all the copy and actions. */}
             <motion.div {...heroMotion} className="relative -mx-5 mt-10 aspect-[4/3] md:-mx-10 md:mt-12 md:aspect-[3/2] lg:absolute lg:inset-y-0 lg:left-full lg:m-0 lg:aspect-auto lg:w-full">
               <img

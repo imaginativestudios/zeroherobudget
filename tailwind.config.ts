@@ -80,7 +80,8 @@ export default {
 					DEFAULT: 'hsl(var(--accent))',
 					foreground: 'hsl(var(--accent-foreground))',
 					light: 'hsl(var(--accent-light))',
-					dark: 'hsl(var(--accent-dark))'
+					dark: 'hsl(var(--accent-dark))',
+					text: 'hsl(var(--accent-text))'
 				},
 				tier: {
 					starter: 'hsl(var(--tier-starter))',

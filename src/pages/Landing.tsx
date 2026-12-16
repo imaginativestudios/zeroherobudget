@@ -350,7 +350,7 @@ export default function Landing() {
                     <h3 className="text-lg sm:text-xl font-bold text-card-foreground mb-1">
                       Step {level.level}: {level.title}
                     </h3>
-                    <p className="text-accent font-normal text-sm mb-3">
+                    <p className="text-accent-text font-normal text-sm mb-3">
                       "{level.quote}"
                     </p>
                     <ul className={`space-y-1.5 text-sm text-muted-foreground ${

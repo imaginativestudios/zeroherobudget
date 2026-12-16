@@ -436,6 +436,7 @@ export type Database = {
           subscription_status: string | null
           subscription_tier: string | null
           updated_at: string
+          welcome_email_sent_at: string | null
         }
         ComputedFields: never
         Insert: {
@@ -453,6 +454,7 @@ export type Database = {
           subscription_status?: string | null
           subscription_tier?: string | null
           updated_at?: string
+          welcome_email_sent_at?: string | null
         }
         Update: {
           avatar_url?: string | null
@@ -469,6 +471,7 @@ export type Database = {
           subscription_status?: string | null
           subscription_tier?: string | null
           updated_at?: string
+          welcome_email_sent_at?: string | null
         }
         Relationships: []
       }

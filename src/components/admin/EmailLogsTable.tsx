@@ -97,6 +97,7 @@ export function EmailLogsTable() {
               <SelectItem value="waitlist_welcome">Waitlist Welcome</SelectItem>
               <SelectItem value="household_invite">Household Invite</SelectItem>
               <SelectItem value="deletion_code">Deletion Code</SelectItem>
+              <SelectItem value="signup_welcome">Signup Welcome</SelectItem>
             </SelectContent>
           </Select>
         </div>

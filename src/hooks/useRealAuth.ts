@@ -6,6 +6,26 @@ import { clearDemoData, isDemoDataLoaded } from '@/lib/demoDataLoader';
 import { clearAllUserData } from '@/lib/dataClear';
 import { applyPendingOnboarding } from '@/lib/onboardingHandoff';
 import { referralMetadata, type ReferralAnswer } from '@/lib/referralSource';
+import { safeLocalStorage } from '@/lib/safeStorage';
+
+// Ask the server to send the one-time welcome email. The server decides whether
+// anything is sent, so repeat calls are harmless; failures are never shown.
+const welcomeRequested = new Set<string>();
+const requestSignupWelcome = (user: User) => {
+  if (!user.email_confirmed_at || welcomeRequested.has(user.id)) return;
+  const doneKey = `zh_welcome_checked_${user.id}`;
+  if (safeLocalStorage.getItem(doneKey)) return;
+  welcomeRequested.add(user.id);
+  // Deferred: Supabase calls must not run inside the auth state callback.
+  setTimeout(() => {
+    supabase.functions.invoke('send-signup-welcome', { method: 'POST' })
+      .then(({ error }) => {
+        if (error) welcomeRequested.delete(user.id);
+        else safeLocalStorage.setItem(doneKey, '1');
+      })
+      .catch(() => { welcomeRequested.delete(user.id); });
+  }, 0);
+};
 
 export interface AuthState {
   user: User | null;
@@ -33,6 +53,7 @@ export const useRealAuth = () => {
         
         if (session?.user) {
           try { applyPendingOnboarding(session.user.id); } catch (error) { console.error('Unable to restore onboarding', error); }
+          requestSignupWelcome(session.user);
         }
         setState({
           user: session?.user ?? null,
@@ -46,6 +67,7 @@ export const useRealAuth = () => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
         try { applyPendingOnboarding(session.user.id); } catch (error) { console.error('Unable to restore onboarding', error); }
+        requestSignupWelcome(session.user);
       }
       setState({
         user: session?.user ?? null,

@@ -154,10 +154,18 @@ serve(async (req) => {
               metadata: { planType, planDisplayName, amount: amountCents / 100 },
             });
 
+            // Greeting uses the stored first name when there is one
+            const { data: welcomeProfile } = await supabase
+              .from('profiles')
+              .select('first_name')
+              .eq('email', customerEmail.toLowerCase())
+              .maybeSingle();
+
             // Render email template
             const html = await renderAsync(
               React.createElement(SubscriptionWelcomeEmail, {
                 email: customerEmail,
+                firstName: welcomeProfile?.first_name ?? null,
                 planType,
                 planDisplayName,
                 amount: amountCents / 100,
@@ -172,7 +180,8 @@ serve(async (req) => {
             const emailResponse = await resend.emails.send({
               from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
               to: [customerEmail],
-              subject: "Welcome to Zero Hero — you're all set",
+              reply_to: "info@zeroherobudget.com",
+              subject: "Thank you for subscribing to Zero Hero!",
               html,
             });
 

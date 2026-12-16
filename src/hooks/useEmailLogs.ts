@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 
 export type EmailStatus = 'pending' | 'sent' | 'delivered' | 'failed' | 'bounced';
-export type EmailType = 'waitlist_welcome' | 'household_invite' | 'deletion_code';
+export type EmailType = 'waitlist_welcome' | 'household_invite' | 'deletion_code' | 'signup_welcome';
 
 export interface EmailLog {
   id: string;
@@ -138,6 +138,8 @@ export function useEmailLogs(options: UseEmailLogsOptions = {}) {
         return 'Household Invite';
       case 'deletion_code':
         return 'Deletion Code';
+      case 'signup_welcome':
+        return 'Signup Welcome';
       default:
         return type;
     }

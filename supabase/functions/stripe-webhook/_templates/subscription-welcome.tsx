@@ -13,6 +13,7 @@ import * as React from "npm:react@18.3.1";
 
 interface SubscriptionWelcomeEmailProps {
   email: string;
+  firstName?: string | null;
   planType: 'monthly' | 'annual';
   planDisplayName: string;
   amount: number;
@@ -26,6 +27,7 @@ interface SubscriptionWelcomeEmailProps {
 
 export const SubscriptionWelcomeEmail = ({
   email,
+  firstName,
   planType,
   planDisplayName,
   amount,
@@ -41,11 +43,14 @@ export const SubscriptionWelcomeEmail = ({
         year: 'numeric',
       })
     : null;
+  const greetingName = (firstName ?? "").trim();
+  const planName = planType === 'annual' ? 'Annual plan' : 'Monthly plan';
+  const planAmount = planType === 'annual' ? `$${amount}/year` : `$${amount}/month`;
 
   return (
     <Html>
       <Head />
-      <Preview>You're all set. Here's what happens next.</Preview>
+      <Preview>Thank you for subscribing. Here's what happens next.</Preview>
       <Body style={main}>
         <Container style={container}>
           {/* Header */}
@@ -55,53 +60,48 @@ export const SubscriptionWelcomeEmail = ({
 
           {/* Content */}
           <Section style={content}>
-            {/* Trophy and Title */}
-            <Text style={trophyIcon}>🏆</Text>
-            <Heading style={title}>You're all set</Heading>
-            <Text style={subtitle}>
-              Welcome to Zero Hero.
+            <Text style={paragraph}>
+              {greetingName ? `Hi ${greetingName},` : "Hi there,"}
+            </Text>
+            <Text style={paragraph}>
+              Thank you so much for subscribing to Zero Hero!
+              <br />
               {isTrialing
-                ? " Your 7-day trial has been activated."
-                : " Your subscription is now active."}
+                ? "Your 7-day free trial has started, and you can now link your bank accounts so your transactions sync on their own."
+                : "Your subscription is active, and you can now link your bank accounts so your transactions sync on their own."}
             </Text>
 
-            {/* Plan Badge */}
-            <Section style={tierBadge}>
-              <Text style={tierText}>
-                ✨ {planDisplayName} • {planType === 'annual' ? `$${amount}/year` : `$${amount}/month`}
-              </Text>
-            </Section>
-
-            {/* Features Box */}
-            <Section style={featuresBox}>
-              <Text style={featuresTitle}>What's Included:</Text>
-              <Text style={featureItem}>✓ Full access to all features</Text>
-              <Text style={featureItem}>✓ Unlimited budget tracking</Text>
-              <Text style={featureItem}>✓ Debt payoff strategies</Text>
-              <Text style={featureItem}>✓ Financial insights & reports</Text>
-              <Text style={featureItem}>✓ Achievement system</Text>
-              <Text style={featureItem}>✓ Household sharing</Text>
-            </Section>
-
-            {/* Trial Info */}
-            {isTrialing && (
-              <Text style={trialInfo}>
-                {formattedTrialEnd && (
-                  <>
-                    Trial ends: <strong>{formattedTrialEnd}</strong>
-                    <br />
-                  </>
-                )}
-                First charge: {planType === 'annual' ? `$${amount}/year` : `$${amount}/month`} after trial
-              </Text>
-            )}
+            <Text style={paragraph}>
+              Your plan: {planName}, {planAmount}
+              {isTrialing && formattedTrialEnd && (
+                <>
+                  <br />
+                  Your trial ends {formattedTrialEnd}. You can cancel anytime before then and you won't be charged.
+                </>
+              )}
+              {isTrialing && (
+                <>
+                  <br />
+                  First charge: {planAmount} after your trial.
+                </>
+              )}
+            </Text>
 
             {/* CTA Button */}
             <Section style={buttonContainer}>
               <Link href={dashboardUrl} style={button}>
-                Enter the Fortress
+                Go to my dashboard
               </Link>
             </Section>
+
+            <Text style={paragraph}>
+              If you ever have a question or an idea, reply to this email anytime. It comes straight to me.
+            </Text>
+            <Text style={paragraph}>
+              Thank you!
+              <br />
+              Gina
+            </Text>
 
             {/* Manage Subscription Link */}
             <Text style={manageText}>
@@ -160,70 +160,14 @@ const headerTitle: React.CSSProperties = {
 
 const content: React.CSSProperties = {
   padding: "40px 32px",
-  textAlign: "center" as const,
-};
-
-const trophyIcon: React.CSSProperties = {
-  fontSize: "48px",
-  margin: "0 0 16px 0",
-};
-
-const title: React.CSSProperties = {
-  color: "#0D7377",
-  fontSize: "28px",
-  fontWeight: "700",
-  margin: "0 0 12px 0",
-};
-
-const subtitle: React.CSSProperties = {
-  color: "#4a5568",
-  fontSize: "16px",
-  lineHeight: "24px",
-  margin: "0 0 24px 0",
-};
-
-const tierBadge: React.CSSProperties = {
-  backgroundColor: "#0D7377",
-  borderRadius: "8px",
-  margin: "0 auto 24px auto",
-  padding: "12px 24px",
-  display: "inline-block" as const,
-};
-
-const tierText: React.CSSProperties = {
-  color: "#ffffff",
-  fontSize: "18px",
-  fontWeight: "600",
-  margin: "0",
-};
-
-const featuresBox: React.CSSProperties = {
-  backgroundColor: "#f8fafc",
-  borderRadius: "8px",
-  margin: "0 0 24px 0",
-  padding: "24px",
   textAlign: "left" as const,
 };
 
-const featuresTitle: React.CSSProperties = {
+const paragraph: React.CSSProperties = {
   color: "#1a202c",
   fontSize: "16px",
-  fontWeight: "600",
-  margin: "0 0 12px 0",
-};
-
-const featureItem: React.CSSProperties = {
-  color: "#4a5568",
-  fontSize: "14px",
-  lineHeight: "28px",
-  margin: "0",
-};
-
-const trialInfo: React.CSSProperties = {
-  color: "#4a5568",
-  fontSize: "14px",
-  lineHeight: "22px",
-  margin: "0 0 24px 0",
+  lineHeight: "24px",
+  margin: "0 0 16px 0",
 };
 
 const buttonContainer: React.CSSProperties = {
@@ -267,6 +211,5 @@ const footerText: React.CSSProperties = {
 const footerTagline: React.CSSProperties = {
   color: "#a0aec0",
   fontSize: "12px",
-  fontStyle: "italic" as const,
   margin: "0",
 };

@@ -258,28 +258,51 @@ interface DeletionCodeEmailProps {
 
 | Property | Value |
 |----------|-------|
-| Subject | `🏆 Your Quest Begins - Welcome to Zero Hero!` |
-| Preview | `Welcome to Zero Hero, brave adventurer. Your quest begins now!` |
+| Subject | `Thank you for subscribing to Zero Hero!` |
+| Preview | `Thank you for subscribing. Here's what happens next.` |
 | From | `Zero Hero <noreply@notifications.zeroherobudget.com>` |
+| Reply-To | `info@zeroherobudget.com` |
 | Trigger | Stripe `checkout.session.completed` webhook |
 
 **Props:**
 - `email`: string - User's email address
-- `tierName`: string - Subscription tier (Starter, Supporter, Champion, Hero)
-- `tierEmoji`: string - Emoji for tier (🌱, 💪, 🏆, ⚔️)
-- `amount`: number - Monthly amount in dollars
+- `firstName`: string or null - `profiles.first_name` looked up by the customer email; greeting falls back to `Hi there,`
+- `planType`: `monthly` or `annual`
+- `planDisplayName`: string - Plan name from the webhook
+- `amount`: number - Plan amount in dollars
 - `isTrialing`: boolean - Whether user is on trial
-- `trialEndDate`: string - ISO date string for trial end
+- `trialEndDate`: string or null - ISO date string for trial end; the trial end line is omitted when null
 - `dashboardUrl`: string - Link to dashboard
 - `portalUrl`: string - Link to account settings
 
+**Wording:**
+
+```
+Hi {first name},
+
+Thank you so much for subscribing to Zero Hero!
+(trialing) Your 7-day free trial has started, and you can now link your bank accounts so your transactions sync on their own.
+(active) Your subscription is active, and you can now link your bank accounts so your transactions sync on their own.
+
+Your plan: {Monthly plan or Annual plan}, {$amount/month or $amount/year}
+(trialing, with a trial end date) Your trial ends {date}. You can cancel anytime before then and you won't be charged.
+(trialing) First charge: {amount} after your trial.
+
+[Go to my dashboard]
+
+If you ever have a question or an idea, reply to this email anytime. It comes straight to me.
+
+Thank you!
+Gina
+
+Need to manage your subscription? Visit your account settings.
+```
+
 **Styling Notes:**
 - Teal header (`#0D7377`) for brand consistency
-- Trophy emoji (🏆) in subject and body for adventure theme
-- Tier badge with emoji and pricing
-- Features list with checkmarks
-- Trial info prominently displayed when applicable
-- Primary CTA: "Enter the Fortress" linking to dashboard
+- Left aligned letter style, no emoji, no feature list
+- Primary CTA: "Go to my dashboard" linking to dashboard
+- Footer tagline in normal (not italic) text: `From balances due to a more balanced you.`
 
 ---
 
@@ -372,6 +395,47 @@ interface DeletionCodeEmailProps {
 - No guilt-tripping - respectful, warm tone
 - CTA: "Start a New Quest" linking to pricing page
 - Support contact for feedback
+
+---
+
+### 8. Signup Welcome
+
+**Location:** `supabase/functions/send-signup-welcome/_templates/signup-welcome.tsx`
+
+**Type:** Transactional (personal note, sent once per new account)
+
+| Property | Value |
+|----------|-------|
+| Subject | `Welcome to Zero Hero!` |
+| From | `Gina from Zero Hero <gina@notifications.zeroherobudget.com>` |
+| Reply-To | `info@zeroherobudget.com` |
+| Trigger | The app calls `send-signup-welcome` once a confirmed user has a signed-in session |
+| Log type | `signup_welcome` |
+
+**Send rules:**
+- The function reads the user id and email from the caller's token, never from the request body.
+- It claims the send by setting `profiles.welcome_email_sent_at` only where it is still empty; if nothing is claimed it returns 200 and sends nothing, so repeat calls never duplicate the email.
+- If the send fails, `welcome_email_sent_at` is cleared so a later call can retry.
+- Profiles that existed before this email was added were marked as already sent and never receive it.
+
+**Wording (html and plain text versions are built from the same text):**
+
+```
+Hi {first name},
+
+Thank you so much for signing up for Zero Hero! I'm Gina, and I built it after we paid off more than $75K in debt. It took us four years, and I wish we'd had something like this back then.
+
+If you ever have a question, an idea, or just want to tell me how your plan is going, reply to this email anytime. It comes straight to me and I read every one.
+
+Thank you!
+Gina
+```
+
+Greeting is `Hi {first_name},` when `profiles.first_name` is non-empty after trimming, otherwise `Hi there,`.
+
+**Styling Notes:**
+- Plain personal email: no header banner, no buttons, no images
+- System font, 16px, left aligned
 
 ---
 
@@ -799,6 +863,7 @@ Before deploying email template changes, verify across these clients:
 | Date | Change | Author |
 |------|--------|--------|
 | 2026-01-18 | Initial documentation created | AI |
+| 2026-12-16 | Added Signup Welcome; reworded Subscription Welcome | AI |
 
 ---
 

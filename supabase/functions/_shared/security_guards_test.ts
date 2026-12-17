@@ -224,3 +224,13 @@ Deno.test("categorization history stays out of trusted model instructions", asyn
   assertStringIncludes(userPrompt, '{ role: "system", content: systemPrompt }');
   assertStringIncludes(userPrompt, '{ role: "user", content: userPrompt }');
 });
+
+Deno.test("signup welcome email is rate limited per account before the send is claimed", async () => {
+  const source = await read("send-signup-welcome/index.ts");
+  const auth = source.indexOf("auth.getUser()");
+  const limit = source.indexOf("await checkRateLimit(");
+  const claim = source.indexOf('.update({ welcome_email_sent_at: new Date().toISOString() })');
+  assert(auth >= 0 && limit > auth, "rate limit runs after the caller is identified");
+  assert(claim > limit, "rate limit runs before the one-time claim");
+  assertStringIncludes(source.slice(limit, claim), "callerIdentity(req, user.id)");
+});

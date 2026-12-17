@@ -9,6 +9,7 @@ import {
 } from "./_templates/signup-welcome.tsx";
 import { logEmail, updateEmailStatus } from "../_shared/emailLogger.ts";
 import { buildCors } from "../_shared/cors.ts";
+import { callerIdentity, checkRateLimit, tooManyRequests } from "../_shared/rateLimit.ts";
 
 // Personal welcome email, sent once per account. The caller is identified only
 // by their token; the request body is never read.
@@ -40,6 +41,17 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
     if (authError || !user) {
       return json({ error: "Unauthorized" }, 401);
+    }
+
+    // The claim below sends once per account, but a failed send releases it so
+    // the account can retry. Cap attempts so retries can't spend paid email
+    // volume without limit. A real signup makes one call.
+    const verdict = await checkRateLimit(
+      { bucket: "send-signup-welcome", max: 5, windowSeconds: 3600 },
+      callerIdentity(req, user.id),
+    );
+    if (!verdict.allowed) {
+      return tooManyRequests(verdict, corsHeaders, "Too many attempts. Please try again later.");
     }
 
     // Only confirmed accounts with an address get the email.

@@ -188,7 +188,7 @@ serve(async (req) => {
             const emailResponse = await resend.emails.send({
               from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
               to: [customerEmail],
-              reply_to: "info@zeroherobudget.com",
+              replyTo: "info@zeroherobudget.com",
               subject: "Thank you for subscribing to Zero Hero!",
               html,
             });
@@ -296,6 +296,7 @@ serve(async (req) => {
             const emailResponse = await resend.emails.send({
               from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
               to: [customer.email],
+              replyTo: supportEmail,
               subject: "Your Zero Hero subscription is cancelled",
               html,
             });
@@ -385,6 +386,7 @@ serve(async (req) => {
             const emailResponse = await resend.emails.send({
               from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
               to: [customer.email],
+              replyTo: supportEmail,
               subject: "⚠️ Action needed: We couldn't process your payment",
               html,
             });

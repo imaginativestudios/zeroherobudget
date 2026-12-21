@@ -94,6 +94,39 @@ for (const fn of [
   else pass("check_rate_limit: never granted to anon, authenticated or PUBLIC");
 }
 
+// 4. profiles.email is managed by the server.
+{
+  const re = /CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+(?:public\.)?prevent_profile_subscription_field_changes\s*\([^)]*\)[\s\S]*?AS\s+(\$\w*\$)([\s\S]*?)\1/gi;
+  let body = "";
+  for (const m of migrations) for (const d of code(m.sql).matchAll(re)) body = d[2];
+  if (/NEW\.email\s+IS\s+DISTINCT\s+FROM\s+OLD\.email/i.test(body)) pass("profiles: email is protected from user changes");
+  else fail("profiles: the latest update guard no longer protects email");
+}
+
+// 5. People join households only through accept_invitation, and users can
+//    change only the role column.
+{
+  const fixed = migrations.findIndex((m) =>
+    /REVOKE\s+INSERT\s+ON\s+public\.household_members\s+FROM\s+authenticated/i.test(code(m.sql)),
+  );
+  if (fixed < 0) fail("household_members: the migration removing direct inserts is missing");
+  else {
+    let bad = null;
+    for (const m of migrations.slice(fixed)) {
+      const sql = code(m.sql);
+      for (const p of sql.matchAll(/CREATE\s+POLICY\s+"([^"]+)"\s+ON\s+(?:public\.)?household_members\b([\s\S]*?);/gi)) {
+        if (/FOR\s+(INSERT|ALL)\b/i.test(p[2]) || !/FOR\s+\w+/i.test(p[2])) bad = `${m.name} policy "${p[1]}" allows inserts`;
+      }
+      for (const g of sql.matchAll(/GRANT\s+([^;]*?)\s+ON\s+(?:TABLE\s+)?([^;]*?)\s+TO\s+([^;]+);/gi)) {
+        if (!/\bhousehold_members\b|ALL\s+TABLES/i.test(g[2]) || !/\b(authenticated|anon|public)\b/i.test(g[3])) continue;
+        if (/\b(INSERT|ALL)\b/i.test(g[1]) || /\bUPDATE\b(?!\s*\(\s*role\s*\))/i.test(g[1])) bad = `${m.name} grants ${g[1].trim()} to ${g[3].trim()}`;
+      }
+    }
+    if (bad) fail(`household_members: ${bad}`);
+    else pass("household_members: no direct inserts, and only role can be updated");
+  }
+}
+
 for (const p of passes) console.log(`ok    ${p}`);
 for (const f of failures) console.log(`FAIL  ${f}`);
 console.log(`\n${migrations.length} migrations read, ${passes.length} passed, ${failures.length} failed`);

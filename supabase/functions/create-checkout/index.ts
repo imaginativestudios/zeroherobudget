@@ -3,6 +3,7 @@ import Stripe from "https://esm.sh/stripe@18.5.0?dts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { checkCountry } from "../_shared/geo.ts";
 import { buildCors, isAllowedOrigin } from "../_shared/cors.ts";
+import { decideCheckout, type PastSubscription } from "./eligibility.ts";
 
 // Inline pricing — defined here so we don't depend on Stripe-side Price IDs.
 // Amounts are in cents (USD).
@@ -58,42 +59,34 @@ serve(async (req) => {
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     
-    // Check if customer already exists
-    const customers = await stripe.customers.list({ email: user.email, limit: 1 });
-    let customerId: string | undefined;
-    let hasHadSubscription = false;
-    
-    if (customers.data.length > 0) {
-      customerId = customers.data[0].id;
-      
-      // Check if they already have an active or trialing subscription
-      const activeSubscriptions = await stripe.subscriptions.list({
-        customer: customerId,
-        status: "active",
-        limit: 1,
-      });
-      
-      const trialingSubscriptions = await stripe.subscriptions.list({
-        customer: customerId,
-        status: "trialing",
-        limit: 1,
-      });
-      
-      if (activeSubscriptions.data.length > 0 || trialingSubscriptions.data.length > 0) {
-        throw new Error("You already have an active subscription. Please manage it from your account settings.");
-      }
-      
-      // Check if they've ever had a subscription (to prevent trial abuse)
-      const allSubscriptions = await stripe.subscriptions.list({
-        customer: customerId,
-        limit: 1,
-      });
-      hasHadSubscription = allSubscriptions.data.length > 0;
+    // One email can have several Stripe customers, so check them all.
+    const customers = await stripe.customers.list({ email: user.email, limit: 100 });
+    const customerId: string | undefined = customers.data[0]?.id;
+    const subscriptions: PastSubscription[] = [];
+    for (const customer of customers.data) {
+      const list = await stripe.subscriptions.list({ customer: customer.id, status: "all", limit: 100 });
+      for (const { status } of list.data) subscriptions.push({ status, customerId: customer.id });
     }
 
     const reqOrigin = req.headers.get("origin");
     const origin = isAllowedOrigin(reqOrigin) ? reqOrigin! : "https://zeroherobudget.com";
     
+    const decision = decideCheckout(subscriptions);
+    if (decision.kind === "already_subscribed") {
+      throw new Error("You already have an active subscription. Please manage it from your account settings.");
+    }
+    if (decision.kind === "billing_portal") {
+      // Send them to fix the payment on the plan they already have.
+      const portal = await stripe.billingPortal.sessions.create({
+        customer: decision.customerId,
+        return_url: `${origin}/pricing`,
+      });
+      return new Response(JSON.stringify({ url: portal.url }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
+      });
+    }
+
     // Create checkout session with inline price_data (no Stripe-side Price ID needed)
     const sessionConfig: Stripe.Checkout.SessionCreateParams = {
       customer: customerId,
@@ -116,13 +109,13 @@ serve(async (req) => {
         user_id: user.id,
         interval: interval,
       },
+      // The webhook uses user_id to find the right profile.
+      subscription_data: { metadata: { user_id: user.id } },
     };
     
     // Only add trial for customers who have never subscribed before
-    if (!hasHadSubscription) {
-      sessionConfig.subscription_data = {
-        trial_period_days: 7,
-      };
+    if (decision.trial) {
+      sessionConfig.subscription_data!.trial_period_days = 7;
     }
     
     const session = await stripe.checkout.sessions.create(sessionConfig);

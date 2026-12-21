@@ -8,6 +8,7 @@ import { SubscriptionWelcomeEmail } from "./_templates/subscription-welcome.tsx"
 import { PaymentFailedEmail } from "./_templates/payment-failed.tsx";
 import { SubscriptionCanceledEmail } from "./_templates/subscription-canceled.tsx";
 import { logEmail, updateEmailStatus } from "../_shared/emailLogger.ts";
+import { updateProfileForCustomer } from "./profileUpdate.ts";
 
 // Helper to determine plan type from Stripe subscription
 // Canonical production origin. Email links previously pointed at the
@@ -93,7 +94,7 @@ serve(async (req) => {
     let event: Stripe.Event;
     
     try {
-      event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
+      event = await stripe.webhooks.constructEventAsync(body, signature, webhookSecret);
     } catch (err) {
       console.error("Signature verification failed:", err.message);
       return new Response(JSON.stringify({ error: "Invalid signature" }), { status: 400 });
@@ -120,6 +121,13 @@ serve(async (req) => {
         const planType = getPlanType(subscription);
         const planDisplayName = getPlanDisplayName(planType);
 
+        // Set by create-checkout from the verified session.
+        const userId = session.metadata?.user_id;
+        if (!userId) {
+          console.error("Checkout session has no user_id metadata", { sessionId: session.id });
+          break;
+        }
+
         const { error: updateError } = await supabase
           .from('profiles')
           .update({
@@ -130,7 +138,7 @@ serve(async (req) => {
             subscription_end: periodEndISO(subscription),
             updated_at: new Date().toISOString(),
           })
-          .eq('email', customerEmail.toLowerCase());
+          .eq('id', userId);
 
         if (updateError) {
           console.error("Failed to update profile:", updateError.message);
@@ -158,7 +166,7 @@ serve(async (req) => {
             const { data: welcomeProfile } = await supabase
               .from('profiles')
               .select('first_name')
-              .eq('email', customerEmail.toLowerCase())
+              .eq('id', userId)
               .maybeSingle();
 
             // Render email template
@@ -180,7 +188,7 @@ serve(async (req) => {
             const emailResponse = await resend.emails.send({
               from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
               to: [customerEmail],
-              reply_to: "info@zeroherobudget.com",
+              replyTo: "info@zeroherobudget.com",
               subject: "Thank you for subscribing to Zero Hero!",
               html,
             });
@@ -226,20 +234,13 @@ serve(async (req) => {
           subscriptionStatus = 'canceled';
         }
 
-        const { error: updateError } = await supabase
-          .from('profiles')
-          .update({
-            subscription_status: subscriptionStatus,
-            subscription_tier: subscriptionStatus === 'canceled' ? null : planType,
-            subscription_amount: subscriptionStatus === 'canceled' ? null : amountCents,
-            subscription_end: periodEndISO(subscription),
-            updated_at: new Date().toISOString(),
-          })
-          .eq('email', customer.email.toLowerCase());
-
-        if (updateError) {
-          console.error("Failed to update subscription:", updateError.message);
-        }
+        await updateProfileForCustomer(supabase, customerId, subscription.metadata?.user_id, {
+          subscription_status: subscriptionStatus,
+          subscription_tier: subscriptionStatus === 'canceled' ? null : planType,
+          subscription_amount: subscriptionStatus === 'canceled' ? null : amountCents,
+          subscription_end: periodEndISO(subscription),
+          updated_at: new Date().toISOString(),
+        });
         break;
       }
 
@@ -256,20 +257,13 @@ serve(async (req) => {
         const planDisplayName = getPlanDisplayName(planType);
         const accessEndDate = periodEndISO(subscription);
 
-        const { error: updateError } = await supabase
-          .from('profiles')
-          .update({
-            subscription_status: 'canceled',
-            subscription_tier: null,
-            subscription_amount: null,
-            subscription_end: accessEndDate,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('email', customer.email.toLowerCase());
-
-        if (updateError) {
-          console.error("Failed to mark subscription as canceled:", updateError.message);
-        }
+        await updateProfileForCustomer(supabase, customerId, subscription.metadata?.user_id, {
+          subscription_status: 'canceled',
+          subscription_tier: null,
+          subscription_amount: null,
+          subscription_end: accessEndDate,
+          updated_at: new Date().toISOString(),
+        });
 
         // Send cancellation confirmation email
         const resendKey = Deno.env.get("RESEND_API_KEY");
@@ -302,6 +296,7 @@ serve(async (req) => {
             const emailResponse = await resend.emails.send({
               from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
               to: [customer.email],
+              replyTo: supportEmail,
               subject: "Your Zero Hero subscription is cancelled",
               html,
             });
@@ -335,6 +330,7 @@ serve(async (req) => {
         let planDisplayName = "Monthly Plan";
         let amount = 5;
         let nextRetryDate: string | undefined;
+        let subscriptionUserId: string | undefined;
 
         if (subscriptionId) {
           try {
@@ -343,6 +339,7 @@ serve(async (req) => {
             planType = getPlanType(subscription);
             planDisplayName = getPlanDisplayName(planType);
             amount = amountCents / 100;
+            subscriptionUserId = subscription.metadata?.user_id;
             
             // Calculate next retry date (Stripe typically retries after 3-5 days)
             nextRetryDate = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
@@ -351,17 +348,10 @@ serve(async (req) => {
           }
         }
 
-        const { error: updateError } = await supabase
-          .from('profiles')
-          .update({
-            subscription_status: 'past_due',
-            updated_at: new Date().toISOString(),
-          })
-          .eq('email', customer.email.toLowerCase());
-
-        if (updateError) {
-          console.error("Failed to mark as past_due:", updateError.message);
-        }
+        await updateProfileForCustomer(supabase, customerId, subscriptionUserId, {
+          subscription_status: 'past_due',
+          updated_at: new Date().toISOString(),
+        });
 
         // Send payment failed email
         const resendKey = Deno.env.get("RESEND_API_KEY");
@@ -396,6 +386,7 @@ serve(async (req) => {
             const emailResponse = await resend.emails.send({
               from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
               to: [customer.email],
+              replyTo: supportEmail,
               subject: "⚠️ Action needed: We couldn't process your payment",
               html,
             });

@@ -106,7 +106,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       const emailResponse = await resend.emails.send({
         from: "Gina from Zero Hero <gina@notifications.zeroherobudget.com>",
         to: [user.email],
-        reply_to: "info@zeroherobudget.com",
+        replyTo: "info@zeroherobudget.com",
         subject: SIGNUP_WELCOME_SUBJECT,
         html,
         text: signupWelcomeText(firstName),

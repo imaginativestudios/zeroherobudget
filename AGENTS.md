@@ -12,7 +12,7 @@
 - Confetti fires only through `src/lib/celebrate` for real milestones (debt paid off, $1,000 emergency fund, first budget), claimed once per account before firing and seeded silently on first sight; reduced motion skips it, so visits and refreshes never celebrate.
 - Detect debt payoff transitions in both account debt-store writers and show one app-shell celebration; write-time claims prevent page-dependent and duplicate celebrations.
 - Onboarding and Dashboard convert interest to whole work hours through `src/lib/workHours`, resolving salary with the existing pay-rate helper so both use the same conversion.
-- `public/sw.js` is a kill-switch retiring the old offline worker; never register it or add a PWA plugin.
+- `public/sw.js` retires the old offline worker; never register it.
 
 ## Legal footers
 - Reuse LegalFooterNotice for page and Layout footers; PublicPageFooter covers standalone routes without an existing footer so each page has one copyright notice.
@@ -70,5 +70,5 @@
 - Calculator entries reach onboarding only via sessionStorage (`src/lib/calculatorHandoff`); both completion writers save its debts and payment, so nothing leaves the browser before sign-up.
 
 ## Framework
-- TanStack Start file routes in `src/routes/`; root is `ssr: false` (pages read browser storage).
+- TanStack Start routes in `src/routes/`; root is `ssr: false`.
 - Signed-in pages go under `src/routes/_app/` to inherit the `Layout` auth gate.

@@ -10,12 +10,13 @@ import {
   useRouter,
   useLinkProps,
   Link as TSLink,
-  Navigate as TSNavigate,
   Outlet as TSOutlet,
 } from "@tanstack/react-router";
 import {
   useMemo,
   useCallback,
+  useEffect,
+  useRef,
   forwardRef,
   type ComponentProps,
   type CSSProperties,
@@ -164,16 +165,20 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 // ---------- Navigate ----------
 
 export function Navigate({ to, replace, state }: { to: string; replace?: boolean; state?: unknown }) {
-  const { pathname, search, hash } = parseTo(to);
-  return (
-    <TSNavigate
-      to={pathname as never}
-      {...(search ? { search: search as never } : {})}
-      {...(hash ? { hash } : {})}
-      {...(state !== undefined ? { state: state as never } : {})}
-      {...(replace !== undefined ? { replace } : {})}
-    />
-  );
+  // Navigate once per mount, as react-router does. While the navigation is pending this
+  // component is still mounted and the location it was built from already points at the
+  // target, so re-navigating on prop changes would restart the navigation forever.
+  const navigate = useNavigate();
+  const done = useRef(false);
+  useEffect(() => {
+    if (done.current) return;
+    done.current = true;
+    navigate(to, {
+      ...(replace !== undefined ? { replace } : {}),
+      ...(state !== undefined ? { state } : {}),
+    });
+  }, [navigate, to, replace, state]);
+  return null;
 }
 
 // ---------- Outlet ----------

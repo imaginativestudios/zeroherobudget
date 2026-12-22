@@ -12,7 +12,7 @@
 - Confetti fires only through `src/lib/celebrate` for real milestones (debt paid off, $1,000 emergency fund, first budget), claimed once per account before firing and seeded silently on first sight; reduced motion skips it, so visits and refreshes never celebrate.
 - Detect debt payoff transitions in both account debt-store writers and show one app-shell celebration; write-time claims prevent page-dependent and duplicate celebrations.
 - Onboarding and Dashboard convert interest to whole work hours through `src/lib/workHours`, resolving salary with the existing pay-rate helper so both use the same conversion.
-- Register the app-shell worker only through the guarded update hook; fetch navigation HTML network-first and exclude OAuth callbacks from caching.
+- `public/sw.js` is a kill-switch retiring the old offline worker; never register it or add a PWA plugin.
 
 ## Legal footers
 - Reuse LegalFooterNotice for page and Layout footers; PublicPageFooter covers standalone routes without an existing footer so each page has one copyright notice.
@@ -57,7 +57,7 @@
 - e2e/heading-case.spec.ts checks the rendered headings on every public and app route, so this does not drift back.
 
 ## Share previews
-- Title and description for every public page live in `src/lib/publicRouteMeta.ts`; pages spread them into `<SEO>` and `vite-route-head.ts` writes a per-path HTML copy at build (excluded from the service worker precache), because link-preview crawlers do not run JavaScript. Add a public page to that map, not as literals in the page.
+- Public page titles and descriptions live in `src/lib/publicRouteMeta.ts`; pages spread them into `<SEO>` and the root `head()` sends them in server HTML for link-preview crawlers. Add a public page to that map.
 
 ## Landing demo
 - Render the product demo inline with native controls, no autoplay, and metadata-only preload so visitors choose when playback and audio begin.
@@ -68,3 +68,7 @@
 
 ## Calculator to onboarding
 - Calculator entries reach onboarding only via sessionStorage (`src/lib/calculatorHandoff`); both completion writers save its debts and payment, so nothing leaves the browser before sign-up.
+
+## Framework
+- TanStack Start file routes in `src/routes/`; root is `ssr: false` (pages read browser storage).
+- Signed-in pages go under `src/routes/_app/` to inherit the `Layout` auth gate.

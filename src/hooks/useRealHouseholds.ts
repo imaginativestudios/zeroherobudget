@@ -79,7 +79,7 @@ export function useRealHouseholds() {
             .eq('is_primary', true)
             .maybeSingle();
           
-          setCurrentHousehold(primaryMember?.household_id || householdsData[0].id);
+          setCurrentHousehold(primaryMember?.household_id || householdsData[0]!.id);
         }
       } else {
         // Create default household if none exists
@@ -227,7 +227,7 @@ export function useRealHouseholds() {
 
       if (error) throw error;
       
-      const result = data as { success: boolean; error?: string; household_id?: string };
+      const result = data as { success: boolean; error?: string; household_id?: string | undefined };
       
       if (result.success && result.household_id) {
         await fetchHouseholds();

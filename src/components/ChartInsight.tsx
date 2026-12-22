@@ -3,7 +3,7 @@ import { InlineAlert } from "@/components/ui/inline-alert";
 
 interface ChartInsightProps {
   insight: string;
-  type?: "info" | "warning" | "success" | "trend-up" | "trend-down";
+  type?: "info" | "warning" | "success" | "trend-up" | "trend-down" | undefined;
 }
 
 export const ChartInsight = ({ insight, type = "info" }: ChartInsightProps) => {

@@ -9,7 +9,7 @@ import { totalPlannedExpenses, plannedLeftover } from "@/lib/budgetMath";
 import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import { DollarSign, TrendingUp, Target, AlertTriangle, BarChart3, TrendingDown, CreditCard, Trophy, Heart, Sparkles } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { FinancialCard } from "@/components/FinancialCard";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -421,7 +421,7 @@ export const Dashboard = () => {
       name: cat.name,
       value: cat.value,
       percentage: totalExpenses > 0 ? `${((cat.value / totalExpenses) * 100).toFixed(1)}%` : '0%',
-      color: CHART_COLORS[index % CHART_COLORS.length]
+      color: CHART_COLORS[index % CHART_COLORS.length]!
     })), [spendingByCategory, totalExpenses]
   );
 
@@ -458,7 +458,7 @@ export const Dashboard = () => {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="p-6 sm:p-8 rounded-xl bg-white dark:bg-card border border-border/60 shadow-sm"
+        className="p-6 sm:p-8 rounded-xl bg-white dark:bg-card border border-border/60 shadow-xs"
       >
         <div className="flex flex-col gap-6">
           {/* Greeting */}
@@ -488,7 +488,7 @@ export const Dashboard = () => {
               <div className="space-y-2 text-foreground" data-testid="hero-no-payoff-date">
                 <p className="font-bold">No debt-free date yet</p>
                 <p>Your current payments don't pay these debts off. Add an extra payment to see your date.</p>
-                <Link to="/debts" className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">Change plan</Link>
+                <Link to="/debts" className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring rounded-sm">Change plan</Link>
               </div>
             )
           ) : (
@@ -523,7 +523,7 @@ export const Dashboard = () => {
                   {dashboardState.currentBoss ? (
                     <Link
                       to="/debts"
-                      className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                      className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                     >
                       Change plan
                     </Link>
@@ -532,7 +532,7 @@ export const Dashboard = () => {
                       type="button"
                       onClick={handleAdjustGoal}
                       aria-controls="emergency-fund-card"
-                      className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                      className="inline-flex min-h-[24px] items-center font-semibold text-primary underline underline-offset-2 hover:no-underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                     >
                       Adjust your goal
                     </button>
@@ -628,7 +628,7 @@ export const Dashboard = () => {
           ref={emergencyFundCardRef}
           tabIndex={-1}
           data-testid="emergency-fund-card"
-          className="h-full rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="h-full rounded-xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <EmergencyFundCard
             current={heroProfile.moat_current || 0}
@@ -816,7 +816,7 @@ export const Dashboard = () => {
                                     {spendingByCategory.map((_, index) => (
                                       <Cell 
                                         key={index} 
-                                        fill={CHART_COLORS[index % CHART_COLORS.length]}
+                                        fill={CHART_COLORS[index % CHART_COLORS.length]!}
                                       />
                                     ))}
                                   </Pie>

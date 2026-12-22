@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { toast } from '@/hooks/use-toast';
 import { Building2, Plus, Loader2, AlertTriangle, Shield, Sparkles, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,7 @@ import { BankLinkingFlow } from './BankLinkingFlow';
 import type { LinkedAccountMeta } from '@/lib/mockBankProvider';
 import { safeLocalStorage } from '@/lib/safeStorage';
 
-export function LinkedAccountsList({ refreshSignal = 0 }: { refreshSignal?: number }) {
+export function LinkedAccountsList({ refreshSignal = 0 }: { refreshSignal?: number | undefined }) {
   const { linkedAccounts, isLoading, removeAccount, updateAccountToken, encryptionAvailable, addAccounts, reload } = useLinkedAccounts();
   const { user } = useAuth();
   const [disconnecting, setDisconnecting] = useState<LinkedAccountMeta | null>(null);

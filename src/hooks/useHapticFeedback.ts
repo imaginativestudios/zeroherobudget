@@ -11,7 +11,7 @@ export function useHapticFeedback() {
   const withHaptic = useCallback(
     <T extends (...args: any[]) => any>(
       pattern: HapticPattern,
-      handler?: T
+      handler?: T | undefined
     ): ((...args: Parameters<T>) => ReturnType<T> | void) => {
       return (...args: Parameters<T>) => {
         haptics[pattern]();

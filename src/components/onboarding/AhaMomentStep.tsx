@@ -11,8 +11,8 @@ import { DebtItem } from '@/lib/debtCalculations';
 
 interface AhaMomentStepProps {
   hourlyWage: number | null;
-  payType?: PayType;
-  annualSalary?: number | null;
+  payType?: PayType | undefined;
+  annualSalary?: number | null | undefined;
   debt: {
     name: string;
     balance: number;
@@ -20,7 +20,7 @@ interface AhaMomentStepProps {
     minimumPayment: number;
   } | null;
   onContinue: () => void;
-  isDemoMode?: boolean;
+  isDemoMode?: boolean | undefined;
 }
 
 export function AhaMomentStep({ hourlyWage, payType, annualSalary, debt, onContinue, isDemoMode }: AhaMomentStepProps) {

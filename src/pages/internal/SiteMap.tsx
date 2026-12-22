@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { 
   Home, LayoutDashboard, Wallet, CreditCard, Receipt, BarChart3, 
   Trophy, Lightbulb, Database, User, Users, Settings, Shield, 

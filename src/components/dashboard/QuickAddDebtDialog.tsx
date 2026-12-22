@@ -8,13 +8,13 @@ import { SaveButton } from '@/components/ui/save-button';
 import { CreditCard, Landmark, ArrowRight } from 'lucide-react';
 import { useLocalDebts } from '@/hooks/useLocalDebts';
 import { toast } from 'sonner';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { cn } from '@/lib/utils';
 
 interface QuickAddDebtDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onDebtAdded?: () => void;
+  onDebtAdded?: (() => void) | undefined;
 }
 
 type DebtType = 'card' | 'loan';
@@ -44,12 +44,12 @@ export function QuickAddDebtDialog({ open, onOpenChange, onDebtAdded }: QuickAdd
     const newErrors: Record<string, string> = {};
     
     if (!name.trim()) {
-      newErrors.name = 'Debt name is required';
+      newErrors["name"] = 'Debt name is required';
     }
     
     const balanceNum = parseFloat(balance);
     if (!balance || isNaN(balanceNum) || balanceNum <= 0) {
-      newErrors.balance = 'Enter a valid balance greater than $0';
+      newErrors["balance"] = 'Enter a valid balance greater than $0';
     }
     
     setErrors(newErrors);
@@ -112,10 +112,10 @@ export function QuickAddDebtDialog({ open, onOpenChange, onDebtAdded }: QuickAdd
               placeholder="Credit Card, Car Loan, etc."
               value={name}
               onChange={(e) => setName(e.target.value)}
-              aria-describedby={errors.name ? 'name-error' : undefined}
+              aria-describedby={errors["name"] ? 'name-error' : undefined}
             />
-            {errors.name && (
-              <p id="name-error" className="text-sm text-destructive">{errors.name}</p>
+            {errors["name"] && (
+              <p id="name-error" className="text-sm text-destructive">{errors["name"]}</p>
             )}
           </div>
           
@@ -158,10 +158,10 @@ export function QuickAddDebtDialog({ open, onOpenChange, onDebtAdded }: QuickAdd
               prefix="$"
               value={balance}
               onChange={(e) => setBalance(e.target.value)}
-              aria-describedby={errors.balance ? 'balance-error' : undefined}
+              aria-describedby={errors["balance"] ? 'balance-error' : undefined}
             />
-            {errors.balance && (
-              <p id="balance-error" className="text-sm text-destructive">{errors.balance}</p>
+            {errors["balance"] && (
+              <p id="balance-error" className="text-sm text-destructive">{errors["balance"]}</p>
             )}
           </div>
           

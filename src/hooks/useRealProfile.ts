@@ -7,9 +7,18 @@ import { useAuth } from './useAuth';
 const castToProfile = (data: Record<string, unknown>): Profile => {
   return {
     ...data,
-    subscription_status: (data.subscription_status as SubscriptionStatus) || 'free',
+    subscription_status: (data["subscription_status"] as SubscriptionStatus) || 'free',
   } as Profile;
 };
+
+type Defined<T> = { [K in keyof T]: Exclude<T[K], undefined> };
+
+/** Leaves out keys whose value is undefined, so they are not sent at all. */
+function definedOnly<T extends object>(value: T): Defined<T> {
+  return Object.fromEntries(
+    Object.entries(value).filter(([, v]) => v !== undefined),
+  ) as Defined<T>;
+}
 
 export function useRealProfile() {
   const { user } = useAuth();
@@ -39,11 +48,11 @@ export function useRealProfile() {
           const newProfile: Profile = {
             id: user.id,
             email: user.email || '',
-            display_name: user.user_metadata?.first_name 
-              ? `${user.user_metadata.first_name} ${user.user_metadata.last_name || ''}`.trim()
+            display_name: user.user_metadata?.["first_name"] 
+              ? `${user.user_metadata["first_name"]} ${user.user_metadata["last_name"] || ''}`.trim()
               : user.email || '',
-            first_name: user.user_metadata?.first_name || null,
-            last_name: user.user_metadata?.last_name || null,
+            first_name: user.user_metadata?.["first_name"] || null,
+            last_name: user.user_metadata?.["last_name"] || null,
             avatar_url: null,
             created_at: user.created_at || new Date().toISOString(),
             updated_at: new Date().toISOString(),
@@ -67,7 +76,7 @@ export function useRealProfile() {
     const { error } = await supabase
       .from('profiles')
       .update({
-        ...updates,
+        ...definedOnly(updates),
         updated_at: new Date().toISOString(),
       })
       .eq('id', user.id);

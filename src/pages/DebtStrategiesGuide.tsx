@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ArrowRight, Home, TrendingDown } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
@@ -13,7 +13,7 @@ export default function DebtStrategiesGuide() {
       />
       <header className="border-b border-border">
         <div className="mx-auto flex min-h-20 max-w-6xl flex-wrap items-center justify-between gap-4 px-4 lg:px-8">
-          <Link to="/" aria-label="Zero Hero home" className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <Link to="/" aria-label="Zero Hero home" className="rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary">
             <Logo variant="dark" className="h-8 dark:hidden" />
             <Logo className="hidden h-8 dark:block" />
           </Link>
@@ -66,7 +66,7 @@ export default function DebtStrategiesGuide() {
             <h2 id="next-heading" className="text-2xl font-semibold">See your own debt-free date</h2>
             <p className="leading-relaxed text-muted-foreground">Compare snowball and avalanche side by side with your own numbers. The public calculator needs no sign-up and does not save or send your entries to our servers.</p>
             <Button asChild size="lg" className="min-h-11"><Link to="/debt-payoff-calculator">Use the free payoff calculator<ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></Button>
-            <p className="text-sm leading-relaxed text-muted-foreground">Source: the <a href="https://www.consumerfinance.gov/archive/blog/how-reduce-your-debt/" className="underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Consumer Financial Protection Bureau's debt reduction guide</a> explains the two strategies and their motivation-versus-interest trade-offs.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">Source: the <a href="https://www.consumerfinance.gov/archive/blog/how-reduce-your-debt/" className="underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary">Consumer Financial Protection Bureau's debt reduction guide</a> explains the two strategies and their motivation-versus-interest trade-offs.</p>
           </section>
         </article>
       </main>

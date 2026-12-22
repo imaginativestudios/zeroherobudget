@@ -31,7 +31,7 @@ interface StrikePaymentModalProps {
   onOpenChange: (open: boolean) => void;
   debt: Debt;
   allDebts: Debt[];
-  onPaymentMade?: (amount: number) => void;
+  onPaymentMade?: ((amount: number) => void) | undefined;
 }
 
 export function StrikePaymentModal({
@@ -184,7 +184,7 @@ export function StrikePaymentModal({
                 exit={{ opacity: 0, height: 0 }}
                 className="space-y-3"
               >
-                <div className="p-4 rounded-lg bg-gradient-to-br from-success/10 to-transparent border border-success/20">
+                <div className="p-4 rounded-lg bg-linear-to-br from-success/10 to-transparent border border-success/20">
                   <h4 className="font-semibold text-success flex items-center gap-2 mb-3">
                     <Sparkles className="w-4 h-4" />
                     Impact of This Strike

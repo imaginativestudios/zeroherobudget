@@ -1,6 +1,6 @@
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { useState, useEffect } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from '@/lib/router-compat';
 import { Check, Heart, Shield, Zap, Users, ChartBar, CreditCard, Loader2, Lock, Trophy, TrendingUp, Clock, DollarSign } from 'lucide-react';
 import { motion, MotionConfig } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -294,7 +294,7 @@ const Pricing = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.2 }}
             >
-              <div className="relative inline-flex items-center bg-muted/80 p-1.5 rounded-xl border border-border/50 shadow-sm">
+              <div className="relative inline-flex items-center bg-muted/80 p-1.5 rounded-xl border border-border/50 shadow-xs">
                 {/* Sliding indicator */}
                 <motion.div
                   className="absolute top-1.5 bottom-1.5 rounded-lg bg-card shadow-md border border-border/30"
@@ -322,7 +322,7 @@ const Pricing = () => {
                   )}
                 >
                   Annual
-                  <span className="absolute -top-3 -right-3 bg-accent text-accent-foreground text-[10px] px-2 py-0.5 rounded-full font-bold shadow-sm">
+                  <span className="absolute -top-3 -right-3 bg-accent text-accent-foreground text-[10px] px-2 py-0.5 rounded-full font-bold shadow-xs">
                     −${STRIPE_PRICES.annual.savings}
                   </span>
                 </button>

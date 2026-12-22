@@ -1,10 +1,10 @@
 import { BarChart3, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 interface EmptyChartNoticeProps {
-  title?: string;
-  message?: string;
+  title?: string | undefined;
+  message?: string | undefined;
 }
 
 export const EmptyChartNotice = ({ 

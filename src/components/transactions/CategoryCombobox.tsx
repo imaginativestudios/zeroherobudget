@@ -54,7 +54,7 @@ interface CategoryComboboxProps {
   flow: "in" | "out";
   groupedCategories: GroupedCategory[];
   incomeCategories: CategoryDefinition[];
-  placeholder?: string;
+  placeholder?: string | undefined;
 }
 
 const GroupIcon = ({ iconName }: { iconName: string }) => {
@@ -113,7 +113,7 @@ export function CategoryCombobox({
       role="combobox"
       aria-expanded={open}
       className={cn(
-        "w-full justify-between font-normal h-10 shadow-sm",
+        "w-full justify-between font-normal h-10 shadow-xs",
         "transition-colors duration-150",
         value && "font-medium"
       )}
@@ -258,7 +258,7 @@ export function CategoryCombobox({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>{triggerButton}</PopoverTrigger>
-      <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
+      <PopoverContent className="w-(--radix-popover-trigger-width) p-0" align="start">
         {commandContent}
       </PopoverContent>
     </Popover>

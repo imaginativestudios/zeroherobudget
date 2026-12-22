@@ -1,6 +1,6 @@
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { toast } from 'sonner';
 import { loadDemoData } from '@/lib/demoDataLoader';
 import { formatCurrency } from '@/lib/constants';
@@ -118,8 +118,8 @@ export default function Onboarding() {
 
   // Validation errors for step 2
   const [errors, setErrors] = useState<{
-    balance?: string;
-    apr?: string;
+    balance?: string | undefined;
+    apr?: string | undefined;
   }>({});
 
   // Local form state for step 1
@@ -256,7 +256,7 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background flex flex-col">
+    <div className="min-h-screen bg-linear-to-br from-background via-secondary to-background flex flex-col">
       {/* Header */}
       <header className="p-4 sm:p-6 flex flex-wrap items-center justify-between gap-2">
         <Link to="/">
@@ -675,7 +675,7 @@ export default function Onboarding() {
                   initial={{ scale: 0, rotate: -180 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: 'spring', delay: 0.2, stiffness: 200 }}
-                  className="mx-auto w-24 h-24 bg-gradient-to-br from-accent to-amber-500 rounded-full flex items-center justify-center shadow-lg mb-6"
+                  className="mx-auto w-24 h-24 bg-linear-to-br from-accent to-amber-500 rounded-full flex items-center justify-center shadow-lg mb-6"
                 >
                   <Shield className="w-12 h-12 text-white" />
                 </motion.div>

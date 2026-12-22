@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -133,7 +133,7 @@ export function FreedomTimelineWidget({ debts, extraBudget, strategy }: FreedomT
           <div className="relative">
             <Progress value={progressPercent} className="h-2" />
             <div 
-              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-background shadow-sm transition-all duration-500"
+              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-background shadow-xs transition-all duration-500"
               style={{ left: `calc(${progressPercent}% - 6px)` }}
             />
           </div>

@@ -3,9 +3,9 @@ import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
 
 interface DataFreshnessIndicatorProps {
-  lastUpdated?: Date;
-  isLive?: boolean;
-  className?: string;
+  lastUpdated?: Date | undefined;
+  isLive?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export const DataFreshnessIndicator = ({ 

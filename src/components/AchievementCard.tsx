@@ -23,6 +23,7 @@ export const AchievementCard = ({ achievement }: AchievementCardProps) => {
       const timer = setTimeout(() => setJustUnlocked(false), 600);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [achievement.unlocked, justUnlocked]);
 
   return (

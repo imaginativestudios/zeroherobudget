@@ -131,8 +131,8 @@ export function useSubscriptions() {
         };
       }
 
-      monthlySpend[subscription.id].totalSpent += Math.abs(transaction.amount);
-      monthlySpend[subscription.id].transactionCount++;
+      monthlySpend[subscription.id]!.totalSpent += Math.abs(transaction.amount);
+      monthlySpend[subscription.id]!.transactionCount++;
     });
 
     return Object.values(monthlySpend);

@@ -7,7 +7,7 @@
  */
 
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { 
   Calendar, 
   ArrowRight, 
@@ -36,7 +36,7 @@ interface PayoffStrategyCardProps {
   leftover: number;
   strategy: 'Snowball' | 'Avalanche';
   freedomDate: string;
-  animationDelay?: number;
+  animationDelay?: number | undefined;
 }
 
 export function PayoffStrategyCard({
@@ -85,7 +85,7 @@ export function PayoffStrategyCard({
     // Simulated scenario (with changes)
     const simulated = simulatePayoff(
       activeDebtItems, 
-      leftover + simulatedExtra[0], 
+      leftover + (simulatedExtra[0] ?? 0), 
       simulatedStrategy
     );
     
@@ -98,7 +98,7 @@ export function PayoffStrategyCard({
       newInterest: simulated.totalInterest,
       monthsSaved: currentMonths - simulatedMonths,
       interestSaved: current.totalInterest - simulated.totalInterest,
-      hasChanges: simulatedStrategy !== strategy || simulatedExtra[0] > 0,
+      hasChanges: simulatedStrategy !== strategy || (simulatedExtra[0] ?? 0) > 0,
     };
   }, [debtItems, leftover, strategy, simulatedStrategy, simulatedExtra]);
 
@@ -250,7 +250,7 @@ export function PayoffStrategyCard({
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-muted-foreground">Add extra payment:</span>
                       <span className="text-sm font-bold text-primary">
-                        +{formatCurrency(simulatedExtra[0])}/mo
+                        +{formatCurrency(simulatedExtra[0] ?? 0)}/mo
                       </span>
                     </div>
                     <Slider

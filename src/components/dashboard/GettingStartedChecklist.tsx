@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router-compat';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Compass, 
@@ -44,10 +44,10 @@ interface ChecklistTask {
   id: string;
   title: string;
   description: string;
-  badge?: string;
+  badge?: string | undefined;
   icon: React.ElementType;
   isComplete: boolean;
-  href?: string;
+  href?: string | undefined;
 }
 
 export function GettingStartedChecklist({
@@ -331,7 +331,7 @@ function TaskItem({ task }: { task: ChecklistTask }) {
       `}
     >
       <div className={`
-        flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center
+        shrink-0 w-8 h-8 rounded-full flex items-center justify-center
         ${task.isComplete 
           ? 'bg-primary text-primary-foreground' 
           : 'bg-muted text-muted-foreground'
@@ -359,7 +359,7 @@ function TaskItem({ task }: { task: ChecklistTask }) {
         </p>
       </div>
       {!task.isComplete && task.href && (
-        <ArrowUpRight className="h-4 w-4 text-muted-foreground flex-shrink-0" aria-hidden="true" />
+        <ArrowUpRight className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
       )}
     </div>
   );

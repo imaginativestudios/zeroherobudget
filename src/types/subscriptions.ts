@@ -4,15 +4,15 @@ export interface Subscription {
   merchantKeywords: string[]; // Keywords to match against transaction descriptions
   expectedAmount: number;
   cycle: 'monthly' | 'yearly' | 'weekly' | 'custom';
-  everyN?: number; // For custom cycles (e.g., every 3 months)
+  everyN?: number | undefined; // For custom cycles (e.g., every 3 months)
   tolerance: number; // Amount tolerance for matching (default $1.00)
   nextCharge: string; // ISO date string
-  lastCharge?: string; // ISO date string
+  lastCharge?: string | undefined; // ISO date string
   accountId: string;
   category: string; // Default: "Subscriptions"
-  manageUrl?: string; // URL to manage/cancel subscription
+  manageUrl?: string | undefined; // URL to manage/cancel subscription
   status: 'active' | 'paused' | 'canceled';
-  notes?: string;
+  notes?: string | undefined;
   createdAt: string; // ISO date string
 }
 

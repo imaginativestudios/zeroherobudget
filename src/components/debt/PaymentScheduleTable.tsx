@@ -148,9 +148,9 @@ export const PaymentScheduleTable = ({ schedule, strategy }: PaymentScheduleTabl
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                         {isExpanded ? (
-                          <ChevronUp className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground flex-shrink-0" aria-hidden="true" />
+                          <ChevronUp className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground shrink-0" aria-hidden="true" />
                         ) : (
-                          <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground flex-shrink-0" aria-hidden="true" />
+                          <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground shrink-0" aria-hidden="true" />
                         )}
                         <div className="min-w-0 flex-1">
                           <CardTitle className="text-sm sm:text-base font-semibold text-left">
@@ -158,13 +158,13 @@ export const PaymentScheduleTable = ({ schedule, strategy }: PaymentScheduleTabl
                           </CardTitle>
                           {hasPaidOff && (
                             <span className="text-xs sm:text-sm font-normal text-accent-dark flex items-center gap-1 mt-1">
-                              <CheckCircle2 className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" aria-hidden="true" />
+                              <CheckCircle2 className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
                               <span className="truncate">{monthData.debtsPaidOffThisMonth.join(", ")} PAID OFF!</span>
                             </span>
                           )}
                         </div>
                       </div>
-                      <div className="text-right flex-shrink-0 ml-6 sm:ml-0">
+                      <div className="text-right shrink-0 ml-6 sm:ml-0">
                         <p className="text-xs sm:text-sm font-semibold text-foreground">
                           Total: {formatCurrency(monthData.totals.totalPayment)}
                         </p>
@@ -201,7 +201,7 @@ export const PaymentScheduleTable = ({ schedule, strategy }: PaymentScheduleTabl
                               <td className="py-2 px-2">
                                 <div className="flex items-center gap-2">
                                   {payment.isPaidOff && (
-                                    <CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0" aria-hidden="true" />
+                                    <CheckCircle2 className="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
                                   )}
                                   <span className={payment.isPaidOff ? "text-accent-dark font-medium" : ""}>
                                     {payment.debtName}

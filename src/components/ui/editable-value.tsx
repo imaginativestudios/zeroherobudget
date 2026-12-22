@@ -5,14 +5,14 @@ import { CurrencyInput } from "@/components/ui/currency-input";
 export interface EditableValueProps {
   value: number;
   onChange: (value: number) => void;
-  prefix?: string;
-  suffix?: string;
-  formatDisplay?: (value: number) => string;
-  className?: string;
-  inputClassName?: string;
-  min?: number;
-  max?: number;
-  step?: number;
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  formatDisplay?: ((value: number) => string) | undefined;
+  className?: string | undefined;
+  inputClassName?: string | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  step?: number | undefined;
   "aria-label"?: string;
 }
 
@@ -100,7 +100,7 @@ const EditableValue = ({
         "inline-flex h-11 sm:h-10 max-w-full items-center rounded-xl border border-input/50 bg-muted/30 px-4 py-2",
         "text-left text-base font-semibold text-foreground md:text-sm cursor-text transition-all duration-200",
         "hover:border-border hover:bg-muted/50 focus-visible:bg-background focus-visible:border-primary/50",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/30 focus-visible:ring-offset-0",
+        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/30 focus-visible:ring-offset-0",
         className
       )}
       aria-label={ariaLabel || `Edit value: ${displayValue}. Click to edit.`}

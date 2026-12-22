@@ -1,7 +1,7 @@
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { SEO } from "@/components/SEO";
 import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -24,7 +24,7 @@ const Legal = () => {
     <div className="min-h-screen bg-background">
       <SEO {...PUBLIC_ROUTE_META['/legal']} path="/legal" />
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 bg-card/50 backdrop-blur-sm border-b border-border">
+      <header className="sticky top-0 z-50 bg-card/50 backdrop-blur-xs border-b border-border">
         <div className="container mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
           <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity" aria-label="Zero Hero home">
             <Logo className="h-8 w-auto" variant="dark" />
@@ -59,7 +59,7 @@ const Legal = () => {
               value="privacy" 
               className="flex items-center justify-center gap-2 py-3 text-xs sm:text-sm text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
-              <Heart className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+              <Heart className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Privacy</span>
               <span className="sm:hidden">Privacy</span>
             </TabsTrigger>
@@ -67,7 +67,7 @@ const Legal = () => {
               value="terms" 
               className="flex items-center justify-center gap-2 py-3 text-xs sm:text-sm text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
-              <Scroll className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+              <Scroll className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Terms of Service</span>
               <span className="sm:hidden">Terms</span>
             </TabsTrigger>
@@ -75,7 +75,7 @@ const Legal = () => {
               value="bank-connections" 
               className="flex items-center justify-center gap-2 py-3 text-xs sm:text-sm text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
-              <Link2 className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+              <Link2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Bank Connections</span>
               <span className="sm:hidden">Banks</span>
             </TabsTrigger>
@@ -95,7 +95,7 @@ const Legal = () => {
               <div className="space-y-6">
                 {/* Data storage model */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Database className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -110,7 +110,7 @@ const Legal = () => {
 
                 {/* No Third-Party Tracking */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Shield className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -125,7 +125,7 @@ const Legal = () => {
 
                 {/* Payment Data */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <CreditCard className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -140,7 +140,7 @@ const Legal = () => {
 
                 {/* Bank Connections via Plaid */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Link2 className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -160,7 +160,7 @@ const Legal = () => {
             {/* Cookie Policy Note */}
             <div className="bg-muted/50 border border-border rounded-xl p-5 sm:p-6">
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                   <Cookie className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                 </div>
                 <div>
@@ -187,7 +187,7 @@ const Legal = () => {
               <div className="space-y-6">
                 {/* Not Financial Advice */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <AlertTriangle className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -202,7 +202,7 @@ const Legal = () => {
 
                 {/* User Responsibility */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Shield className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -217,7 +217,7 @@ const Legal = () => {
 
                 {/* As-Is Software */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <AlertTriangle className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -252,7 +252,7 @@ const Legal = () => {
               <div className="space-y-6">
                 {/* How it works */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Lock className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -269,7 +269,7 @@ const Legal = () => {
 
                 {/* What we store */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Database className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -290,7 +290,7 @@ const Legal = () => {
 
                 {/* What we don't store */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Shield className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -307,7 +307,7 @@ const Legal = () => {
 
                 {/* Disconnect anytime */}
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Trash2 className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
@@ -325,7 +325,7 @@ const Legal = () => {
             {/* Plaid privacy note */}
             <div className="bg-muted/50 border border-border rounded-xl p-5 sm:p-6">
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                   <Shield className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                 </div>
                 <div>

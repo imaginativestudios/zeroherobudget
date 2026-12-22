@@ -4,9 +4,9 @@ import { Input } from "@/components/ui/input";
 
 export interface CurrencyInputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  prefix?: string;
-  suffix?: string;
-  variant?: 'default' | 'debt' | 'expense';
+  prefix?: string | undefined;
+  suffix?: string | undefined;
+  variant?: 'default' | 'debt' | 'expense' | undefined;
 }
 
 const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
@@ -66,7 +66,7 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
           className={cn(
             "h-full sm:h-full min-w-0 rounded-none border-0 bg-transparent",
             "hover:border-0 hover:bg-transparent",
-            "focus-visible:rounded-none focus-visible:border-0 focus-visible:bg-transparent focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0",
+            "focus-visible:rounded-none focus-visible:border-0 focus-visible:bg-transparent focus-visible:outline-hidden focus-visible:ring-0 focus-visible:ring-offset-0",
             prefix && "pl-1",
             suffix && "pr-1"
           )}

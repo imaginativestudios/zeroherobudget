@@ -3,8 +3,8 @@ import { haptics } from '@/lib/haptics';
 
 interface UsePullToRefreshOptions {
   onRefresh: () => Promise<void> | void;
-  threshold?: number;
-  disabled?: boolean;
+  threshold?: number | undefined;
+  disabled?: boolean | undefined;
 }
 
 export function usePullToRefresh({
@@ -31,14 +31,14 @@ export function usePullToRefresh({
     isAtTop.current = container.scrollTop <= 0;
     if (!isAtTop.current) return;
     
-    startY.current = e.touches[0].clientY;
+    startY.current = e.touches[0]!.clientY;
     hasTriggeredHaptic.current = false;
   }, [disabled, isRefreshing]);
 
   const handleTouchMove = useCallback((e: TouchEvent) => {
     if (disabled || isRefreshing || startY.current === null || !isAtTop.current) return;
     
-    currentY.current = e.touches[0].clientY;
+    currentY.current = e.touches[0]!.clientY;
     const diff = currentY.current - startY.current;
     
     // Only track downward pulls

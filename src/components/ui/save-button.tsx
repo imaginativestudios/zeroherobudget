@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 
 export interface SaveButtonProps extends Omit<ButtonProps, 'children'> {
   state: SaveState;
-  defaultText?: string;
-  savingText?: string;
-  savedText?: string;
-  errorText?: string;
-  children?: React.ReactNode;
+  defaultText?: string | undefined;
+  savingText?: string | undefined;
+  savedText?: string | undefined;
+  errorText?: string | undefined;
+  children?: React.ReactNode | undefined;
 }
 
 const SaveButton = React.forwardRef<HTMLButtonElement, SaveButtonProps>(

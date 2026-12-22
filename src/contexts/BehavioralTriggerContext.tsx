@@ -7,7 +7,7 @@
  */
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from '@/lib/router-compat';
 import { useBehavioralEngine } from '@/hooks/useBehavioralEngine';
 import { useLocalTransactions, Transaction } from '@/hooks/useLocalTransactions';
 import { useLocalDebts } from '@/hooks/useLocalDebts';

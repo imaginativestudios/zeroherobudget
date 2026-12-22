@@ -20,7 +20,7 @@ export interface CalculatorHandoff {
   extraPayment: number;
   hourlyPay: number | null;
   /** True once onboarding has pre-filled from it, so a refresh keeps the visitor's edits. */
-  applied?: boolean;
+  applied?: boolean | undefined;
 }
 
 interface CalculatorDebtInput {

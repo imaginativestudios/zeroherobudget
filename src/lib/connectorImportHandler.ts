@@ -19,7 +19,7 @@ export interface ProcessedTransaction {
   flow: 'in' | 'out';     // Direction of money
   rawText: string;        // Original text for reference
   duplicateKey: string;   // Composite key for dedup
-  aiSuggestedCategory?: string;  // AI-suggested category (if available)
+  aiSuggestedCategory?: string | undefined;  // AI-suggested category (if available)
 }
 
 export interface ImportResult {
@@ -46,8 +46,8 @@ function parseDate(dateStr: string): string {
   const parts = dateStr.split(/[\/\-]/);
   
   if (parts.length >= 2) {
-    let month = parts[0].padStart(2, '0');
-    let day = parts[1].padStart(2, '0');
+    let month = parts[0]!.padStart(2, '0');
+    let day = parts[1]!.padStart(2, '0');
     let year = parts[2] || new Date().getFullYear().toString();
     
     // Handle 2-digit year
@@ -65,7 +65,7 @@ function parseDate(dateStr: string): string {
   }
   
   // Fallback to today's date
-  return new Date().toISOString().split('T')[0];
+  return new Date().toISOString().split('T')[0]!;
 }
 
 /**

@@ -7,7 +7,7 @@
 
 import { motion } from 'framer-motion';
 import { Zap, Plus, ArrowRight, Sparkles, Target } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { loadDemoData } from '@/lib/demoDataLoader';
@@ -53,7 +53,7 @@ export function InitializeMissionCard() {
       transition={{ duration: 0.5 }}
       className="min-h-[60vh] flex items-center justify-center p-4"
     >
-      <Card className="max-w-2xl w-full border-2 border-dashed border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
+      <Card className="max-w-2xl w-full border-2 border-dashed border-primary/30 bg-linear-to-br from-primary/5 to-transparent">
         <CardHeader className="text-center pb-2">
           <motion.div
             initial={{ scale: 0.8 }}
@@ -125,7 +125,7 @@ export function InitializeMissionCard() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
-                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                   <Target className="w-4 h-4 text-primary" />
                 </div>
                 <div>
@@ -135,7 +135,7 @@ export function InitializeMissionCard() {
               </div>
               
               <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
-                <div className="w-8 h-8 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-full bg-success/10 flex items-center justify-center shrink-0">
                   <Sparkles className="w-4 h-4 text-success" />
                 </div>
                 <div>
@@ -145,7 +145,7 @@ export function InitializeMissionCard() {
               </div>
               
               <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
-                <div className="w-8 h-8 rounded-full bg-warning/10 flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-full bg-warning/10 flex items-center justify-center shrink-0">
                   <Zap className="w-4 h-4 text-warning" />
                 </div>
                 <div>

@@ -13,7 +13,7 @@ type TipCategory = {
   tips: {
     title: string;
     content: string;
-    proTip?: string;
+    proTip?: string | undefined;
   }[];
 };
 

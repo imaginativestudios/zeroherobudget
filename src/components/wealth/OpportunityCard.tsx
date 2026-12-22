@@ -19,8 +19,8 @@ interface OpportunityCardProps {
   yearlyEarning: number;
   apy: number;
   hasSavingsAccount: boolean;
-  checkingAccountName?: string;
-  savingsAccountName?: string;
+  checkingAccountName?: string | undefined;
+  savingsAccountName?: string | undefined;
   onSweep: () => void;
 }
 
@@ -35,7 +35,7 @@ export function OpportunityCard({
   onSweep,
 }: OpportunityCardProps) {
   return (
-    <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-background overflow-hidden">
+    <Card className="border-2 border-primary/30 bg-linear-to-br from-primary/5 to-background overflow-hidden">
       <CardHeader className="pb-2">
         <CardTitle className="text-lg flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" aria-hidden="true" />

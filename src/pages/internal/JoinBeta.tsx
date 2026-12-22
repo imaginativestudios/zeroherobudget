@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
 import { ArrowRight, FlaskConical, KeyRound, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,7 +79,7 @@ export default function JoinBeta() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-background via-secondary to-background">
+    <div className="min-h-screen flex flex-col bg-linear-to-br from-background via-secondary to-background">
       <header className="container mx-auto px-6 py-6">
         <Link to="/" className="inline-flex">
           <Logo className="h-8 w-auto" />

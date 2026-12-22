@@ -12,9 +12,9 @@ export interface Account {
   balance: number;
   is_active: boolean;
   user_id: string;
-  household_id?: string;
-  plaid_account_id?: string | null;
-  plaid_item_id?: string | null;
+  household_id?: string | undefined;
+  plaid_account_id?: string | null | undefined;
+  plaid_item_id?: string | null | undefined;
   created_at: string;
   updated_at: string;
 }
@@ -26,7 +26,7 @@ export interface Account {
  */
 export interface AccountDeleteResult {
   ok: boolean;
-  reason?: 'not_owner' | 'error';
+  reason?: 'not_owner' | 'error' | undefined;
 }
 
 const mapRowToAccount = (row: any): Account => ({

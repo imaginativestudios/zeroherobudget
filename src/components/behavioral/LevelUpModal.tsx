@@ -96,7 +96,7 @@ export function LevelUpModal({
           <div className="flex justify-center">
             <div className="relative">
               <div className="absolute inset-0 animate-ping bg-amber-400/20 rounded-full" />
-              <div className="relative bg-gradient-to-br from-amber-400 to-orange-500 p-4 rounded-full shadow-lg">
+              <div className="relative bg-linear-to-br from-amber-400 to-orange-500 p-4 rounded-full shadow-lg">
                 <Trophy className="h-10 w-10 text-white" />
               </div>
               <Sparkles className="absolute -top-1 -right-1 h-5 w-5 text-amber-400 animate-pulse" />
@@ -104,7 +104,7 @@ export function LevelUpModal({
           </div>
           
           <div>
-            <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">
+            <DialogTitle className="text-2xl font-bold bg-linear-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">
               LEVEL UP!
             </DialogTitle>
             <DialogDescription className="text-base mt-2">
@@ -137,7 +137,7 @@ export function LevelUpModal({
           )}
 
           {/* Savings Card */}
-          <div className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/30 rounded-lg p-4 border border-amber-200 dark:border-amber-800">
+          <div className="bg-linear-to-br from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/30 rounded-lg p-4 border border-amber-200 dark:border-amber-800">
             <div className="flex items-center gap-2 text-sm font-medium text-amber-700 dark:text-amber-400 mb-2">
               <TrendingUp className="h-4 w-4" />
               EXPERT STRATEGY ADVANTAGE
@@ -172,7 +172,7 @@ export function LevelUpModal({
           </Button>
           <Button
             onClick={handleSwitch}
-            className="flex-1 min-h-[44px] bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-lg"
+            className="flex-1 min-h-[44px] bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-lg"
           >
             <TrendingUp className="h-4 w-4 mr-2" />
             Adopt Expert Strategy

@@ -63,8 +63,8 @@ export const findRecurringPatterns = (group: TransactionGroup): SubscriptionSugg
   // Calculate intervals between transactions
   const intervals: number[] = [];
   for (let i = 1; i < sortedTransactions.length; i++) {
-    const prevDate = new Date(sortedTransactions[i - 1].date);
-    const currDate = new Date(sortedTransactions[i].date);
+    const prevDate = new Date(sortedTransactions[i - 1]!.date);
+    const currDate = new Date(sortedTransactions[i]!.date);
     const diffDays = Math.round((currDate.getTime() - prevDate.getTime()) / (1000 * 60 * 60 * 24));
     intervals.push(diffDays);
   }
@@ -163,5 +163,5 @@ export const calculateNextChargeDate = (
       break;
   }
 
-  return nextDate.toISOString().split('T')[0];
+  return nextDate.toISOString().split('T')[0]!;
 };

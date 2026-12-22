@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Logo } from "@/components/Logo";
 import { SEO } from "@/components/SEO";
 import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
@@ -73,7 +73,7 @@ export default function DataPrivacyFAQ() {
         }}
       />
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60">
         <div className="container flex min-h-16 flex-wrap items-center justify-between gap-2 py-2">
           <Link to="/" className="flex items-center space-x-2">
             <Logo className="h-8" variant="dark" />
@@ -105,7 +105,7 @@ export default function DataPrivacyFAQ() {
         </div>
 
         {/* Visual Explainer Card */}
-        <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+        <Card className="bg-linear-to-br from-primary/5 to-primary/10 border-primary/20">
           <CardContent className="p-8">
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
               <div className="flex flex-col items-center text-center">
@@ -307,19 +307,19 @@ export default function DataPrivacyFAQ() {
                   <p className="mb-3">Your data could be lost if you:</p>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2">
-                      <XCircle className="h-4 w-4 text-destructive mt-1 flex-shrink-0" />
+                      <XCircle className="h-4 w-4 text-destructive mt-1 shrink-0" />
                       <span><strong>Clear your browser cache, cookies, or site data</strong> — this erases localStorage</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <XCircle className="h-4 w-4 text-destructive mt-1 flex-shrink-0" />
+                      <XCircle className="h-4 w-4 text-destructive mt-1 shrink-0" />
                       <span><strong>Use private/incognito browsing</strong> — data isn't saved between sessions</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <XCircle className="h-4 w-4 text-destructive mt-1 flex-shrink-0" />
+                      <XCircle className="h-4 w-4 text-destructive mt-1 shrink-0" />
                       <span><strong>Reinstall or reset your browser</strong> — this clears all browser data</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <XCircle className="h-4 w-4 text-destructive mt-1 flex-shrink-0" />
+                      <XCircle className="h-4 w-4 text-destructive mt-1 shrink-0" />
                       <span><strong>Use a different browser or device</strong> — data doesn't sync automatically</span>
                     </li>
                   </ul>

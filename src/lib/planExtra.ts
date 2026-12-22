@@ -13,7 +13,7 @@ interface PlanUpdate {
   /** Extra dollars a month added by this change. */
   added: number;
   /** Strategy name when this change switched it. */
-  switchedTo?: string;
+  switchedTo?: string | undefined;
   /** New debt-free label, or '—' when the plan does not clear the debt. */
   debtFreeDate: string;
   monthsSooner: number;

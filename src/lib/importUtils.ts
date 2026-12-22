@@ -13,7 +13,7 @@ export interface ImportFieldConfig {
   label: string;
   required: boolean;
   type: 'string' | 'number' | 'date';
-  examples?: string[];
+  examples?: string[] | undefined;
 }
 
 export interface ValidationResult {
@@ -73,7 +73,7 @@ export function parseCSVFile(text: string): { headers: string[]; rows: string[][
   const parsed = parseCsv(text);
   if (parsed.length === 0) return { headers: [], rows: [] };
   
-  const headers = parsed[0].map(h => h.trim());
+  const headers = parsed[0]!.map(h => h.trim());
   const rows = parsed.slice(1).filter(row => row.some(cell => cell.trim() !== ''));
   
   return { headers, rows };
@@ -121,7 +121,7 @@ export function parseValue(value: string, type: 'string' | 'number' | 'date'): a
     for (const fmt of formats) {
       const match = trimmed.match(fmt);
       if (match) {
-        const [, m, d, y] = match;
+        const [, m = '', d = '', y = ''] = match;
         const date = new Date(parseInt(y), parseInt(m) - 1, parseInt(d));
         if (!isNaN(date.getTime())) {
           return date.toISOString().split('T')[0];
@@ -151,7 +151,7 @@ export function applyMapping(
       if (sourceColumn) {
         const columnIndex = headers.indexOf(sourceColumn);
         if (columnIndex >= 0 && columnIndex < row.length) {
-          data[field.name] = parseValue(row[columnIndex], field.type);
+          data[field.name] = parseValue(row[columnIndex]!, field.type);
         }
       }
       
@@ -168,9 +168,9 @@ export function applyMapping(
         const colIndex = headers.indexOf(amountCol);
         const rawAmount = row[colIndex] || '';
         const isNegative = rawAmount.includes('-') || rawAmount.includes('(');
-        data.flow = isNegative ? 'out' : 'in';
+        data["flow"] = isNegative ? 'out' : 'in';
       } else {
-        data.flow = 'out';
+        data["flow"] = 'out';
       }
     }
     
@@ -193,17 +193,17 @@ export function detectDuplicates(
     
     if (importType === 'transactions') {
       isDuplicate = existingData.some(existing => 
-        existing.date === row.data.date &&
-        existing.description === row.data.description &&
-        Math.abs(existing.amount - row.data.amount) < 0.01
+        existing.date === row.data["date"] &&
+        existing.description === row.data["description"] &&
+        Math.abs(existing.amount - row.data["amount"]) < 0.01
       );
     } else if (importType === 'expenses') {
       isDuplicate = existingData.some(existing =>
-        existing.name?.toLowerCase() === row.data.name?.toLowerCase()
+        existing.name?.toLowerCase() === row.data["name"]?.toLowerCase()
       );
     } else if (importType === 'debts') {
       isDuplicate = existingData.some(existing =>
-        existing.name?.toLowerCase() === row.data.name?.toLowerCase()
+        existing.name?.toLowerCase() === row.data["name"]?.toLowerCase()
       );
     }
     

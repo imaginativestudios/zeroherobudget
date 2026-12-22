@@ -9,7 +9,7 @@ import { AuthModal } from '@/components/AuthModal';
 import { toast } from 'sonner';
 import { STRIPE_PRICES, type PricingInterval } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import type { OnboardingData } from '@/hooks/useHeroProfile';
 import { applyPendingOnboarding, stageOnboarding } from '@/lib/onboardingHandoff';
 import { supabase } from '@/integrations/supabase/client';
@@ -203,7 +203,7 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
                 className={cn(
                   "px-4 py-1.5 rounded-md text-sm font-medium transition-all",
                   selectedInterval === 'monthly'
-                    ? "bg-background text-foreground shadow-sm"
+                    ? "bg-background text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -214,7 +214,7 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
                 className={cn(
                   "px-4 py-1.5 rounded-md text-sm font-medium transition-all relative",
                   selectedInterval === 'annual'
-                    ? "bg-background text-foreground shadow-sm"
+                    ? "bg-background text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -267,7 +267,7 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
           <div className="bg-muted/50 rounded-xl p-4 space-y-2">
             {features.map((feature, idx) => (
               <div key={idx} className="flex items-center gap-2 text-sm">
-                <Check className="h-4 w-4 text-primary flex-shrink-0" />
+                <Check className="h-4 w-4 text-primary shrink-0" />
                 <span className="text-foreground">{feature}</span>
               </div>
             ))}
@@ -287,7 +287,7 @@ export function PricingStep({ onStartTrial, onSkipTrial, setupData }: PricingSte
             Your bank login stays with Plaid, and we never sell your data.{' '}
             <Link
               to="/data-privacy"
-              className="text-primary underline underline-offset-4 hover:text-primary/80 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="text-primary underline underline-offset-4 hover:text-primary/80 rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
             >
               Learn more
             </Link>

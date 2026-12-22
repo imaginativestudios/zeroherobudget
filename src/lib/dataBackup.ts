@@ -15,9 +15,9 @@ export interface BackupData {
     subscriptions: Subscription[];
     accounts: any[];
     settings: {
-      income?: number;
-      strategy?: string;
-      assets?: any[];
+      income?: number | undefined;
+      strategy?: string | undefined;
+      assets?: any[] | undefined;
     };
   };
   metadata: {
@@ -131,7 +131,7 @@ export function getLastBackupTimestamp(userId: string): string | null {
 }
 
 // Validate backup file structure
-export function validateBackup(data: any): { isValid: boolean; error?: string } {
+export function validateBackup(data: any): { isValid: boolean; error?: string | undefined } {
   if (!data || typeof data !== 'object') {
     return { isValid: false, error: 'Invalid file format' };
   }
@@ -159,7 +159,7 @@ export function validateBackup(data: any): { isValid: boolean; error?: string } 
 }
 
 // Parse backup file
-export async function parseBackupFile(file: File): Promise<{ backup: BackupData | null; error?: string }> {
+export async function parseBackupFile(file: File): Promise<{ backup: BackupData | null; error?: string | undefined }> {
   try {
     if (!file.name.endsWith('.json')) {
       return { backup: null, error: 'Please select a JSON file' };

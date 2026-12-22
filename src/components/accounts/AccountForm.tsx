@@ -21,7 +21,7 @@ const ACCOUNT_TYPES = [
 interface AccountFormProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  account?: Account | null;
+  account?: Account | null | undefined;
   onSubmit: (data: Omit<Account, "id" | "user_id" | "created_at" | "updated_at">) => void;
 }
 

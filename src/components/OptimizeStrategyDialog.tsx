@@ -18,7 +18,7 @@ interface OptimizeStrategyDialogProps {
   debts: DebtItem[];
   currentLeftover: number;
   currentStrategy: string;
-  onStrategyUpdate?: (strategy: string, extraPayment: number) => void;
+  onStrategyUpdate?: ((strategy: string, extraPayment: number) => void) | undefined;
 }
 
 export const OptimizeStrategyDialog = ({
@@ -92,10 +92,10 @@ export const OptimizeStrategyDialog = ({
                          bg-background text-foreground/70 font-medium text-sm
                          border-r border-border last:border-r-0
                          hover:bg-muted hover:text-foreground
-                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                         focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
                          transition-all cursor-pointer
                          data-[state=active]:bg-gradient-royal data-[state=active]:text-primary-foreground 
-                         data-[state=active]:font-semibold data-[state=active]:shadow-sm"
+                         data-[state=active]:font-semibold data-[state=active]:shadow-xs"
             >
               Compare
             </TabsTrigger>
@@ -105,10 +105,10 @@ export const OptimizeStrategyDialog = ({
                          bg-background text-foreground/70 font-medium text-sm
                          border-r border-border last:border-r-0
                          hover:bg-muted hover:text-foreground
-                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                         focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
                          transition-all cursor-pointer
                          data-[state=active]:bg-gradient-royal data-[state=active]:text-primary-foreground 
-                         data-[state=active]:font-semibold data-[state=active]:shadow-sm"
+                         data-[state=active]:font-semibold data-[state=active]:shadow-xs"
             >
               Scenarios
             </TabsTrigger>
@@ -118,10 +118,10 @@ export const OptimizeStrategyDialog = ({
                          bg-background text-foreground/70 font-medium text-sm
                          border-r border-border last:border-r-0
                          hover:bg-muted hover:text-foreground
-                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                         focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
                          transition-all cursor-pointer
                          data-[state=active]:bg-gradient-royal data-[state=active]:text-primary-foreground 
-                         data-[state=active]:font-semibold data-[state=active]:shadow-sm"
+                         data-[state=active]:font-semibold data-[state=active]:shadow-xs"
             >
               Goals
             </TabsTrigger>
@@ -131,10 +131,10 @@ export const OptimizeStrategyDialog = ({
                          bg-background text-foreground/70 font-medium text-sm
                          border-r border-border last:border-r-0
                          hover:bg-muted hover:text-foreground
-                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                         focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
                          transition-all cursor-pointer
                          data-[state=active]:bg-gradient-royal data-[state=active]:text-primary-foreground 
-                         data-[state=active]:font-semibold data-[state=active]:shadow-sm"
+                         data-[state=active]:font-semibold data-[state=active]:shadow-xs"
             >
               Quick Wins
             </TabsTrigger>
@@ -266,7 +266,7 @@ export const OptimizeStrategyDialog = ({
                   <Label id="extra-payment-label">Extra Monthly Payment: {formatCurrency(extraPayment)}</Label>
                   <Slider
                     value={[extraPayment]}
-                    onValueChange={(value) => setExtraPayment(value[0])}
+                    onValueChange={(value) => setExtraPayment(value[0] ?? 0)}
                     max={currentLeftover * 3}
                     min={0}
                     step={50}

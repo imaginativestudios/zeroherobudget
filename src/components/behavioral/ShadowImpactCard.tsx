@@ -28,10 +28,10 @@ interface ShadowImpactCardProps {
   amount: number;
   category: string;
   flow: 'in' | 'out';
-  description?: string;
-  hourlyWage?: number;
-  onSkipAndPayDebt?: () => void;
-  onBuyAnyway?: () => void;
+  description?: string | undefined;
+  hourlyWage?: number | undefined;
+  onSkipAndPayDebt?: (() => void) | undefined;
+  onBuyAnyway?: (() => void) | undefined;
 }
 
 export function ShadowImpactCard({ 
@@ -127,7 +127,7 @@ export function ShadowImpactCard({
 
   return (
     <Card className={cn(
-      'border-2 border-warning/40 bg-gradient-to-br from-warning/5 to-background',
+      'border-2 border-warning/40 bg-linear-to-br from-warning/5 to-background',
       'animate-in fade-in-50 slide-in-from-top-2 duration-300'
     )}>
       <CardContent className="p-4 space-y-4">

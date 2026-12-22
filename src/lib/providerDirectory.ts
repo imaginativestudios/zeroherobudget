@@ -3,7 +3,7 @@ export interface KnownProvider {
   keywords: string[];
   manageUrl: string;
   category: string;
-  typicalAmount?: number; // Common price point
+  typicalAmount?: number | undefined; // Common price point
 }
 
 export const KNOWN_PROVIDERS: KnownProvider[] = [

@@ -8,9 +8,9 @@ import { useTransactionCategorization } from '@/hooks/useTransactionCategorizati
 
 interface CategorySuggestionProps {
   description: string;
-  amount?: number;
+  amount?: number | undefined;
   onSuggestionAccepted: (category: string) => void;
-  currentCategory?: string;
+  currentCategory?: string | undefined;
 }
 
 export const CategorySuggestion = ({
@@ -108,7 +108,7 @@ export const CategorySuggestion = ({
         </Button>
       ) : (
         <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg border border-border animate-fade-in">
-          <Sparkles className="h-4 w-4 text-accent flex-shrink-0" />
+          <Sparkles className="h-4 w-4 text-accent shrink-0" />
           <span className="text-sm flex-1">
             AI suggests: <Badge variant="outline" className="ml-1">{suggestion}</Badge>
           </span>

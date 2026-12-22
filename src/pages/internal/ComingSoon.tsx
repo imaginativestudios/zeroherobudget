@@ -1,6 +1,6 @@
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -99,11 +99,11 @@ const ComingSoon = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background">
+    <div className="min-h-screen bg-linear-to-br from-background via-secondary to-background">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-x-hidden">
         {/* Solid Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary-light to-primary-dark">
+        <div className="absolute inset-0 bg-linear-to-br from-primary via-primary-light to-primary-dark">
           {/* Subtle decorative elements for visual depth */}
           <div className="absolute top-20 left-10 w-72 h-72 bg-white/5 rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
@@ -126,7 +126,7 @@ const ComingSoon = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-xs border border-white/20 mb-6"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
@@ -213,7 +213,7 @@ const ComingSoon = () => {
                       placeholder="Enter your email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="pl-10 h-12 bg-white/95 backdrop-blur-sm border-white/20 text-foreground placeholder:text-muted-foreground"
+                      className="pl-10 h-12 bg-white/95 backdrop-blur-xs border-white/20 text-foreground placeholder:text-muted-foreground"
                       required
                     />
                   </div>
@@ -232,7 +232,7 @@ const ComingSoon = () => {
                 </p>
               </form>
             ) : (
-              <div className="p-6 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20">
+              <div className="p-6 rounded-lg bg-white/10 backdrop-blur-xs border border-white/20">
                 <div className="flex items-center justify-center gap-3 text-white">
                   <div className="flex items-center justify-center w-10 h-10 rounded-full bg-accent/20">
                     <Check className="h-6 w-6 text-accent" aria-hidden="true" />
@@ -272,7 +272,7 @@ const ComingSoon = () => {
       </section>
 
       {/* The Three Oaths Section */}
-      <section id="coming-soon-oaths" className="py-16 sm:py-24 bg-background/80 backdrop-blur-sm">
+      <section id="coming-soon-oaths" className="py-16 sm:py-24 bg-background/80 backdrop-blur-xs">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -350,7 +350,7 @@ const ComingSoon = () => {
       </section>
 
       {/* Features Preview Section */}
-      <section className="py-16 sm:py-24 bg-background/80 backdrop-blur-sm">
+      <section className="py-16 sm:py-24 bg-background/80 backdrop-blur-xs">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -402,7 +402,7 @@ const ComingSoon = () => {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-12 sm:py-16 md:py-24 bg-gradient-to-br from-primary to-primary-light text-primary-foreground">
+      <section className="py-12 sm:py-16 md:py-24 bg-linear-to-br from-primary to-primary-light text-primary-foreground">
         <div className="container mx-auto px-4 sm:px-6 text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}

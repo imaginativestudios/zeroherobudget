@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
-  className?: string;
-  alt?: string;
-  variant?: "light" | "dark"; // light = for dark backgrounds (white text), dark = for light backgrounds (black text)
+  className?: string | undefined;
+  alt?: string | undefined;
+  variant?: "light" | "dark" | undefined; // light = for dark backgrounds (white text), dark = for light backgrounds (black text)
 }
 
 // SVG logo with white text for dark backgrounds
-const LogoLight = ({ className }: { className?: string }) => (
+const LogoLight = ({ className }: { className?: string | undefined }) => (
   <svg
     className={cn("block h-auto w-auto", className)}
     viewBox="0 0 810 111"
@@ -33,7 +33,7 @@ const LogoLight = ({ className }: { className?: string }) => (
 );
 
 // SVG logo with black text for light backgrounds
-const LogoDark = ({ className }: { className?: string }) => (
+const LogoDark = ({ className }: { className?: string | undefined }) => (
   <svg
     className={cn("block h-auto w-auto", className)}
     viewBox="0 0 810 111"

@@ -25,7 +25,7 @@ interface ExpenseLike {
 export function detectUncoveredCategories(
   transactions: TransactionLike[],
   expenses: ExpenseLike[],
-  options: { lookbackDays?: number; minTransactions?: number; minTotalAmount?: number } = {}
+  options: { lookbackDays?: number; minTransactions?: number; minTotalAmount?: number | undefined } = {}
 ): CategorySuggestion[] {
   const { lookbackDays = 90, minTransactions = 2, minTotalAmount = 20 } = options;
 

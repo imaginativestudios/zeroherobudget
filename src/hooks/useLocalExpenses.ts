@@ -11,7 +11,7 @@ export interface Expense {
   category: string;
   is_income: boolean;
   user_id: string;
-  household_id?: string;
+  household_id?: string | undefined;
   created_at: string;
   updated_at: string;
   sort_order: number;

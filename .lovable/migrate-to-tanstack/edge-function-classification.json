@@ -1,0 +1,148 @@
+{
+ "functions": [
+  {
+   "name": "stripe-webhook",
+   "classification": "webhook receiver",
+   "signal": "verifies stripe-signature header",
+   "outcome": "left"
+  },
+  {
+   "name": "sync-plaid-transactions",
+   "classification": "cron target",
+   "signal": "net.http_post in supabase/migrations/20260509171401; also invoked via src/lib/plaidProvider.ts",
+   "outcome": "left"
+  },
+  {
+   "name": "referral-notifications",
+   "classification": "cron target",
+   "signal": "net.http_post trigger and cron.schedule in supabase/migrations/20261119182310",
+   "outcome": "left"
+  },
+  {
+   "name": "confirm-waitlist",
+   "classification": "unknown",
+   "signal": "no src call site; URL is embedded in confirmation emails already sent",
+   "outcome": "left"
+  },
+  {
+   "name": "unsubscribe-waitlist",
+   "classification": "unknown",
+   "signal": "no src call site; URL is embedded in emails already sent",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-store-images",
+   "classification": "unknown",
+   "signal": "no src call site, admin-only",
+   "outcome": "left"
+  },
+  {
+   "name": "create-link-token",
+   "classification": "internal-only",
+   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "exchange-plaid-token",
+   "classification": "internal-only",
+   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "mark-plaid-item-active",
+   "classification": "internal-only",
+   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "remove-plaid-item",
+   "classification": "internal-only",
+   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "categorize-transaction",
+   "classification": "internal-only",
+   "signal": "called from 2 src files; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "check-subscription",
+   "classification": "internal-only",
+   "signal": "called from src/hooks/useSubscriptionStatus.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "create-checkout",
+   "classification": "internal-only",
+   "signal": "called from src/hooks/useSubscriptionStatus.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "customer-portal",
+   "classification": "internal-only",
+   "signal": "called from src/hooks/useSubscriptionStatus.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "delete-account",
+   "classification": "internal-only",
+   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "draft-budget",
+   "classification": "internal-only",
+   "signal": "called from src/lib/budgetDraftEngine.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "redeem-beta-code",
+   "classification": "internal-only",
+   "signal": "called from src/pages/internal/JoinBeta.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "send-deletion-code",
+   "classification": "internal-only",
+   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "send-invitation",
+   "classification": "internal-only",
+   "signal": "called from src/components/InvitationForm.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "send-signup-welcome",
+   "classification": "internal-only",
+   "signal": "called from src/hooks/useRealAuth.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "subscribe-waitlist",
+   "classification": "internal-only",
+   "signal": "called from 2 src files; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "verify-deletion-code",
+   "classification": "internal-only",
+   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "faq-chat",
+   "classification": "internal-only",
+   "signal": "raw fetch in src/components/ChatbotWidget.tsx, streamed response; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "geo-check",
+   "classification": "internal-only",
+   "signal": "called from src/hooks/useGeoAccess.ts; depends on client-IP headers set by the Supabase edge proxy, cannot be verified on the new host before publish",
+   "outcome": "left"
+  }
+ ]
+}

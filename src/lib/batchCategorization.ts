@@ -11,7 +11,7 @@ import { getAllCategoryNames } from '@/lib/categoryRegistry';
 export interface CategorizationResult {
   duplicateKey: string;
   suggestedCategory: string;
-  error?: string;
+  error?: string | undefined;
 }
 
 const DELAY_BETWEEN_REQUESTS_MS = 200;
@@ -23,7 +23,7 @@ type SingleResult =
 
 async function categorizeSingleTransaction(
   description: string,
-  amount?: number
+  amount?: number | undefined
 ): Promise<SingleResult> {
   try {
     const { data, error } = await supabase.functions.invoke('categorize-transaction', {
@@ -33,8 +33,8 @@ async function categorizeSingleTransaction(
       // A 429 used to be swallowed as a null and counted as "no suggestion", so
       // a bulk import quietly categorized the first few rows and abandoned the
       // rest while still reporting success. Surface it instead.
-      const status = (error as { context?: { status?: number }, status?: number }).context?.status
-        ?? (error as { status?: number }).status;
+      const status = (error as { context?: { status?: number | undefined }, status?: number | undefined }).context?.status
+        ?? (error as { status?: number | undefined }).status;
       if (status === 429) return { kind: 'rate-limited' };
       console.error('Categorization error:', error);
       return { kind: 'skipped' };
@@ -76,13 +76,13 @@ export interface BatchCategorizationOutcome {
 
 export async function batchCategorizeTransactions(
   transactions: TransactionToCategorize[],
-  onProgress?: (progress: BatchCategorizationProgress) => void
+  onProgress?: ((progress: BatchCategorizationProgress) => void) | undefined
 ): Promise<BatchCategorizationOutcome> {
   const results = new Map<string, string>();
   const toCategorize = transactions.filter(t => t.flow === 'out');
   
   for (let i = 0; i < toCategorize.length; i++) {
-    const transaction = toCategorize[i];
+    const transaction = toCategorize[i]!;
     if (onProgress) {
       onProgress({
         current: i + 1,

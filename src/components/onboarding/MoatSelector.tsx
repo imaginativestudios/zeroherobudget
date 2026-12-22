@@ -9,7 +9,7 @@ interface MoatOption {
   value: number;
   label: string;
   subtitle: string;
-  recommended?: boolean;
+  recommended?: boolean | undefined;
 }
 
 const presetOptions: MoatOption[] = [

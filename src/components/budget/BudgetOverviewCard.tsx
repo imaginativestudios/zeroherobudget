@@ -42,8 +42,8 @@ interface BudgetOverviewCardProps {
   income: number;
   selectedMonth: string;
   budgetItemCount: number;
-  transactionCount?: number;
-  onScrollToBudget?: () => void;
+  transactionCount?: number | undefined;
+  onScrollToBudget?: (() => void) | undefined;
 }
 
 function generateBudgetTips(
@@ -255,7 +255,7 @@ export function BudgetOverviewCard({
           {/* Total Planned */}
           <button
             onClick={onScrollToBudget}
-            className="p-3 sm:p-4 bg-muted/50 rounded-xl border text-left transition-all hover:bg-muted/80 hover:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="p-3 sm:p-4 bg-muted/50 rounded-xl border text-left transition-all hover:bg-muted/80 hover:border-primary/30 focus:outline-hidden focus:ring-2 focus:ring-primary/20"
           >
             <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-muted-foreground mb-1">
               <ClipboardList className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -272,7 +272,7 @@ export function BudgetOverviewCard({
           {/* Total Spent */}
           <button
             onClick={onScrollToBudget}
-            className="p-3 sm:p-4 bg-muted/50 rounded-xl border text-left transition-all hover:bg-muted/80 hover:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="p-3 sm:p-4 bg-muted/50 rounded-xl border text-left transition-all hover:bg-muted/80 hover:border-primary/30 focus:outline-hidden focus:ring-2 focus:ring-primary/20"
           >
             <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-muted-foreground mb-1">
               <Receipt className="h-3.5 w-3.5 sm:h-4 sm:w-4" />

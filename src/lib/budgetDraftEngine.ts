@@ -24,9 +24,9 @@ interface DraftBudgetInput {
   expenses: Expense[];
   debts: Array<{ name: string; balance: number; interest_rate: number; minimum_payment: number }>;
   transactions: Transaction[];
-  subscriptions: Array<{ name: string; amount: number; billing_cycle: string; next_billing_date?: string; is_active: boolean }>;
+  subscriptions: Array<{ name: string; amount: number; billing_cycle: string; next_billing_date?: string | undefined; is_active: boolean }>;
   /** The payoff strategy the user chose; the extra payment goes to its next debt. */
-  strategy?: PayoffStrategy;
+  strategy?: PayoffStrategy | undefined;
 }
 
 /**

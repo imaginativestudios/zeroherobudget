@@ -1,14 +1,14 @@
 import { differenceInDays } from 'date-fns';
 import { Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import type { PricingInterval } from '@/lib/constants';
 
 interface TrialCountdownBannerProps {
   trialEnd: string;
-  interval?: PricingInterval | null;
+  interval?: PricingInterval | null | undefined;
 }
 
 export function TrialCountdownBanner({ trialEnd, interval }: TrialCountdownBannerProps) {

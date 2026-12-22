@@ -32,7 +32,7 @@ interface ClearDataDialogProps {
   onOpenChange: (open: boolean) => void;
   onClearComplete: () => void;
   totalItems: number;
-  dataStats?: DataStats;
+  dataStats?: DataStats | undefined;
 }
 
 type ClearMode = 'all' | 'selective';

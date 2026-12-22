@@ -1,7 +1,7 @@
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { SEO } from "@/components/SEO";
 import { PUBLIC_ROUTE_META } from '@/lib/publicRouteMeta';
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Logo } from "@/components/Logo";
 import {
   HelpCircle,
@@ -43,7 +43,7 @@ const HelpSupport = () => {
     <div className="min-h-screen bg-background">
       <SEO {...PUBLIC_ROUTE_META['/help']} path="/help" />
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60">
         <div className="container flex min-h-16 flex-wrap items-center justify-between gap-2 py-2">
           <Link to="/" className="flex items-center space-x-2">
             <Logo className="h-8" variant="dark" />
@@ -171,7 +171,7 @@ const HelpSupport = () => {
 
               <div className="mt-6 p-4 bg-primary/5 border border-primary/20 rounded-lg">
                 <div className="flex items-start gap-3">
-                  <Compass className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
+                  <Compass className="h-6 w-6 text-primary shrink-0 mt-0.5" />
                   <div>
                     <h4 className="font-semibold text-foreground mb-1">Need Help?</h4>
                     <p className="text-sm text-muted-foreground">
@@ -509,7 +509,7 @@ const HelpSupport = () => {
         </section>
 
         {/* Footer CTA */}
-        <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-lg p-8 text-center space-y-4">
+        <div className="bg-linear-to-r from-primary/10 via-primary/5 to-primary/10 rounded-lg p-8 text-center space-y-4">
           <h2 className="text-2xl font-bold text-foreground">Still stuck?</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Email us and a human will answer.

@@ -5,9 +5,9 @@ export interface DebtItem {
   apr: number;
   min: number;
   type: string;
-  _orig?: number;
-  _interestAccrued?: number;
-  _monthsToZero?: number | null;
+  _orig?: number | undefined;
+  _interestAccrued?: number | undefined;
+  _monthsToZero?: number | null | undefined;
 }
 
 export interface PayoffResult {

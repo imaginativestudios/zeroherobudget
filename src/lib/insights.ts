@@ -5,16 +5,16 @@ export interface InsightData {
   netWorth: number;
   subscriptions: number;
   availableForDebt: number;
-  previousIncome?: number;
-  previousExpenses?: number;
-  previousNetWorth?: number;
-  previousSubscriptions?: number;
-  previousAvailableForDebt?: number;
+  previousIncome?: number | undefined;
+  previousExpenses?: number | undefined;
+  previousNetWorth?: number | undefined;
+  previousSubscriptions?: number | undefined;
+  previousAvailableForDebt?: number | undefined;
   totalDebt: number;
   totalTransactions: number;
-  largestExpenseCategory?: { name: string; amount: number; percentage: number };
+  largestExpenseCategory?: { name: string; amount: number; percentage: number } | undefined;
   /** Months from the payoff engine, so insights match the payoff plan */
-  payoffMonths?: number;
+  payoffMonths?: number | undefined;
 }
 
 export function generateFinancialInsights(data: InsightData) {

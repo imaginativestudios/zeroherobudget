@@ -38,7 +38,13 @@ export const usePlanExtra = (): [number, (value: number) => void] => {
   }, [key]);
   return [value, setValue];
 };
-export const useAssets = () => useUserLocalStorage('bdt_assets', []);
+export interface Asset {
+  id: string;
+  name: string;
+  value: number;
+}
+
+export const useAssets = () => useUserLocalStorage<Asset[]>('bdt_assets', []);
 export const useGroupOrder = () => useUserLocalStorage('bdt_group_order', []);
 
 /**

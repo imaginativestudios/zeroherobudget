@@ -79,7 +79,7 @@ export function ExpenseItemRow({
             <button
               type="button"
               aria-label={`Reorder ${expense.name}`}
-              className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200 flex-shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200 shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
               {...attributes}
               {...listeners}
             >
@@ -151,7 +151,7 @@ export function ExpenseItemRow({
           <button
             type="button"
             aria-label={`Reorder ${expense.name}`}
-            className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200 flex-shrink-0 min-h-[24px] min-w-[24px] flex items-center justify-center"
+            className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors duration-200 shrink-0 min-h-[24px] min-w-[24px] flex items-center justify-center"
             {...attributes}
             {...listeners}
           >

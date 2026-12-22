@@ -14,36 +14,36 @@ import type { ReferralAnswer } from '@/lib/referralSource';
 export type PayType = 'salary' | 'hourly';
 
 export interface OnboardingData {
-  hourlyWage?: number;
-  payType?: PayType;
-  annualSalary?: number;
-  debtName?: string;
-  debtBalance?: number;
-  debtApr?: number;
-  debtMinPayment?: number;
-  debtType?: string;
-  moatTarget?: number;
-  referral?: ReferralAnswer;
+  hourlyWage?: number | undefined;
+  payType?: PayType | undefined;
+  annualSalary?: number | undefined;
+  debtName?: string | undefined;
+  debtBalance?: number | undefined;
+  debtApr?: number | undefined;
+  debtMinPayment?: number | undefined;
+  debtType?: string | undefined;
+  moatTarget?: number | undefined;
+  referral?: ReferralAnswer | undefined;
   /** Further debts carried over from the public calculator, saved alongside the primary debt. */
-  additionalDebts?: { name: string; balance: number; apr: number; minimumPayment: number }[];
+  additionalDebts?: { name: string; balance: number; apr: number; minimumPayment: number }[] | undefined;
   /** Extra monthly payment carried over from the public calculator, saved to the payoff plan. */
-  planExtra?: number;
+  planExtra?: number | undefined;
 }
 
 export interface HeroProfile {
   onboarding_completed: boolean;
   hourly_wage: number | null; // For Freedom Engine calculations
-  pay_type?: PayType; // How the user entered pay, for display only
-  annual_salary?: number;
+  pay_type?: PayType | undefined; // How the user entered pay, for display only
+  annual_salary?: number | undefined;
   moat_target: number;
   moat_current: number;
   last_active_date: string | null;
   activity_log: string[]; // Array of ISO dates for app opens (last 7 days)
   // Onboarding progress persistence
-  onboarding_step?: 1 | 2 | 3 | 4 | 5 | 6;
-  onboarding_data?: OnboardingData;
+  onboarding_step?: 1 | 2 | 3 | 4 | 5 | 6 | undefined;
+  onboarding_data?: OnboardingData | undefined;
   // Trial/subscription gating
-  trial_started?: boolean;
+  trial_started?: boolean | undefined;
 }
 
 // Separate Savings Vault storage for mental separation of emergency fund
@@ -108,7 +108,7 @@ export interface UseHeroProfileResult {
   recordDailyActivity: () => void;
   
   // Onboarding
-  setHourlyWage: (wage: number, pay?: { pay_type: PayType; annual_salary?: number }) => void;
+  setHourlyWage: (wage: number, pay?: { pay_type: PayType; annual_salary?: number | undefined }) => void;
   completeOnboarding: () => void;
   
   // Onboarding persistence
@@ -256,7 +256,7 @@ export function useHeroProfile(): UseHeroProfileResult {
   }, [profile, setProfile, savingsVault, setSavingsVault]);
 
   // Onboarding
-  const setHourlyWage = useCallback((wage: number, pay?: { pay_type: PayType; annual_salary?: number }) => {
+  const setHourlyWage = useCallback((wage: number, pay?: { pay_type: PayType; annual_salary?: number | undefined }) => {
     setProfile(previous => ({
       ...previous,
       hourly_wage: wage,

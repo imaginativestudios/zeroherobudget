@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 
 // Other pages already render a footer themselves or through Layout.
@@ -18,8 +18,8 @@ export function PublicPageFooter() {
   return (
     <footer className="bg-background px-4 pb-8">
       <nav aria-label="Public footer" className="mx-auto flex max-w-6xl flex-wrap gap-4 py-4 text-sm">
-        <Link to="/debt-payoff-calculator" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Debt payoff calculator</Link>
-        <Link to="/learn/debt-strategies" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Snowball vs. avalanche</Link>
+        <Link to="/debt-payoff-calculator" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary">Debt payoff calculator</Link>
+        <Link to="/learn/debt-strategies" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary">Snowball vs. avalanche</Link>
       </nav>
       <LegalFooterNotice className="mt-0" />
     </footer>

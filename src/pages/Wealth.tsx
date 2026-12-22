@@ -75,7 +75,7 @@ export default function Wealth() {
   const yearlyEarning = yearlyInterest(lazyCash, MOCK_HYS_APY);
 
   const handleSafetyFloorChange = useCallback((val: number[]) => {
-    setSafetyFloor(val[0]);
+    setSafetyFloor(val[0] ?? 0);
   }, [setSafetyFloor]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -6,8 +6,8 @@ export interface Transaction {
   category: string;
   accountId: string;
   flow: 'in' | 'out';
-  expenseId?: string;
-  notes?: string;
+  expenseId?: string | undefined;
+  notes?: string | undefined;
 }
 
 export interface Expense {
@@ -33,13 +33,13 @@ export interface Debt {
   apr: number;
   min: number;
   type: string;
-  _orig?: number;
+  _orig?: number | undefined;
 }
 
 export function mapTransactionCsv(rows: string[][], accounts: Account[], expenses?: any[]): Transaction[] {
   if (!rows.length) return [];
   
-  const header = rows[0].map(h => h.trim().toLowerCase());
+  const header = rows[0]!.map(h => h.trim().toLowerCase());
   const getIndex = (key: string) => header.indexOf(key);
   
   // Try to find account mapping - common bank CSV headers
@@ -93,12 +93,12 @@ export function mapTransactionCsv(rows: string[][], accounts: Account[], expense
       // Try to parse different date formats
       const parsedDate = new Date(date);
       if (!isNaN(parsedDate.getTime())) {
-        date = parsedDate.toISOString().split('T')[0];
+        date = parsedDate.toISOString().split('T')[0]!;
       } else {
-        date = new Date().toISOString().split('T')[0];
+        date = new Date().toISOString().split('T')[0]!;
       }
     } else {
-      date = new Date().toISOString().split('T')[0];
+      date = new Date().toISOString().split('T')[0]!;
     }
     
     // Parse category
@@ -218,7 +218,7 @@ export function parseCsv(text: string): string[][] {
 export function mapExpenseCsv(rows: string[][]): Expense[] {
   if (!rows.length) return [];
   
-  const header = rows[0].map(h => h.trim().toLowerCase());
+  const header = rows[0]!.map(h => h.trim().toLowerCase());
   const getIndex = (key: string) => header.indexOf(key);
   
   const result: Expense[] = [];
@@ -230,7 +230,7 @@ export function mapExpenseCsv(rows: string[][]): Expense[] {
     const name = sanitizeTextInput(row[getIndex("name")] || "");
     const notes = sanitizeTextInput(row[getIndex("notes")] || "");
     const category = sanitizeTextInput(row[getIndex("category")] || "Uncategorized");
-    const planned = Math.max(0, Math.min(1000000, parseFloat(row[getIndex("planned")]) || 0));
+    const planned = Math.max(0, Math.min(1000000, parseFloat(row[getIndex("planned")] ?? "") || 0));
     
     result.push({
       id: crypto.randomUUID(),
@@ -247,7 +247,7 @@ export function mapExpenseCsv(rows: string[][]): Expense[] {
 export function mapDebtCsv(rows: string[][]): Debt[] {
   if (!rows.length) return [];
   
-  const header = rows[0].map(h => h.trim().toLowerCase());
+  const header = rows[0]!.map(h => h.trim().toLowerCase());
   const getIndex = (key: string) => header.indexOf(key);
   
   const result: Debt[] = [];
@@ -258,9 +258,9 @@ export function mapDebtCsv(rows: string[][]): Debt[] {
     // Sanitize and validate input values
     const name = sanitizeTextInput(row[getIndex("name")] || "");
     const type = sanitizeTextInput(row[getIndex("type")] || "debt");
-    const balance = Math.max(0, Math.min(10000000, parseFloat(row[getIndex("balance")]) || 0));
-    const apr = Math.max(0, Math.min(100, parseFloat(row[getIndex("apr")]) || 0));
-    const min = Math.max(0, Math.min(balance, parseFloat(row[getIndex("min")]) || 0));
+    const balance = Math.max(0, Math.min(10000000, parseFloat(row[getIndex("balance")] ?? "") || 0));
+    const apr = Math.max(0, Math.min(100, parseFloat(row[getIndex("apr")] ?? "") || 0));
+    const min = Math.max(0, Math.min(balance, parseFloat(row[getIndex("min")] ?? "") || 0));
     
     result.push({
       id: crypto.randomUUID(),
@@ -287,7 +287,7 @@ export function sanitizeTextInput(input: string): string {
 }
 
 // Validate CSV file before processing
-export function validateCsvFile(file: File): { isValid: boolean; error?: string } {
+export function validateCsvFile(file: File): { isValid: boolean; error?: string | undefined } {
   const maxSize = 5 * 1024 * 1024; // 5MB limit
   const allowedTypes = ['text/csv', 'application/vnd.ms-excel', 'text/plain'];
   

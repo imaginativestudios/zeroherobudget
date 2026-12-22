@@ -6,10 +6,10 @@ import { cn } from '@/lib/utils';
 
 interface FundLevelBadgeProps {
   level: CastleLevel;
-  isSecure?: boolean;
-  size?: 'sm' | 'md' | 'lg';
-  showLabel?: boolean;
-  className?: string;
+  isSecure?: boolean | undefined;
+  size?: 'sm' | 'md' | 'lg' | undefined;
+  showLabel?: boolean | undefined;
+  className?: string | undefined;
 }
 
 const getLevelIcon = (level: CastleLevel, isSecure: boolean) => {

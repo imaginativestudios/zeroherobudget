@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { ArrowLeft } from "lucide-react";
 
 // Titles match the Getting Started checklist tasks (by task id).
@@ -29,7 +29,7 @@ export function ChecklistReturnBar() {
       </p>
       <Link
         to="/dashboard#getting-started"
-        className="inline-flex min-h-[44px] shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0"
+        className="inline-flex min-h-[44px] shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline underline-offset-4 rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to checklist

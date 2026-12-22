@@ -1,16 +1,16 @@
 import { useState, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { haptics } from '@/lib/haptics';
 
 interface SwipeRoutes {
-  left?: string;
-  right?: string;
+  left?: string | undefined;
+  right?: string | undefined;
 }
 
 interface UseSwipeNavigationOptions {
   routes: SwipeRoutes;
-  threshold?: number;
-  enabled?: boolean;
+  threshold?: number | undefined;
+  enabled?: boolean | undefined;
 }
 
 export function useSwipeNavigation({
@@ -29,16 +29,16 @@ export function useSwipeNavigation({
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     if (!enabled) return;
     
-    startX.current = e.touches[0].clientX;
-    startY.current = e.touches[0].clientY;
+    startX.current = e.touches[0]!.clientX;
+    startY.current = e.touches[0]!.clientY;
     isHorizontalSwipe.current = null;
   }, [enabled]);
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
     if (!enabled || startX.current === null || startY.current === null) return;
     
-    const currentX = e.touches[0].clientX;
-    const currentY = e.touches[0].clientY;
+    const currentX = e.touches[0]!.clientX;
+    const currentY = e.touches[0]!.clientY;
     const diffX = currentX - startX.current;
     const diffY = currentY - startY.current;
     

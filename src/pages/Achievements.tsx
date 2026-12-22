@@ -165,7 +165,7 @@ export const Achievements = () => {
 
       {/* Motivational Message */}
       {unlockedCount < totalCount && (
-        <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+        <Card className="border-primary/20 bg-linear-to-br from-primary/5 to-accent/5">
           <CardContent className="pt-6">
             <div className="text-center space-y-2">
               <Trophy className="h-12 w-12 mx-auto text-accent" />
@@ -182,7 +182,7 @@ export const Achievements = () => {
       )}
 
       {unlockedCount === totalCount && totalCount > 0 && (
-        <Card className="border-accent/50 bg-gradient-to-br from-accent/10 to-primary/10">
+        <Card className="border-accent/50 bg-linear-to-br from-accent/10 to-primary/10">
           <CardContent className="pt-6">
             <div className="text-center space-y-2">
               <Trophy className="h-16 w-16 mx-auto text-accent animate-pulse" />

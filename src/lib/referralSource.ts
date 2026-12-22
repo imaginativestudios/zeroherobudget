@@ -10,7 +10,7 @@ export const REFERRAL_SOURCES = [
 
 export interface ReferralAnswer {
   source: string;
-  other?: string;
+  other?: string | undefined;
 }
 
 export function referralMetadata(answer?: ReferralAnswer) {

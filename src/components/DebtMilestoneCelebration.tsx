@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { DEMO_USER_ID } from '@/lib/constants';
 import { DEBT_PAID_EVENT, type PaidDebtNotice } from '@/lib/debtMilestones';

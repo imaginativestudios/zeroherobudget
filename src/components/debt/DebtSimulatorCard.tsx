@@ -25,11 +25,11 @@ interface DebtSimulatorCardProps {
   currentStrategy: 'Snowball' | 'Avalanche';
   extraBudget: number;
   /** Part of extraBudget that the user added to their plan from this simulator. */
-  planExtra?: number;
+  planExtra?: number | undefined;
   /** Part of extraBudget that comes from extra debt payment lines in the budget. */
-  budgetExtraLines?: number;
-  onRemovePlanExtra?: () => void;
-  onApplyPlan?: (strategy: 'Snowball' | 'Avalanche', extraAmount: number) => void;
+  budgetExtraLines?: number | undefined;
+  onRemovePlanExtra?: (() => void) | undefined;
+  onApplyPlan?: ((strategy: 'Snowball' | 'Avalanche', extraAmount: number) => void) | undefined;
 }
 
 export function DebtSimulatorCard({
@@ -292,7 +292,7 @@ export function DebtSimulatorCard({
               <div className="flex-1">
                 <Slider
                   value={[simExtra]}
-                  onValueChange={([v]) => setSimExtra(v)}
+                  onValueChange={([v]) => setSimExtra(v ?? 0)}
                   min={0}
                   max={2000}
                   step={25}
@@ -304,7 +304,7 @@ export function DebtSimulatorCard({
                   <span>$2,000</span>
                 </div>
               </div>
-              <div className="w-28 flex-shrink-0">
+              <div className="w-28 shrink-0">
                 <div className="flex items-center rounded-xl border border-input/50 bg-muted/30 px-3 h-11 sm:h-10">
                   <span className="text-muted-foreground text-sm mr-1">$</span>
                   <input
@@ -315,7 +315,7 @@ export function DebtSimulatorCard({
                     max={2000}
                     step={25}
                     placeholder="0"
-                    className="w-full bg-transparent text-sm font-medium text-foreground outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="w-full bg-transparent text-sm font-medium text-foreground outline-hidden [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
                 </div>
               </div>

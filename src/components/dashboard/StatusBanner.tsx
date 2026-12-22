@@ -14,7 +14,7 @@ interface StatusBannerProps {
   // Trial status
   isTrialing: boolean;
   trialEnd: string | null;
-  interval?: PricingInterval | null;
+  interval?: PricingInterval | null | undefined;
   
   // Moat status
   isRegrouping: boolean;

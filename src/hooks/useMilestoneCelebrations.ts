@@ -14,11 +14,11 @@ interface Options {
   /** True once every value passed below has loaded. */
   ready: boolean;
   /** Emergency fund balance, when this screen knows it. */
-  emergencyFund?: number;
+  emergencyFund?: number | undefined;
   /** Planned non-income budget total, when this screen knows it. */
-  plannedBudget?: number;
+  plannedBudget?: number | undefined;
   /** Ids of debts with a zero balance, when this screen knows them. */
-  paidDebtIds?: string[];
+  paidDebtIds?: string[] | undefined;
 }
 
 /**

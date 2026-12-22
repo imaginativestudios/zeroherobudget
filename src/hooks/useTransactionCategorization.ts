@@ -5,14 +5,14 @@ export const useTransactionCategorization = () => {
     transactionDescription: string,
     aiSuggested: string | null,
     userSelected: string,
-    transactionAmount?: number
+    transactionAmount?: number | undefined
   ) => {
     try {
       await supabase.from('transaction_categorization_history').insert({
         transaction_description: transactionDescription,
         ai_suggested_category: aiSuggested,
         user_selected_category: userSelected,
-        transaction_amount: transactionAmount,
+        transaction_amount: transactionAmount ?? null,
       });
     } catch (error) {
       console.error('Error recording categorization:', error);

@@ -10,7 +10,7 @@ export const FinancialCardSkeleton = () => {
           <Skeleton className="h-3 sm:h-4 w-24 sm:w-32" />
         </div>
       </CardHeader>
-      <CardContent className="flex-grow flex flex-col justify-between p-4 sm:p-5 pt-0">
+      <CardContent className="grow flex flex-col justify-between p-4 sm:p-5 pt-0">
         {/* Amount skeleton */}
         <Skeleton className="h-8 sm:h-10 w-32 sm:w-40 mb-2" />
         

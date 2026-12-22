@@ -29,7 +29,7 @@ export function ScrollCue({ targetId }: ScrollCueProps) {
       className="absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center cursor-pointer z-10 pointer-events-auto"
       style={{ pointerEvents: visible ? 'auto' : 'none' }}
     >
-      <div className="bg-white/10 backdrop-blur-sm rounded-full p-2">
+      <div className="bg-white/10 backdrop-blur-xs rounded-full p-2">
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}

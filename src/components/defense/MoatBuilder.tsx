@@ -19,7 +19,7 @@ import {
   Sparkles,
   ChevronRight
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { CurrencyInput } from '@/components/ui/currency-input';
@@ -40,8 +40,8 @@ import { toast } from 'sonner';
 import { haptics } from '@/lib/haptics';
 
 interface MoatBuilderProps {
-  variant?: 'card' | 'full';
-  showPrimaryQuestBadge?: boolean;
+  variant?: 'card' | 'full' | undefined;
+  showPrimaryQuestBadge?: boolean | undefined;
 }
 
 export function MoatBuilder({ 
@@ -60,7 +60,7 @@ export function MoatBuilder({
   const moatHealth = calculateMoatHealth(profile.moat_current, profile.moat_target);
 
   const triggerMilestoneCelebration = (milestone: 25 | 50 | 75 | 100) => {
-    const milestoneData = MOAT_MILESTONES[milestone];
+    const milestoneData = MOAT_MILESTONES[milestone]!;
     
     // Haptic feedback
     haptics.success();
@@ -159,7 +159,7 @@ export function MoatBuilder({
           variant === 'full' ? "flex-row items-center" : "flex-col items-center"
         )}>
           {/* Evolving Castle Icon */}
-          <div className="flex-shrink-0">
+          <div className="shrink-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={moatHealth.castleLevel}

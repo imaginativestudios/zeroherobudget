@@ -1,7 +1,7 @@
 import { SVGProps } from "react";
 
 interface SparklesIconProps extends SVGProps<SVGSVGElement> {
-  size?: number;
+  size?: number | undefined;
 }
 
 const SparklesIcon = ({ size = 24, className, ...props }: SparklesIconProps) => (

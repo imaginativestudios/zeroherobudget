@@ -258,17 +258,17 @@ export function RestoreBackupDialog({ open, onOpenChange, onRestoreComplete }: R
               Your data has been restored successfully.
             </p>
             <div className="flex flex-wrap gap-2 justify-center mb-6">
-              {restoredCounts.transactions > 0 && (
-                <Badge>{restoredCounts.transactions} transactions</Badge>
+              {(restoredCounts["transactions"] ?? 0) > 0 && (
+                <Badge>{restoredCounts["transactions"]} transactions</Badge>
               )}
-              {restoredCounts.expenses > 0 && (
-                <Badge>{restoredCounts.expenses} expenses</Badge>
+              {(restoredCounts["expenses"] ?? 0) > 0 && (
+                <Badge>{restoredCounts["expenses"]} expenses</Badge>
               )}
-              {restoredCounts.debts > 0 && (
-                <Badge>{restoredCounts.debts} debts</Badge>
+              {(restoredCounts["debts"] ?? 0) > 0 && (
+                <Badge>{restoredCounts["debts"]} debts</Badge>
               )}
-              {restoredCounts.subscriptions > 0 && (
-                <Badge>{restoredCounts.subscriptions} subscriptions</Badge>
+              {(restoredCounts["subscriptions"] ?? 0) > 0 && (
+                <Badge>{restoredCounts["subscriptions"]} subscriptions</Badge>
               )}
             </div>
             <Button onClick={() => window.location.reload()} className="gap-2">

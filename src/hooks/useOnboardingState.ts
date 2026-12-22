@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { useHeroProfile, OnboardingData, type PayType } from './useHeroProfile';
 import { useLocalDebts } from './useLocalDebts';
 import { toast } from 'sonner';
@@ -18,7 +18,7 @@ export interface DebtEntry {
   balance: number;
   apr: number;
   minimumPayment: number;
-  type?: OnboardingDebtType;
+  type?: OnboardingDebtType | undefined;
 }
 
 export interface OnboardingDataState {
@@ -27,17 +27,17 @@ export interface OnboardingDataState {
   annualSalary: number | null;
   primaryDebt: DebtEntry | null;
   moatTarget: number;
-  referral?: ReferralAnswer;
+  referral?: ReferralAnswer | undefined;
   /** Other debts brought over from the public calculator; saved with the primary debt. */
-  additionalDebts?: HandoffDebt[];
+  additionalDebts?: HandoffDebt[] | undefined;
   /** Extra monthly payment brought over from the public calculator; saved to the payoff plan. */
-  planExtra?: number;
+  planExtra?: number | undefined;
 }
 
 export interface UseOnboardingStateResult {
   currentStep: 1 | 2 | 3 | 4 | 5 | 6;
   data: OnboardingDataState;
-  setHourlyWage: (wage: number | null, pay?: { payType: PayType; annualSalary?: number | null }) => void;
+  setHourlyWage: (wage: number | null, pay?: { payType: PayType; annualSalary?: number | null | undefined }) => void;
   setPrimaryDebt: (debt: DebtEntry | null) => void;
   setMoatTarget: (target: number) => void;
   setReferral: (answer?: ReferralAnswer) => void;
@@ -191,7 +191,7 @@ export function useOnboardingState(): UseOnboardingStateResult {
     }
   }, [isReturning]);
 
-  const setHourlyWage = useCallback((wage: number | null, pay?: { payType: PayType; annualSalary?: number | null }) => {
+  const setHourlyWage = useCallback((wage: number | null, pay?: { payType: PayType; annualSalary?: number | null | undefined }) => {
     setData((prev) => ({
       ...prev,
       hourlyWage: wage,

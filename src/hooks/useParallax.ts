@@ -9,11 +9,11 @@ interface ParallaxValues {
 }
 
 export const useParallax = (
-  ref: React.RefObject<HTMLElement>,
+  ref: React.RefObject<HTMLElement | null>,
   options: {
-    parallaxFactor?: number;
-    maxRotation?: number;
-    enabled?: boolean;
+    parallaxFactor?: number | undefined;
+    maxRotation?: number | undefined;
+    enabled?: boolean | undefined;
   } = {}
 ): ParallaxValues => {
   const { parallaxFactor = 0.05, maxRotation = 5, enabled = true } = options;

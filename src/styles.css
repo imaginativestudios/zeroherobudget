@@ -1,0 +1,891 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= --theme(--breakpoint-xs)) {
+    max-width: none;
+  }
+  @media (width >= 640px) {
+    max-width: 640px;
+    padding-inline: 2rem;
+  }
+  @media (width >= 768px) {
+    max-width: 768px;
+  }
+  @media (width >= 1024px) {
+    max-width: 1024px;
+    padding-inline: 2rem;
+  }
+  @media (width >= 1280px) {
+    max-width: 1280px;
+    padding-inline: 2rem;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+    padding-inline: 2rem;
+  }
+}
+
+@theme inline {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1400px;
+
+  --font-sans: Outfit, system-ui, sans-serif;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-ring-accent: hsl(var(--ring-accent));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-light: hsl(var(--primary-light));
+  --color-primary-dark: hsl(var(--primary-dark));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-light: hsl(var(--accent-light));
+  --color-accent-dark: hsl(var(--accent-dark));
+  --color-accent-text: hsl(var(--accent-text));
+
+  --color-tier-starter: hsl(var(--tier-starter));
+  --color-tier-supporter: hsl(var(--tier-supporter));
+  --color-tier-champion: hsl(var(--tier-champion));
+  --color-tier-hero: hsl(var(--tier-hero));
+
+  --color-tour-primary: hsl(var(--tour-primary));
+  --color-tour-accent: hsl(var(--tour-accent));
+  --color-tour-spotlight: hsl(var(--tour-spotlight));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-chart-6: hsl(var(--chart-6));
+  --color-chart-7: hsl(var(--chart-7));
+  --color-chart-8: hsl(var(--chart-8));
+  --color-chart-9: hsl(var(--chart-9));
+  --color-chart-10: hsl(var(--chart-10));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --shadow-royal: var(--shadow-royal);
+  --shadow-gold: var(--shadow-gold);
+  --shadow-elegant: var(--shadow-elegant);
+
+  --transition-property-royal: var(--transition-royal);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-tab-fade-in: tab-fade-in 0.25s ease-out;
+  --animate-tab-scale-in: tab-scale-in 0.2s ease-out;
+  --animate-tab-enter: tab-fade-in 0.25s ease-out, tab-scale-in 0.2s ease-out;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float-slow 8s ease-in-out infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes tab-fade-in {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes tab-scale-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility focus-accent {
+  /* Enhanced focus styles for keyboard navigation - uses accent-dark for visibility */
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+@utility safe-header-pt {
+  /* Measured header: 72px on phones, 68px on tablets, plus its 1px border. */
+  --fixed-header-height: 72px;
+  padding-top: calc(
+    var(--fixed-header-height) + 1px + 24px + env(safe-area-inset-top, 0px)
+  ) !important;
+  @media (min-width: 640px) {
+    --fixed-header-height: 68px;
+  }
+  @media (min-width: 1024px) {
+    padding-top: 40px !important;
+  }
+}
+
+@utility sr-only {
+  /* Accessibility: Respect user's motion preferences */
+
+  /* Screen reader only utility */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+
+  &:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+@utility text-balance {
+  /* Text utilities for responsive design */
+  text-wrap: balance;
+}
+
+@utility break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@utility text-gradient-royal {
+  /* Solid primary text utility (replacing gradient text) */
+  color: hsl(var(--primary));
+}
+
+@utility card-consistent {
+  /* Responsive card standardization */
+  width: 100%;
+  min-height: 180px;
+
+  /* Ensure all cards in grids stretch to fill available space */
+  .grid > & {
+    height: 100%;
+  }
+
+  .grid > * > & {
+    height: 100%;
+  }
+}
+
+@utility grid {
+  /* Ensure all cards in grids stretch to fill available space */
+  & > .card-consistent {
+    height: 100%;
+  }
+  & > * > .card-consistent {
+    height: 100%;
+  }
+}
+
+@utility regrouping-theme {
+  /* Regrouping Theme - Subtle tactical gray overlay for breach status */
+  --card: 210 10% 96%;
+  --card-foreground: 210 15% 20%;
+  --accent: 38 92% 40%;
+  --shadow-royal: 0 10px 40px -10px hsl(38 92% 40% / 0.15);
+
+  .dark & {
+    --card: 210 15% 12%;
+    --card-foreground: 210 20% 90%;
+    --accent: 38 85% 50%;
+    --shadow-royal: 0 10px 40px -10px hsl(38 85% 50% / 0.2);
+  }
+}
+
+@utility dark {
+  & .regrouping-theme {
+    --card: 210 15% 12%;
+    --card-foreground: 210 20% 90%;
+    --accent: 38 85% 50%;
+    --shadow-royal: 0 10px 40px -10px hsl(38 85% 50% / 0.2);
+  }
+
+  & .bg-premium {
+    background: linear-gradient(
+      135deg,
+      hsl(222 84% 4.9%) 0%,
+      hsl(222 60% 8%) 50%,
+      hsl(222 84% 4.9%) 100%
+    );
+  }
+
+  & .card-glass {
+    background: hsl(var(--card) / 0.6);
+    border-color: hsl(var(--border) / 0.3);
+  }
+}
+
+@utility bg-premium {
+  /* =============================== */
+  /* Premium Design System Utilities */
+  /* =============================== */
+
+  /* Premium gradient background - matches landing page aesthetic */
+  background: linear-gradient(
+    135deg,
+    hsl(var(--background)) 0%,
+    hsl(var(--secondary)) 50%,
+    hsl(var(--background)) 100%
+  );
+
+  .dark & {
+    background: linear-gradient(
+      135deg,
+      hsl(222 84% 4.9%) 0%,
+      hsl(222 60% 8%) 50%,
+      hsl(222 84% 4.9%) 100%
+    );
+  }
+}
+
+@utility card-glass {
+  /* Glassmorphism card effect */
+  background: hsl(var(--card) / 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: hsl(var(--border) / 0.5);
+
+  .dark & {
+    background: hsl(var(--card) / 0.6);
+    border-color: hsl(var(--border) / 0.3);
+  }
+}
+
+@utility bg-sanctuary {
+  /* ====================================== */
+  /* Sanctuary Theme - Midnight Slate       */
+  /* The Command Center Aesthetic           */
+  /* ====================================== */
+
+  /* Deep slate background for sanctuary pages */
+  background: linear-gradient(
+    180deg,
+    hsl(222 47% 4%) 0%,
+    hsl(222 47% 6%) 50%,
+    hsl(222 47% 5%) 100%
+  );
+}
+
+@utility card-sanctuary {
+  /* Sanctuary glass card - Apple-meets-Zelda aesthetic */
+  background: hsl(222 47% 8% / 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(0 0% 100% / 0.05);
+  box-shadow:
+    0 4px 32px hsl(0 0% 0% / 0.3),
+    0 0 0 1px hsl(0 0% 100% / 0.02) inset;
+}
+
+@utility text-sanctuary-primary {
+  /* Sanctuary typography - slate hierarchy */
+  color: hsl(210 40% 96%);
+}
+
+@utility text-sanctuary-secondary {
+  color: hsl(215 20% 65%);
+}
+
+@utility text-sanctuary-muted {
+  color: hsl(215 15% 50%);
+}
+
+@utility text-sanctuary-gold {
+  /* Gold accent for values and CTAs */
+  color: hsl(38 92% 50%);
+}
+
+@utility divider-sanctuary {
+  /* Sanctuary section divider */
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(0 0% 100% / 0.05) 20%,
+    hsl(0 0% 100% / 0.1) 50%,
+    hsl(0 0% 100% / 0.05) 80%,
+    transparent 100%
+  );
+}
+
+@utility divide-sanctuary {
+  /* Subtle list dividers */
+  & > * + * {
+    border-top: 1px solid hsl(0 0% 100% / 0.05);
+  }
+}
+
+@utility hover-lift {
+  /* Hover lift effect for cards */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 12px 40px -12px hsl(var(--primary) / 0.15),
+      0 4px 16px -4px hsl(0 0% 0% / 0.1);
+  }
+}
+
+@utility animate-subtle-pulse {
+  /* Subtle pulse animation for CTAs */
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+@utility input-artifact {
+  /* Premium input styling - "artifact" appearance */
+  background: hsl(var(--muted) / 0.3);
+  border-color: hsl(var(--border) / 0.5);
+  transition: all 0.2s ease;
+
+  &:focus {
+    background: hsl(var(--background));
+    border-color: hsl(var(--accent) / 0.5);
+  }
+}
+
+@utility font-sanctuary-serif {
+  /* Serif header font for "Ancient Wisdom" */
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+@utility input-debt {
+  /* ====================================== */
+  /* Debt vs Expense Visual Distinction     */
+  /* Cognitive support for user clarity     */
+  /* ====================================== */
+
+  /* Debt inputs - Purple accent for clear distinction */
+  border-color: hsl(280 30% 50% / 0.3);
+
+  &:focus {
+    border-color: hsl(280 30% 50%);
+    box-shadow: 0 0 0 2px hsl(280 30% 50% / 0.15);
+  }
+
+  &:focus-within {
+    border-color: hsl(280 30% 50%);
+    box-shadow: 0 0 0 2px hsl(280 30% 50% / 0.15);
+  }
+}
+
+@utility input-expense {
+  /* Expense inputs - Blue/Slate accent */
+  border-color: hsl(220 40% 55% / 0.3);
+
+  &:focus {
+    border-color: hsl(220 40% 55%);
+    box-shadow: 0 0 0 2px hsl(220 40% 55% / 0.15);
+  }
+
+  &:focus-within {
+    border-color: hsl(220 40% 55%);
+    box-shadow: 0 0 0 2px hsl(220 40% 55% / 0.15);
+  }
+}
+
+@utility animate-pulse-once {
+  /* ====================================== */
+  /* Save Button Animation                  */
+  /* ====================================== */
+  animation: pulse-once 0.3s ease-in-out;
+}
+
+@utility animate-success-flash {
+  /* Success flash for saved state */
+  animation: success-flash 0.5s ease-out;
+}
+
+@utility pb-safe {
+  /* ====================================== */
+  /* Mobile Safe Area Utilities             */
+  /* ====================================== */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+@utility pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@utility mb-bottom-nav {
+  /* Bottom navigation spacer for content (nav height + breathing room) */
+  margin-bottom: calc(64px + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+@utility pb-bottom-nav {
+  padding-bottom: calc(64px + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+@utility fab-shine {
+  /* FAB shine sweep animation */
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      hsl(0 0% 100% / 0.25) 45%,
+      hsl(0 0% 100% / 0.35) 50%,
+      hsl(0 0% 100% / 0.25) 55%,
+      transparent 60%
+    );
+    transform: translateX(-100%) rotate(25deg);
+    animation: fab-shine 5s ease-in-out infinite;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+}
+
+/* Zero Hero App Design System - Royal & Elegant 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 175 30% 97%;
+    --foreground: 175 15% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 175 15% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 175 15% 8%;
+
+    --primary: 175 77% 26%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-light: 175 65% 40%;
+    --primary-dark: 175 80% 18%;
+
+    --secondary: 175 20% 92%;
+    --secondary-foreground: 175 15% 8%;
+
+    --muted: 175 15% 95%;
+    --muted-foreground: 175 10% 39%; /* 40% measured 4.49:1 on the tinted card
+                                        backgrounds -- just under AA. 39% gives 4.67:1. */
+
+    --accent: 32 88% 65%; /* Sandy Orange #F4A259 */
+    --accent-foreground: 175 80% 18%; /* Dark teal text on accent backgrounds */
+    
+    --accent-light: 32 90% 75%; /* Lighter sandy orange variant */
+    --accent-dark: 32 85% 45%; /* Darker orange for hover states & text on white - WCAG AA compliant */
+    --accent-text: 32 85% 35%; /* Small orange text on white: 4.99:1 contrast */
+
+    --destructive: 0 75% 46%; /* 55% (#e23636) measured 4.36:1 on white and 3.78:1
+                                 on bg-destructive/10 -- under AA for the small
+                                 "Over budget" text. 46% (#cd1d1d) gives 5.54:1 on
+                                 white, 5.29:1 on muted cards, 4.69:1 on /10 tints. */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 60% 30%; /* Teal-green. 35% measured 3.55:1 on the tinted
+                               card backgrounds it is used on, despite the old
+                               "AA compliant" note; 30% gives 4.61:1. */
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 31%; /* Amber. 40% measured 2.95:1 behind 24px bold text
+                              (needs 3:1) and 3.13:1 behind 12px text (needs
+                              4.5:1), despite the old "AA compliant" note.
+                              31% gives 4.61:1. Noticeably darker than before. */
+    --warning-foreground: 0 0% 100%;
+    
+    --info: 200 80% 36%; /* Blue. 40% measured 3.80:1 on the info badge
+                            background; 36% gives 4.53:1. */
+    --info-foreground: 0 0% 100%;
+
+    --border: 175 15% 82%; /* Improved contrast from 88% to 82% */
+    --input: 175 15% 88%; /* Improved contrast from 92% to 88% */
+    --ring: 175 77% 26%;
+    --ring-accent: 32 85% 45%; /* Accent-dark for accessible focus rings */
+    
+    /* Pricing Tier Colors - semantic tokens for consistent tier theming */
+    --tier-starter: 160 60% 35%; /* Same as success - growth/starter */
+    --tier-supporter: 200 80% 40%; /* Same as info - supportive blue */
+    --tier-champion: 32 85% 45%; /* Accent-dark - golden achievement */
+    --tier-hero: 280 55% 45%; /* Purple for hero tier - WCAG AA compliant */
+    
+    /* Tour Colors - for onboarding experiences */
+    --tour-primary: 175 77% 26%; /* Primary teal */
+    --tour-accent: 32 85% 43%; /* Accent gold */
+    --tour-spotlight: 32 88% 65%; /* Accent for spotlight */
+
+    --radius: 0.75rem;
+    
+    /* Legacy gradient definitions - kept for backward compatibility but prefer solid colors */
+    --gradient-royal: hsl(var(--primary));
+    --gradient-gold: hsl(var(--accent));
+    --gradient-subtle: hsl(var(--secondary));
+    
+    /* Royal shadows */
+    --shadow-royal: 0 10px 40px -10px hsl(var(--primary) / 0.3);
+    --shadow-gold: 0 8px 32px -8px hsl(var(--accent) / 0.4);
+    --shadow-elegant: 0 4px 20px -4px hsl(var(--foreground) / 0.1);
+    
+    /* Animations */
+    --transition-royal: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Budget Category Colors - 10 distinct colors for consistent category theming */
+    --chart-1: 280 70% 50%;   /* Indigo - Housing */
+    --chart-2: 200 80% 45%;   /* Blue - Utilities */
+    --chart-3: 160 60% 40%;   /* Teal - Transportation */
+    --chart-4: 45 90% 48%;    /* Amber - Food */
+    --chart-5: 340 65% 50%;   /* Rose - Insurance & Healthcare */
+    --chart-6: 280 55% 55%;   /* Violet - Personal Care */
+    --chart-7: 45 90% 50%;    /* Yellow - Entertainment */
+    --chart-8: 140 50% 45%;   /* Green - Savings & Investments */
+    --chart-9: 15 75% 50%;    /* Coral - Debt Payments */
+    --chart-10: 220 40% 55%;  /* Slate Blue - Miscellaneous */
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 175 15% 15%;
+    --sidebar-primary: 175 77% 26%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 175 20% 94%;
+    --sidebar-accent-foreground: 175 77% 26%;
+    --sidebar-border: 175 15% 88%;
+    --sidebar-ring: 175 77% 26%;
+  }
+
+  .dark {
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 84% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 84% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 175 65% 40%; /* Teal to match light mode branding */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 175 55% 50%;
+    --primary-dark: 175 70% 30%;
+
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 32 88% 55%; /* Sandy orange to match light mode */
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 32 90% 65%;
+    --accent-dark: 32 85% 45%;
+    --accent-text: var(--accent); /* Bright orange remains readable on dark cards */
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 160 50% 40%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 80% 45%;
+    --warning-foreground: 0 0% 100%;
+    
+    --info: 200 70% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 217 32% 20%;
+    --input: 217 32% 20%;
+    --ring: 175 65% 40%;
+    --ring-accent: 32 88% 55%;
+    
+    /* Pricing Tier Colors - Dark mode */
+    --tier-starter: 160 50% 45%;
+    --tier-supporter: 200 70% 50%;
+    --tier-champion: 32 85% 50%;
+    --tier-hero: 280 50% 55%;
+    
+    /* Tour Colors - Dark mode */
+    --tour-primary: 175 65% 40%;
+    --tour-accent: 32 85% 50%;
+    --tour-spotlight: 32 88% 55%;
+
+    /* Chart colors for dark mode */
+    --chart-1: 280 60% 60%;
+    --chart-2: 200 70% 55%;
+    --chart-3: 160 50% 50%;
+    --chart-4: 45 85% 55%;
+    --chart-5: 340 55% 60%;
+    --chart-6: 280 45% 65%;
+    --chart-7: 45 85% 60%;
+    --chart-8: 140 40% 55%;
+    --chart-9: 15 65% 60%;
+    --chart-10: 220 35% 65%;
+
+    --sidebar-background: 222 84% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 32 88% 55%; /* Orange accent */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 175 50% 25%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 32% 20%;
+    --sidebar-ring: 32 88% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: clamp(14px, 2.5vw, 16px);
+    line-height: 1.6;
+  }
+
+  /* Responsive typography */
+  h1 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 3.5vw, 1.875rem);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  h4 {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /* Responsive spacing utilities */
+  .space-y-responsive > :not([hidden]) ~ :not([hidden]) {
+    margin-top: clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .p-responsive {
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+
+  .gap-responsive {
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  /* Consistent mobile padding for cards and containers */
+  .p-card {
+    padding: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .p-card {
+      padding: 1.25rem;
+    }
+  }
+}
+
+@layer components {
+  /* Apply accent focus ring to interactive elements globally */
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--primary));
+  }
+  
+  /* Exception for elements that have their own focus styling */
+  [data-radix-collection-item]:focus-visible,
+  [data-state]:focus-visible {
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @keyframes subtle-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+  
+  @keyframes pulse-once {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+  @keyframes success-flash {
+    0% {
+      background-color: hsl(var(--success) / 0.2);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+  @keyframes fab-shine {
+    0%, 85% {
+      transform: translateX(-100%) rotate(25deg);
+    }
+    95% {
+      transform: translateX(100%) rotate(25deg);
+    }
+    100% {
+      transform: translateX(100%) rotate(25deg);
+    }
+  }
+}
+
+/* Recharts creates this class at runtime; keep its reset outside purged layers. */
+.recharts-surface:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Focus and jump-to scrolling stop above the fixed phone tab bar (64px + safe area). */
+@media (max-width: 1023.98px) {
+  html {
+    scroll-padding-bottom: calc(64px + 16px + env(safe-area-inset-bottom, 0px));
+  }
+}

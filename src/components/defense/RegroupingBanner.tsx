@@ -21,10 +21,10 @@ import { useMoatStatus } from '@/hooks/useMoatStatus';
 import { useHeroProfile } from '@/hooks/useHeroProfile';
 import { formatRepairTimeline } from '@/lib/debtInsights';
 import { cn } from '@/lib/utils';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface RegroupingBannerProps {
-  className?: string;
+  className?: string | undefined;
 }
 
 export function RegroupingBanner({ className }: RegroupingBannerProps) {

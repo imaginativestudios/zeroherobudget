@@ -24,6 +24,9 @@ import { useTransactionCategorization } from "@/hooks/useTransactionCategorizati
 import { DEFAULT_EXPENSES, formatCurrency } from "@/lib/constants";
 import { getCurrentMonth, formatMonthDisplay, formatDate, formatDisplayDate } from "@/lib/dateUtils";
 import { Transaction } from "@/types/transactions";
+
+/** A transaction as listed on this page; older rows may have no account. */
+type DisplayTransaction = Omit<Transaction, "accountId"> & { accountId: string | null };
 import { toCsv, downloadCsv, parseCsv, validateCsvFile, mapTransactionCsv } from "@/lib/csvUtils";
 import { importFromClipboard, ImportResult, ProcessedTransaction } from "@/lib/connectorImportHandler";
 import { SwipeablePageWrapper } from '@/components/SwipeablePageWrapper';
@@ -33,7 +36,7 @@ export const Transactions = () => {
   const [selectedAccount, setSelectedAccount] = useState<string>("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [showAddDialog, setShowAddDialog] = useState(false);
-  const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
+  const [editingTransaction, setEditingTransaction] = useState<DisplayTransaction | null>(null);
 const [expenses] = useExpenses();
   const {
     recordCategorization
@@ -139,7 +142,7 @@ const [expenses] = useExpenses();
     description: "",
     amount: 0,
     category: "",
-    accountId: activeAccounts[0]?.id || 'default-checking',
+    accountId: (activeAccounts[0]?.id || 'default-checking') as string | null,
     flow: 'out' as 'in' | 'out',
     debtId: "",
     notes: ""
@@ -212,7 +215,7 @@ const [expenses] = useExpenses();
     // Switch to the most recent transaction month
     if (transactionsToAdd.length > 0) {
       const dates = transactionsToAdd.map(t => t.date).sort();
-      const mostRecentMonth = dates[dates.length - 1].slice(0, 7);
+      const mostRecentMonth = dates[dates.length - 1]!.slice(0, 7);
       setSelectedMonth(mostRecentMonth);
     }
     
@@ -252,7 +255,7 @@ const [expenses] = useExpenses();
     });
     setShowAddDialog(false);
   };
-  const handleEditTransaction = (transaction: Transaction) => {
+  const handleEditTransaction = (transaction: DisplayTransaction) => {
     setEditingTransaction(transaction);
     setNewTransaction({
       date: transaction.date,
@@ -325,7 +328,7 @@ const [expenses] = useExpenses();
     });
   };
   const exportTransactions = () => {
-    const rows = [["date", "description", "amount", "category", "account", "flow", "expenseId", "notes"], ...monthTransactions.map(t => [t.date, t.description, t.amount.toString(), t.category, accounts.find(a => a.id === t.accountId)?.name || t.accountId, t.flow, t.expenseId || "", t.notes || ""])];
+    const rows = [["date", "description", "amount", "category", "account", "flow", "expenseId", "notes"], ...monthTransactions.map(t => [t.date, t.description, t.amount.toString(), t.category, accounts.find(a => a.id === t.accountId)?.name || t.accountId || "", t.flow, t.expenseId || "", t.notes || ""])];
     const filename = selectedAccount === 'all' ? `transactions-${selectedMonth}.csv` : `transactions-${selectedMonth}-${accounts.find(a => a.id === selectedAccount)?.name || selectedAccount}.csv`;
     downloadCsv(filename, toCsv(rows));
   };
@@ -373,7 +376,7 @@ const [expenses] = useExpenses();
 
       // Find the most recent transaction month and switch to it
       const dates = parsedTransactions.map(t => t.date).sort();
-      const mostRecentMonth = dates[dates.length - 1].slice(0, 7);
+      const mostRecentMonth = dates[dates.length - 1]!.slice(0, 7);
       setSelectedMonth(mostRecentMonth);
       toast.success(`Successfully imported ${savedCount} transactions`);
     } catch (error) {
@@ -456,7 +459,7 @@ const [expenses] = useExpenses();
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="transaction-account" className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Account</Label>
-                        <Select value={newTransaction.accountId} onValueChange={value => setNewTransaction({
+                        <Select value={newTransaction.accountId ?? ""} onValueChange={value => setNewTransaction({
                         ...newTransaction,
                         accountId: value
                       })}>
@@ -718,7 +721,7 @@ const [expenses] = useExpenses();
                                   <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                       <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Account</Label>
-                                      <Select value={newTransaction.accountId} onValueChange={value => setNewTransaction({
+                                      <Select value={newTransaction.accountId ?? ""} onValueChange={value => setNewTransaction({
                                   ...newTransaction,
                                   accountId: value
                                 })}>

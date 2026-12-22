@@ -13,7 +13,7 @@ export function DemoVideoPreview() {
       controls
       playsInline
       preload="metadata"
-      className="block aspect-video w-full rounded-lg bg-card shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="block aspect-video w-full rounded-lg bg-card shadow-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     />
   );
 }

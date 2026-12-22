@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -75,7 +75,7 @@ export function SubscriptionsReport() {
     name: spend.subscriptionName,
     value: spend.totalSpent,
     percentage: totalCurrentMonth > 0 ? `${((spend.totalSpent / totalCurrentMonth) * 100).toFixed(1)}%` : '0%',
-    color: CHART_COLORS[index % CHART_COLORS.length],
+    color: CHART_COLORS[index % CHART_COLORS.length]!,
   }));
 
   // Get all active subscriptions with monthly equivalents
@@ -323,7 +323,7 @@ export function SubscriptionsReport() {
                         outerRadius={120}
                         paddingAngle={2}
                         dataKey="value"
-                        label={({ name, percent }) => percent > 0.05 ? `${(percent * 100).toFixed(0)}%` : ''}
+                        label={({ name, percent }) => (percent ?? 0) > 0.05 ? `${((percent ?? 0) * 100).toFixed(0)}%` : ''}
                         labelLine={false}
                       >
                         {pieData.map((entry, index) => (

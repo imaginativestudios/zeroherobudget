@@ -8,11 +8,11 @@ export interface Subscription {
   name: string;
   amount: number;
   billing_cycle: string;
-  category?: string;
-  next_billing_date?: string;
+  category?: string | undefined;
+  next_billing_date?: string | undefined;
   is_active: boolean;
   user_id: string;
-  household_id?: string;
+  household_id?: string | undefined;
   created_at: string;
   updated_at: string;
 }

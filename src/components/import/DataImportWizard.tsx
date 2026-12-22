@@ -88,10 +88,12 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
   }, [importType]);
 
   const handleMappingChange = useCallback((field: string, column: string) => {
-    setMapping(prev => ({
-      ...prev,
-      [field]: column || undefined,
-    }));
+    setMapping(prev => {
+      const next = { ...prev };
+      if (column) next[field] = column;
+      else delete next[field];
+      return next;
+    });
   }, []);
 
   const handlePreview = useCallback(() => {
@@ -117,27 +119,27 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
         const txRows = rowsToImport.map(row => {
           // Try to match debt payments to existing debts
           let debtId: string | undefined;
-          if (row.data.category === 'Debt Payments' && row.data.description) {
+          if (row.data["category"] === 'Debt Payments' && row.data["description"]) {
             const matchedDebt = debts.find(d => 
-              row.data.description.toLowerCase().includes(d.name.toLowerCase())
+              row.data["description"].toLowerCase().includes(d.name.toLowerCase())
             );
             if (matchedDebt) {
               debtId = matchedDebt.id;
               // Update the debt balance
               updateDebt(matchedDebt.id, {
-                balance: Math.max(0, matchedDebt.balance - (row.data.amount || 0))
+                balance: Math.max(0, matchedDebt.balance - (row.data["amount"] || 0))
               });
             }
           }
 
           return {
-            date: row.data.date,
-            description: row.data.description || 'Imported',
-            amount: row.data.amount || 0,
-            category: row.data.category || 'Imported',
+            date: row.data["date"],
+            description: row.data["description"] || 'Imported',
+            amount: row.data["amount"] || 0,
+            category: row.data["category"] || 'Imported',
             account_id: null,
-            flow: row.data.flow || 'out',
-            notes: row.data.notes || '',
+            flow: row.data["flow"] || 'out',
+            notes: row.data["notes"] || '',
             debt_id: debtId,
           };
         });
@@ -145,20 +147,20 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
       } else if (importType === 'expenses') {
         rowsToImport.forEach(row => {
           addExpense({
-            name: row.data.name || 'Imported',
-            amount: row.data.amount || 0,
-            category: row.data.category || 'Uncategorized',
+            name: row.data["name"] || 'Imported',
+            amount: row.data["amount"] || 0,
+            category: row.data["category"] || 'Uncategorized',
             is_income: false,
           });
         });
       } else if (importType === 'debts') {
         const newDebts = rowsToImport.map(row => ({
           id: crypto.randomUUID(),
-          name: row.data.name || 'Imported Debt',
-          balance: row.data.balance || 0,
-          interest_rate: row.data.apr || 0,
-          minimum_payment: row.data.min || 0,
-          type: row.data.type || 'loan',
+          name: row.data["name"] || 'Imported Debt',
+          balance: row.data["balance"] || 0,
+          interest_rate: row.data["apr"] || 0,
+          minimum_payment: row.data["min"] || 0,
+          type: row.data["type"] || 'loan',
           user_id: 'demo-user',
           household_id: undefined,
           created_at: new Date().toISOString(),

@@ -4,11 +4,11 @@
  * Only expense lines count; income lines never add to planned expenses.
  */
 export interface BudgetLineLike {
-  name?: string;
-  category?: string;
-  amount?: number;
-  planned?: number;
-  is_income?: boolean;
+  name?: string | undefined;
+  category?: string | undefined;
+  amount?: number | undefined;
+  planned?: number | undefined;
+  is_income?: boolean | undefined;
 }
 
 export const totalPlannedExpenses = (lines: BudgetLineLike[]): number =>

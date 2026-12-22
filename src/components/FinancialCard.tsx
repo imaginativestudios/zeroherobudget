@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { LucideIcon, TrendingUp, TrendingDown, Minus, RefreshCw, Building2, Lightbulb } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
 
@@ -9,11 +9,11 @@ interface FinancialCardProps {
   title: string;
   amount: number;
   icon: LucideIcon;
-  trend?: "up" | "down" | "neutral";
-  className?: string;
-  to?: string;
-  previousAmount?: number;
-  insight?: string;
+  trend?: "up" | "down" | "neutral" | undefined;
+  className?: string | undefined;
+  to?: string | undefined;
+  previousAmount?: number | undefined;
+  insight?: string | undefined;
   syncStatus?: {
     isSyncing: boolean;
     lastSync: string | null;
@@ -84,13 +84,13 @@ export const FinancialCard = ({
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 transition-transform duration-200 group-hover:scale-105 min-w-0 flex-1">
-            <Icon className="h-5 w-5 text-accent flex-shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" aria-hidden="true" />
+            <Icon className="h-5 w-5 text-accent shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" aria-hidden="true" />
             <CardTitle className="text-sm font-medium text-muted-foreground min-w-0 truncate">
               {title}
             </CardTitle>
           </div>
           {syncStatus && syncStatus.connectedBanks > 0 && (
-            <div className="flex items-center gap-1 flex-shrink-0">
+            <div className="flex items-center gap-1 shrink-0">
               {syncStatus.isSyncing ? (
                 <RefreshCw className="h-3 w-3 text-info animate-spin" aria-hidden="true" />
               ) : (
@@ -101,7 +101,7 @@ export const FinancialCard = ({
           )}
         </div>
       </CardHeader>
-      <CardContent className="flex-grow flex flex-col justify-between transition-all duration-200">
+      <CardContent className="grow flex flex-col justify-between transition-all duration-200">
         {/* Primary: Amount */}
         <div className={cn("text-xl sm:text-2xl font-bold transition-all duration-200 group-hover:scale-105", getAmountColor())}>
           {formatCurrency(amount)}
@@ -132,7 +132,7 @@ export const FinancialCard = ({
         
         {!syncStatus && insight && (
           <div className="mt-3 p-2 bg-muted/50 rounded-md flex items-start gap-1.5">
-            <Lightbulb className="h-3.5 w-3.5 text-accent-dark fill-accent-dark flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <Lightbulb className="h-3.5 w-3.5 text-accent-dark fill-accent-dark shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-xs text-accent-dark font-medium leading-relaxed line-clamp-2">
               {insight}
             </p>

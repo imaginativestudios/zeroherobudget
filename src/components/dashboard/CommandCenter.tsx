@@ -9,7 +9,7 @@
 
 import { totalPlannedExpenses } from "@/lib/budgetMath";
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { 
   CreditCard, 
   Wallet, 
@@ -32,10 +32,10 @@ import type { Debt } from '@/hooks/useLocalDebts';
 import type { DebtItem } from '@/lib/debtCalculations';
 
 interface ExpenseWithId {
-  id?: string;
+  id?: string | undefined;
   category: string;
-  planned?: number;
-  name?: string;
+  planned?: number | undefined;
+  name?: string | undefined;
 }
 
 interface CommandCenterProps {
@@ -47,12 +47,12 @@ interface CommandCenterProps {
   strategy: 'Snowball' | 'Avalanche';
   currentBoss: Debt | null;
   freedomDate: string;
-  onAddDebt?: () => void;
+  onAddDebt?: (() => void) | undefined;
   // Budget editing props
-  onIncomeChange?: (newIncome: number) => void;
+  onIncomeChange?: ((newIncome: number) => void) | undefined;
   /** Income comes from Budget page Income lines; link there instead of editing inline. */
-  incomeFromBudget?: boolean;
-  onExpenseChange?: (id: string, newAmount: number) => void;
+  incomeFromBudget?: boolean | undefined;
+  onExpenseChange?: ((id: string, newAmount: number) => void) | undefined;
 }
 
 export function CommandCenter({
@@ -232,7 +232,7 @@ export function CommandCenter({
                 {incomeFromBudget ? (
                   <Link
                     to="/budgets?group=Income"
-                    className="text-lg font-bold text-success rounded-md px-1 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="text-lg font-bold text-success rounded-md px-1 hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label={`Monthly income ${formatCurrency(income)}, edit Income lines on the Budget page`}
                   >
                     {formatCurrency(income)}

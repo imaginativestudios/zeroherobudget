@@ -231,7 +231,6 @@ export function BudgetSetupWizard({ onComplete, onSkip }: BudgetSetupWizardProps
                 <div className="flex items-center gap-3 px-4 py-3">
                   <Checkbox
                     checked={allEnabled}
-                    // @ts-ignore – indeterminate is valid on the DOM element
                     data-state={someEnabled ? "indeterminate" : allEnabled ? "checked" : "unchecked"}
                     onCheckedChange={(checked) =>
                       toggleAllInGroup(group.name, !!checked)

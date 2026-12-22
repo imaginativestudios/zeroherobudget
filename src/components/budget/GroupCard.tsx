@@ -47,7 +47,7 @@ interface GroupCardProps {
   onMoveToGroup: (itemId: string, targetGroup: string) => void;
   onRenameGroup: (oldName: string, newName: string) => void;
   onDeleteGroup: (groupName: string) => void;
-  isFirstGroup?: boolean;
+  isFirstGroup?: boolean | undefined;
 }
 
 export function GroupCard({

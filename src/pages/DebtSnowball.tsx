@@ -248,7 +248,7 @@ export const DebtSnowball = () => {
           >
             <Card className="border-2 border-primary/30 bg-primary/5">
               <CardContent className="py-4 flex items-start gap-3">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <div className="shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                   <Sparkles className="h-5 w-5 text-primary" />
                 </div>
                 <div>
@@ -466,7 +466,7 @@ export const DebtSnowball = () => {
                       <div className="flex justify-between items-start">
                         <div className="flex items-start gap-3 flex-1">
                           <div className={cn(
-                            "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold",
+                            "shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold",
                             isTarget ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                           )}>
                             #{item.priority}
@@ -651,7 +651,7 @@ export const DebtSnowball = () => {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-start gap-3 p-3 rounded-lg border border-border bg-muted/30 hover:bg-muted/50 transition-colors"
                 >
-                  <span className="text-xl flex-shrink-0 mt-0.5">{tip.icon}</span>
+                  <span className="text-xl shrink-0 mt-0.5">{tip.icon}</span>
                   <div>
                     <p className="font-semibold text-sm text-foreground">{tip.title}</p>
                     <p className="text-sm text-muted-foreground mt-0.5">{tip.description}</p>

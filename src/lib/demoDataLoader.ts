@@ -174,8 +174,8 @@ type DemoTransactionRow = {
   category: string;
   flow: Transaction['flow'];
   expense_id: string | null;
-  debt_id?: string | null;
-  notes?: string;
+  debt_id?: string | null | undefined;
+  notes?: string | undefined;
 };
 
 function generateDemoTransactions(): DemoTransactionRow[] {
@@ -307,7 +307,7 @@ function generateDemoTransactions(): DemoTransactionRow[] {
       transactions.push({
         id: uuidv4(),
         date: format(addDays(monthStart, 3 + i * 7), 'yyyy-MM-dd'),
-        description: groceryStores[i],
+        description: groceryStores[i]!,
         amount: 135 + Math.floor(Math.random() * 25),
         category: 'Food',
         flow: 'out',
@@ -322,7 +322,7 @@ function generateDemoTransactions(): DemoTransactionRow[] {
       transactions.push({
         id: uuidv4(),
         date: format(addDays(monthStart, 4 + i * 5), 'yyyy-MM-dd'),
-        description: restaurants[i],
+        description: restaurants[i]!,
         amount: 14 + Math.floor(Math.random() * 16),
         category: 'Food',
         flow: 'out',

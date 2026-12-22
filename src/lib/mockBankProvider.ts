@@ -11,7 +11,7 @@ import { v4 as uuidv4 } from 'uuid';
 export interface MockInstitution {
   id: string;
   name: string;
-  logo?: string;
+  logo?: string | undefined;
 }
 
 export interface LinkedAccountMeta {
@@ -20,7 +20,7 @@ export interface LinkedAccountMeta {
   institutionName: string;
   maskedAccountName: string; // e.g. "Checking ••4821"
   accountType: 'checking' | 'savings' | 'credit' | 'loan' | 'investment' | string;
-  balance?: number | null;
+  balance?: number | null | undefined;
   accessToken: string; // opaque, non-sensitive
   status: 'active' | 'expired';
   linkedAt: string;

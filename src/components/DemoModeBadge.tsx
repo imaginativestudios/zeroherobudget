@@ -1,5 +1,5 @@
 import { TestTube, UserPlus } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { isDemoDataLoaded } from "@/lib/demoDataLoader";

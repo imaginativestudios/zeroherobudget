@@ -6,13 +6,13 @@
  */
 
 import { Shield } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 
 interface LocalFirstBadgeProps {
-  className?: string;
-  variant?: 'default' | 'footer' | 'compact';
+  className?: string | undefined;
+  variant?: 'default' | 'footer' | 'compact' | undefined;
 }
 
 export function LocalFirstBadge({ className, variant = 'default' }: LocalFirstBadgeProps) {

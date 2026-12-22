@@ -14,7 +14,7 @@ import { calculateNextChargeDate } from '@/lib/subscriptionDetection';
 interface SubscriptionFormProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  subscription?: Subscription;
+  subscription?: Subscription | undefined;
   onSave: (subscription: Omit<Subscription, 'id' | 'createdAt'>) => void;
 }
 
@@ -29,7 +29,7 @@ export function SubscriptionForm({ open, onOpenChange, subscription, onSave }: S
     cycle: subscription?.cycle || 'monthly',
     everyN: subscription?.everyN || 1,
     tolerance: subscription?.tolerance || 1.0,
-    nextCharge: subscription?.nextCharge || new Date().toISOString().split('T')[0],
+    nextCharge: subscription?.nextCharge || new Date().toISOString().split('T')[0]!,
     accountId: subscription?.accountId || accounts[0]?.id || '',
     category: subscription?.category || 'Subscriptions',
     manageUrl: subscription?.manageUrl || '',
@@ -44,7 +44,7 @@ export function SubscriptionForm({ open, onOpenChange, subscription, onSave }: S
         ...prev,
         name: provider.name,
         merchantKeywords: provider.keywords,
-        expectedAmount: provider.typicalAmount || prev.expectedAmount,
+        expectedAmount: provider.typicalAmount || prev.expectedAmount || 0,
         manageUrl: provider.manageUrl,
         category: provider.category,
       }));
@@ -98,7 +98,7 @@ export function SubscriptionForm({ open, onOpenChange, subscription, onSave }: S
       cycle: 'monthly',
       everyN: 1,
       tolerance: 1.0,
-      nextCharge: new Date().toISOString().split('T')[0],
+      nextCharge: new Date().toISOString().split('T')[0]!,
       accountId: accounts[0]?.id || '',
       category: 'Subscriptions',
       manageUrl: '',

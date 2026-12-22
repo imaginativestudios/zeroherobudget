@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { 
   DollarSign, 
   CreditCard, 
@@ -14,7 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 interface DashboardEmptyStateProps {
   /** Signed in but guided setup not finished: offer it first. */
-  showGuidedSetup?: boolean;
+  showGuidedSetup?: boolean | undefined;
   greetingName: string;
 }
 
@@ -146,7 +146,7 @@ export function DashboardEmptyState({ greetingName, showGuidedSetup = false }: D
               'Financial tips tailored to you',
             ].map((benefit) => (
               <div key={benefit} className="flex items-center gap-2 text-sm text-muted-foreground">
-                <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
                 <span>{benefit}</span>
               </div>
             ))}

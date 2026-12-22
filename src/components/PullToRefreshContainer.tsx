@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils';
 interface PullToRefreshContainerProps {
   children: ReactNode;
   onRefresh: () => Promise<void> | void;
-  disabled?: boolean;
-  className?: string;
+  disabled?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export function PullToRefreshContainer({

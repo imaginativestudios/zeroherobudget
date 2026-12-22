@@ -1,4 +1,4 @@
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link } from "@/lib/router-compat";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Logo } from "@/components/Logo";
@@ -41,7 +41,7 @@ const NotFound = () => {
           Oops! Page not found
         </h2>
         
-        <p className="text-lg text-white/80 mb-8 max-w-md w-full mx-auto break-words">
+        <p className="text-lg text-white/80 mb-8 max-w-md w-full mx-auto wrap-break-word">
           The page you're looking for doesn't exist or has been moved. 
           Let's get you back on track to financial freedom!
         </p>

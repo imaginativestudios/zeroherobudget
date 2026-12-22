@@ -15,11 +15,11 @@ import { cn } from '@/lib/utils';
 interface DashboardCardProps {
   title: string;
   icon: LucideIcon;
-  iconClassName?: string;
-  badge?: React.ReactNode;
+  iconClassName?: string | undefined;
+  badge?: React.ReactNode | undefined;
   children: React.ReactNode;
-  footer?: React.ReactNode;
-  className?: string;
+  footer?: React.ReactNode | undefined;
+  className?: string | undefined;
 }
 
 export const DashboardCard = forwardRef<HTMLDivElement, DashboardCardProps>(

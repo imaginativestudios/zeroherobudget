@@ -237,7 +237,7 @@ export function calculateTrueCost(
   const sortedDebts = [...activeDebts].sort((a, b) =>
     strategy === 'Avalanche' ? b.apr - a.apr : a.balance - b.balance
   );
-  const target = sortedDebts[0];
+  const target = sortedDebts[0]!;
   const { totalInterestSaved, monthsSaved } = calculateOneTimePaymentImpact(
     activeDebts,
     currentExtraBudget,
@@ -641,7 +641,7 @@ export function generateDebtCoachTips(
 
   // High-APR alert
   if (highAprDebts.length > 0) {
-    const worst = highAprDebts.sort((a, b) => b.apr - a.apr)[0];
+    const worst = highAprDebts.sort((a, b) => b.apr - a.apr)[0]!;
     tips.push({
       id: 'high-apr',
       icon: '🔥',
@@ -653,7 +653,7 @@ export function generateDebtCoachTips(
 
   // Small balance quick win
   if (smallDebts.length > 0) {
-    const easiest = smallDebts.sort((a, b) => a.balance - b.balance)[0];
+    const easiest = smallDebts.sort((a, b) => a.balance - b.balance)[0]!;
     tips.push({
       id: 'quick-win',
       icon: '⚡',

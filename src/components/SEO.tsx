@@ -6,7 +6,7 @@ interface SEOProps {
   title: string;
   description: string;
   path: string;
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[] | undefined;
 }
 
 export function SEO({ title, description, path, jsonLd }: SEOProps) {

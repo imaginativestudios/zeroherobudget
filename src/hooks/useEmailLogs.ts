@@ -20,8 +20,8 @@ export interface EmailLog {
 }
 
 interface UseEmailLogsOptions {
-  limit?: number;
-  emailType?: EmailType;
+  limit?: number | undefined;
+  emailType?: EmailType | undefined;
 }
 
 export function useEmailLogs(options: UseEmailLogsOptions = {}) {

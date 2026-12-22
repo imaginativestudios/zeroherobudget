@@ -27,8 +27,8 @@ export interface JourneyStep {
   status: 'complete' | 'current' | 'locked';
   progress: number; // 0-100
   details: string[];
-  actionHref?: string;
-  actionLabel?: string;
+  actionHref?: string | undefined;
+  actionLabel?: string | undefined;
 }
 
 interface JourneyProgress {
@@ -114,8 +114,8 @@ export function useJourneyProgress(): JourneyProgress {
     const totalMonthlyExpenses = expenseItems.reduce((sum, e) => sum + e.amount, 0);
     const moatCurrent = savingsVault?.moat_balance ?? profile?.moat_current ?? 0;
     // A $0 debt that never had a balance is a blank entry, not a paid-off one.
-    const hadBalance = (d: { _orig?: number }) => (d._orig ?? 0) > 0;
-    const trackedDebts = debts.filter(d => (d.balance || 0) > 0 || hadBalance(d as { _orig?: number }));
+    const hadBalance = (d: { _orig?: number | undefined }) => (d._orig ?? 0) > 0;
+    const trackedDebts = debts.filter(d => (d.balance || 0) > 0 || hadBalance(d as { _orig?: number | undefined }));
     const totalDebt = trackedDebts.reduce((sum, d) => sum + d.balance, 0);
     const paidOffDebts = trackedDebts.filter(d => (d.balance || 0) <= 0).length;
     const totalDebts = trackedDebts.length;

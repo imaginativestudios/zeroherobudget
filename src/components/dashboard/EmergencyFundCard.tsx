@@ -8,7 +8,7 @@
  */
 
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Shield, ArrowRight, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,7 +24,7 @@ interface EmergencyFundCardProps {
   target: number;
   onCurrentChange: (amount: number) => void;
   onTargetChange: (amount: number) => void;
-  animationDelay?: number;
+  animationDelay?: number | undefined;
 }
 
 // Milestone markers for visual feedback

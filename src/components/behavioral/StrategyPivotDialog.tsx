@@ -38,7 +38,7 @@ export function StrategyPivotDialog({
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onDismiss()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader className="text-center">
-          <div className="mx-auto h-16 w-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-2">
+          <div className="mx-auto h-16 w-16 rounded-full bg-linear-to-br from-primary to-accent flex items-center justify-center mb-2">
             <Trophy className="h-8 w-8 text-primary-foreground" />
           </div>
           <DialogTitle className="text-2xl text-center">
@@ -106,7 +106,7 @@ export function StrategyPivotDialog({
 
           {/* Encouragement */}
           <div className="flex items-start gap-3 bg-success/5 border border-success/20 rounded-lg p-3">
-            <div className="h-8 w-8 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0">
+            <div className="h-8 w-8 rounded-full bg-success/10 flex items-center justify-center shrink-0">
               <Trophy className="h-4 w-4 text-success" />
             </div>
             <div className="text-sm">
@@ -131,7 +131,7 @@ export function StrategyPivotDialog({
           </Button>
           <Button
             onClick={() => onSwitch('Avalanche')}
-            className="flex-1 bg-gradient-to-r from-primary to-accent hover:opacity-90"
+            className="flex-1 bg-linear-to-r from-primary to-accent hover:opacity-90"
           >
             Switch to Avalanche
             <ArrowRight className="h-4 w-4 ml-2" />

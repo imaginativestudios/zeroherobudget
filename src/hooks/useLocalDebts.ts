@@ -11,7 +11,7 @@ export interface Debt {
   minimum_payment: number;
   type: string;
   user_id: string;
-  household_id?: string;
+  household_id?: string | undefined;
   created_at: string;
   updated_at: string;
 }

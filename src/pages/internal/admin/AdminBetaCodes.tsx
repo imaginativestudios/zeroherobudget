@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from '@/lib/router-compat';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -26,7 +26,7 @@ interface BetaCode {
 const randomCode = () => {
   const seg = () =>
     Array.from({ length: 4 }, () =>
-      'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'.charAt(crypto.getRandomValues(new Uint8Array(1))[0] % 32)
+      'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'.charAt(crypto.getRandomValues(new Uint8Array(1))[0]! % 32)
     ).join('');
   return `ZH-${seg()}-${seg()}`;
 };

@@ -12,9 +12,9 @@ import { DEFAULT_GROUPS, DEFAULT_CATEGORIES, type CategoryDefinition } from '@/l
 interface CategoryBadgeSelectProps {
   value: string;
   onChange: (category: string) => void;
-  aiSuggested?: string;
-  isAiCategory?: boolean;
-  disabled?: boolean;
+  aiSuggested?: string | undefined;
+  isAiCategory?: boolean | undefined;
+  disabled?: boolean | undefined;
 }
 
 export function CategoryBadgeSelect({

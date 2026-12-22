@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ArrowRight, Home, Plus, Trash2, TrendingDown } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { SEO } from '@/components/SEO';
@@ -39,7 +39,7 @@ export default function DebtPayoffCalculator() {
       <SEO {...PUBLIC_ROUTE_META['/debt-payoff-calculator']} path="/debt-payoff-calculator" />
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex min-h-20 max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 lg:px-8">
-          <Link to="/" aria-label="Zero Hero home" className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <Link to="/" aria-label="Zero Hero home" className="rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary">
             <Logo variant="dark" className="h-8 dark:hidden" />
             <Logo className="hidden h-8 dark:block" />
           </Link>
@@ -151,7 +151,7 @@ export default function DebtPayoffCalculator() {
               </table>
             </div>
             <p className="leading-relaxed text-muted-foreground">In this example, avalanche saves $120.32 in interest and finishes one month earlier. Snowball clears the smaller card first. These results use this calculator's monthly-interest assumptions, not a lender quote. Your own balances and rates may produce different results.</p>
-            <p className="leading-relaxed text-muted-foreground">Read our <Link to="/learn/debt-strategies" className="inline-flex min-h-11 items-center rounded-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">debt snowball vs avalanche guide</Link> for more on choosing a method.</p>
+            <p className="leading-relaxed text-muted-foreground">Read our <Link to="/learn/debt-strategies" className="inline-flex min-h-11 items-center rounded-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary">debt snowball vs avalanche guide</Link> for more on choosing a method.</p>
           </div>
         </section>
       </main>

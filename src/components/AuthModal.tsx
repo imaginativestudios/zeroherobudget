@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { STRIPE_PRICES } from '@/lib/constants';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import {
   Dialog,
@@ -28,13 +28,13 @@ import { safeLocalStorage } from '@/lib/safeStorage';
 interface AuthModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultMode?: 'login' | 'signup';
-  signupFirst?: boolean;
-  contextTitle?: string;
-  onAuthenticated?: () => void;
-  onAccountCreated?: (userId: string) => void;
-  freeAccount?: boolean;
-  referral?: ReferralAnswer;
+  defaultMode?: 'login' | 'signup' | undefined;
+  signupFirst?: boolean | undefined;
+  contextTitle?: string | undefined;
+  onAuthenticated?: (() => void) | undefined;
+  onAccountCreated?: ((userId: string) => void) | undefined;
+  freeAccount?: boolean | undefined;
+  referral?: ReferralAnswer | undefined;
 }
 
 type AuthView = 'auth' | 'forgot-password' | 'reset-sent' | 'confirmation-sent';
@@ -495,10 +495,10 @@ export function AuthModal({
                              bg-background text-foreground/70 font-medium text-sm
                              border-r border-border last:border-r-0
                              hover:bg-muted hover:text-foreground
-                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                             focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
                              transition-all cursor-pointer
                              data-[state=active]:bg-primary data-[state=active]:text-primary-foreground 
-                             data-[state=active]:font-semibold data-[state=active]:shadow-sm"
+                             data-[state=active]:font-semibold data-[state=active]:shadow-xs"
                 >
                   Login
                 </TabsTrigger>
@@ -508,10 +508,10 @@ export function AuthModal({
                              bg-background text-foreground/70 font-medium text-sm
                              border-r border-border last:border-r-0
                              hover:bg-muted hover:text-foreground
-                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+                             focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
                              transition-all cursor-pointer
                              data-[state=active]:bg-primary data-[state=active]:text-primary-foreground 
-                             data-[state=active]:font-semibold data-[state=active]:shadow-sm"
+                             data-[state=active]:font-semibold data-[state=active]:shadow-xs"
                 >
                   Sign Up
                 </TabsTrigger>

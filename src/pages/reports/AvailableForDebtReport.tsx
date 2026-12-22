@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Target, ArrowLeft, TrendingUp, Download, FileText } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -17,7 +17,7 @@ import { exportDebtReportCSV, exportDebtReportPDF } from '@/lib/reportExports';
 import { toast } from 'sonner';
 
 const formatMonthDisplay = (monthStr: string) => {
-  const [year, month] = monthStr.split('-');
+  const [year = '', month = ''] = monthStr.split('-');
   return new Date(parseInt(year), parseInt(month) - 1).toLocaleDateString('en-US', {
     month: 'long',
     year: 'numeric',

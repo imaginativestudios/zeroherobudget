@@ -7,7 +7,7 @@
  */
 
 import { Zap, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useBehavioralEngine } from '@/hooks/useBehavioralEngine';

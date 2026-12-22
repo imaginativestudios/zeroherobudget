@@ -14,9 +14,9 @@ export interface Transaction {
   category: string;
   accountId: string; // Account this transaction belongs to
   flow: 'in' | 'out'; // Money flowing in or out
-  expenseId?: string; // Link to budget expense for comparison
-  debtId?: string; // Link to debt for automatic balance updates
-  notes?: string;
+  expenseId?: string | undefined; // Link to budget expense for comparison
+  debtId?: string | undefined; // Link to debt for automatic balance updates
+  notes?: string | undefined;
 }
 
 export interface MonthlyActuals {

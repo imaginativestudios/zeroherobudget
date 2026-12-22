@@ -13,7 +13,7 @@ export function getCurrentMonth(): string {
 }
 
 export function getMonthRange(monthStr: string): { start: Date; end: Date } {
-  const [year, month] = monthStr.split('-').map(Number);
+  const [year = NaN, month = NaN] = monthStr.split('-').map(Number);
   const date = new Date(year, month - 1, 1);
   return {
     start: startOfMonth(date),
@@ -28,6 +28,6 @@ export function isDateInMonth(date: string, monthStr: string): boolean {
 }
 
 export function formatMonthDisplay(monthStr: string): string {
-  const [year, month] = monthStr.split('-').map(Number);
+  const [year = NaN, month = NaN] = monthStr.split('-').map(Number);
   return format(new Date(year, month - 1, 1), 'MMMM yyyy');
 }

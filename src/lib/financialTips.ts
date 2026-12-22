@@ -3,7 +3,7 @@ import { Lightbulb, AlertTriangle, DollarSign, Target, CreditCard, PiggyBank, Tr
 export type FinancialTip = {
   title: string;
   content: string;
-  proTip?: string;
+  proTip?: string | undefined;
   category: string;
 };
 
@@ -164,7 +164,7 @@ export const allFinancialTips: FinancialTip[] = [
 
 export const getRandomTip = (): FinancialTip => {
   const randomIndex = Math.floor(Math.random() * allFinancialTips.length);
-  return allFinancialTips[randomIndex];
+  return allFinancialTips[randomIndex]!;
 };
 
 export const getTipsByCategory = (category: string): FinancialTip[] => {

@@ -31,7 +31,7 @@ interface BossCardProps {
   strategy: 'Snowball' | 'Avalanche';
   extraBudget: number;
   allDebts: Debt[];
-  onPaymentMade?: (amount: number) => void;
+  onPaymentMade?: ((amount: number) => void) | undefined;
 }
 
 export function BossCard({ 
@@ -194,7 +194,7 @@ export function BossCard({
               size="lg"
               className={cn(
                 "w-full h-14 text-lg font-bold gap-3",
-                "bg-gradient-to-r from-accent to-accent/80",
+                "bg-linear-to-r from-accent to-accent/80",
                 "hover:from-accent/90 hover:to-accent/70",
                 "shadow-lg"
               )}

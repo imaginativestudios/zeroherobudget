@@ -171,7 +171,7 @@ export default function DataManagement() {
       </div>
 
       {/* Privacy Promise Card */}
-      <Card className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border-primary/20">
+      <Card className="bg-linear-to-br from-primary/10 via-primary/5 to-transparent border-primary/20">
         <CardContent className="p-6">
           <div className="flex flex-col sm:flex-row items-start gap-4">
             <div className="p-3 rounded-full bg-primary/10">
@@ -490,7 +490,7 @@ export default function DataManagement() {
 }
 
 interface ImportCardProps {
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string | undefined }>;
   title: string;
   description: string;
   onClick: () => void;

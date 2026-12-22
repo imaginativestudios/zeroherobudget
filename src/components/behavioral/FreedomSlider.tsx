@@ -19,12 +19,12 @@ interface FreedomSliderProps {
   debts: DebtItem[];
   currentExtraBudget: number;
   strategy: 'Snowball' | 'Avalanche';
-  minAmount?: number;
-  maxAmount?: number;
-  step?: number;
-  hourlyWage?: number;
+  minAmount?: number | undefined;
+  maxAmount?: number | undefined;
+  step?: number | undefined;
+  hourlyWage?: number | undefined;
   /** Compact variant for inline embedding without Card wrapper */
-  variant?: 'full' | 'compact';
+  variant?: 'full' | 'compact' | undefined;
 }
 
 export function FreedomSlider({
@@ -40,7 +40,7 @@ export function FreedomSlider({
   const [sliderValue, setSliderValue] = useState([0]);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const extraAmount = sliderValue[0];
+  const extraAmount = sliderValue[0] ?? 0;
 
   // Calculate impact at current slider position
   const impact = useMemo(() => 
@@ -197,7 +197,7 @@ export function FreedomSlider({
       {/* Savings Summary */}
       {extraAmount > 0 && impact.monthsSaved > 0 && (
         <div className={cn(
-          "rounded-lg bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20",
+          "rounded-lg bg-linear-to-r from-primary/10 to-accent/10 border border-primary/20",
           "animate-in fade-in-50 slide-in-from-bottom-2 duration-300",
           isCompact ? "p-2" : "p-3 sm:p-4"
         )}>
@@ -257,7 +257,7 @@ export function FreedomSlider({
           "animate-in fade-in-50 duration-500"
         )}>
           <div className="flex items-start gap-2">
-            <Lightbulb className="h-4 w-4 text-info mt-0.5 flex-shrink-0" />
+            <Lightbulb className="h-4 w-4 text-info mt-0.5 shrink-0" />
             <p className="text-sm text-muted-foreground">
               <span className="font-medium text-foreground">Literacy Tip:</span>{' '}
               Notice how the first $100 saves more time than the last $100? 

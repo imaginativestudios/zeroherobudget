@@ -1,6 +1,6 @@
 import { LegalFooterNotice } from '@/components/LegalFooterNotice';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { Button } from '@/components/ui/button';
 import { AuthModal } from '@/components/AuthModal';
 import { Logo } from '@/components/Logo';
@@ -26,7 +26,7 @@ export default function Landing() {
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.18 },
   };
-  const heroLink = 'inline-flex min-h-11 items-center justify-center rounded-sm text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground';
+  const heroLink = 'inline-flex min-h-11 items-center justify-center rounded-sm text-primary-foreground underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground';
 
   // The demo was reachable only from inside /dashboard, which redirects
   // unauthenticated visitors to /auth -- so there was no way in from here, and
@@ -162,7 +162,7 @@ export default function Landing() {
           ],
         }}
       />
-      <div className="min-h-screen bg-gradient-to-br from-background via-secondary to-background">
+      <div className="min-h-screen bg-linear-to-br from-background via-secondary to-background">
         <header className="relative flex bg-primary-dark text-primary-foreground [&_button]:duration-200 [&_button]:transition-[opacity,transform] h-14 items-center justify-between border-b border-primary-foreground/[0.14] px-5 md:h-16 md:px-10 lg:h-[72px] lg:px-[72px]">
           <Logo className="h-5 w-auto md:h-6 lg:h-7" />
           <nav aria-label="Main" className="flex items-center gap-8">
@@ -185,7 +185,7 @@ export default function Landing() {
             <motion.h1 {...heroMotion} className="mx-auto max-w-[960px] text-[34px] font-semibold leading-[1.08] md:text-[56px] md:tracking-[-1px] lg:mx-0 lg:text-[40px] xl:text-[48px] 2xl:text-[60px]">
               From balances due, to{' '}<br />a more balanced you.
             </motion.h1>
-            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-[1.5] text-primary-foreground/90 md:max-w-[600px] md:text-[19px] lg:mx-0 lg:max-w-[560px] lg:text-[17px] xl:text-[19px]">
+            <motion.p {...heroMotion} className="mx-auto mt-4 max-w-[720px] text-[17px] font-normal leading-normal text-primary-foreground/90 md:max-w-[600px] md:text-[19px] lg:mx-0 lg:max-w-[560px] lg:text-[17px] xl:text-[19px]">
               Zero Hero is an AI debt coach that drafts your budget, picks your payoff order and shows your debt-free date.
             </motion.p>
 
@@ -210,17 +210,17 @@ export default function Landing() {
                 Explore the demo
               </Button>
             </motion.div>
-            <p className="mx-auto mt-3 max-w-[560px] text-[14px] font-normal leading-[1.5] text-primary-foreground/80 lg:mx-0">
+            <p className="mx-auto mt-3 max-w-[560px] text-[14px] font-normal leading-normal text-primary-foreground/80 lg:mx-0">
               Free to start, with guided setup. The demo uses sample data, no sign-up needed.
             </p>
-            <p data-testid="us-only-notice" className="mx-auto mt-1 max-w-[560px] text-[14px] font-normal leading-[1.5] text-primary-foreground/80 lg:mx-0">
+            <p data-testid="us-only-notice" className="mx-auto mt-1 max-w-[560px] text-[14px] font-normal leading-normal text-primary-foreground/80 lg:mx-0">
               Zero Hero accounts are US only for now. Anyone can use the free{' '}
-              <Link to="/debt-payoff-calculator" className="text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
+              <Link to="/debt-payoff-calculator" className="text-primary-foreground underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
                 debt calculator
               </Link>{' '}
               <span className="whitespace-nowrap">
                 and the{' '}
-                <button type="button" onClick={exploreDemo} className="text-primary-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
+                <button type="button" onClick={exploreDemo} className="text-primary-foreground underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-foreground rounded-sm">
                   demo
                 </button>
                 .
@@ -256,7 +256,7 @@ export default function Landing() {
             </motion.div>
 
             {/* Below lg the photo closes the section, after all the copy and actions. */}
-            <motion.div {...heroMotion} className="relative -mx-5 mt-10 aspect-[4/3] md:-mx-10 md:mt-12 md:aspect-[3/2] lg:absolute lg:inset-y-0 lg:left-full lg:m-0 lg:aspect-auto lg:w-full">
+            <motion.div {...heroMotion} className="relative -mx-5 mt-10 aspect-4/3 md:-mx-10 md:mt-12 md:aspect-3/2 lg:absolute lg:inset-y-0 lg:left-full lg:m-0 lg:aspect-auto lg:w-full">
               <img
                 src={heroPhoto.url}
                 alt="A woman on her sofa in the evening with the Zero Hero dashboard open on her laptop"
@@ -274,7 +274,7 @@ export default function Landing() {
         </section>
 
         {/* Principles Section */}
-        <section id="principles-section" className="py-16 sm:py-24 bg-background/80 backdrop-blur-sm">
+        <section id="principles-section" className="py-16 sm:py-24 bg-background/80 backdrop-blur-xs">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -360,7 +360,7 @@ export default function Landing() {
                         <li key={mIdx} className={`flex items-center gap-2 ${
                           idx % 2 === 0 ? 'sm:flex-row-reverse' : ''
                         }`}>
-                          <ChevronRight className="h-3 w-3 text-primary flex-shrink-0" />
+                          <ChevronRight className="h-3 w-3 text-primary shrink-0" />
                           <span>{milestone}</span>
                         </li>
                       ))}
@@ -373,7 +373,7 @@ export default function Landing() {
         </section>
 
         {/* Inline product demo */}
-        <section className="py-16 sm:py-24 bg-background/80 backdrop-blur-sm">
+        <section className="py-16 sm:py-24 bg-background/80 backdrop-blur-xs">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -419,7 +419,7 @@ export default function Landing() {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className="flex items-start gap-3 sm:gap-4 bg-card border border-border rounded-xl p-5 sm:p-6"
                 >
-                  <promise.icon className="h-6 w-6 sm:h-7 sm:w-7 text-primary flex-shrink-0" aria-hidden="true" />
+                  <promise.icon className="h-6 w-6 sm:h-7 sm:w-7 text-primary shrink-0" aria-hidden="true" />
                   <p className="text-sm sm:text-base text-foreground">
                     {promise.text}
                   </p>
@@ -430,7 +430,7 @@ export default function Landing() {
             <div className="text-center mt-8 sm:mt-10">
               <Link
                 to="/data-privacy"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm sm:text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80 transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm sm:text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80 transition-colors rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
               >
                 How we protect your data
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

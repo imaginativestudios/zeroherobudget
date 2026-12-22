@@ -7,9 +7,9 @@ export interface RouteMeta {
 
 /**
  * Title and description for every public, indexable page.
- * Pages pass these to <SEO>, and the build writes them into a static copy of
- * the HTML for each path (see vite-route-head.ts), so link previews on
- * LinkedIn, Facebook and similar describe the page that was shared.
+ * Pages pass these to <SEO>, and each public route sends them in its HTML head
+ * (see publicRouteHead.ts), so link previews on LinkedIn, Facebook and similar
+ * describe the page that was shared.
  */
 export const PUBLIC_ROUTE_META = {
   '/': {

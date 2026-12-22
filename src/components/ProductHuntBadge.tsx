@@ -11,7 +11,7 @@ const PH_POST_URL =
 interface ProductHuntBadgeProps {
   theme: 'dark' | 'light';
   /** Footer instance defers loading; the hero instance loads normally. */
-  lazy?: boolean;
+  lazy?: boolean | undefined;
 }
 
 export function ProductHuntBadge({ theme, lazy = false }: ProductHuntBadgeProps) {

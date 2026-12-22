@@ -25,7 +25,7 @@ interface FormSubscription {
   nextCharge: string;
   accountId: string;
   category: string;
-  manageUrl?: string;
+  manageUrl?: string | undefined;
   status: 'active' | 'paused' | 'canceled';
   createdAt: string;
 }

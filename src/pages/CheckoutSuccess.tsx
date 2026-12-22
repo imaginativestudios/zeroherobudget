@@ -1,6 +1,6 @@
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { motion } from 'framer-motion';
 import { Trophy, Check, Sparkles, CreditCard, Loader2, Building2, Shield, Lock } from 'lucide-react';
 import { format, addDays } from 'date-fns';
@@ -70,7 +70,7 @@ const CheckoutSuccess = () => {
     : format(addDays(new Date(), 7), 'MMM d');
   const planLabel = interval === 'annual' ? 'Annual' : 'Monthly';
   const unit = interval === 'annual' ? 'yr' : 'mo';
-  const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
+  const focusRing = 'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -102,7 +102,7 @@ const CheckoutSuccess = () => {
               transition={{ duration: 0.2 }}
               className="w-full max-w-lg"
             >
-              <Card className="bg-white dark:bg-card border-2 border-primary/50 shadow-sm">
+              <Card className="bg-white dark:bg-card border-2 border-primary/50 shadow-xs">
                 <CardContent className="p-6 sm:p-8 space-y-6">
                   <div className="text-center space-y-3">
                     <div className="mx-auto w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">

@@ -77,12 +77,12 @@ const defaultIcons: Record<string, LucideIcon> = {
 export interface InlineAlertProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof inlineAlertVariants> {
-  icon?: LucideIcon;
+  icon?: LucideIcon | undefined;
 }
 
 const InlineAlert = React.forwardRef<HTMLDivElement, InlineAlertProps>(
   ({ className, variant = "default", size, icon, children, ...props }, ref) => {
-    const Icon = icon || defaultIcons[variant || "default"];
+    const Icon = icon || defaultIcons[variant || "default"] || AlertCircle;
 
     return (
       <div

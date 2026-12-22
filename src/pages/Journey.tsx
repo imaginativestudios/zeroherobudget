@@ -61,7 +61,7 @@ export default function Journey() {
 
       {/* Completion Message */}
       {completedSteps === totalSteps && (
-        <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20 shadow-royal">
+        <Card className="bg-linear-to-r from-primary/10 to-accent/10 border-primary/20 shadow-royal">
           <CardContent className="py-8 text-center">
             <Trophy className="h-12 w-12 text-amber-500 mx-auto mb-4" aria-hidden="true" />
             <h3 className="text-xl font-bold mb-2">Financial freedom achieved</h3>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Shield, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { InlineAlert } from "@/components/ui/inline-alert";
 import { safeLocalStorage } from '@/lib/safeStorage';

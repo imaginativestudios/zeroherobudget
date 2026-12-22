@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from '@/lib/router-compat';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -14,10 +14,10 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 interface WaitlistSignup {
   id: string;
   email: string;
-  source: string;
-  created_at: string;
-  ip_address?: string;
-  user_agent?: string;
+  source: string | null;
+  created_at: string | null;
+  ip_address?: string | null | undefined;
+  user_agent?: string | null | undefined;
 }
 
 const AdminWaitlist = () => {
@@ -74,11 +74,11 @@ const AdminWaitlist = () => {
     const lastWeekStart = subWeeks(weekStart, 1);
 
     const total = data.length;
-    const today = data.filter(s => new Date(s.created_at) >= todayStart).length;
-    const thisWeek = data.filter(s => new Date(s.created_at) >= weekStart).length;
+    const today = data.filter(s => new Date(s.created_at ?? 0) >= todayStart).length;
+    const thisWeek = data.filter(s => new Date(s.created_at ?? 0) >= weekStart).length;
     const lastWeek = data.filter(s => 
-      new Date(s.created_at) >= lastWeekStart && 
-      new Date(s.created_at) < weekStart
+      new Date(s.created_at ?? 0) >= lastWeekStart && 
+      new Date(s.created_at ?? 0) < weekStart
     ).length;
 
     const growthRate = lastWeek > 0 ? ((thisWeek - lastWeek) / lastWeek) * 100 : 0;
@@ -112,7 +112,7 @@ const AdminWaitlist = () => {
     dayEnd.setDate(dayEnd.getDate() + 1);
 
     const count = signups.filter(s => {
-      const signupDate = new Date(s.created_at);
+      const signupDate = new Date(s.created_at ?? 0);
       return signupDate >= dayStart && signupDate < dayEnd;
     }).length;
 
@@ -252,7 +252,7 @@ const AdminWaitlist = () => {
                         <Badge variant="secondary">{signup.source}</Badge>
                       </TableCell>
                       <TableCell>
-                        {format(new Date(signup.created_at), 'MMM dd, yyyy HH:mm')}
+                        {format(new Date(signup.created_at ?? 0), 'MMM dd, yyyy HH:mm')}
                       </TableCell>
                       <TableCell>
                         <Badge variant="outline" className="bg-green-500/10 text-green-700 border-green-500/20">

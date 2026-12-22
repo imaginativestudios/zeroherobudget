@@ -32,7 +32,7 @@ export interface SubscriptionReportData {
     amount: number;
     billingCycle: string;
     monthlyEquivalent: number;
-    nextBillingDate?: string;
+    nextBillingDate?: string | undefined;
     status: string;
   }>;
   totalMonthlyCommitment: number;
@@ -202,7 +202,7 @@ export function exportNetWorthPDF(data: NetWorthData) {
   // Net Worth
   const netWorthY = (doc as any).lastAutoTable.finalY + 15;
   doc.setFontSize(16);
-  doc.setFont(undefined, 'bold');
+  doc.setFont(doc.getFont().fontName, 'bold');
   doc.text(`Net Worth: ${formatCurrency(data.netWorth)}`, 14, netWorthY);
   
   doc.save(`net-worth-report-${format(new Date(), 'yyyy-MM-dd')}.pdf`);

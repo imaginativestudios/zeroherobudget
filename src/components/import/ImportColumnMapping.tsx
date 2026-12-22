@@ -68,7 +68,7 @@ export function ImportColumnMapping({
             headers={headers}
             selectedColumn={mapping[field.name] || ''}
             onSelect={(column) => onMappingChange(field.name, column)}
-            sampleValue={mapping[field.name] ? getSampleValue(mapping[field.name]) : ''}
+            sampleValue={mapping[field.name] ? getSampleValue(mapping[field.name]!) : ''}
           />
         ))}
       </div>

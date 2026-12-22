@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Scale, ArrowLeft, TrendingUp, TrendingDown, Download, FileText } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -89,7 +89,7 @@ export const NetWorthReport = () => {
       name: asset.name,
       value: asset.value,
       percentage: totalAssets > 0 ? `${((asset.value / totalAssets) * 100).toFixed(1)}%` : '0%',
-      color: CHART_COLORS[index % CHART_COLORS.length]
+      color: CHART_COLORS[index % CHART_COLORS.length]!
     })), [assetComposition, totalAssets]
   );
 
@@ -230,8 +230,8 @@ export const NetWorthReport = () => {
                       {assetComposition.map((_, index) => (
                         <Cell 
                           key={index} 
-                          fill={CHART_COLORS[index % CHART_COLORS.length]}
-                          className="drop-shadow-sm hover:brightness-110 transition-all duration-300"
+                          fill={CHART_COLORS[index % CHART_COLORS.length]!}
+                          className="drop-shadow-xs hover:brightness-110 transition-all duration-300"
                         />
                       ))}
                     </Pie>

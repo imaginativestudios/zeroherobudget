@@ -11,7 +11,7 @@ const cardVariants = cva(
         default: "bg-card shadow-royal hover-lift",
         glass: "card-glass shadow-elegant hover-lift",
         elevated: "bg-card shadow-royal hover-lift",
-        subtle: "bg-card shadow-sm",
+        subtle: "bg-card shadow-xs",
       },
     },
     defaultVariants: {

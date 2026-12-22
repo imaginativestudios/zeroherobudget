@@ -150,7 +150,7 @@ export function StrategyComparison({
       <Card className="border-2 border-success bg-success/5">
         <CardHeader className="p-4 sm:p-6">
           <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-            <Award className="h-6 w-6 sm:h-8 sm:w-8 text-success flex-shrink-0" />
+            <Award className="h-6 w-6 sm:h-8 sm:w-8 text-success shrink-0" />
             <div className="flex-1 min-w-0">
               <CardTitle className="text-lg sm:text-2xl">
                 {comparison.isTie ? (
@@ -502,19 +502,19 @@ export function StrategyComparison({
           <CardContent>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success shrink-0" />
                 <span>You need motivation from quick wins</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success shrink-0" />
                 <span>You have several small debts you can eliminate quickly</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success shrink-0" />
                 <span>Psychology matters more than math for your situation</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success shrink-0" />
                 <span>You've struggled to stay consistent with debt payoff in the past</span>
               </li>
             </ul>
@@ -531,19 +531,19 @@ export function StrategyComparison({
           <CardContent>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success shrink-0" />
                 <span>You want to minimize total interest paid</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success shrink-0" />
                 <span>You're disciplined and don't need quick wins for motivation</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success shrink-0" />
                 <span>You have high-interest debt draining your finances</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success flex-shrink-0" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 text-success shrink-0" />
                 <span>Math and optimization matter most to you</span>
               </li>
             </ul>

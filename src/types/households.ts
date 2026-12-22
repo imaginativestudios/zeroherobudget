@@ -12,12 +12,12 @@ export interface Profile {
   created_at: string;
   updated_at: string;
   // Subscription fields
-  subscription_status?: SubscriptionStatus;
-  stripe_customer_id?: string | null;
-  subscription_tier?: string | null;
-  subscription_amount?: number | null;
-  subscription_end?: string | null;
-  beta_access?: boolean;
+  subscription_status?: SubscriptionStatus | undefined;
+  stripe_customer_id?: string | null | undefined;
+  subscription_tier?: string | null | undefined;
+  subscription_amount?: number | null | undefined;
+  subscription_end?: string | null | undefined;
+  beta_access?: boolean | undefined;
 }
 
 export interface Household {
@@ -35,7 +35,7 @@ export interface HouseholdMember {
   role: HouseholdRole;
   is_primary: boolean;
   joined_at: string;
-  profile?: Profile;
+  profile?: Profile | undefined;
 }
 
 export interface HouseholdInvitation {
@@ -49,6 +49,6 @@ export interface HouseholdInvitation {
   expires_at: string;
   created_at: string;
   accepted_at: string | null;
-  household?: Household;
-  inviter?: Profile;
+  household?: Household | undefined;
+  inviter?: Profile | undefined;
 }

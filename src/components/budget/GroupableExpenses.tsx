@@ -81,10 +81,10 @@ export function GroupableExpenses({
       const groupName = activeId.replace('group-', '');
       const groupExpenses = groupedExpenses[groupName] || [];
       const groupTotal = groupExpenses.reduce((sum, e) => sum + (e.planned || 0), 0);
-      return { type: 'group', groupName, count: groupExpenses.length, total: groupTotal };
+      return { type: 'group' as const, groupName, count: groupExpenses.length, total: groupTotal };
     } else {
       const expense = expenses.find(e => e.id === activeId);
-      return expense ? { type: 'expense', expense } : null;
+      return expense ? { type: 'expense' as const, expense } : null;
     }
   };
 
@@ -106,7 +106,7 @@ export function GroupableExpenses({
 
     let actionPerformed = false;
 
-    if (activeData?.type === "group") {
+    if (activeData?.["type"] === "group") {
       // Reordering groups
       const activeIndex = groupOrder.findIndex(group => `group-${group}` === activeId);
       const overIndex = groupOrder.findIndex(group => `group-${group}` === overId);
@@ -116,21 +116,21 @@ export function GroupableExpenses({
         reorderGroups(newOrder);
         actionPerformed = true;
       }
-    } else if (activeData?.type === "expense") {
+    } else if (activeData?.["type"] === "expense") {
       // Moving expense
-      const expense = activeData.expense as Expense;
+      const expense = activeData["expense"] as Expense;
       const currentGroup = expense.category || 'Uncategorized';
 
-      if (overData?.type === "group") {
+      if (overData?.["type"] === "group") {
         // Moving to a different group
-        const targetGroup = overData.groupName;
+        const targetGroup = overData["groupName"];
         if (currentGroup !== targetGroup) {
           moveItemToGroup(expense.id, targetGroup, expenses, setExpenses);
           actionPerformed = true;
         }
-      } else if (overData?.type === "expense") {
+      } else if (overData?.["type"] === "expense") {
         // Reordering within same group or moving to different group
-        const targetExpense = overData.expense as Expense;
+        const targetExpense = overData["expense"] as Expense;
         const targetGroup = targetExpense.category || 'Uncategorized';
         
         if (currentGroup !== targetGroup) {
@@ -275,7 +275,7 @@ export function GroupableExpenses({
           {activeItem && (
             <div className="opacity-90 rotate-3 scale-105 transition-transform animate-fade-in">
               {activeItem.type === 'group' ? (
-                <div className="bg-gradient-to-br from-primary/10 to-chart-1/10 border-2 border-primary/50 rounded-lg p-4 shadow-2xl backdrop-blur-sm">
+                <div className="bg-linear-to-br from-primary/10 to-chart-1/10 border-2 border-primary/50 rounded-lg p-4 shadow-2xl backdrop-blur-xs">
                   <div className="flex items-center justify-between">
                     <div className="font-bold text-lg text-foreground">{activeItem.groupName}</div>
                     <div className="text-sm text-muted-foreground">
@@ -287,7 +287,7 @@ export function GroupableExpenses({
                   </div>
                 </div>
               ) : (
-                <div className="bg-gradient-to-br from-background to-muted border-2 border-primary/50 rounded-lg shadow-2xl backdrop-blur-sm">
+                <div className="bg-linear-to-br from-background to-muted border-2 border-primary/50 rounded-lg shadow-2xl backdrop-blur-xs">
                   <div className="grid grid-cols-[1fr_auto_auto_auto] gap-3 items-center p-3">
                     <div className="font-medium text-foreground truncate pr-2">
                       {activeItem.expense.name}

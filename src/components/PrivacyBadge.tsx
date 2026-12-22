@@ -1,10 +1,10 @@
 import { Shield } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
 
 interface PrivacyBadgeProps {
-  className?: string;
-  variant?: "default" | "compact";
+  className?: string | undefined;
+  variant?: "default" | "compact" | undefined;
 }
 
 export function PrivacyBadge({ className, variant = "default" }: PrivacyBadgeProps) {

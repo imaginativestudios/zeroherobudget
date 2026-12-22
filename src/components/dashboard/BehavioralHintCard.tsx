@@ -6,7 +6,7 @@
  */
 
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Lightbulb, X, ChevronDown, ChevronUp, AlertTriangle, Sparkles, TrendingUp, Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,7 +26,7 @@ import {
 
 interface BehavioralHintCardProps {
   data: HintGeneratorData;
-  animationDelay?: number;
+  animationDelay?: number | undefined;
 }
 
 // Icon mapping for hint types

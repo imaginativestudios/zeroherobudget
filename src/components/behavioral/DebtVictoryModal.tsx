@@ -23,12 +23,12 @@ interface DebtVictoryModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   debtName: string;
-  interestSaved?: number;
+  interestSaved?: number | undefined;
   nextDebt?: {
     name: string;
     balance: number;
-  } | null;
-  onViewBattlePlan?: () => void;
+  } | null | undefined;
+  onViewBattlePlan?: (() => void) | undefined;
 }
 
 export function DebtVictoryModal({
@@ -77,7 +77,7 @@ export function DebtVictoryModal({
           <div className="mx-auto mb-4 relative">
             <div className={cn(
               "w-20 h-20 rounded-full flex items-center justify-center",
-              "bg-gradient-to-br from-warning to-accent",
+              "bg-linear-to-br from-warning to-accent",
               "animate-pulse shadow-lg"
             )}>
               <CheckCircle className="h-10 w-10 text-white" />

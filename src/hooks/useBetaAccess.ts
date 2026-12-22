@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
 import { safeLocalStorage } from '@/lib/safeStorage';
@@ -56,7 +56,7 @@ export function useBetaAccess() {
       .maybeSingle()
       .then(({ data }) => {
         if (cancelled) return;
-        setServerEligible(Boolean((data as { beta_access?: boolean } | null)?.beta_access));
+        setServerEligible(Boolean((data as { beta_access?: boolean | undefined } | null)?.beta_access));
         setLoading(false);
       });
     return () => {

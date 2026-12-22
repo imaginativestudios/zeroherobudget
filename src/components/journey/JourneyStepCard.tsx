@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { cn } from '@/lib/utils';
 import { Check, Lock, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -9,7 +9,7 @@ import { JourneyStep } from '@/hooks/useJourneyProgress';
 
 interface JourneyStepCardProps {
   step: JourneyStep;
-  isExpanded?: boolean;
+  isExpanded?: boolean | undefined;
 }
 
 export function JourneyStepCard({ step, isExpanded = false }: JourneyStepCardProps) {

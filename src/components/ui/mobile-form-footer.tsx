@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 interface MobileFormFooterProps {
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
 }
 
 /**
@@ -15,7 +15,7 @@ export function MobileFormFooter({ children, className }: MobileFormFooterProps)
     <div
       className={cn(
         "fixed bottom-16 left-0 right-0 z-40 lg:hidden",
-        "bg-background/95 backdrop-blur-sm border-t border-border",
+        "bg-background/95 backdrop-blur-xs border-t border-border",
         "px-4 py-3 pb-safe",
         "flex items-center justify-end gap-3",
         className

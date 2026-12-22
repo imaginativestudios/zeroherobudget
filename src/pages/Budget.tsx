@@ -27,7 +27,7 @@ import { CategoryManager } from '@/components/budget/CategoryManager';
 import { DEFAULT_BUDGET_CATEGORIES, INCOME_GROUP_NAME } from '@/lib/defaultBudgetCategories';
 import { useUserLocalStorage } from '@/hooks/useUserLocalStorage';
 import { AmountInput } from '@/components/budget/AmountInput';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from '@/lib/router-compat';
 
 export const Budget = () => {
   const budgetSectionRef = useRef<HTMLDivElement>(null);
@@ -36,7 +36,7 @@ export const Budget = () => {
   const [assets, setAssets] = useAssets();
   const [chartsExpanded, setChartsExpanded] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
-  const savedTimer = useRef<ReturnType<typeof setTimeout>>();
+  const savedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const markSaved = () => {
     setShowSaved(true);
     clearTimeout(savedTimer.current);
@@ -550,7 +550,7 @@ export const Budget = () => {
                             </text>;
                       }} />
                       <Tooltip 
-                        formatter={(value: number, name: string) => [formatCurrency(value), name === 'planned' ? 'Planned' : 'Actual']} 
+                        formatter={(value, name) => [formatCurrency(Number(value)), name === 'planned' ? 'Planned' : 'Actual']} 
                         labelFormatter={label => label} 
                         contentStyle={STANDARD_TOOLTIP_STYLE} 
                       />

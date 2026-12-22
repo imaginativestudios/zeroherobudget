@@ -20,8 +20,8 @@ export const CHART_COLORS = DEFAULT_GROUPS
 
 // Helper function to get consistent category color
 export const getCategoryColor = (categoryName: string, index: number): string => {
-  return CATEGORY_COLORS[categoryName] || CHART_COLORS[index % CHART_COLORS.length];
+  return CATEGORY_COLORS[categoryName] || CHART_COLORS[index % CHART_COLORS.length]!;
 };
 
 // Standard currency formatter for tooltips
-export const currencyFormatter = (value: number) => formatCurrency(value);
+export const currencyFormatter = (value: unknown) => formatCurrency(Number(value));

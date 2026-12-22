@@ -1,14 +1,14 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { toast } from "@/hooks/use-toast";
 
 export interface ShortcutConfig {
   key: string;
-  ctrl?: boolean;
-  shift?: boolean;
-  alt?: boolean;
+  ctrl?: boolean | undefined;
+  shift?: boolean | undefined;
+  alt?: boolean | undefined;
   description: string;
-  category?: string;
+  category?: string | undefined;
 }
 
 interface KeyboardShortcut extends ShortcutConfig {

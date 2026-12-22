@@ -3,7 +3,7 @@ import { BarChart3, Calendar, CreditCard, DollarSign, TrendingUp, Target } from 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { EmptyChartNotice } from "@/components/EmptyChartNotice";
 import { BudgetVarianceAlert } from "@/components/BudgetVarianceAlert";
 import { ChartInsight } from "@/components/ChartInsight";

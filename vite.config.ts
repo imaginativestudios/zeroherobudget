@@ -1,123 +1,35 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
-import { VitePWA } from "vite-plugin-pwa";
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
+// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
+// hosting already compresses at the edge.
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import istanbul from "vite-plugin-istanbul";
-import { routeHead, routeHeadFiles } from "./vite-route-head";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
+const coverage = process.env["COVERAGE"] === "true";
+
+export default defineConfig({
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
   },
-  build: {
-    sourcemap: mode === 'test' || process.env.COVERAGE === 'true',
-  },
-  plugins: [
-    react(),
-    mode === 'development' && componentTagger(),
-    // Enable coverage instrumentation for E2E tests
-    process.env.COVERAGE === 'true' && istanbul({
-      include: 'src/*',
-      exclude: ['node_modules', 'e2e', 'src/integrations/supabase/types.ts'],
-      extension: ['.ts', '.tsx'],
-      requireEnv: true,
-    }),
-    VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: null,
-      devOptions: { enabled: false },
-      includeAssets: ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'android-chrome-192x192.png', 'android-chrome-512x512.png'],
-      manifest: {
-        name: 'Zero Hero - Transform Debt Into Victory',
-        short_name: 'Zero Hero',
-        description: 'Track budgets, manage subscriptions, and optimize debt payoff with proven snowball strategies.',
-        theme_color: '#0D7377',
-        background_color: '#0D7377',
-        display: 'standalone',
-        orientation: 'portrait',
-        scope: '/',
-        start_url: '/',
-        icons: [
-          {
-            src: '/android-chrome-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: '/android-chrome-512x512.png',
-            sizes: '512x512',
-            type: 'image/png'
-          },
-          {
-            src: '/android-chrome-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable'
-          }
+  vite: {
+    build: { sourcemap: coverage },
+    plugins: coverage
+      ? [
+          // Coverage instrumentation for E2E tests
+          istanbul({
+            include: "src/*",
+            exclude: ["node_modules", "e2e", "src/integrations/supabase/types.ts"],
+            extension: [".ts", ".tsx"],
+            requireEnv: true,
+          }),
         ]
-      },
-      workbox: {
-        skipWaiting: true,
-        clientsClaim: true,
-        cleanupOutdatedCaches: true,
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MiB
-        // 'html' matters: without it index.html was never precached, so with
-        // navigateFallback also null an offline navigation had nothing to serve
-        // -- while /install advertised "Works Offline".
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        // Per-page HTML copies exist only for link-preview crawlers; the app shell is index.html.
-        globIgnores: ['**/node_modules/**/*', ...routeHeadFiles],
-        navigateFallback: '/index.html',
-        // The OAuth callback must reach the network, never the SPA shell.
-        navigateFallbackDenylist: [/^\/~oauth/],
-        runtimeCaching: [
-          {
-            urlPattern: ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/~oauth'),
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'pages',
-              networkTimeoutSeconds: 3,
-            }
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'gstatic-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
-          }
-        ]
-      }
-    }),
-    routeHead(),
-  ].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
+      : [],
   },
-}));
+});

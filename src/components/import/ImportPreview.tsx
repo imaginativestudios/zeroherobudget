@@ -190,7 +190,7 @@ export function ImportPreview({
 interface StatCardProps {
   label: string;
   value: number;
-  variant?: 'default' | 'success' | 'warning' | 'error';
+  variant?: 'default' | 'success' | 'warning' | 'error' | undefined;
 }
 
 function StatCard({ label, value, variant = 'default' }: StatCardProps) {

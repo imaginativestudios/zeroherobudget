@@ -15,11 +15,11 @@ export interface Transaction {
   category: string;
   account_id: string | null;
   flow: 'in' | 'out';
-  expense_id?: string;
-  debt_id?: string;
-  notes?: string;
+  expense_id?: string | undefined;
+  debt_id?: string | undefined;
+  notes?: string | undefined;
   user_id: string;
-  household_id?: string;
+  household_id?: string | undefined;
   created_at: string;
   updated_at: string;
 }

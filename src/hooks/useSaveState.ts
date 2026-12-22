@@ -4,9 +4,9 @@ export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 interface UseSaveStateOptions {
   /** Duration in ms to show "saved" state before resetting to idle */
-  successDuration?: number;
+  successDuration?: number | undefined;
   /** Duration in ms to show "error" state before resetting to idle */
-  errorDuration?: number;
+  errorDuration?: number | undefined;
 }
 
 interface UseSaveStateReturn {

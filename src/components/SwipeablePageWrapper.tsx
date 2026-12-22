@@ -5,9 +5,9 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface SwipeablePageWrapperProps {
   children: ReactNode;
-  leftRoute?: string;
-  rightRoute?: string;
-  className?: string;
+  leftRoute?: string | undefined;
+  rightRoute?: string | undefined;
+  className?: string | undefined;
 }
 
 export function SwipeablePageWrapper({

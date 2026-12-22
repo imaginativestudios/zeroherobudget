@@ -1,7 +1,7 @@
 import { LegalFooterNotice } from '@/components/LegalFooterNotice';
 import { DebtMilestoneCelebration } from '@/components/DebtMilestoneCelebration';
 import { Rocket, Home, DollarSign, Target, TrendingDown, Receipt, CreditCard, Users, Menu, X, LogOut, Trophy, Compass, Lightbulb, Keyboard, Database, Shield, Loader2, Settings, Cloud, Scroll, BarChart3, Heart, Wallet } from "lucide-react";
-import { Link, useLocation, Navigate, useNavigate } from "react-router-dom";
+import { Link, useLocation, Navigate, useNavigate } from "@/lib/router-compat";
 import { useState, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -82,56 +82,56 @@ export const Layout = ({ children }: LayoutProps) => {
   // Define keyboard shortcuts with actions
   const shortcuts = useMemo(() => [
     {
-      ...shortcutConfigs[0],
+      ...shortcutConfigs[0]!,
       action: () => {
         navigate("/dashboard");
         toast({ title: "Navigated to Dashboard" });
       },
     },
     {
-      ...shortcutConfigs[1],
+      ...shortcutConfigs[1]!,
       action: () => {
         navigate("/budgets");
         toast({ title: "Navigated to Budgets" });
       },
     },
     {
-      ...shortcutConfigs[2],
+      ...shortcutConfigs[2]!,
       action: () => {
         navigate("/debts");
         toast({ title: "Navigated to Debts" });
       },
     },
     {
-      ...shortcutConfigs[3],
+      ...shortcutConfigs[3]!,
       action: () => {
         navigate("/transactions");
         toast({ title: "Navigated to Transactions" });
       },
     },
     {
-      ...shortcutConfigs[4],
+      ...shortcutConfigs[4]!,
       action: () => {
         navigate("/achievements");
         toast({ title: "Navigated to Achievements" });
       },
     },
     {
-      ...shortcutConfigs[5],
+      ...shortcutConfigs[5]!,
       action: () => {
         navigate("/learn");
         toast({ title: "Navigated to Financial Tips" });
       },
     },
     {
-      ...shortcutConfigs[6],
+      ...shortcutConfigs[6]!,
       action: () => {
         navigate("/reports");
         toast({ title: "Navigated to Reports" });
       },
     },
     {
-      ...shortcutConfigs[7],
+      ...shortcutConfigs[7]!,
       action: () => setShowShortcutsDialog(true),
     },
   ], [navigate, shortcutConfigs]);
@@ -165,7 +165,7 @@ export const Layout = ({ children }: LayoutProps) => {
       {/* Skip to main content link for accessibility */}
       <a 
         href="#main-content" 
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-3 focus:bg-primary focus:text-primary-foreground focus:rounded-lg focus:font-semibold focus:shadow-royal focus:ring-2 focus:ring-ring-accent focus:ring-offset-2 focus:ring-offset-background focus:outline-none transition-all"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-3 focus:bg-primary focus:text-primary-foreground focus:rounded-lg focus:font-semibold focus:shadow-royal focus:ring-2 focus:ring-ring-accent focus:ring-offset-2 focus:ring-offset-background focus:outline-hidden transition-all"
       >
         Skip to main content
       </a>
@@ -225,7 +225,7 @@ export const Layout = ({ children }: LayoutProps) => {
         data-tour="nav-sidebar"
       >
         <nav className="bg-sidebar shadow-md border-r border-sidebar-border h-full flex flex-col" role="navigation" aria-label="Primary navigation">
-          <ScrollArea className="flex-1 min-w-0 [&_[data-radix-scroll-area-viewport]>div]:!block">
+          <ScrollArea className="flex-1 min-w-0 [&_[data-radix-scroll-area-viewport]>div]:block!">
             <div className="p-4 lg:p-6">
               {/* Desktop Header */}
               <Link to={isInDemoMode ? "/" : "/dashboard"} className="flex items-center gap-3 mb-8 hover:opacity-80 transition-opacity" aria-label="Zero Hero home">
@@ -259,7 +259,7 @@ export const Layout = ({ children }: LayoutProps) => {
                         className={cn(
                           "flex items-center gap-3 px-3 lg:px-4 py-3 rounded-lg transition-royal text-sm lg:text-base min-w-0",
                           isActive
-                            ? "bg-primary text-primary-foreground font-semibold shadow-sm"
+                            ? "bg-primary text-primary-foreground font-semibold shadow-xs"
                             : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                         )}
                         aria-current={isActive ? "page" : undefined}

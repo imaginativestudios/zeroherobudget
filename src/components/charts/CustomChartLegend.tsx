@@ -19,7 +19,7 @@ export const CustomPieLegend = ({ data }: PieLegendProps) => {
           {data.map((item) => (
             <div key={item.name} className="flex items-center gap-2 min-w-0">
               <div
-                className="w-3 h-3 rounded-sm flex-shrink-0 shadow-sm"
+                className="w-3 h-3 rounded-sm shrink-0 shadow-xs"
                 style={{ backgroundColor: item.color }}
               />
               <div className="flex items-baseline gap-2 min-w-0 flex-1">
@@ -56,7 +56,7 @@ export const CustomBarLegend = ({ items }: BarLegendProps) => {
       {items.map((item) => (
         <div key={item.label} className="flex items-center gap-2">
           <div
-            className="w-4 h-4 rounded-sm shadow-sm"
+            className="w-4 h-4 rounded-sm shadow-xs"
             style={{ backgroundColor: item.color }}
           />
           <span className="font-medium text-sm text-foreground">{item.label}</span>
@@ -81,7 +81,7 @@ export const CustomLineLegend = ({ items }: LineLegendProps) => {
       {items.map((item) => (
         <div key={item.label} className="flex items-center gap-2">
           <div
-            className="w-8 h-1 rounded-full shadow-sm"
+            className="w-8 h-1 rounded-full shadow-xs"
             style={{ backgroundColor: item.color }}
           />
           <span className="font-medium text-sm text-foreground">{item.label}</span>
@@ -108,12 +108,12 @@ export const CustomComposedLegend = ({ items }: ComposedLegendProps) => {
         <div key={item.label} className="flex items-center gap-2">
           {item.type === 'line' ? (
             <div
-              className="w-8 h-1 rounded-full shadow-sm"
+              className="w-8 h-1 rounded-full shadow-xs"
               style={{ backgroundColor: item.color }}
             />
           ) : (
             <div
-              className="w-4 h-4 rounded-sm shadow-sm"
+              className="w-4 h-4 rounded-sm shadow-xs"
               style={{ backgroundColor: item.color }}
             />
           )}

@@ -16,7 +16,7 @@ export function strategyTargetDebt<T extends TargetDebt>(debts: T[], strategy: P
   const sorted = [...active].sort(strategy === 'Avalanche'
     ? (a, b) => b.interest_rate - a.interest_rate || a.balance - b.balance
     : (a, b) => a.balance - b.balance || b.interest_rate - a.interest_rate);
-  return sorted[0];
+  return sorted[0] ?? null;
 }
 
 /** Why that debt is next, in plain words. */

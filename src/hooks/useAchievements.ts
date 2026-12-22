@@ -10,9 +10,9 @@ export interface Achievement {
   description: string;
   icon: string;
   unlocked: boolean;
-  unlockedAt?: string;
-  progress?: number;
-  maxProgress?: number;
+  unlockedAt?: string | undefined;
+  progress?: number | undefined;
+  maxProgress?: number | undefined;
 }
 
 interface DebtStats {

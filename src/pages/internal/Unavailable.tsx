@@ -4,8 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Globe, Mail, ArrowLeft } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { invokeApi } from "@/lib/apiInvoke";
 
 export default function Unavailable() {
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ export default function Unavailable() {
     if (!email) return;
     setSubmitting(true);
     try {
-      const { error } = await supabase.functions.invoke('subscribe-waitlist', {
+      const { error } = await invokeApi('subscribe-waitlist', {
         body: { email, source: 'geo_blocked' },
       });
       if (error) throw error;

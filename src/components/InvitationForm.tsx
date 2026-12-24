@@ -21,7 +21,7 @@ import {
 import { useHouseholds } from '@/hooks/useHouseholds';
 import { UserPlus, Copy, Check, Mail } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
+import { invokeApi } from "@/lib/apiInvoke";
 
 export function InvitationForm() {
   const { createInvitation, canManageHousehold } = useHouseholds();
@@ -43,7 +43,7 @@ export function InvitationForm() {
     invitationId: string
   ) => {
     try {
-      const { error } = await supabase.functions.invoke('send-invitation', {
+      const { error } = await invokeApi('send-invitation', {
         body: {
           inviteeEmail,
           inviteUrl,

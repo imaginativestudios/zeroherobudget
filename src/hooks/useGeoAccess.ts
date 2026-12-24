@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { invokeApi } from "@/lib/apiInvoke";
 
 interface GeoResult {
   country: string | null;
@@ -20,7 +20,7 @@ export const useGeoAccess = () => {
     if (cached) return;
     (async () => {
       try {
-        const { data } = await supabase.functions.invoke('geo-check');
+        const { data } = await invokeApi('geo-check');
         const allowed = data?.allowed !== false; // fail-open
         cached = { country: data?.country ?? null, allowed };
         setState({ country: cached.country, allowed, loading: false });
@@ -37,7 +37,7 @@ export const useGeoAccess = () => {
 export const checkGeoAccess = async (): Promise<{ allowed: boolean; country: string | null }> => {
   if (cached) return cached;
   try {
-    const { data } = await supabase.functions.invoke('geo-check');
+    const { data } = await invokeApi('geo-check');
     const allowed = data?.allowed !== false;
     cached = { country: data?.country ?? null, allowed };
     return cached;

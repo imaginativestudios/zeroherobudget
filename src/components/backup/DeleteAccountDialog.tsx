@@ -66,7 +66,7 @@ export function DeleteAccountDialog({ open, onOpenChange }: DeleteAccountDialogP
     
     setIsSendingCode(true);
     try {
-      const { data, error } = await supabase.functions.invoke('send-deletion-code', {
+      const { data, error } = await invokeApi('send-deletion-code', {
         body: { email: user.email },
       });
 

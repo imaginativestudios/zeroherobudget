@@ -6,12 +6,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Logo } from "@/components/Logo";
-import { supabase } from "@/integrations/supabase/client";
 import { useBetaAccess } from "@/hooks/useBetaAccess";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { z } from "zod";
 import { safeLocalStorage } from '@/lib/safeStorage';
+import { invokeApi } from "@/lib/apiInvoke";
 
 const codeSchema = z
   .string()
@@ -54,7 +54,7 @@ export default function JoinBeta() {
 
     setLoading(true);
     try {
-      const { data, error: fnError } = await supabase.functions.invoke("redeem-beta-code", {
+      const { data, error: fnError } = await invokeApi("redeem-beta-code", {
         body: { code: parsed.data },
       });
 

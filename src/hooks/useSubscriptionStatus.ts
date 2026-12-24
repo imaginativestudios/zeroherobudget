@@ -117,7 +117,7 @@ export const useSubscriptionStatus = () => {
       throw new Error('You must be logged in to subscribe');
     }
 
-    const { data, error: fnError } = await supabase.functions.invoke('create-checkout', {
+    const { data, error: fnError } = await invokeApi('create-checkout', {
       body: { interval },
       headers: {
         Authorization: `Bearer ${session.access_token}`,

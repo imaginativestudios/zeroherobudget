@@ -7,6 +7,7 @@ import { clearAllUserData } from '@/lib/dataClear';
 import { applyPendingOnboarding } from '@/lib/onboardingHandoff';
 import { referralMetadata, type ReferralAnswer } from '@/lib/referralSource';
 import { safeLocalStorage } from '@/lib/safeStorage';
+import { invokeApi } from "@/lib/apiInvoke";
 
 // Ask the server to send the one-time welcome email. The server decides whether
 // anything is sent, so repeat calls are harmless; failures are never shown.
@@ -18,7 +19,7 @@ const requestSignupWelcome = (user: User) => {
   welcomeRequested.add(user.id);
   // Deferred: Supabase calls must not run inside the auth state callback.
   setTimeout(() => {
-    supabase.functions.invoke('send-signup-welcome', { method: 'POST' })
+    invokeApi('send-signup-welcome')
       .then(({ error }) => {
         if (error) welcomeRequested.delete(user.id);
         else safeLocalStorage.setItem(doneKey, '1');

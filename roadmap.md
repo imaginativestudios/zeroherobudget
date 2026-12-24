@@ -1,3 +1,7 @@
+# Services moved into the app
+- [x] Checked the live site's visitor-address handling, then moved the last eight app-called services (US check, checkout, waitlist signup, beta codes, chat, deletion code, welcome email, invitations) into the app. Live checks passed for the US check, address-based limits and a waitlist email; 52 app tests and 28 backend tests pass.
+- [ ] Publish to switch the app over to them (waits on the owner), then try checkout, chat, the deletion code and a new signup's welcome email with a real account.
+
 # Public Articles
 - [x] Add /articles and the founder story, preserving Financial Tips and the strategies guide.
 - [x] Wire public metadata, sitemap, footer links and page-test lists.

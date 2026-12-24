@@ -114,7 +114,7 @@ export const ChatbotWidget = () => {
       }
 
       const response = await fetch(
-        `https://ukpejgrghpewwdfztryg.supabase.co/functions/v1/faq-chat`,
+        "/api/faq-chat",
         {
           method: "POST",
           headers: {

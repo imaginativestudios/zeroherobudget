@@ -21,6 +21,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { ScrollCue } from "@/components/ScrollCue";
 import { loadDemoData } from "@/lib/demoDataLoader";
+import { invokeApi } from "@/lib/apiInvoke";
 
 const ComingSoon = () => {
   const navigate = useNavigate();
@@ -73,7 +74,7 @@ const ComingSoon = () => {
     setIsLoading(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke('subscribe-waitlist', {
+      const { data, error } = await invokeApi('subscribe-waitlist', {
         body: { email }
       });
 

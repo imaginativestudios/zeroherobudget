@@ -73,6 +73,7 @@ import { Route as AppReportsExpensesRouteImport } from './routes/_app/reports/ex
 import { Route as AppReportsIncomeRouteImport } from './routes/_app/reports/income'
 import { Route as AppReportsNetWorthRouteImport } from './routes/_app/reports/net-worth'
 import { Route as AppReportsSubscriptionsRouteImport } from './routes/_app/reports/subscriptions'
+import { Route as ApiPublicIpProbeRouteImport } from './routes/api/public/ip-probe'
 import { Route as InternalStyleGuideColorsRouteImport } from './routes/internal/style-guide/colors'
 import { Route as InternalStyleGuideIconsRouteImport } from './routes/internal/style-guide/icons'
 
@@ -396,6 +397,11 @@ const AppReportsSubscriptionsRoute = AppReportsSubscriptionsRouteImport.update({
   path: '/reports/subscriptions',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiPublicIpProbeRoute = ApiPublicIpProbeRouteImport.update({
+  id: '/api/public/ip-probe',
+  path: '/api/public/ip-probe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InternalStyleGuideColorsRoute =
   InternalStyleGuideColorsRouteImport.update({
     id: '/internal/style-guide/colors',
@@ -470,6 +476,7 @@ export interface FileRoutesByFullPath {
   '/reports/income': typeof AppReportsIncomeRoute
   '/reports/net-worth': typeof AppReportsNetWorthRoute
   '/reports/subscriptions': typeof AppReportsSubscriptionsRoute
+  '/api/public/ip-probe': typeof ApiPublicIpProbeRoute
   '/internal/style-guide/colors': typeof InternalStyleGuideColorsRoute
   '/internal/style-guide/icons': typeof InternalStyleGuideIconsRoute
   '/learn/': typeof AppLearnIndexRoute
@@ -537,6 +544,7 @@ export interface FileRoutesByTo {
   '/reports/income': typeof AppReportsIncomeRoute
   '/reports/net-worth': typeof AppReportsNetWorthRoute
   '/reports/subscriptions': typeof AppReportsSubscriptionsRoute
+  '/api/public/ip-probe': typeof ApiPublicIpProbeRoute
   '/internal/style-guide/colors': typeof InternalStyleGuideColorsRoute
   '/internal/style-guide/icons': typeof InternalStyleGuideIconsRoute
   '/learn': typeof AppLearnIndexRoute
@@ -606,6 +614,7 @@ export interface FileRoutesById {
   '/_app/reports/income': typeof AppReportsIncomeRoute
   '/_app/reports/net-worth': typeof AppReportsNetWorthRoute
   '/_app/reports/subscriptions': typeof AppReportsSubscriptionsRoute
+  '/api/public/ip-probe': typeof ApiPublicIpProbeRoute
   '/internal/style-guide/colors': typeof InternalStyleGuideColorsRoute
   '/internal/style-guide/icons': typeof InternalStyleGuideIconsRoute
   '/_app/learn/': typeof AppLearnIndexRoute
@@ -675,6 +684,7 @@ export interface FileRouteTypes {
     | '/reports/income'
     | '/reports/net-worth'
     | '/reports/subscriptions'
+    | '/api/public/ip-probe'
     | '/internal/style-guide/colors'
     | '/internal/style-guide/icons'
     | '/learn/'
@@ -742,6 +752,7 @@ export interface FileRouteTypes {
     | '/reports/income'
     | '/reports/net-worth'
     | '/reports/subscriptions'
+    | '/api/public/ip-probe'
     | '/internal/style-guide/colors'
     | '/internal/style-guide/icons'
     | '/learn'
@@ -810,6 +821,7 @@ export interface FileRouteTypes {
     | '/_app/reports/income'
     | '/_app/reports/net-worth'
     | '/_app/reports/subscriptions'
+    | '/api/public/ip-probe'
     | '/internal/style-guide/colors'
     | '/internal/style-guide/icons'
     | '/_app/learn/'
@@ -860,6 +872,7 @@ export interface RootRouteChildren {
   StyleGuideColorsRoute: typeof StyleGuideColorsRoute
   StyleGuideIconsRoute: typeof StyleGuideIconsRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  ApiPublicIpProbeRoute: typeof ApiPublicIpProbeRoute
   InternalStyleGuideColorsRoute: typeof InternalStyleGuideColorsRoute
   InternalStyleGuideIconsRoute: typeof InternalStyleGuideIconsRoute
 }
@@ -1314,6 +1327,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppReportsSubscriptionsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/public/ip-probe': {
+      id: '/api/public/ip-probe'
+      path: '/api/public/ip-probe'
+      fullPath: '/api/public/ip-probe'
+      preLoaderRoute: typeof ApiPublicIpProbeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/internal/style-guide/colors': {
       id: '/internal/style-guide/colors'
       path: '/internal/style-guide/colors'
@@ -1425,6 +1445,7 @@ const rootRouteChildren: RootRouteChildren = {
   StyleGuideColorsRoute: StyleGuideColorsRoute,
   StyleGuideIconsRoute: StyleGuideIconsRoute,
   AdminIndexRoute: AdminIndexRoute,
+  ApiPublicIpProbeRoute: ApiPublicIpProbeRoute,
   InternalStyleGuideColorsRoute: InternalStyleGuideColorsRoute,
   InternalStyleGuideIconsRoute: InternalStyleGuideIconsRoute,
 }

@@ -22,12 +22,30 @@ const ENDPOINTS: Record<string, string> = {
   "mark-plaid-item-active": "markPlaidItemActive",
   "remove-plaid-item": "removePlaidItem",
   "verify-deletion-code": "verifyDeletionCode",
+  "create-checkout": "createCheckout",
+  "faq-chat": "faqChat",
+  "redeem-beta-code": "redeemBetaCode",
+  "send-deletion-code": "sendDeletionCode",
+  "send-invitation": "sendInvitation",
+  "send-signup-welcome": "sendSignupWelcome",
+};
+
+// Open to signed-out visitors by design: one answers "is this visitor in the
+// US", the other takes a waitlist address. Neither reads private data.
+const PUBLIC_ENDPOINTS: Record<string, string> = {
+  "geo-check": "geoCheck",
+  "subscribe-waitlist": "subscribeWaitlist",
 };
 
 describe("app server endpoints", () => {
   test("every endpoint file maps to a handler that identifies the caller before privileged work", () => {
     const files = readdirSync(path.join(root, "src/routes/api")).filter((f) => f.endsWith(".ts")).sort();
-    expect(files).toEqual(Object.keys(ENDPOINTS).sort().map((name) => `${name}.ts`));
+    expect(files).toEqual([...Object.keys(ENDPOINTS), ...Object.keys(PUBLIC_ENDPOINTS)].sort().map((name) => `${name}.ts`));
+    for (const [route, module] of Object.entries(PUBLIC_ENDPOINTS)) {
+      expect(read(`src/routes/api/${route}.ts`)).toContain(`@/lib/api/${module}.server`);
+      // No signed-in identity is read, so nothing here may use one.
+      expect(handler(module)).not.toContain("auth.getUser(");
+    }
     for (const [route, module] of Object.entries(ENDPOINTS)) {
       expect(read(`src/routes/api/${route}.ts`)).toContain(`@/lib/api/${module}.server`);
       const source = handler(module);
@@ -45,7 +63,7 @@ describe("app server endpoints", () => {
   });
 
   test("server secrets are read per request, never when the module loads", () => {
-    for (const module of Object.values(ENDPOINTS)) {
+    for (const module of [...Object.values(ENDPOINTS), ...Object.values(PUBLIC_ENDPOINTS)]) {
       const source = handler(module);
       const beforeHandler = source.slice(0, source.indexOf("export async function handle"));
       expect(beforeHandler, module).not.toContain("env(");

@@ -119,6 +119,12 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     const user = { id: '00000000-0000-4000-8000-000000000037', email: 'onboarding@example.com', aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
     let signupRequests = 0;
     let checkoutRequests = 0;
+    // Checkout is one of the app's own endpoints; answer it here so billing is
+    // never contacted, and count any attempt.
+    await page.route('**/api/create-checkout', async route => {
+      checkoutRequests++;
+      await route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ error: 'Unauthorized' }) });
+    });
     await page.route('**/*.supabase.co/**', async route => {
       const url = route.request().url();
       if (url.includes('/auth/v1/signup')) {
@@ -127,7 +133,6 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
       } else if (url.includes('/auth/v1/user')) {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(user) });
       } else if (url.includes('/functions/v1/')) {
-        if (url.includes('/create-checkout')) checkoutRequests++;
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ subscribed: false }) });
       } else {
         await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
@@ -180,6 +185,12 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
     const user = { id: '00000000-0000-4000-8000-000000000037', email: 'onboarding@example.com', aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
     let signupRequests = 0;
     let checkoutRequests = 0;
+    // Checkout is one of the app's own endpoints; answer it here so billing is
+    // never contacted, and count any attempt.
+    await page.route('**/api/create-checkout', async route => {
+      checkoutRequests++;
+      await route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ error: 'Unauthorized' }) });
+    });
     await page.route('**/*.supabase.co/**', async route => {
       const url = route.request().url();
       if (url.includes('/auth/v1/signup')) {
@@ -188,7 +199,6 @@ test.describe('Onboarding Wizard (Character Creation)', () => {
       } else if (url.includes('/auth/v1/user')) {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(user) });
       } else if (url.includes('/functions/v1/')) {
-        if (url.includes('/create-checkout')) checkoutRequests++;
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ subscribed: false }) });
       } else {
         await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });

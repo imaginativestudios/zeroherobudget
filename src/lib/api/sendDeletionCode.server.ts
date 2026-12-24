@@ -1,20 +1,16 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.56.0";
-import { Resend } from "npm:resend@4.0.0";
-import React from "npm:react@18.3.1";
-import { renderAsync } from "npm:@react-email/components@0.0.22";
-import { DeletionCodeEmail } from "./_templates/deletion-code.tsx";
-import { logEmail, updateEmailStatus } from "../_shared/emailLogger.ts";
-import { buildCors } from "../_shared/cors.ts";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+// Server handler for POST /api/send-deletion-code. Runs only on the server.
+import { NO_STORE, createClient, env } from "./http.server";
+import * as React from "react";
+import { renderEmail, sendEmail } from "./email.server";
+import { logEmail, updateEmailStatus } from "./emailLogger.server";
+import { DeletionCodeEmail } from "./emails/deletion-code";
 
 interface DeletionCodeRequest {
   email: string;
 }
 
-const handler = async (req: Request): Promise<Response> => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -30,8 +26,8 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const supabaseClient = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+      env("SUPABASE_URL") ?? "",
+      env("SUPABASE_PUBLISHABLE_KEY") ?? "",
       { global: { headers: { Authorization: authHeader } } }
     );
 
@@ -43,7 +39,7 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    const { email }: DeletionCodeRequest = await req.json();
+    const { email } = (await req.json()) as DeletionCodeRequest;
 
     // Verify the email matches the authenticated user
     if (email !== user.email) {
@@ -55,8 +51,8 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Create admin client for database operations
     const supabaseAdmin = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
+      env("SUPABASE_URL") ?? "",
+      env("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
     // Check rate limiting (max 3 attempts per hour)
@@ -84,7 +80,7 @@ const handler = async (req: Request): Promise<Response> => {
     // Generate a 6-digit code using cryptographically secure random
     const randomArray = new Uint32Array(1);
     crypto.getRandomValues(randomArray);
-    const code = (100000 + (randomArray[0] % 900000)).toString();
+    const code = (100000 + ((randomArray[0] ?? 0) % 900000)).toString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
     const resetAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
 
@@ -139,12 +135,12 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     // Render React Email template
-    const emailHtml = await renderAsync(
+    const emailHtml = await renderEmail(
       React.createElement(DeletionCodeEmail, { code })
     );
 
     // Send the email
-    const emailResponse = await resend.emails.send({
+    const emailResponse = await sendEmail(env("RESEND_API_KEY"), {
       from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
       replyTo: "info@zeroherobudget.com",
       to: [email],
@@ -175,13 +171,11 @@ const handler = async (req: Request): Promise<Response> => {
       JSON.stringify({ success: true }),
       { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("Error in send-deletion-code function:", error);
     return new Response(
       JSON.stringify({ error: "Failed to send confirmation code" }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
-};
-
-serve(handler);
+}

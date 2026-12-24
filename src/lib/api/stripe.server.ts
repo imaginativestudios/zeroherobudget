@@ -3,13 +3,43 @@
 const STRIPE_API = "https://api.stripe.com/v1";
 const STRIPE_VERSION = "2025-08-27.basil";
 
-type Params = Record<string, string | number | undefined>;
+type Params = object;
+
+/** Stripe's form encoding: nested objects and arrays become bracketed keys. */
+export function encodeForm(params: object): URLSearchParams {
+  const form = new URLSearchParams();
+  const add = (key: string, value: unknown): void => {
+    if (value === undefined || value === null) return;
+    if (Array.isArray(value)) value.forEach((item, index) => add(`${key}[${index}]`, item));
+    else if (typeof value === "object") {
+      for (const [name, inner] of Object.entries(value)) add(`${key}[${name}]`, inner);
+    } else form.set(key, String(value));
+  };
+  for (const [name, value] of Object.entries(params)) add(name, value);
+  return form;
+}
+
+export interface CheckoutSessionParams {
+  customer?: string;
+  customer_email?: string;
+  line_items: {
+    price_data: {
+      currency: string;
+      unit_amount: number;
+      recurring: { interval: "month" | "year" };
+      product_data: { name: string };
+    };
+    quantity: number;
+  }[];
+  mode: "subscription";
+  success_url: string;
+  cancel_url: string;
+  metadata: Record<string, string>;
+  subscription_data: { metadata: Record<string, string>; trial_period_days?: number };
+}
 
 async function stripeRequest<T>(key: string, method: "GET" | "POST", path: string, params: Params): Promise<T> {
-  const form = new URLSearchParams();
-  for (const [name, value] of Object.entries(params)) {
-    if (value !== undefined) form.set(name, String(value));
-  }
+  const form = encodeForm(params);
   const url = method === "GET" ? `${STRIPE_API}${path}?${form}` : `${STRIPE_API}${path}`;
   const response = await fetch(url, {
     method,
@@ -35,6 +65,12 @@ export interface StripeSubscription {
 
 export function stripeClient(key: string) {
   return {
+    checkout: {
+      sessions: {
+        create: (params: CheckoutSessionParams) =>
+          stripeRequest<{ url: string | null }>(key, "POST", "/checkout/sessions", params),
+      },
+    },
     customers: {
       list: (params: { email: string; limit: number }) =>
         stripeRequest<{ data: { id: string }[] }>(key, "GET", "/customers", params),

@@ -1,33 +1,29 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "npm:resend@4.0.0";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import React from "npm:react@18.3.1";
-import { renderAsync } from "npm:@react-email/components@0.0.22";
-import { WaitlistWelcomeEmail } from "./_templates/waitlist-welcome.tsx";
-import { logEmail, updateEmailStatus } from "../_shared/emailLogger.ts";
-import { buildCors } from "../_shared/cors.ts";
-import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
-import { createWaitlistConfirmationToken, hashWaitlistConfirmationToken } from "../_shared/waitlistConfirmation.ts";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
-
-// Initialize Supabase client with service role key for database writes
-const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
+// Server handler for POST /api/subscribe-waitlist. Runs only on the server.
+import { NO_STORE, createClient, env } from "./http.server";
+import { callerIdentity, checkRateLimit, tooManyRequests } from "./rateLimit.server";
+import * as React from "react";
+import { renderEmail, sendEmail } from "./email.server";
+import { logEmail, updateEmailStatus } from "./emailLogger.server";
+import { clientIp } from "./clientIp.server";
+import { WaitlistWelcomeEmail } from "./emails/waitlist-welcome";
+import { createWaitlistConfirmationToken, hashWaitlistConfirmationToken } from "./waitlistConfirmation";
 
 interface WaitlistRequest {
   email: string;
 }
 
-const handler = async (req: Request): Promise<Response> => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
+    // Service role client for database writes, created per request.
+    const supabaseUrl = env("SUPABASE_URL")!;
+    const supabase = createClient(supabaseUrl, env("SUPABASE_SERVICE_ROLE_KEY")!);
+
     // Unauthenticated, unlimited, and it sends mail from our DKIM domain using
     // the same Resend key as account-deletion codes -- an email-bombing
     // amplifier pointed at our sending reputation.
@@ -39,7 +35,7 @@ const handler = async (req: Request): Promise<Response> => {
       return tooManyRequests(verdict, corsHeaders, "Too many signups from this connection. Please try again later.");
     }
 
-    const { email }: WaitlistRequest = await req.json();
+    const { email } = (await req.json()) as WaitlistRequest;
 
     // A bare includes("@") accepted "@" itself, "a@b", and anything with an @
     // anywhere in it. This is still deliberately permissive -- real addresses
@@ -58,7 +54,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Get IP address and user agent for tracking
-    const ipAddress = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
+    const ipAddress = clientIp(req) ?? "unknown";
     const userAgent = req.headers.get("user-agent") || "unknown";
 
     // One response for every accepted request, so the reply never shows whether
@@ -122,11 +118,11 @@ const handler = async (req: Request): Promise<Response> => {
     // The public signup flow must never read or deliver the stored unsubscribe
     // token. Visitors can leave the waitlist by replying to this message.
     const confirmationUrl = `${supabaseUrl}/functions/v1/confirm-waitlist?token=${encodeURIComponent(confirmationToken)}`;
-    const emailHtml = await renderAsync(
+    const emailHtml = await renderEmail(
       React.createElement(WaitlistWelcomeEmail, { email, confirmationUrl })
     );
 
-    const emailResponse = await resend.emails.send({
+    const emailResponse = await sendEmail(env("RESEND_API_KEY"), {
       from: "Zero Hero <noreply@notifications.zeroherobudget.com>",
       replyTo: "info@zeroherobudget.com",
       to: [email],
@@ -168,7 +164,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     return genericResponse();
-  } catch (error: any) {
+  } catch (error) {
     // Log detailed error server-side only
     console.error("Error in subscribe-waitlist function:", error);
     // Return generic error to client - never expose internal details
@@ -182,6 +178,4 @@ const handler = async (req: Request): Promise<Response> => {
       }
     );
   }
-};
-
-serve(handler);
+}

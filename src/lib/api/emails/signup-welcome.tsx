@@ -1,5 +1,5 @@
-import { Body, Head, Html, Preview, Text } from "npm:@react-email/components@0.0.22";
-import * as React from "npm:react@18.3.1";
+import { Body, Head, Html, Preview, Text } from "@react-email/components";
+import * as React from "react";
 
 export const SIGNUP_WELCOME_SUBJECT = "Welcome to Zero Hero!";
 

@@ -1,10 +1,9 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
-import { buildCors } from "../_shared/cors.ts";
-import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
+// Server handler for POST /api/redeem-beta-code. Runs only on the server.
+import { NO_STORE, createClient, env } from "./http.server";
+import { callerIdentity, checkRateLimit, tooManyRequests } from "./rateLimit.server";
 
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
@@ -36,8 +35,8 @@ serve(async (req) => {
     let userId: string | null = null;
     if (authHeader?.startsWith("Bearer ")) {
       const userClient = createClient(
-        Deno.env.get("SUPABASE_URL")!,
-        Deno.env.get("SUPABASE_ANON_KEY")!,
+        env("SUPABASE_URL")!,
+        env("SUPABASE_PUBLISHABLE_KEY")!,
         { global: { headers: { Authorization: authHeader } } },
       );
       const { data: userData } = await userClient.auth.getUser();
@@ -51,8 +50,8 @@ serve(async (req) => {
     }
 
     const admin = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
     const { data: invite, error } = await admin
@@ -126,4 +125,4 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}

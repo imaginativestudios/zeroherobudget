@@ -18,6 +18,7 @@
 // that takes the product down when its backing store hiccups is worse than the
 // burst it prevents -- but it does mean this is inert until that SQL is run.
 
+import { clientIp } from "./clientIp.server";
 import { createClient, env } from "./http.server";
 
 export interface RateLimitRule {
@@ -36,19 +37,13 @@ export interface RateLimitVerdict {
 }
 
 /**
- * Identify the caller: their user id when we have one, otherwise their IP.
- *
- * x-forwarded-for is attacker-controllable in general, but the hosting
- * proxy appends the real peer address last, so the final entry is the one to
- * trust. Falling back to a single shared bucket would let one abuser lock out
- * everyone, so unknown callers get their own bucket keyed on the raw header.
+ * Identify the caller: their user id when we have one, otherwise their address
+ * as the host reports it (never x-forwarded-for, which callers control; see
+ * clientIp.server.ts). Callers the host gives no address for share one bucket.
  */
 export function callerIdentity(req: Request, userId?: string | null): string {
   if (userId) return `user:${userId}`;
-  const forwarded = req.headers.get("x-forwarded-for") ?? "";
-  const parts = forwarded.split(",").map((p) => p.trim()).filter(Boolean);
-  const ip = parts[parts.length - 1] ?? null;
-  return `ip:${ip ?? req.headers.get("cf-connecting-ip") ?? "unknown"}`;
+  return `ip:${clientIp(req) ?? "unknown"}`;
 }
 
 export async function checkRateLimit(

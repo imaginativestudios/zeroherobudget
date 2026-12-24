@@ -1,20 +1,19 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
-import { Resend } from "npm:resend@4.0.0";
-import * as React from "npm:react@18.3.1";
-import { renderAsync } from "npm:@react-email/components@0.0.22";
+// Server handler for POST /api/send-signup-welcome. Runs only on the server.
+import { NO_STORE, createClient, env } from "./http.server";
+import { callerIdentity, checkRateLimit, tooManyRequests } from "./rateLimit.server";
+import * as React from "react";
+import { renderEmail, sendEmail } from "./email.server";
+import { logEmail, updateEmailStatus } from "./emailLogger.server";
 import {
   SIGNUP_WELCOME_SUBJECT,
   SignupWelcomeEmail,
   signupWelcomeText,
-} from "./_templates/signup-welcome.tsx";
-import { logEmail, updateEmailStatus } from "../_shared/emailLogger.ts";
-import { buildCors } from "../_shared/cors.ts";
-import { callerIdentity, checkRateLimit, tooManyRequests } from "../_shared/rateLimit.ts";
+} from "./emails/signup-welcome";
 
 // Personal welcome email, sent once per account. The caller is identified only
 // by their token; the request body is never read.
-Deno.serve(async (req: Request): Promise<Response> => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   const json = (body: Record<string, unknown>, status = 200) =>
     new Response(JSON.stringify(body), {
       status,
@@ -34,8 +33,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json({ error: "Unauthorized" }, 401);
     }
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-    const supabaseClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY") ?? "", {
+    const supabaseUrl = env("SUPABASE_URL") ?? "";
+    const supabaseClient = createClient(supabaseUrl, env("SUPABASE_PUBLISHABLE_KEY") ?? "", {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
@@ -59,14 +58,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json({ sent: false });
     }
 
-    const resendKey = Deno.env.get("RESEND_API_KEY");
+    const resendKey = env("RESEND_API_KEY");
     if (!resendKey) {
       // Nothing is claimed, so a later call can still send it.
       console.error("send-signup-welcome: email service is not configured");
       return json({ error: "Unable to send" }, 500);
     }
 
-    const supabaseAdmin = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "");
+    const supabaseAdmin = createClient(supabaseUrl, env("SUPABASE_SERVICE_ROLE_KEY") ?? "");
 
     // Atomic claim: only one caller gets a row back, so the email goes out once.
     const { data: claimed, error: claimError } = await supabaseAdmin
@@ -92,7 +91,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       if (error) console.error("send-signup-welcome: release failed:", error.message);
     };
 
-    const firstName = claimed[0].first_name as string | null;
+    const firstName = (claimed[0]?.["first_name"] ?? null) as string | null;
     const logId = await logEmail(supabaseAdmin, {
       userId: user.id,
       recipientEmail: user.email,
@@ -101,9 +100,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
     });
 
     try {
-      const html = await renderAsync(React.createElement(SignupWelcomeEmail, { firstName }));
-      const resend = new Resend(resendKey);
-      const emailResponse = await resend.emails.send({
+      const html = await renderEmail(React.createElement(SignupWelcomeEmail, { firstName }));
+      const emailResponse = await sendEmail(resendKey, {
         from: "Gina from Zero Hero <gina@notifications.zeroherobudget.com>",
         to: [user.email],
         replyTo: "info@zeroherobudget.com",
@@ -132,4 +130,4 @@ Deno.serve(async (req: Request): Promise<Response> => {
     console.error("send-signup-welcome error:", error instanceof Error ? error.message : error);
     return json({ error: "Unable to send" }, 500);
   }
-});
+}

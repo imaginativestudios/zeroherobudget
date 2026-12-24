@@ -35,15 +35,6 @@ Deno.test("profile guard triggers run as the caller so their trusted-role check 
   }
 });
 
-Deno.test("public waitlist email never reads or delivers unsubscribe tokens", async () => {
-  const handler = await read("subscribe-waitlist/index.ts");
-  const template = await read("subscribe-waitlist/_templates/waitlist-welcome.tsx");
-  assertFalse(handler.includes("unsubscribe_token"));
-  assertFalse(handler.includes("unsubscribeUrl"));
-  assertFalse(handler.includes("List-Unsubscribe"));
-  assertFalse(template.includes("unsubscribeUrl"));
-});
-
 Deno.test("waitlist confirmation tokens are random, URL-safe, and stored only as digests", async () => {
   const token = createWaitlistConfirmationToken();
   const otherToken = createWaitlistConfirmationToken();
@@ -56,14 +47,10 @@ Deno.test("waitlist confirmation tokens are random, URL-safe, and stored only as
   assert(digest !== await hashWaitlistConfirmationToken(otherToken));
 });
 
+// The signup half of this flow runs in the app; its guards are in
+// src/test/movedEndpoints.test.ts.
 Deno.test("waitlist addresses join only after confirming a valid time-limited token", async () => {
-  const subscribe = await read("subscribe-waitlist/index.ts");
   const confirm = await read("confirm-waitlist/index.ts");
-  const template = await read("subscribe-waitlist/_templates/waitlist-welcome.tsx");
-  assertStringIncludes(subscribe, "confirmation_token_hash: confirmationTokenHash");
-  assertStringIncludes(subscribe, "confirmation_expires_at: confirmationExpiresAt");
-  assertStringIncludes(template, "confirmationUrl");
-  assertStringIncludes(template, "Your address will not be added to the list");
   assertStringIncludes(confirm, '.gt("confirmation_expires_at", now)');
   assertStringIncludes(confirm, '.is("confirmed_at", null)');
   assertStringIncludes(confirm, "confirmation_token_hash: null");
@@ -86,26 +73,6 @@ Deno.test("former household members lose access to their former household rows",
     const statement = sql.slice(start, sql.indexOf(";", start));
     assertStringIncludes(statement, "private.user_in_household(household_id)");
   }
-});
-
-Deno.test("beta invitation codes are checked only for a signed-in caller", async () => {
-  const source = await read("redeem-beta-code/index.ts");
-  const signedOutReturn = source.indexOf("if (!userId)");
-  const lookup = source.indexOf('.from("beta_invite_codes")');
-  assert(signedOutReturn >= 0);
-  assert(lookup > signedOutReturn);
-  assertStringIncludes(source.slice(signedOutReturn, lookup), "status: 401");
-  assertFalse(source.includes("userGranted: false"));
-});
-
-Deno.test("administrators are rejected before beta invite consumption", async () => {
-  const source = await read("redeem-beta-code/index.ts");
-  const roleLookup = source.indexOf('.from("user_roles")');
-  const rejection = source.indexOf("Administrators cannot redeem beta invitations");
-  const claim = source.indexOf('admin.rpc("claim_beta_invite_use"');
-  assert(roleLookup >= 0);
-  assert(rejection > roleLookup);
-  assert(claim > rejection);
 });
 
 Deno.test("administrators cannot remove their own roles to redeem beta invitations", async () => {
@@ -143,24 +110,6 @@ Deno.test("only administrators can generate paid store images", async () => {
   assertStringIncludes(source.slice(roleCheck, rejection), "_role: 'admin'");
 });
 
-Deno.test("waitlist signup never looks up, deletes or reveals a row by the submitted address", async () => {
-  const source = await read("subscribe-waitlist/index.ts");
-  assertFalse(source.includes(".upsert("));
-  assertFalse(source.includes(".select(\"id, confirmed_at"));
-  assertFalse(source.includes('.eq("email"'));
-  assertFalse(source.includes("emailId"));
-  assertStringIncludes(source, ".insert({");
-  assertStringIncludes(source, 'dbError?.code === "23505"');
-  // The public handler never clears expired signups itself; the only row it
-  // may delete is the one it just created, when its email could not be sent.
-  assertFalse(source.includes('.lt("confirmation_expires_at"'));
-  assert(source.split(".delete()").length - 1 === 1);
-  const cleanup = source.indexOf(".delete()");
-  assertStringIncludes(source.slice(cleanup, cleanup + 80), '.eq("id", signupData.id)');
-  // Every accepted request gets the same reply.
-  assert(source.split("return genericResponse();").length - 1 === 3);
-});
-
 Deno.test("former household members lose access to accounts they created", async () => {
   const sql = await read("../migrations/20261215090054_75370930-1067-49b9-8551-6b0f5f1f2cee.sql");
   assertStringIncludes(sql, 'DROP POLICY "Users can view their own accounts" ON public.accounts');
@@ -170,16 +119,6 @@ Deno.test("former household members lose access to accounts they created", async
   assertStringIncludes(statement, "private.user_in_household(household_id)");
   assertStringIncludes(statement, "household_id IS NULL");
   assertStringIncludes(statement, "user_id = auth.uid()");
-});
-
-Deno.test("signup welcome email is rate limited per account before the send is claimed", async () => {
-  const source = await read("send-signup-welcome/index.ts");
-  const auth = source.indexOf("auth.getUser()");
-  const limit = source.indexOf("await checkRateLimit(");
-  const claim = source.indexOf('.update({ welcome_email_sent_at: new Date().toISOString() })');
-  assert(auth >= 0 && limit > auth, "rate limit runs after the caller is identified");
-  assert(claim > limit, "rate limit runs before the one-time claim");
-  assertStringIncludes(source.slice(limit, claim), "callerIdentity(req, user.id)");
 });
 
 Deno.test("an unconfirmed email never counts as the account's email", async () => {
@@ -192,21 +131,8 @@ Deno.test("an unconfirmed email never counts as the account's email", async () =
 });
 
 Deno.test("billing and bank access match Stripe customers only by a confirmed email", async () => {
-  // customer-portal and check-subscription now run in the app; their guards are
-  // in src/test/apiEndpoints.test.ts.
-  for (const path of ["create-checkout/index.ts"]) {
-    const source = await read(path);
-    const confirmed = source.indexOf("confirmedEmail(user)");
-    const lookup = source.indexOf("stripe.customers.list(");
-    assert(confirmed >= 0, `${path} checks the confirmed email`);
-    assert(lookup > confirmed, `${path} checks before the customer lookup`);
-    assertFalse(source.includes("email: user.email"));
-  }
-  for (const path of ["create-checkout/index.ts"]) {
-    const source = await read(path);
-    const confirmed = source.indexOf("confirmedEmail(user)");
-    assertStringIncludes(source.slice(confirmed, source.indexOf("stripe.customers.list(")), "EMAIL_NOT_CONFIRMED");
-  }
+  // Checkout, billing settings and subscription status run in the app; their
+  // guards are in src/test/apiEndpoints.test.ts and movedEndpoints.test.ts.
   const access = await read("_shared/bankAccess.ts");
   assert(access.indexOf("confirmedEmail(user)") < access.indexOf("stripe.customers.list("));
   for (const path of ["sync-plaid-transactions/index.ts"]) {

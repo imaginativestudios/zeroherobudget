@@ -5,7 +5,7 @@ import { test as base, expect } from '@playwright/test';
 export const test = base.extend<{ mockedBilling: void }>({
   mockedBilling: [async ({ context }, use) => {
     await context.route(/https:\/\/[^/]*(?:stripe\.com|pay\.zeroherobudget\.com)(?:\/|$)/, route => route.abort());
-    await context.route('**/functions/v1/create-checkout**', route => route.fulfill({
+    await context.route('**/api/create-checkout**', route => route.fulfill({
       status: 200, contentType: 'application/json', body: JSON.stringify({ url: 'http://localhost:8080/checkout-success?session_id=mock-session' }),
     }));
     await context.route('**/api/customer-portal**', route => route.fulfill({

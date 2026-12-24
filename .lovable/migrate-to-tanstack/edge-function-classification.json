@@ -74,9 +74,9 @@
   },
   {
    "name": "create-checkout",
-   "classification": "internal-only",
-   "signal": "called from src/hooks/useSubscriptionStatus.ts; applies the US-only rule from the visitor IP and fails closed without one; cannot be verified on the new host before publish",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src; returns status codes callers read, so it is a server route at src/routes/api/create-checkout.ts. Moved after the published host's visitor-address headers were checked live on 2026-12-24",
+   "outcome": "migrated"
   },
   {
    "name": "customer-portal",
@@ -98,33 +98,33 @@
   },
   {
    "name": "redeem-beta-code",
-   "classification": "internal-only",
-   "signal": "called from src/pages/internal/JoinBeta.tsx; attempts are rate limited by visitor IP before sign-in is checked; cannot be verified on the new host before publish",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src; returns status codes callers read, so it is a server route at src/routes/api/redeem-beta-code.ts. Moved after the published host's visitor-address headers were checked live on 2026-12-24",
+   "outcome": "migrated"
   },
   {
    "name": "send-deletion-code",
-   "classification": "internal-only",
-   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; renders React Email templates, which cannot be verified on the new host before publish",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src; returns status codes callers read, so it is a server route at src/routes/api/send-deletion-code.ts. Moved after the published host's visitor-address headers were checked live on 2026-12-24",
+   "outcome": "migrated"
   },
   {
    "name": "send-invitation",
-   "classification": "internal-only",
-   "signal": "called from src/components/InvitationForm.tsx; renders React Email templates, which cannot be verified on the new host before publish",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src; returns status codes callers read, so it is a server route at src/routes/api/send-invitation.ts. Moved after the published host's visitor-address headers were checked live on 2026-12-24",
+   "outcome": "migrated"
   },
   {
    "name": "send-signup-welcome",
-   "classification": "internal-only",
-   "signal": "called from src/hooks/useRealAuth.ts; renders React Email templates, which cannot be verified on the new host before publish",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src; returns status codes callers read, so it is a server route at src/routes/api/send-signup-welcome.ts. Moved after the published host's visitor-address headers were checked live on 2026-12-24",
+   "outcome": "migrated"
   },
   {
    "name": "subscribe-waitlist",
-   "classification": "internal-only",
-   "signal": "called from 2 src files; signed-out callers are rate limited by visitor IP; cannot be verified on the new host before publish. Also sends email",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src; returns status codes callers read, so it is a server route at src/routes/api/subscribe-waitlist.ts. Moved after the published host's visitor-address headers were checked live on 2026-12-24",
+   "outcome": "migrated"
   },
   {
    "name": "verify-deletion-code",
@@ -134,15 +134,15 @@
   },
   {
    "name": "faq-chat",
-   "classification": "internal-only",
-   "signal": "raw fetch in src/components/ChatbotWidget.tsx, streamed response; streamed response, and signed-out callers are rate limited by visitor IP; cannot be verified on the new host before publish",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src; returns status codes callers read, so it is a server route at src/routes/api/faq-chat.ts. Moved after the published host's visitor-address headers were checked live on 2026-12-24",
+   "outcome": "migrated"
   },
   {
    "name": "geo-check",
-   "classification": "internal-only",
-   "signal": "called from src/hooks/useGeoAccess.ts; reads the visitor IP to apply the US-only rule; the IP headers on the new host cannot be verified before publish",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src; returns status codes callers read, so it is a server route at src/routes/api/geo-check.ts. Moved after the published host's visitor-address headers were checked live on 2026-12-24",
+   "outcome": "migrated"
   }
  ]
 }

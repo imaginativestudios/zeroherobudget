@@ -1,9 +1,9 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { checkCountry } from "../_shared/geo.ts";
-import { buildCors } from "../_shared/cors.ts";
+// Server handler for POST /api/geo-check. Runs only on the server.
+import { NO_STORE } from "./http.server";
+import { checkCountry } from "./geo.server";
 
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -13,4 +13,4 @@ serve(async (req) => {
     headers: { ...corsHeaders, "Content-Type": "application/json" },
     status: 200,
   });
-});
+}

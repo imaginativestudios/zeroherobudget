@@ -1,7 +1,6 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCors } from "../_shared/cors.ts";
-import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
+// Server handler for POST /api/faq-chat. Runs only on the server.
+import { NO_STORE, createClient, env } from "./http.server";
+import { callerIdentity, checkRateLimit, tooManyRequests } from "./rateLimit.server";
 
 const FAQ_KNOWLEDGE = `
 # Zero Hero FAQ Knowledge Base
@@ -230,8 +229,8 @@ Health, auto, renter's/homeowner's insurance protect against catastrophic losses
 Negotiate salary, credit card interest rates, medical bills, cable/internet, and insurance premiums. A single successful salary negotiation can add $100,000+ over a career. Most people never ask.
 `;
 
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -248,8 +247,8 @@ serve(async (req) => {
     }
 
     // Validate the JWT token
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const supabaseUrl = env("SUPABASE_URL")!;
+    const supabaseAnonKey = env("SUPABASE_PUBLISHABLE_KEY")!;
     
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } },
@@ -338,7 +337,7 @@ serve(async (req) => {
         ]
       : [{ role: "user", content: latest.content }];
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    const LOVABLE_API_KEY = env("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
       console.error("LOVABLE_API_KEY is not configured");
       return new Response(
@@ -424,4 +423,4 @@ ${FINANCIAL_KNOWLEDGE}`;
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
-});
+}

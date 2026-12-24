@@ -1,10 +1,9 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import Stripe from "https://esm.sh/stripe@18.5.0?dts";
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
-import { checkCountry } from "../_shared/geo.ts";
-import { buildCors, isAllowedOrigin } from "../_shared/cors.ts";
-import { confirmedEmail } from "../_shared/verifiedEmail.ts";
-import { decideCheckout, type PastSubscription } from "./eligibility.ts";
+// Server handler for POST /api/create-checkout. Runs only on the server.
+import { NO_STORE, createClient, env, isAllowedOrigin } from "./http.server";
+import { checkCountry } from "./geo.server";
+import { stripeClient, type CheckoutSessionParams } from "./stripe.server";
+import { confirmedEmail } from "./verifiedEmail";
+import { decideCheckout, type PastSubscription } from "./checkoutEligibility";
 
 // Inline pricing — defined here so we don't depend on Stripe-side Price IDs.
 // Amounts are in cents (USD).
@@ -15,19 +14,19 @@ const PRICING = {
 
 type PricingInterval = keyof typeof PRICING;
 
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   const supabaseClient = createClient(
-    Deno.env.get("SUPABASE_URL") ?? "",
-    Deno.env.get("SUPABASE_ANON_KEY") ?? ""
+    env("SUPABASE_URL") ?? "",
+    env("SUPABASE_PUBLISHABLE_KEY") ?? ""
   );
 
   try {
-    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    const stripeKey = env("STRIPE_SECRET_KEY");
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
 
     const authHeader = req.headers.get("Authorization");
@@ -59,7 +58,7 @@ serve(async (req) => {
       );
     }
 
-    const { interval } = await req.json();
+    const { interval } = (await req.json()) as { interval?: string };
     
     // Validate interval
     if (!interval || !PRICING[interval as PricingInterval]) {
@@ -68,7 +67,7 @@ serve(async (req) => {
 
     const plan = PRICING[interval as PricingInterval];
 
-    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+    const stripe = stripeClient(stripeKey);
     
     // One email can have several Stripe customers, so check them all.
     const customers = await stripe.customers.list({ email, limit: 100 });
@@ -99,9 +98,8 @@ serve(async (req) => {
     }
 
     // Create checkout session with inline price_data (no Stripe-side Price ID needed)
-    const sessionConfig: Stripe.Checkout.SessionCreateParams = {
-      customer: customerId,
-      customer_email: customerId ? undefined : email,
+    const sessionConfig: CheckoutSessionParams = {
+      ...(customerId ? { customer: customerId } : { customer_email: email }),
       line_items: [
         {
           price_data: {
@@ -126,7 +124,7 @@ serve(async (req) => {
     
     // Only add trial for customers who have never subscribed before
     if (decision.trial) {
-      sessionConfig.subscription_data!.trial_period_days = 7;
+      sessionConfig.subscription_data.trial_period_days = 7;
     }
     
     const session = await stripe.checkout.sessions.create(sessionConfig);
@@ -153,4 +151,4 @@ serve(async (req) => {
       status: 500,
     });
   }
-});
+}

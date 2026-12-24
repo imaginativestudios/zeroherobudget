@@ -8,18 +8,27 @@ import {
   Preview,
   Section,
   Text,
-} from 'npm:@react-email/components@0.0.22';
-import * as React from 'npm:react@18.3.1';
+} from "@react-email/components";
+import * as React from "react";
 
-interface WaitlistWelcomeEmailProps {
-  email: string;
-  confirmationUrl: string;
+interface HouseholdInviteEmailProps {
+  inviterName: string;
+  householdName: string;
+  inviteeEmail: string;
+  role: string;
+  inviteUrl: string;
 }
 
-export const WaitlistWelcomeEmail = ({ email, confirmationUrl }: WaitlistWelcomeEmailProps) => (
+export const HouseholdInviteEmail = ({
+  inviterName,
+  householdName,
+  inviteeEmail,
+  role,
+  inviteUrl,
+}: HouseholdInviteEmailProps) => (
   <Html>
     <Head />
-    <Preview>Confirm your Zero Hero waitlist signup</Preview>
+    <Preview>{inviterName} invited you to join {householdName} on Zero Hero</Preview>
     <Body style={main}>
       <Container style={container}>
         {/* Header with solid background */}
@@ -29,25 +38,43 @@ export const WaitlistWelcomeEmail = ({ email, confirmationUrl }: WaitlistWelcome
 
         {/* Main content */}
         <Section style={content}>
-          <Heading style={h2}>Confirm your email</Heading>
-
+          <Heading style={h2}>You're Invited</Heading>
+          
           <Text style={paragraph}>
-            We received a request to add {email} to the Zero Hero waitlist.
+            <strong>{inviterName}</strong> invited you to join "<strong>{householdName}</strong>" on Zero Hero as a <strong>{role}</strong>.
           </Text>
 
-          <Text style={paragraph}>
-            Click the button below within 24 hours to confirm your address and join the list.
-          </Text>
-
+          {/* Benefits Box */}
           <Section style={boxSection}>
-            <Button href={confirmationUrl} style={button}>Confirm my email</Button>
+            <Text style={listItem}>- Shared budgets and expense tracking</Text>
+            <Text style={listItem}>- Collaborative debt payoff planning</Text>
+            <Text style={listItem}>- Real-time financial insights</Text>
           </Section>
 
           <Text style={paragraph}>
-            If you did not request this, you can ignore this email. Your address will not be added to the list.
+            Click below to accept your invitation.
+          </Text>
+
+          {/* CTA Button */}
+          <Section style={buttonContainer}>
+            <Button style={button} href={inviteUrl}>
+              Accept Invitation
+            </Button>
+          </Section>
+
+          <Text style={smallText}>
+            Or copy and paste this link into your browser:
+            <br />
+            <span style={linkText}>{inviteUrl}</span>
           </Text>
 
           <Section style={divider} />
+
+          <Text style={paragraph}>
+            <em style={italic}>
+              This invitation expires in 7 days. If you didn't expect this, you can ignore this email.
+            </em>
+          </Text>
 
           <Text style={footer}>
             Questions? Reply to this email.
@@ -61,16 +88,13 @@ export const WaitlistWelcomeEmail = ({ email, confirmationUrl }: WaitlistWelcome
           <Text style={footerText}>
             © 2026 Zero Hero. From balances due to a more balanced you.
           </Text>
-          <Text style={footerText}>
-            Questions or want to leave the waitlist? Reply to this email.
-          </Text>
         </Section>
       </Container>
     </Body>
   </Html>
 );
 
-export default WaitlistWelcomeEmail;
+export default HouseholdInviteEmail;
 
 // Styles - clean, professional, no spam triggers
 const main = {
@@ -121,19 +145,10 @@ const paragraph = {
 };
 
 const boxSection = {
+  backgroundColor: '#f9fafb',
+  borderRadius: '6px',
+  padding: '20px 24px',
   margin: '24px 0',
-  textAlign: 'center' as const,
-};
-
-const button = {
-  backgroundColor: '#0D7377',
-  borderRadius: '8px',
-  color: '#ffffff',
-  display: 'inline-block',
-  fontSize: '16px',
-  fontWeight: 'bold',
-  padding: '14px 24px',
-  textDecoration: 'none',
 };
 
 const listItem = {
@@ -141,6 +156,41 @@ const listItem = {
   fontSize: '15px',
   lineHeight: '1.6',
   margin: '8px 0',
+};
+
+const buttonContainer = {
+  textAlign: 'center' as const,
+  margin: '32px 0',
+};
+
+const button = {
+  backgroundColor: '#0D7377',
+  borderRadius: '6px',
+  color: '#ffffff',
+  display: 'inline-block',
+  fontSize: '16px',
+  fontWeight: '600',
+  padding: '14px 32px',
+  textDecoration: 'none',
+  textAlign: 'center' as const,
+};
+
+const smallText = {
+  color: '#6B7280',
+  fontSize: '13px',
+  lineHeight: '1.6',
+  textAlign: 'center' as const,
+  margin: '16px 0',
+};
+
+const linkText = {
+  color: '#0D7377',
+  wordBreak: 'break-all' as const,
+};
+
+const italic = {
+  fontStyle: 'italic',
+  color: '#555555',
 };
 
 const divider = {

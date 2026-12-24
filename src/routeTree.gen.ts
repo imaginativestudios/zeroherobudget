@@ -50,13 +50,21 @@ import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminWaitlistRouteImport } from './routes/admin/waitlist'
 import { Route as ApiCategorizeTransactionRouteImport } from './routes/api/categorize-transaction'
 import { Route as ApiCheckSubscriptionRouteImport } from './routes/api/check-subscription'
+import { Route as ApiCreateCheckoutRouteImport } from './routes/api/create-checkout'
 import { Route as ApiCreateLinkTokenRouteImport } from './routes/api/create-link-token'
 import { Route as ApiCustomerPortalRouteImport } from './routes/api/customer-portal'
 import { Route as ApiDeleteAccountRouteImport } from './routes/api/delete-account'
 import { Route as ApiDraftBudgetRouteImport } from './routes/api/draft-budget'
 import { Route as ApiExchangePlaidTokenRouteImport } from './routes/api/exchange-plaid-token'
+import { Route as ApiFaqChatRouteImport } from './routes/api/faq-chat'
+import { Route as ApiGeoCheckRouteImport } from './routes/api/geo-check'
 import { Route as ApiMarkPlaidItemActiveRouteImport } from './routes/api/mark-plaid-item-active'
+import { Route as ApiRedeemBetaCodeRouteImport } from './routes/api/redeem-beta-code'
 import { Route as ApiRemovePlaidItemRouteImport } from './routes/api/remove-plaid-item'
+import { Route as ApiSendDeletionCodeRouteImport } from './routes/api/send-deletion-code'
+import { Route as ApiSendInvitationRouteImport } from './routes/api/send-invitation'
+import { Route as ApiSendSignupWelcomeRouteImport } from './routes/api/send-signup-welcome'
+import { Route as ApiSubscribeWaitlistRouteImport } from './routes/api/subscribe-waitlist'
 import { Route as ApiVerifyDeletionCodeRouteImport } from './routes/api/verify-deletion-code'
 import { Route as InternalComingSoonRouteImport } from './routes/internal/coming-soon'
 import { Route as InternalJoinBetaRouteImport } from './routes/internal/join-beta'
@@ -73,7 +81,6 @@ import { Route as AppReportsExpensesRouteImport } from './routes/_app/reports/ex
 import { Route as AppReportsIncomeRouteImport } from './routes/_app/reports/income'
 import { Route as AppReportsNetWorthRouteImport } from './routes/_app/reports/net-worth'
 import { Route as AppReportsSubscriptionsRouteImport } from './routes/_app/reports/subscriptions'
-import { Route as ApiPublicIpProbeRouteImport } from './routes/api/public/ip-probe'
 import { Route as InternalStyleGuideColorsRouteImport } from './routes/internal/style-guide/colors'
 import { Route as InternalStyleGuideIconsRouteImport } from './routes/internal/style-guide/icons'
 
@@ -282,6 +289,11 @@ const ApiCheckSubscriptionRoute = ApiCheckSubscriptionRouteImport.update({
   path: '/api/check-subscription',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCreateCheckoutRoute = ApiCreateCheckoutRouteImport.update({
+  id: '/api/create-checkout',
+  path: '/api/create-checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCreateLinkTokenRoute = ApiCreateLinkTokenRouteImport.update({
   id: '/api/create-link-token',
   path: '/api/create-link-token',
@@ -307,14 +319,49 @@ const ApiExchangePlaidTokenRoute = ApiExchangePlaidTokenRouteImport.update({
   path: '/api/exchange-plaid-token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFaqChatRoute = ApiFaqChatRouteImport.update({
+  id: '/api/faq-chat',
+  path: '/api/faq-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGeoCheckRoute = ApiGeoCheckRouteImport.update({
+  id: '/api/geo-check',
+  path: '/api/geo-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiMarkPlaidItemActiveRoute = ApiMarkPlaidItemActiveRouteImport.update({
   id: '/api/mark-plaid-item-active',
   path: '/api/mark-plaid-item-active',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRedeemBetaCodeRoute = ApiRedeemBetaCodeRouteImport.update({
+  id: '/api/redeem-beta-code',
+  path: '/api/redeem-beta-code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiRemovePlaidItemRoute = ApiRemovePlaidItemRouteImport.update({
   id: '/api/remove-plaid-item',
   path: '/api/remove-plaid-item',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSendDeletionCodeRoute = ApiSendDeletionCodeRouteImport.update({
+  id: '/api/send-deletion-code',
+  path: '/api/send-deletion-code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSendInvitationRoute = ApiSendInvitationRouteImport.update({
+  id: '/api/send-invitation',
+  path: '/api/send-invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSendSignupWelcomeRoute = ApiSendSignupWelcomeRouteImport.update({
+  id: '/api/send-signup-welcome',
+  path: '/api/send-signup-welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSubscribeWaitlistRoute = ApiSubscribeWaitlistRouteImport.update({
+  id: '/api/subscribe-waitlist',
+  path: '/api/subscribe-waitlist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiVerifyDeletionCodeRoute = ApiVerifyDeletionCodeRouteImport.update({
@@ -397,11 +444,6 @@ const AppReportsSubscriptionsRoute = AppReportsSubscriptionsRouteImport.update({
   path: '/reports/subscriptions',
   getParentRoute: () => AppRoute,
 } as any)
-const ApiPublicIpProbeRoute = ApiPublicIpProbeRouteImport.update({
-  id: '/api/public/ip-probe',
-  path: '/api/public/ip-probe',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const InternalStyleGuideColorsRoute =
   InternalStyleGuideColorsRouteImport.update({
     id: '/internal/style-guide/colors',
@@ -454,13 +496,21 @@ export interface FileRoutesByFullPath {
   '/admin/waitlist': typeof AdminWaitlistRoute
   '/api/categorize-transaction': typeof ApiCategorizeTransactionRoute
   '/api/check-subscription': typeof ApiCheckSubscriptionRoute
+  '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/create-link-token': typeof ApiCreateLinkTokenRoute
   '/api/customer-portal': typeof ApiCustomerPortalRoute
   '/api/delete-account': typeof ApiDeleteAccountRoute
   '/api/draft-budget': typeof ApiDraftBudgetRoute
   '/api/exchange-plaid-token': typeof ApiExchangePlaidTokenRoute
+  '/api/faq-chat': typeof ApiFaqChatRoute
+  '/api/geo-check': typeof ApiGeoCheckRoute
   '/api/mark-plaid-item-active': typeof ApiMarkPlaidItemActiveRoute
+  '/api/redeem-beta-code': typeof ApiRedeemBetaCodeRoute
   '/api/remove-plaid-item': typeof ApiRemovePlaidItemRoute
+  '/api/send-deletion-code': typeof ApiSendDeletionCodeRoute
+  '/api/send-invitation': typeof ApiSendInvitationRoute
+  '/api/send-signup-welcome': typeof ApiSendSignupWelcomeRoute
+  '/api/subscribe-waitlist': typeof ApiSubscribeWaitlistRoute
   '/api/verify-deletion-code': typeof ApiVerifyDeletionCodeRoute
   '/internal/coming-soon': typeof InternalComingSoonRoute
   '/internal/join-beta': typeof InternalJoinBetaRoute
@@ -476,7 +526,6 @@ export interface FileRoutesByFullPath {
   '/reports/income': typeof AppReportsIncomeRoute
   '/reports/net-worth': typeof AppReportsNetWorthRoute
   '/reports/subscriptions': typeof AppReportsSubscriptionsRoute
-  '/api/public/ip-probe': typeof ApiPublicIpProbeRoute
   '/internal/style-guide/colors': typeof InternalStyleGuideColorsRoute
   '/internal/style-guide/icons': typeof InternalStyleGuideIconsRoute
   '/learn/': typeof AppLearnIndexRoute
@@ -522,13 +571,21 @@ export interface FileRoutesByTo {
   '/admin/waitlist': typeof AdminWaitlistRoute
   '/api/categorize-transaction': typeof ApiCategorizeTransactionRoute
   '/api/check-subscription': typeof ApiCheckSubscriptionRoute
+  '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/create-link-token': typeof ApiCreateLinkTokenRoute
   '/api/customer-portal': typeof ApiCustomerPortalRoute
   '/api/delete-account': typeof ApiDeleteAccountRoute
   '/api/draft-budget': typeof ApiDraftBudgetRoute
   '/api/exchange-plaid-token': typeof ApiExchangePlaidTokenRoute
+  '/api/faq-chat': typeof ApiFaqChatRoute
+  '/api/geo-check': typeof ApiGeoCheckRoute
   '/api/mark-plaid-item-active': typeof ApiMarkPlaidItemActiveRoute
+  '/api/redeem-beta-code': typeof ApiRedeemBetaCodeRoute
   '/api/remove-plaid-item': typeof ApiRemovePlaidItemRoute
+  '/api/send-deletion-code': typeof ApiSendDeletionCodeRoute
+  '/api/send-invitation': typeof ApiSendInvitationRoute
+  '/api/send-signup-welcome': typeof ApiSendSignupWelcomeRoute
+  '/api/subscribe-waitlist': typeof ApiSubscribeWaitlistRoute
   '/api/verify-deletion-code': typeof ApiVerifyDeletionCodeRoute
   '/internal/coming-soon': typeof InternalComingSoonRoute
   '/internal/join-beta': typeof InternalJoinBetaRoute
@@ -544,7 +601,6 @@ export interface FileRoutesByTo {
   '/reports/income': typeof AppReportsIncomeRoute
   '/reports/net-worth': typeof AppReportsNetWorthRoute
   '/reports/subscriptions': typeof AppReportsSubscriptionsRoute
-  '/api/public/ip-probe': typeof ApiPublicIpProbeRoute
   '/internal/style-guide/colors': typeof InternalStyleGuideColorsRoute
   '/internal/style-guide/icons': typeof InternalStyleGuideIconsRoute
   '/learn': typeof AppLearnIndexRoute
@@ -592,13 +648,21 @@ export interface FileRoutesById {
   '/admin/waitlist': typeof AdminWaitlistRoute
   '/api/categorize-transaction': typeof ApiCategorizeTransactionRoute
   '/api/check-subscription': typeof ApiCheckSubscriptionRoute
+  '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/create-link-token': typeof ApiCreateLinkTokenRoute
   '/api/customer-portal': typeof ApiCustomerPortalRoute
   '/api/delete-account': typeof ApiDeleteAccountRoute
   '/api/draft-budget': typeof ApiDraftBudgetRoute
   '/api/exchange-plaid-token': typeof ApiExchangePlaidTokenRoute
+  '/api/faq-chat': typeof ApiFaqChatRoute
+  '/api/geo-check': typeof ApiGeoCheckRoute
   '/api/mark-plaid-item-active': typeof ApiMarkPlaidItemActiveRoute
+  '/api/redeem-beta-code': typeof ApiRedeemBetaCodeRoute
   '/api/remove-plaid-item': typeof ApiRemovePlaidItemRoute
+  '/api/send-deletion-code': typeof ApiSendDeletionCodeRoute
+  '/api/send-invitation': typeof ApiSendInvitationRoute
+  '/api/send-signup-welcome': typeof ApiSendSignupWelcomeRoute
+  '/api/subscribe-waitlist': typeof ApiSubscribeWaitlistRoute
   '/api/verify-deletion-code': typeof ApiVerifyDeletionCodeRoute
   '/internal/coming-soon': typeof InternalComingSoonRoute
   '/internal/join-beta': typeof InternalJoinBetaRoute
@@ -614,7 +678,6 @@ export interface FileRoutesById {
   '/_app/reports/income': typeof AppReportsIncomeRoute
   '/_app/reports/net-worth': typeof AppReportsNetWorthRoute
   '/_app/reports/subscriptions': typeof AppReportsSubscriptionsRoute
-  '/api/public/ip-probe': typeof ApiPublicIpProbeRoute
   '/internal/style-guide/colors': typeof InternalStyleGuideColorsRoute
   '/internal/style-guide/icons': typeof InternalStyleGuideIconsRoute
   '/_app/learn/': typeof AppLearnIndexRoute
@@ -662,13 +725,21 @@ export interface FileRouteTypes {
     | '/admin/waitlist'
     | '/api/categorize-transaction'
     | '/api/check-subscription'
+    | '/api/create-checkout'
     | '/api/create-link-token'
     | '/api/customer-portal'
     | '/api/delete-account'
     | '/api/draft-budget'
     | '/api/exchange-plaid-token'
+    | '/api/faq-chat'
+    | '/api/geo-check'
     | '/api/mark-plaid-item-active'
+    | '/api/redeem-beta-code'
     | '/api/remove-plaid-item'
+    | '/api/send-deletion-code'
+    | '/api/send-invitation'
+    | '/api/send-signup-welcome'
+    | '/api/subscribe-waitlist'
     | '/api/verify-deletion-code'
     | '/internal/coming-soon'
     | '/internal/join-beta'
@@ -684,7 +755,6 @@ export interface FileRouteTypes {
     | '/reports/income'
     | '/reports/net-worth'
     | '/reports/subscriptions'
-    | '/api/public/ip-probe'
     | '/internal/style-guide/colors'
     | '/internal/style-guide/icons'
     | '/learn/'
@@ -730,13 +800,21 @@ export interface FileRouteTypes {
     | '/admin/waitlist'
     | '/api/categorize-transaction'
     | '/api/check-subscription'
+    | '/api/create-checkout'
     | '/api/create-link-token'
     | '/api/customer-portal'
     | '/api/delete-account'
     | '/api/draft-budget'
     | '/api/exchange-plaid-token'
+    | '/api/faq-chat'
+    | '/api/geo-check'
     | '/api/mark-plaid-item-active'
+    | '/api/redeem-beta-code'
     | '/api/remove-plaid-item'
+    | '/api/send-deletion-code'
+    | '/api/send-invitation'
+    | '/api/send-signup-welcome'
+    | '/api/subscribe-waitlist'
     | '/api/verify-deletion-code'
     | '/internal/coming-soon'
     | '/internal/join-beta'
@@ -752,7 +830,6 @@ export interface FileRouteTypes {
     | '/reports/income'
     | '/reports/net-worth'
     | '/reports/subscriptions'
-    | '/api/public/ip-probe'
     | '/internal/style-guide/colors'
     | '/internal/style-guide/icons'
     | '/learn'
@@ -799,13 +876,21 @@ export interface FileRouteTypes {
     | '/admin/waitlist'
     | '/api/categorize-transaction'
     | '/api/check-subscription'
+    | '/api/create-checkout'
     | '/api/create-link-token'
     | '/api/customer-portal'
     | '/api/delete-account'
     | '/api/draft-budget'
     | '/api/exchange-plaid-token'
+    | '/api/faq-chat'
+    | '/api/geo-check'
     | '/api/mark-plaid-item-active'
+    | '/api/redeem-beta-code'
     | '/api/remove-plaid-item'
+    | '/api/send-deletion-code'
+    | '/api/send-invitation'
+    | '/api/send-signup-welcome'
+    | '/api/subscribe-waitlist'
     | '/api/verify-deletion-code'
     | '/internal/coming-soon'
     | '/internal/join-beta'
@@ -821,7 +906,6 @@ export interface FileRouteTypes {
     | '/_app/reports/income'
     | '/_app/reports/net-worth'
     | '/_app/reports/subscriptions'
-    | '/api/public/ip-probe'
     | '/internal/style-guide/colors'
     | '/internal/style-guide/icons'
     | '/_app/learn/'
@@ -855,13 +939,21 @@ export interface RootRouteChildren {
   AdminWaitlistRoute: typeof AdminWaitlistRoute
   ApiCategorizeTransactionRoute: typeof ApiCategorizeTransactionRoute
   ApiCheckSubscriptionRoute: typeof ApiCheckSubscriptionRoute
+  ApiCreateCheckoutRoute: typeof ApiCreateCheckoutRoute
   ApiCreateLinkTokenRoute: typeof ApiCreateLinkTokenRoute
   ApiCustomerPortalRoute: typeof ApiCustomerPortalRoute
   ApiDeleteAccountRoute: typeof ApiDeleteAccountRoute
   ApiDraftBudgetRoute: typeof ApiDraftBudgetRoute
   ApiExchangePlaidTokenRoute: typeof ApiExchangePlaidTokenRoute
+  ApiFaqChatRoute: typeof ApiFaqChatRoute
+  ApiGeoCheckRoute: typeof ApiGeoCheckRoute
   ApiMarkPlaidItemActiveRoute: typeof ApiMarkPlaidItemActiveRoute
+  ApiRedeemBetaCodeRoute: typeof ApiRedeemBetaCodeRoute
   ApiRemovePlaidItemRoute: typeof ApiRemovePlaidItemRoute
+  ApiSendDeletionCodeRoute: typeof ApiSendDeletionCodeRoute
+  ApiSendInvitationRoute: typeof ApiSendInvitationRoute
+  ApiSendSignupWelcomeRoute: typeof ApiSendSignupWelcomeRoute
+  ApiSubscribeWaitlistRoute: typeof ApiSubscribeWaitlistRoute
   ApiVerifyDeletionCodeRoute: typeof ApiVerifyDeletionCodeRoute
   InternalComingSoonRoute: typeof InternalComingSoonRoute
   InternalJoinBetaRoute: typeof InternalJoinBetaRoute
@@ -872,7 +964,6 @@ export interface RootRouteChildren {
   StyleGuideColorsRoute: typeof StyleGuideColorsRoute
   StyleGuideIconsRoute: typeof StyleGuideIconsRoute
   AdminIndexRoute: typeof AdminIndexRoute
-  ApiPublicIpProbeRoute: typeof ApiPublicIpProbeRoute
   InternalStyleGuideColorsRoute: typeof InternalStyleGuideColorsRoute
   InternalStyleGuideIconsRoute: typeof InternalStyleGuideIconsRoute
 }
@@ -1166,6 +1257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCheckSubscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/create-checkout': {
+      id: '/api/create-checkout'
+      path: '/api/create-checkout'
+      fullPath: '/api/create-checkout'
+      preLoaderRoute: typeof ApiCreateCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/create-link-token': {
       id: '/api/create-link-token'
       path: '/api/create-link-token'
@@ -1201,6 +1299,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiExchangePlaidTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/faq-chat': {
+      id: '/api/faq-chat'
+      path: '/api/faq-chat'
+      fullPath: '/api/faq-chat'
+      preLoaderRoute: typeof ApiFaqChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/geo-check': {
+      id: '/api/geo-check'
+      path: '/api/geo-check'
+      fullPath: '/api/geo-check'
+      preLoaderRoute: typeof ApiGeoCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/mark-plaid-item-active': {
       id: '/api/mark-plaid-item-active'
       path: '/api/mark-plaid-item-active'
@@ -1208,11 +1320,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMarkPlaidItemActiveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/redeem-beta-code': {
+      id: '/api/redeem-beta-code'
+      path: '/api/redeem-beta-code'
+      fullPath: '/api/redeem-beta-code'
+      preLoaderRoute: typeof ApiRedeemBetaCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/remove-plaid-item': {
       id: '/api/remove-plaid-item'
       path: '/api/remove-plaid-item'
       fullPath: '/api/remove-plaid-item'
       preLoaderRoute: typeof ApiRemovePlaidItemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/send-deletion-code': {
+      id: '/api/send-deletion-code'
+      path: '/api/send-deletion-code'
+      fullPath: '/api/send-deletion-code'
+      preLoaderRoute: typeof ApiSendDeletionCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/send-invitation': {
+      id: '/api/send-invitation'
+      path: '/api/send-invitation'
+      fullPath: '/api/send-invitation'
+      preLoaderRoute: typeof ApiSendInvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/send-signup-welcome': {
+      id: '/api/send-signup-welcome'
+      path: '/api/send-signup-welcome'
+      fullPath: '/api/send-signup-welcome'
+      preLoaderRoute: typeof ApiSendSignupWelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/subscribe-waitlist': {
+      id: '/api/subscribe-waitlist'
+      path: '/api/subscribe-waitlist'
+      fullPath: '/api/subscribe-waitlist'
+      preLoaderRoute: typeof ApiSubscribeWaitlistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/verify-deletion-code': {
@@ -1327,13 +1474,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppReportsSubscriptionsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/api/public/ip-probe': {
-      id: '/api/public/ip-probe'
-      path: '/api/public/ip-probe'
-      fullPath: '/api/public/ip-probe'
-      preLoaderRoute: typeof ApiPublicIpProbeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/internal/style-guide/colors': {
       id: '/internal/style-guide/colors'
       path: '/internal/style-guide/colors'
@@ -1428,13 +1568,21 @@ const rootRouteChildren: RootRouteChildren = {
   AdminWaitlistRoute: AdminWaitlistRoute,
   ApiCategorizeTransactionRoute: ApiCategorizeTransactionRoute,
   ApiCheckSubscriptionRoute: ApiCheckSubscriptionRoute,
+  ApiCreateCheckoutRoute: ApiCreateCheckoutRoute,
   ApiCreateLinkTokenRoute: ApiCreateLinkTokenRoute,
   ApiCustomerPortalRoute: ApiCustomerPortalRoute,
   ApiDeleteAccountRoute: ApiDeleteAccountRoute,
   ApiDraftBudgetRoute: ApiDraftBudgetRoute,
   ApiExchangePlaidTokenRoute: ApiExchangePlaidTokenRoute,
+  ApiFaqChatRoute: ApiFaqChatRoute,
+  ApiGeoCheckRoute: ApiGeoCheckRoute,
   ApiMarkPlaidItemActiveRoute: ApiMarkPlaidItemActiveRoute,
+  ApiRedeemBetaCodeRoute: ApiRedeemBetaCodeRoute,
   ApiRemovePlaidItemRoute: ApiRemovePlaidItemRoute,
+  ApiSendDeletionCodeRoute: ApiSendDeletionCodeRoute,
+  ApiSendInvitationRoute: ApiSendInvitationRoute,
+  ApiSendSignupWelcomeRoute: ApiSendSignupWelcomeRoute,
+  ApiSubscribeWaitlistRoute: ApiSubscribeWaitlistRoute,
   ApiVerifyDeletionCodeRoute: ApiVerifyDeletionCodeRoute,
   InternalComingSoonRoute: InternalComingSoonRoute,
   InternalJoinBetaRoute: InternalJoinBetaRoute,
@@ -1445,7 +1593,6 @@ const rootRouteChildren: RootRouteChildren = {
   StyleGuideColorsRoute: StyleGuideColorsRoute,
   StyleGuideIconsRoute: StyleGuideIconsRoute,
   AdminIndexRoute: AdminIndexRoute,
-  ApiPublicIpProbeRoute: ApiPublicIpProbeRoute,
   InternalStyleGuideColorsRoute: InternalStyleGuideColorsRoute,
   InternalStyleGuideIconsRoute: InternalStyleGuideIconsRoute,
 }

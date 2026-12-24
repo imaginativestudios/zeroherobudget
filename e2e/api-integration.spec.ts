@@ -35,7 +35,7 @@ test.describe('API Integration - Edge Functions', () => {
 
   test('create-checkout endpoint responds', async ({ page }) => {
     // Browser routing intercepts this request; never contact live billing.
-    await page.route('**/functions/v1/create-checkout', route => route.fulfill({
+    await page.route('**/api/create-checkout', route => route.fulfill({
       status: 401,
       contentType: 'application/json',
       body: JSON.stringify({ error: 'Unauthorized' }),
@@ -43,7 +43,7 @@ test.describe('API Integration - Edge Functions', () => {
     await page.goto('/');
     const status = await page.evaluate(async () => {
       const response = await fetch(
-      'https://ukpejgrghpewwdfztryg.supabase.co/functions/v1/create-checkout',
+      '/api/create-checkout',
       {
         method: 'POST',
         headers: {
@@ -58,7 +58,7 @@ test.describe('API Integration - Edge Functions', () => {
 
   test('faq-chat endpoint responds', async ({ request }) => {
     const response = await request.post(
-      'https://ukpejgrghpewwdfztryg.supabase.co/functions/v1/faq-chat',
+      '/api/faq-chat',
       {
         headers: {
           'Content-Type': 'application/json',

@@ -35,7 +35,7 @@ test.describe('Subscription Flow', () => {
   test('free plan is available without checkout', async ({ page }) => {
     let checkoutRequests = 0;
     page.on('request', request => {
-      if (request.url().includes('/functions/v1/create-checkout')) checkoutRequests++;
+      if (request.url().includes('/api/create-checkout')) checkoutRequests++;
     });
     await page.goto('/pricing');
     await page.getByRole('button', { name: 'Start free', exact: true }).click();

@@ -3,6 +3,7 @@ import Stripe from "https://esm.sh/stripe@18.5.0?dts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { checkCountry } from "../_shared/geo.ts";
 import { buildCors, isAllowedOrigin } from "../_shared/cors.ts";
+import { confirmedEmail } from "../_shared/verifiedEmail.ts";
 import { decideCheckout, type PastSubscription } from "./eligibility.ts";
 
 // Inline pricing — defined here so we don't depend on Stripe-side Price IDs.
@@ -39,6 +40,16 @@ serve(async (req) => {
     const user = userData.user;
     if (!user?.email) throw new Error("User not authenticated or email not available");
 
+    // Stripe customers are matched by email, so only a confirmed address may
+    // reach an existing customer's checkout or billing portal.
+    const email = confirmedEmail(user);
+    if (!email) {
+      return new Response(
+        JSON.stringify({ error: "Please confirm your email address before subscribing.", code: "EMAIL_NOT_CONFIRMED" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 403 }
+      );
+    }
+
     // Geo-gate: Zero Hero is currently US-only.
     const geo = await checkCountry(req);
     if (!geo.allowed) {
@@ -60,7 +71,7 @@ serve(async (req) => {
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     
     // One email can have several Stripe customers, so check them all.
-    const customers = await stripe.customers.list({ email: user.email, limit: 100 });
+    const customers = await stripe.customers.list({ email, limit: 100 });
     const customerId: string | undefined = customers.data[0]?.id;
     const subscriptions: PastSubscription[] = [];
     for (const customer of customers.data) {
@@ -90,7 +101,7 @@ serve(async (req) => {
     // Create checkout session with inline price_data (no Stripe-side Price ID needed)
     const sessionConfig: Stripe.Checkout.SessionCreateParams = {
       customer: customerId,
-      customer_email: customerId ? undefined : user.email,
+      customer_email: customerId ? undefined : email,
       line_items: [
         {
           price_data: {

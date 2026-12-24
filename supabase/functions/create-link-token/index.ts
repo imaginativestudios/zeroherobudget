@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
 
     // New links and reconnections both require an active/trialing subscription
     // (or beta access); update mode must never bypass the entitlement check.
-    const allowed = await hasBankLinkingAccess(userId, userData.user.email ?? null);
+    const allowed = await hasBankLinkingAccess(userId, userData.user);
     if (!allowed) {
       return new Response(JSON.stringify({ error: "subscription_required" }), {
         status: 402,

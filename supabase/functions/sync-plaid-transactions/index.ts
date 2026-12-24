@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
       const { data: userData, error: userErr } = await supabaseAuth.auth.getUser();
       if (userErr || !userData?.user) return jsonError(401, "Unauthorized");
       userIdFilter = userData.user.id;
-      if (!(await hasBankLinkingAccess(userIdFilter, userData.user.email ?? null))) {
+      if (!(await hasBankLinkingAccess(userIdFilter, userData.user))) {
         return jsonError(402, "subscription_required");
       }
     }
@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
           const { data: ownerData, error: ownerError } = await supabaseAdmin.auth.admin.getUserById(item.user_id);
           if (ownerError) console.error("Scheduled sync access lookup failed");
           allowed = !ownerError && !!ownerData.user
-            ? await hasBankLinkingAccess(item.user_id, ownerData.user.email ?? null)
+            ? await hasBankLinkingAccess(item.user_id, ownerData.user)
             : false;
           scheduledAccess.set(item.user_id, allowed);
         }

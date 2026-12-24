@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
 
     // Token exchange spends Plaid resources and creates a live connection, so
     // enforce the same paid or beta entitlement as link creation and sync.
-    const allowed = await hasBankLinkingAccess(userId, userData.user.email ?? null);
+    const allowed = await hasBankLinkingAccess(userId, userData.user);
     if (!allowed) return jsonError(402, "subscription_required");
 
     // Service role client (writes plaid_items / accounts)

@@ -23,7 +23,7 @@ Deno.serve(async (req) => {
     );
     const { data: userData, error: userErr } = await supabaseAuth.auth.getUser();
     if (userErr || !userData?.user) return json(401, { error: "Unauthorized" });
-    if (!(await hasBankLinkingAccess(userData.user.id, userData.user.email ?? null))) {
+    if (!(await hasBankLinkingAccess(userData.user.id, userData.user))) {
       return json(402, { error: "subscription_required" });
     }
 

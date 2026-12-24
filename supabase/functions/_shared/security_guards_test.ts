@@ -234,3 +234,34 @@ Deno.test("signup welcome email is rate limited per account before the send is c
   assert(claim > limit, "rate limit runs before the one-time claim");
   assertStringIncludes(source.slice(limit, claim), "callerIdentity(req, user.id)");
 });
+
+Deno.test("an unconfirmed email never counts as the account's email", async () => {
+  const { confirmedEmail } = await import("./verifiedEmail.ts");
+  assert(confirmedEmail({ email: "a@example.com", email_confirmed_at: "2026-12-01T00:00:00Z" }) === "a@example.com");
+  assert(confirmedEmail({ email: "a@example.com", email_confirmed_at: null }) === null);
+  assert(confirmedEmail({ email: "a@example.com" }) === null);
+  assert(confirmedEmail({ email: null, email_confirmed_at: "2026-12-01T00:00:00Z" }) === null);
+  assert(confirmedEmail(null) === null);
+});
+
+Deno.test("billing and bank access match Stripe customers only by a confirmed email", async () => {
+  for (const path of ["create-checkout/index.ts", "customer-portal/index.ts"]) {
+    const source = await read(path);
+    const confirmed = source.indexOf("confirmedEmail(user)");
+    const lookup = source.indexOf("stripe.customers.list(");
+    assert(confirmed >= 0, `${path} checks the confirmed email`);
+    assert(lookup > confirmed, `${path} checks before the customer lookup`);
+    assertStringIncludes(source.slice(confirmed, lookup), "EMAIL_NOT_CONFIRMED");
+    assertFalse(source.includes("email: user.email"));
+  }
+  const access = await read("_shared/bankAccess.ts");
+  assert(access.indexOf("confirmedEmail(user)") < access.indexOf("stripe.customers.list("));
+  for (const path of [
+    "create-link-token/index.ts",
+    "exchange-plaid-token/index.ts",
+    "mark-plaid-item-active/index.ts",
+    "sync-plaid-transactions/index.ts",
+  ]) {
+    assertFalse((await read(path)).includes(".email ?? null"), `${path} passes the auth user, not a bare email`);
+  }
+});

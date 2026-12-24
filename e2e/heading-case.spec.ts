@@ -12,7 +12,7 @@ import { offendingWords } from './fixtures/heading-case';
  */
 test.setTimeout(180_000);
 
-const PUBLIC = ['/', '/pricing', '/help', '/legal', '/data-privacy', '/privacy', '/terms', '/debt-payoff-calculator'];
+const PUBLIC = ['/', '/pricing', '/help', '/legal', '/data-privacy', '/privacy', '/terms', '/debt-payoff-calculator', '/articles', '/learn/how-i-paid-off-75k'];
 const APP = ['/dashboard', '/budgets', '/debts', '/transactions', '/accounts', '/wealth',
              '/reports/net-worth', '/reports/income', '/data', '/account', '/journey', '/achievements'];
 

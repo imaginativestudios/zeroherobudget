@@ -23,6 +23,7 @@ import { HouseholdViewProvider } from "@/contexts/HouseholdViewContext";
 import { BehavioralTriggerProvider } from "@/contexts/BehavioralTriggerContext";
 import { useLocation } from "@/lib/router-compat";
 import { publicRouteHead } from "@/lib/publicRouteHead";
+import { founderArticleSchema } from "@/lib/articles";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import NotFound from "@/pages/NotFound";
 import appCss from "../styles.css?url";
@@ -59,6 +60,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // Pages render in the browser, so only this head runs on the server: it picks the
     // title, description and URL for the page being requested.
     head: ({ matches }) => {
+      const isFounderArticle = matches[matches.length - 1]?.pathname === "/learn/how-i-paid-off-75k";
       const {
         title: TITLE,
         description: DESCRIPTION,
@@ -80,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           { name: "author", content: "Zero Hero" },
           { name: "application-name", content: "Zero Hero" },
           { name: "theme-color", content: "#0D7377" },
-          { property: "og:type", content: "website" },
+          { property: "og:type", content: isFounderArticle ? "article" : "website" },
           { property: "og:url", content: URL },
           { property: "og:site_name", content: "Zero Hero" },
           { property: "og:title", content: TITLE },
@@ -133,7 +135,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             href: "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap",
           },
         ],
-        scripts: [{ type: "application/ld+json", children: STRUCTURED_DATA }],
+        scripts: [
+          { type: "application/ld+json", children: STRUCTURED_DATA },
+          ...(isFounderArticle ? [{ type: "application/ld+json", children: JSON.stringify(founderArticleSchema) }] : []),
+        ],
       };
     },
     // The app keeps its data in the browser (saved budgets, demo data, sign-in), so pages render
@@ -171,6 +176,8 @@ const INDEXED_PATHS = [
   "/data-privacy",
   "/debt-payoff-calculator",
   "/learn/debt-strategies",
+  "/articles",
+  "/learn/how-i-paid-off-75k",
 ];
 
 function RouteIndexing() {

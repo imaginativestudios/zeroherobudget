@@ -28,6 +28,14 @@ export const PUBLIC_ROUTE_META = {
     title: 'Debt Snowball vs. Debt Avalanche: Which Strategy Is Your Path to Freedom? | Zero Hero',
     description: 'Compare debt snowball and avalanche: smallest balance or highest interest first, payment rollover, and how to choose a plan you can keep. Try the free calculator.',
   },
+  '/articles': {
+    title: 'Articles on Paying Off Debt | Zero Hero',
+    description: "Plain-language guides and real stories about paying off debt, from snowball vs. avalanche to how Zero Hero's founder paid off $75K.",
+  },
+  '/learn/how-i-paid-off-75k': {
+    title: 'How I Paid Off $75K of Debt in Four Years | Zero Hero',
+    description: "Zero Hero's founder on closing her business, taking a library job, shooting weddings on weekends and paying off more than $75K in four years.",
+  },
   '/data-privacy': {
     title: 'Data Privacy FAQ — Zero Hero',
     description: 'Learn how Zero Hero stores and protects your financial data, what syncs with your account, what stays in your browser, and how deletion works.',

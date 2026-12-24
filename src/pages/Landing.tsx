@@ -513,6 +513,9 @@ export default function Landing() {
                 <Link to="/learn/debt-strategies" className="hover:text-foreground transition-colors">
                   Snowball vs. avalanche
                 </Link>
+                <Link to="/articles" className="hover:text-foreground transition-colors">
+                  Articles
+                </Link>
                 <Link to="/pricing" className="hover:text-foreground transition-colors">
                   Pricing
                 </Link>

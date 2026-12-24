@@ -13,7 +13,7 @@ import { waitForFonts } from './fixtures/layout.fixture';
 test.setTimeout(300_000);
 
 const PUBLIC = ['/', '/pricing', '/help', '/legal', '/debt-payoff-calculator', '/onboarding?canceled=true', '/auth',
-                '/onboarding', '/privacy', '/terms', '/data-privacy', '/learn/debt-strategies', '/checkout-success'];
+                '/onboarding', '/privacy', '/terms', '/data-privacy', '/learn/debt-strategies', '/articles', '/learn/how-i-paid-off-75k', '/checkout-success'];
 const APP = ['/dashboard', '/budgets', '/debts', '/transactions', '/accounts', '/wealth',
              '/reports/net-worth', '/reports/income', '/reports/expenses', '/data', '/account', '/journey',
              '/household', '/subscriptions', '/achievements', '/learn', '/reports/available', '/reports/subscriptions'];

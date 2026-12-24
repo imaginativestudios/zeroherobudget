@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
@@ -52,6 +53,7 @@ import { Route as InternalJoinBetaRouteImport } from './routes/internal/join-bet
 import { Route as InternalSitemapRouteImport } from './routes/internal/sitemap'
 import { Route as InternalUnavailableRouteImport } from './routes/internal/unavailable'
 import { Route as LearnDebtStrategiesRouteImport } from './routes/learn/debt-strategies'
+import { Route as LearnHowIPaidOff75kRouteImport } from './routes/learn/how-i-paid-off-75k'
 import { Route as StyleGuideColorsRouteImport } from './routes/style-guide/colors'
 import { Route as StyleGuideIconsRouteImport } from './routes/style-guide/icons'
 import { Route as AppLearnIndexRouteImport } from './routes/_app/learn/index'
@@ -71,6 +73,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AppRoute = AppRouteImport.update({
   id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesRoute = ArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -278,6 +285,11 @@ const LearnDebtStrategiesRoute = LearnDebtStrategiesRouteImport.update({
   path: '/learn/debt-strategies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnHowIPaidOff75kRoute = LearnHowIPaidOff75kRouteImport.update({
+  id: '/learn/how-i-paid-off-75k',
+  path: '/learn/how-i-paid-off-75k',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StyleGuideColorsRoute = StyleGuideColorsRouteImport.update({
   id: '/style-guide/colors',
   path: '/style-guide/colors',
@@ -337,6 +349,7 @@ const InternalStyleGuideIconsRoute = InternalStyleGuideIconsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/articles': typeof ArticlesRoute
   '/auth': typeof AuthRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/data-privacy': typeof DataPrivacyRoute
@@ -377,6 +390,7 @@ export interface FileRoutesByFullPath {
   '/internal/sitemap': typeof InternalSitemapRoute
   '/internal/unavailable': typeof InternalUnavailableRoute
   '/learn/debt-strategies': typeof LearnDebtStrategiesRoute
+  '/learn/how-i-paid-off-75k': typeof LearnHowIPaidOff75kRoute
   '/style-guide/colors': typeof StyleGuideColorsRoute
   '/style-guide/icons': typeof StyleGuideIconsRoute
   '/admin/': typeof AdminIndexRoute
@@ -392,6 +406,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/articles': typeof ArticlesRoute
   '/auth': typeof AuthRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/data-privacy': typeof DataPrivacyRoute
@@ -432,6 +447,7 @@ export interface FileRoutesByTo {
   '/internal/sitemap': typeof InternalSitemapRoute
   '/internal/unavailable': typeof InternalUnavailableRoute
   '/learn/debt-strategies': typeof LearnDebtStrategiesRoute
+  '/learn/how-i-paid-off-75k': typeof LearnHowIPaidOff75kRoute
   '/style-guide/colors': typeof StyleGuideColorsRoute
   '/style-guide/icons': typeof StyleGuideIconsRoute
   '/admin': typeof AdminIndexRoute
@@ -449,6 +465,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
+  '/articles': typeof ArticlesRoute
   '/auth': typeof AuthRoute
   '/checkout-success': typeof CheckoutSuccessRoute
   '/data-privacy': typeof DataPrivacyRoute
@@ -489,6 +506,7 @@ export interface FileRoutesById {
   '/internal/sitemap': typeof InternalSitemapRoute
   '/internal/unavailable': typeof InternalUnavailableRoute
   '/learn/debt-strategies': typeof LearnDebtStrategiesRoute
+  '/learn/how-i-paid-off-75k': typeof LearnHowIPaidOff75kRoute
   '/style-guide/colors': typeof StyleGuideColorsRoute
   '/style-guide/icons': typeof StyleGuideIconsRoute
   '/admin/': typeof AdminIndexRoute
@@ -506,6 +524,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/articles'
     | '/auth'
     | '/checkout-success'
     | '/data-privacy'
@@ -546,6 +565,7 @@ export interface FileRouteTypes {
     | '/internal/sitemap'
     | '/internal/unavailable'
     | '/learn/debt-strategies'
+    | '/learn/how-i-paid-off-75k'
     | '/style-guide/colors'
     | '/style-guide/icons'
     | '/admin/'
@@ -561,6 +581,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/articles'
     | '/auth'
     | '/checkout-success'
     | '/data-privacy'
@@ -601,6 +622,7 @@ export interface FileRouteTypes {
     | '/internal/sitemap'
     | '/internal/unavailable'
     | '/learn/debt-strategies'
+    | '/learn/how-i-paid-off-75k'
     | '/style-guide/colors'
     | '/style-guide/icons'
     | '/admin'
@@ -617,6 +639,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_app'
+    | '/articles'
     | '/auth'
     | '/checkout-success'
     | '/data-privacy'
@@ -657,6 +680,7 @@ export interface FileRouteTypes {
     | '/internal/sitemap'
     | '/internal/unavailable'
     | '/learn/debt-strategies'
+    | '/learn/how-i-paid-off-75k'
     | '/style-guide/colors'
     | '/style-guide/icons'
     | '/admin/'
@@ -674,6 +698,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
+  ArticlesRoute: typeof ArticlesRoute
   AuthRoute: typeof AuthRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   DataPrivacyRoute: typeof DataPrivacyRoute
@@ -700,6 +725,7 @@ export interface RootRouteChildren {
   InternalSitemapRoute: typeof InternalSitemapRoute
   InternalUnavailableRoute: typeof InternalUnavailableRoute
   LearnDebtStrategiesRoute: typeof LearnDebtStrategiesRoute
+  LearnHowIPaidOff75kRoute: typeof LearnHowIPaidOff75kRoute
   StyleGuideColorsRoute: typeof StyleGuideColorsRoute
   StyleGuideIconsRoute: typeof StyleGuideIconsRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -721,6 +747,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles': {
+      id: '/articles'
+      path: '/articles'
+      fullPath: '/articles'
+      preLoaderRoute: typeof ArticlesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -1010,6 +1043,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnDebtStrategiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/how-i-paid-off-75k': {
+      id: '/learn/how-i-paid-off-75k'
+      path: '/learn/how-i-paid-off-75k'
+      fullPath: '/learn/how-i-paid-off-75k'
+      preLoaderRoute: typeof LearnHowIPaidOff75kRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/style-guide/colors': {
       id: '/style-guide/colors'
       path: '/style-guide/colors'
@@ -1143,6 +1183,7 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
+  ArticlesRoute: ArticlesRoute,
   AuthRoute: AuthRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   DataPrivacyRoute: DataPrivacyRoute,
@@ -1169,6 +1210,7 @@ const rootRouteChildren: RootRouteChildren = {
   InternalSitemapRoute: InternalSitemapRoute,
   InternalUnavailableRoute: InternalUnavailableRoute,
   LearnDebtStrategiesRoute: LearnDebtStrategiesRoute,
+  LearnHowIPaidOff75kRoute: LearnHowIPaidOff75kRoute,
   StyleGuideColorsRoute: StyleGuideColorsRoute,
   StyleGuideIconsRoute: StyleGuideIconsRoute,
   AdminIndexRoute: AdminIndexRoute,

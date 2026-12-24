@@ -1,3 +1,8 @@
+# Public Articles
+- [x] Add /articles and the founder story, preserving Financial Tips and the strategies guide.
+- [x] Wire public metadata, sitemap, footer links and page-test lists.
+- [x] Five routing tests, exact 14-paragraph copy, desktop/390px/320px and dark-mode browser checks, server metadata/sitemap and build passed. Existing reflow and heading-case suites could not launch because their pinned Chromium is missing. Nothing published.
+
 # Footer and trademark updates
 - [x] Clarify the landing quick win and free/trial terms, and keep the beliefs and steps content visible without scroll-triggered opacity. Chromium verified phone, reduced-motion and monthly/annual pricing states; preview build passed. Standard Node runner remained blocked by its missing pinned browser.
 - [x] Replace Landing's static device mockups and small demo preview with one full-width inline video; native play/pause passed at 1280, 768, 393 and 320px with no overflow or page errors. Preview build passed; standard first-visit test runner blocked by its missing browser. Nothing published.

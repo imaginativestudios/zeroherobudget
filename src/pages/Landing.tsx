@@ -14,12 +14,14 @@ import { ProductHuntBadge } from '@/components/ProductHuntBadge';
 import { DemoVideoPreview } from '@/components/DemoVideoPreview';
 import heroPhoto from '@/assets/product/home-evening-glass.webp.asset.json';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Landing() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup');
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user, signOut } = useAuth();
   const reducedMotion = useReducedMotion();
   const heroMotion = {
     initial: reducedMotion ? false as const : { opacity: 0, y: 12 },
@@ -169,10 +171,10 @@ export default function Landing() {
             <Link to="/pricing" className={`${heroLink} hidden text-base font-medium no-underline md:inline-flex`}>Pricing</Link>
             <Button
               variant="inverse-outline"
-              onClick={() => openAuth('login')}
+              onClick={user ? () => { void signOut(); } : () => openAuth('login')}
               className="h-11 border-0 px-0 text-base font-semibold text-primary-foreground underline underline-offset-4 hover:bg-transparent hover:text-primary-foreground focus-visible:ring-primary-foreground md:border md:border-primary-foreground md:px-6 md:no-underline md:hover:bg-primary-foreground md:hover:text-primary-dark"
             >
-              Sign In
+              {user ? 'Sign out' : 'Sign In'}
             </Button>
           </nav>
         </header>

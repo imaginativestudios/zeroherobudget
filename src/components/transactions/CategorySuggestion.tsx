@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Sparkles, Loader2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { invokeApi } from '@/lib/apiInvoke';
 import { useToast } from '@/hooks/use-toast';
 import { useTransactionCategorization } from '@/hooks/useTransactionCategorization';
 
@@ -36,7 +36,7 @@ export const CategorySuggestion = ({
 
     setIsLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke('categorize-transaction', {
+      const { data, error } = await invokeApi('categorize-transaction', {
         body: { description, amount },
       });
 

@@ -8,7 +8,7 @@ export const test = base.extend<{ mockedBilling: void }>({
     await context.route('**/functions/v1/create-checkout**', route => route.fulfill({
       status: 200, contentType: 'application/json', body: JSON.stringify({ url: 'http://localhost:8080/checkout-success?session_id=mock-session' }),
     }));
-    await context.route('**/functions/v1/customer-portal**', route => route.fulfill({
+    await context.route('**/api/customer-portal**', route => route.fulfill({
       status: 200, contentType: 'application/json', body: JSON.stringify({ url: 'http://localhost:8080/pricing' }),
     }));
     await use();

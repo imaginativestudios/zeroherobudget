@@ -1,22 +1,21 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import Stripe from "https://esm.sh/stripe@18.5.0";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
-import { buildCors, isAllowedOrigin } from "../_shared/cors.ts";
-import { confirmedEmail } from "../_shared/verifiedEmail.ts";
+// Server handler for POST /api/customer-portal. Runs only on the server.
+import { NO_STORE, createClient, env, isAllowedOrigin } from "./http.server";
+import { stripeClient } from "./stripe.server";
+import { confirmedEmail } from "./verifiedEmail";
 
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    const stripeKey = env("STRIPE_SECRET_KEY");
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
 
     const supabaseClient = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      env("SUPABASE_URL") ?? "",
+      env("SUPABASE_SERVICE_ROLE_KEY") ?? "",
       { auth: { persistSession: false } }
     );
 
@@ -40,14 +39,14 @@ serve(async (req) => {
       );
     }
 
-    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+    const stripe = stripeClient(stripeKey);
     const customers = await stripe.customers.list({ email, limit: 1 });
     
     if (customers.data.length === 0) {
       throw new Error("No Stripe customer found for this user");
     }
     
-    const customerId = customers.data[0].id;
+    const customerId = customers.data[0]!.id;
 
     const reqOrigin = req.headers.get("origin");
     const origin = isAllowedOrigin(reqOrigin) ? reqOrigin! : "https://zeroherobudget.com";
@@ -75,4 +74,4 @@ serve(async (req) => {
       status: 500,
     });
   }
-});
+}

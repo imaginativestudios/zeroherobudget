@@ -1,14 +1,9 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCors } from "../_shared/cors.ts";
+// Server handler for POST /api/remove-plaid-item. Runs only on the server.
+import { NO_STORE, bearerToken, createClient, env, plaidBase } from "./http.server";
 
-const PLAID_ENV = (Deno.env.get("PLAID_ENV") || "sandbox").toLowerCase();
-const PLAID_BASE =
-  PLAID_ENV === "production" ? "https://production.plaid.com"
-  : PLAID_ENV === "development" ? "https://development.plaid.com"
-  : "https://sandbox.plaid.com";
-
-Deno.serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const PLAID_BASE = plaidBase();
+  const corsHeaders = NO_STORE;
   const json = (status: number, body: unknown) =>
     new Response(JSON.stringify(body), {
       status,
@@ -22,11 +17,11 @@ Deno.serve(async (req) => {
     if (!authHeader?.startsWith("Bearer ")) return json(401, { error: "Unauthorized" });
 
     const supabaseAuth = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_PUBLISHABLE_KEY")!,
       { global: { headers: { Authorization: authHeader } } }
     );
-    const { data: userData, error: userErr } = await supabaseAuth.auth.getUser();
+    const { data: userData, error: userErr } = await supabaseAuth.auth.getUser(bearerToken(authHeader));
     if (userErr || !userData?.user) return json(401, { error: "Unauthorized" });
     const userId = userData.user.id;
 
@@ -37,8 +32,8 @@ Deno.serve(async (req) => {
     }
 
     const supabaseAdmin = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_SERVICE_ROLE_KEY")!,
       { auth: { persistSession: false } }
     );
 
@@ -50,8 +45,8 @@ Deno.serve(async (req) => {
     if (itemErr || !item) return json(404, { error: "Not found" });
     if (item.user_id !== userId) return json(403, { error: "Forbidden" });
 
-    const clientId = Deno.env.get("PLAID_CLIENT_ID");
-    const secret = Deno.env.get("PLAID_SECRET");
+    const clientId = env("PLAID_CLIENT_ID");
+    const secret = env("PLAID_SECRET");
     if (!clientId || !secret) return json(500, { error: "Plaid not configured" });
 
     const plaidRes = await fetch(`${PLAID_BASE}/item/remove`, {
@@ -79,4 +74,4 @@ Deno.serve(async (req) => {
     console.error("remove-plaid-item error:", err);
     return json(500, { error: "Internal server error" });
   }
-});
+}

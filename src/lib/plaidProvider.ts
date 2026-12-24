@@ -1,13 +1,19 @@
 /**
- * Plaid Link provider — calls Supabase edge functions to create link tokens
+ * Plaid Link provider: calls the app's server endpoints to create link tokens
  * and exchange public tokens. Never handles raw Plaid secrets client-side.
  */
 
 import { supabase } from '@/integrations/supabase/client';
+import { invokeApi } from '@/lib/apiInvoke';
 import type { LinkedAccountMeta } from '@/lib/mockBankProvider';
 
+// Scheduled bank sync also runs from the database, so it stays a backend function.
+const BACKEND_FUNCTIONS = new Set(['sync-plaid-transactions']);
+
 async function callEdgeFunction<T>(name: string, body?: Record<string, unknown>): Promise<T> {
-  const { data, error } = await supabase.functions.invoke(name, { body: body ?? {} });
+  const { data, error } = BACKEND_FUNCTIONS.has(name)
+    ? await supabase.functions.invoke(name, { body: body ?? {} })
+    : await invokeApi(name, { body: body ?? {} });
 
   if (error) {
     let message: string | undefined;

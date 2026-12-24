@@ -1,15 +1,10 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { hasBankLinkingAccess } from "../_shared/bankAccess.ts";
-import { buildCors } from "../_shared/cors.ts";
+// Server handler for POST /api/create-link-token. Runs only on the server.
+import { NO_STORE, bearerToken, createClient, env, plaidBase } from "./http.server";
+import { hasBankLinkingAccess } from "./bankAccess.server";
 
-const PLAID_ENV = (Deno.env.get("PLAID_ENV") || "sandbox").toLowerCase();
-const PLAID_BASE =
-  PLAID_ENV === "production" ? "https://production.plaid.com"
-  : PLAID_ENV === "development" ? "https://development.plaid.com"
-  : "https://sandbox.plaid.com";
-
-Deno.serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const PLAID_BASE = plaidBase();
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -25,12 +20,12 @@ Deno.serve(async (req) => {
     }
 
     const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_PUBLISHABLE_KEY")!,
       { global: { headers: { Authorization: authHeader } } }
     );
 
-    const { data: userData, error: userError } = await supabase.auth.getUser();
+    const { data: userData, error: userError } = await supabase.auth.getUser(bearerToken(authHeader));
     if (userError || !userData?.user) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
@@ -40,8 +35,8 @@ Deno.serve(async (req) => {
 
     const userId = userData.user.id;
 
-    const clientId = Deno.env.get("PLAID_CLIENT_ID");
-    const secret = Deno.env.get("PLAID_SECRET");
+    const clientId = env("PLAID_CLIENT_ID");
+    const secret = env("PLAID_SECRET");
     if (!clientId || !secret) {
       console.error("Missing PLAID_CLIENT_ID or PLAID_SECRET");
       return new Response(JSON.stringify({ error: "Plaid not configured" }), {
@@ -94,8 +89,8 @@ Deno.serve(async (req) => {
 
     if (itemId) {
       const supabaseAdmin = createClient(
-        Deno.env.get("SUPABASE_URL")!,
-        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+        env("SUPABASE_URL")!,
+        env("SUPABASE_SERVICE_ROLE_KEY")!,
         { auth: { persistSession: false } }
       );
       const { data: item, error: itemErr } = await supabaseAdmin
@@ -115,13 +110,13 @@ Deno.serve(async (req) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      linkBody.access_token = item.access_token;
+      linkBody["access_token"] = item.access_token;
     } else {
-      linkBody.products = ["transactions"];
+      linkBody["products"] = ["transactions"];
     }
 
-    const redirectUri = Deno.env.get("PLAID_REDIRECT_URI");
-    if (redirectUri) linkBody.redirect_uri = redirectUri;
+    const redirectUri = env("PLAID_REDIRECT_URI");
+    if (redirectUri) linkBody["redirect_uri"] = redirectUri;
 
     const plaidRes = await fetch(`${PLAID_BASE}/link/token/create`, {
       method: "POST",
@@ -149,4 +144,4 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}

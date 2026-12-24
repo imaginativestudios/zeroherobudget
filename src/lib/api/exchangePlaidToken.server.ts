@@ -1,15 +1,10 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCors } from "../_shared/cors.ts";
-import { hasBankLinkingAccess } from "../_shared/bankAccess.ts";
+// Server handler for POST /api/exchange-plaid-token. Runs only on the server.
+import { NO_STORE, bearerToken, createClient, env, plaidBase } from "./http.server";
+import { hasBankLinkingAccess } from "./bankAccess.server";
 
-const PLAID_ENV = (Deno.env.get("PLAID_ENV") || "sandbox").toLowerCase();
-const PLAID_BASE =
-  PLAID_ENV === "production" ? "https://production.plaid.com"
-  : PLAID_ENV === "development" ? "https://development.plaid.com"
-  : "https://sandbox.plaid.com";
-
-Deno.serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const PLAID_BASE = plaidBase();
+  const corsHeaders = NO_STORE;
 
   function jsonError(status: number, error: string) {
     return new Response(JSON.stringify({ error }), {
@@ -27,11 +22,11 @@ Deno.serve(async (req) => {
 
     // Auth client (uses caller's JWT)
     const supabaseAuth = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_PUBLISHABLE_KEY")!,
       { global: { headers: { Authorization: authHeader } } }
     );
-    const { data: userData, error: userErr } = await supabaseAuth.auth.getUser();
+    const { data: userData, error: userErr } = await supabaseAuth.auth.getUser(bearerToken(authHeader));
     if (userErr || !userData?.user) return jsonError(401, "Unauthorized");
     const userId = userData.user.id;
 
@@ -42,13 +37,13 @@ Deno.serve(async (req) => {
 
     // Service role client (writes plaid_items / accounts)
     const supabaseAdmin = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_SERVICE_ROLE_KEY")!,
       { auth: { persistSession: false } }
     );
 
-    const clientId = Deno.env.get("PLAID_CLIENT_ID");
-    const secret = Deno.env.get("PLAID_SECRET");
+    const clientId = env("PLAID_CLIENT_ID");
+    const secret = env("PLAID_SECRET");
     if (!clientId || !secret) return jsonError(500, "Plaid not configured");
 
     const logDatabaseError = (operation: string, error: { message: string; code: string }) => {
@@ -258,4 +253,4 @@ Deno.serve(async (req) => {
     console.error("exchange-plaid-token request failed");
     return jsonError(500, "Internal server error");
   }
-});
+}

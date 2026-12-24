@@ -1,23 +1,22 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import Stripe from "https://esm.sh/stripe@18.5.0";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
-import { buildCors } from "../_shared/cors.ts";
-import { confirmedEmail } from "../_shared/verifiedEmail.ts";
+// Server handler for POST /api/check-subscription. Runs only on the server.
+import { NO_STORE, createClient, env } from "./http.server";
+import { stripeClient } from "./stripe.server";
+import { confirmedEmail } from "./verifiedEmail";
 
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   const supabaseClient = createClient(
-    Deno.env.get("SUPABASE_URL") ?? "",
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+    env("SUPABASE_URL") ?? "",
+    env("SUPABASE_SERVICE_ROLE_KEY") ?? "",
     { auth: { persistSession: false } }
   );
 
   try {
-    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    const stripeKey = env("STRIPE_SECRET_KEY");
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
 
     const authHeader = req.headers.get("Authorization");
@@ -33,7 +32,7 @@ serve(async (req) => {
     // The Stripe customer is matched by email, so an address the account owner
     // has not confirmed is treated as having no subscription at all.
     const email = confirmedEmail(user);
-    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+    const stripe = stripeClient(stripeKey);
     const customers = email
       ? await stripe.customers.list({ email, limit: 1 })
       : { data: [] };
@@ -52,7 +51,7 @@ serve(async (req) => {
       });
     }
 
-    const customerId = customers.data[0].id;
+    const customerId = customers.data[0]!.id;
 
     // Check for active subscriptions first
     const activeSubscriptions = await stripe.subscriptions.list({
@@ -122,4 +121,4 @@ serve(async (req) => {
       status: 500,
     });
   }
-});
+}

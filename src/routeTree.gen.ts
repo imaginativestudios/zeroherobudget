@@ -48,6 +48,16 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminBetaCodesRouteImport } from './routes/admin/beta-codes'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminWaitlistRouteImport } from './routes/admin/waitlist'
+import { Route as ApiCategorizeTransactionRouteImport } from './routes/api/categorize-transaction'
+import { Route as ApiCheckSubscriptionRouteImport } from './routes/api/check-subscription'
+import { Route as ApiCreateLinkTokenRouteImport } from './routes/api/create-link-token'
+import { Route as ApiCustomerPortalRouteImport } from './routes/api/customer-portal'
+import { Route as ApiDeleteAccountRouteImport } from './routes/api/delete-account'
+import { Route as ApiDraftBudgetRouteImport } from './routes/api/draft-budget'
+import { Route as ApiExchangePlaidTokenRouteImport } from './routes/api/exchange-plaid-token'
+import { Route as ApiMarkPlaidItemActiveRouteImport } from './routes/api/mark-plaid-item-active'
+import { Route as ApiRemovePlaidItemRouteImport } from './routes/api/remove-plaid-item'
+import { Route as ApiVerifyDeletionCodeRouteImport } from './routes/api/verify-deletion-code'
 import { Route as InternalComingSoonRouteImport } from './routes/internal/coming-soon'
 import { Route as InternalJoinBetaRouteImport } from './routes/internal/join-beta'
 import { Route as InternalSitemapRouteImport } from './routes/internal/sitemap'
@@ -260,6 +270,57 @@ const AdminWaitlistRoute = AdminWaitlistRouteImport.update({
   path: '/admin/waitlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCategorizeTransactionRoute =
+  ApiCategorizeTransactionRouteImport.update({
+    id: '/api/categorize-transaction',
+    path: '/api/categorize-transaction',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiCheckSubscriptionRoute = ApiCheckSubscriptionRouteImport.update({
+  id: '/api/check-subscription',
+  path: '/api/check-subscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCreateLinkTokenRoute = ApiCreateLinkTokenRouteImport.update({
+  id: '/api/create-link-token',
+  path: '/api/create-link-token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCustomerPortalRoute = ApiCustomerPortalRouteImport.update({
+  id: '/api/customer-portal',
+  path: '/api/customer-portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDeleteAccountRoute = ApiDeleteAccountRouteImport.update({
+  id: '/api/delete-account',
+  path: '/api/delete-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDraftBudgetRoute = ApiDraftBudgetRouteImport.update({
+  id: '/api/draft-budget',
+  path: '/api/draft-budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiExchangePlaidTokenRoute = ApiExchangePlaidTokenRouteImport.update({
+  id: '/api/exchange-plaid-token',
+  path: '/api/exchange-plaid-token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMarkPlaidItemActiveRoute = ApiMarkPlaidItemActiveRouteImport.update({
+  id: '/api/mark-plaid-item-active',
+  path: '/api/mark-plaid-item-active',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRemovePlaidItemRoute = ApiRemovePlaidItemRouteImport.update({
+  id: '/api/remove-plaid-item',
+  path: '/api/remove-plaid-item',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVerifyDeletionCodeRoute = ApiVerifyDeletionCodeRouteImport.update({
+  id: '/api/verify-deletion-code',
+  path: '/api/verify-deletion-code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InternalComingSoonRoute = InternalComingSoonRouteImport.update({
   id: '/internal/coming-soon',
   path: '/internal/coming-soon',
@@ -385,6 +446,16 @@ export interface FileRoutesByFullPath {
   '/admin/beta-codes': typeof AdminBetaCodesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/waitlist': typeof AdminWaitlistRoute
+  '/api/categorize-transaction': typeof ApiCategorizeTransactionRoute
+  '/api/check-subscription': typeof ApiCheckSubscriptionRoute
+  '/api/create-link-token': typeof ApiCreateLinkTokenRoute
+  '/api/customer-portal': typeof ApiCustomerPortalRoute
+  '/api/delete-account': typeof ApiDeleteAccountRoute
+  '/api/draft-budget': typeof ApiDraftBudgetRoute
+  '/api/exchange-plaid-token': typeof ApiExchangePlaidTokenRoute
+  '/api/mark-plaid-item-active': typeof ApiMarkPlaidItemActiveRoute
+  '/api/remove-plaid-item': typeof ApiRemovePlaidItemRoute
+  '/api/verify-deletion-code': typeof ApiVerifyDeletionCodeRoute
   '/internal/coming-soon': typeof InternalComingSoonRoute
   '/internal/join-beta': typeof InternalJoinBetaRoute
   '/internal/sitemap': typeof InternalSitemapRoute
@@ -442,6 +513,16 @@ export interface FileRoutesByTo {
   '/admin/beta-codes': typeof AdminBetaCodesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/waitlist': typeof AdminWaitlistRoute
+  '/api/categorize-transaction': typeof ApiCategorizeTransactionRoute
+  '/api/check-subscription': typeof ApiCheckSubscriptionRoute
+  '/api/create-link-token': typeof ApiCreateLinkTokenRoute
+  '/api/customer-portal': typeof ApiCustomerPortalRoute
+  '/api/delete-account': typeof ApiDeleteAccountRoute
+  '/api/draft-budget': typeof ApiDraftBudgetRoute
+  '/api/exchange-plaid-token': typeof ApiExchangePlaidTokenRoute
+  '/api/mark-plaid-item-active': typeof ApiMarkPlaidItemActiveRoute
+  '/api/remove-plaid-item': typeof ApiRemovePlaidItemRoute
+  '/api/verify-deletion-code': typeof ApiVerifyDeletionCodeRoute
   '/internal/coming-soon': typeof InternalComingSoonRoute
   '/internal/join-beta': typeof InternalJoinBetaRoute
   '/internal/sitemap': typeof InternalSitemapRoute
@@ -501,6 +582,16 @@ export interface FileRoutesById {
   '/admin/beta-codes': typeof AdminBetaCodesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/waitlist': typeof AdminWaitlistRoute
+  '/api/categorize-transaction': typeof ApiCategorizeTransactionRoute
+  '/api/check-subscription': typeof ApiCheckSubscriptionRoute
+  '/api/create-link-token': typeof ApiCreateLinkTokenRoute
+  '/api/customer-portal': typeof ApiCustomerPortalRoute
+  '/api/delete-account': typeof ApiDeleteAccountRoute
+  '/api/draft-budget': typeof ApiDraftBudgetRoute
+  '/api/exchange-plaid-token': typeof ApiExchangePlaidTokenRoute
+  '/api/mark-plaid-item-active': typeof ApiMarkPlaidItemActiveRoute
+  '/api/remove-plaid-item': typeof ApiRemovePlaidItemRoute
+  '/api/verify-deletion-code': typeof ApiVerifyDeletionCodeRoute
   '/internal/coming-soon': typeof InternalComingSoonRoute
   '/internal/join-beta': typeof InternalJoinBetaRoute
   '/internal/sitemap': typeof InternalSitemapRoute
@@ -560,6 +651,16 @@ export interface FileRouteTypes {
     | '/admin/beta-codes'
     | '/admin/login'
     | '/admin/waitlist'
+    | '/api/categorize-transaction'
+    | '/api/check-subscription'
+    | '/api/create-link-token'
+    | '/api/customer-portal'
+    | '/api/delete-account'
+    | '/api/draft-budget'
+    | '/api/exchange-plaid-token'
+    | '/api/mark-plaid-item-active'
+    | '/api/remove-plaid-item'
+    | '/api/verify-deletion-code'
     | '/internal/coming-soon'
     | '/internal/join-beta'
     | '/internal/sitemap'
@@ -617,6 +718,16 @@ export interface FileRouteTypes {
     | '/admin/beta-codes'
     | '/admin/login'
     | '/admin/waitlist'
+    | '/api/categorize-transaction'
+    | '/api/check-subscription'
+    | '/api/create-link-token'
+    | '/api/customer-portal'
+    | '/api/delete-account'
+    | '/api/draft-budget'
+    | '/api/exchange-plaid-token'
+    | '/api/mark-plaid-item-active'
+    | '/api/remove-plaid-item'
+    | '/api/verify-deletion-code'
     | '/internal/coming-soon'
     | '/internal/join-beta'
     | '/internal/sitemap'
@@ -675,6 +786,16 @@ export interface FileRouteTypes {
     | '/admin/beta-codes'
     | '/admin/login'
     | '/admin/waitlist'
+    | '/api/categorize-transaction'
+    | '/api/check-subscription'
+    | '/api/create-link-token'
+    | '/api/customer-portal'
+    | '/api/delete-account'
+    | '/api/draft-budget'
+    | '/api/exchange-plaid-token'
+    | '/api/mark-plaid-item-active'
+    | '/api/remove-plaid-item'
+    | '/api/verify-deletion-code'
     | '/internal/coming-soon'
     | '/internal/join-beta'
     | '/internal/sitemap'
@@ -720,6 +841,16 @@ export interface RootRouteChildren {
   AdminBetaCodesRoute: typeof AdminBetaCodesRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminWaitlistRoute: typeof AdminWaitlistRoute
+  ApiCategorizeTransactionRoute: typeof ApiCategorizeTransactionRoute
+  ApiCheckSubscriptionRoute: typeof ApiCheckSubscriptionRoute
+  ApiCreateLinkTokenRoute: typeof ApiCreateLinkTokenRoute
+  ApiCustomerPortalRoute: typeof ApiCustomerPortalRoute
+  ApiDeleteAccountRoute: typeof ApiDeleteAccountRoute
+  ApiDraftBudgetRoute: typeof ApiDraftBudgetRoute
+  ApiExchangePlaidTokenRoute: typeof ApiExchangePlaidTokenRoute
+  ApiMarkPlaidItemActiveRoute: typeof ApiMarkPlaidItemActiveRoute
+  ApiRemovePlaidItemRoute: typeof ApiRemovePlaidItemRoute
+  ApiVerifyDeletionCodeRoute: typeof ApiVerifyDeletionCodeRoute
   InternalComingSoonRoute: typeof InternalComingSoonRoute
   InternalJoinBetaRoute: typeof InternalJoinBetaRoute
   InternalSitemapRoute: typeof InternalSitemapRoute
@@ -1008,6 +1139,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminWaitlistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/categorize-transaction': {
+      id: '/api/categorize-transaction'
+      path: '/api/categorize-transaction'
+      fullPath: '/api/categorize-transaction'
+      preLoaderRoute: typeof ApiCategorizeTransactionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/check-subscription': {
+      id: '/api/check-subscription'
+      path: '/api/check-subscription'
+      fullPath: '/api/check-subscription'
+      preLoaderRoute: typeof ApiCheckSubscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/create-link-token': {
+      id: '/api/create-link-token'
+      path: '/api/create-link-token'
+      fullPath: '/api/create-link-token'
+      preLoaderRoute: typeof ApiCreateLinkTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/customer-portal': {
+      id: '/api/customer-portal'
+      path: '/api/customer-portal'
+      fullPath: '/api/customer-portal'
+      preLoaderRoute: typeof ApiCustomerPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/delete-account': {
+      id: '/api/delete-account'
+      path: '/api/delete-account'
+      fullPath: '/api/delete-account'
+      preLoaderRoute: typeof ApiDeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/draft-budget': {
+      id: '/api/draft-budget'
+      path: '/api/draft-budget'
+      fullPath: '/api/draft-budget'
+      preLoaderRoute: typeof ApiDraftBudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/exchange-plaid-token': {
+      id: '/api/exchange-plaid-token'
+      path: '/api/exchange-plaid-token'
+      fullPath: '/api/exchange-plaid-token'
+      preLoaderRoute: typeof ApiExchangePlaidTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mark-plaid-item-active': {
+      id: '/api/mark-plaid-item-active'
+      path: '/api/mark-plaid-item-active'
+      fullPath: '/api/mark-plaid-item-active'
+      preLoaderRoute: typeof ApiMarkPlaidItemActiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/remove-plaid-item': {
+      id: '/api/remove-plaid-item'
+      path: '/api/remove-plaid-item'
+      fullPath: '/api/remove-plaid-item'
+      preLoaderRoute: typeof ApiRemovePlaidItemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/verify-deletion-code': {
+      id: '/api/verify-deletion-code'
+      path: '/api/verify-deletion-code'
+      fullPath: '/api/verify-deletion-code'
+      preLoaderRoute: typeof ApiVerifyDeletionCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/internal/coming-soon': {
       id: '/internal/coming-soon'
       path: '/internal/coming-soon'
@@ -1205,6 +1406,16 @@ const rootRouteChildren: RootRouteChildren = {
   AdminBetaCodesRoute: AdminBetaCodesRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminWaitlistRoute: AdminWaitlistRoute,
+  ApiCategorizeTransactionRoute: ApiCategorizeTransactionRoute,
+  ApiCheckSubscriptionRoute: ApiCheckSubscriptionRoute,
+  ApiCreateLinkTokenRoute: ApiCreateLinkTokenRoute,
+  ApiCustomerPortalRoute: ApiCustomerPortalRoute,
+  ApiDeleteAccountRoute: ApiDeleteAccountRoute,
+  ApiDraftBudgetRoute: ApiDraftBudgetRoute,
+  ApiExchangePlaidTokenRoute: ApiExchangePlaidTokenRoute,
+  ApiMarkPlaidItemActiveRoute: ApiMarkPlaidItemActiveRoute,
+  ApiRemovePlaidItemRoute: ApiRemovePlaidItemRoute,
+  ApiVerifyDeletionCodeRoute: ApiVerifyDeletionCodeRoute,
   InternalComingSoonRoute: InternalComingSoonRoute,
   InternalJoinBetaRoute: InternalJoinBetaRoute,
   InternalSitemapRoute: InternalSitemapRoute,

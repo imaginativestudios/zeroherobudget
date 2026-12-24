@@ -31,7 +31,7 @@ export function strategyTarget(debts: CoachDebt[], strategy: PayoffStrategy): Co
   const sorted = [...active].sort(strategy === "Avalanche"
     ? (a, b) => b.interestRate - a.interestRate || a.balance - b.balance
     : (a, b) => a.balance - b.balance || b.interestRate - a.interestRate);
-  return sorted[0];
+  return sorted[0] ?? null;
 }
 
 /** The app counts a Debt Payments line whose name starts with "Extra" as extra debt money. */
@@ -57,7 +57,7 @@ export function alignDraftToStrategy(
   if (!target || extras.length === 0) return { allocations, summary: draft.summary };
 
   const amount = extras.reduce((sum, a) => sum + (Number(a.suggestedAmount) || 0), 0);
-  const firstReasoning = extras[0].reasoning || "";
+  const firstReasoning = extras[0]?.reasoning || "";
   const merged: CoachAllocation = {
     expenseId: "new",
     name: extraLineName(target.name),

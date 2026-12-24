@@ -1,21 +1,14 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCors } from "../_shared/cors.ts";
+// Server handler for POST /api/delete-account. Runs only on the server.
+import { NO_STORE, createClient, env, plaidBase } from "./http.server";
 
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const PLAID_CLIENT_ID = Deno.env.get("PLAID_CLIENT_ID");
-const PLAID_SECRET = Deno.env.get("PLAID_SECRET");
-const PLAID_ENV = Deno.env.get("PLAID_ENV") ?? "sandbox";
-const PLAID_BASE = PLAID_ENV === "production"
-  ? "https://production.plaid.com"
-  : PLAID_ENV === "development"
-    ? "https://development.plaid.com"
-    : "https://sandbox.plaid.com";
-
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const SUPABASE_URL = env("SUPABASE_URL")!;
+  const SUPABASE_ANON_KEY = env("SUPABASE_PUBLISHABLE_KEY")!;
+  const SUPABASE_SERVICE_ROLE_KEY = env("SUPABASE_SERVICE_ROLE_KEY")!;
+  const PLAID_CLIENT_ID = env("PLAID_CLIENT_ID");
+  const PLAID_SECRET = env("PLAID_SECRET");
+  const PLAID_BASE = plaidBase();
+  const corsHeaders = NO_STORE;
 
   function json(body: unknown, status = 200) {
     return new Response(JSON.stringify(body), {
@@ -131,5 +124,4 @@ serve(async (req) => {
     console.error("delete-account error", e);
     return json({ error: "Unable to complete deletion." }, 500);
   }
-});
-
+}

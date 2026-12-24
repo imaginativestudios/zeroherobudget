@@ -1,9 +1,9 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCors } from "../_shared/cors.ts";
-import { hasBankLinkingAccess } from "../_shared/bankAccess.ts";
+// Server handler for POST /api/mark-plaid-item-active. Runs only on the server.
+import { NO_STORE, bearerToken, createClient, env } from "./http.server";
+import { hasBankLinkingAccess } from "./bankAccess.server";
 
-Deno.serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   const json = (status: number, body: unknown) =>
     new Response(JSON.stringify(body), {
       status,
@@ -17,11 +17,11 @@ Deno.serve(async (req) => {
     if (!authHeader?.startsWith("Bearer ")) return json(401, { error: "Unauthorized" });
 
     const supabaseAuth = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_PUBLISHABLE_KEY")!,
       { global: { headers: { Authorization: authHeader } } }
     );
-    const { data: userData, error: userErr } = await supabaseAuth.auth.getUser();
+    const { data: userData, error: userErr } = await supabaseAuth.auth.getUser(bearerToken(authHeader));
     if (userErr || !userData?.user) return json(401, { error: "Unauthorized" });
     if (!(await hasBankLinkingAccess(userData.user.id, userData.user))) {
       return json(402, { error: "subscription_required" });
@@ -34,8 +34,8 @@ Deno.serve(async (req) => {
     }
 
     const supabaseAdmin = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_SERVICE_ROLE_KEY")!,
       { auth: { persistSession: false } }
     );
 
@@ -61,4 +61,4 @@ Deno.serve(async (req) => {
     console.error("mark-plaid-item-active error:", err);
     return json(500, { error: "Internal server error" });
   }
-});
+}

@@ -1,11 +1,11 @@
 /**
  * Batch AI Categorization Utility
  * 
- * Handles batch categorization of transactions using the categorize-transaction edge function.
+ * Handles batch categorization of transactions using the app's categorize-transaction endpoint.
  * Processes sequentially with delays to respect rate limits.
  */
 
-import { supabase } from '@/integrations/supabase/client';
+import { invokeApi } from '@/lib/apiInvoke';
 import { getAllCategoryNames } from '@/lib/categoryRegistry';
 
 export interface CategorizationResult {
@@ -26,7 +26,7 @@ async function categorizeSingleTransaction(
   amount?: number | undefined
 ): Promise<SingleResult> {
   try {
-    const { data, error } = await supabase.functions.invoke('categorize-transaction', {
+    const { data, error } = await invokeApi('categorize-transaction', {
       body: { description, amount },
     });
     if (error) {

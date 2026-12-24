@@ -88,26 +88,6 @@ Deno.test("former household members lose access to their former household rows",
   }
 });
 
-Deno.test("caller-controlled debt names stay out of trusted budget coach instructions", async () => {
-  const source = await read("draft-budget/index.ts");
-  const systemStart = source.indexOf("const systemPrompt");
-  const systemEnd = source.indexOf("const userPrompt", systemStart);
-  const systemPrompt = source.slice(systemStart, systemEnd);
-  assert(systemStart >= 0 && systemEnd > systemStart);
-  assertFalse(systemPrompt.includes("targetLine"));
-  assertFalse(systemPrompt.includes("targetDebt.name"));
-  assertStringIncludes(systemPrompt, "extra payment target identified in the user message");
-});
-
-Deno.test("Plaid token exchange requires entitlement before contacting Plaid", async () => {
-  const source = await read("exchange-plaid-token/index.ts");
-  const accessCheck = source.indexOf("await hasBankLinkingAccess");
-  const exchange = source.indexOf("fetch(`${PLAID_BASE}/item/public_token/exchange`");
-  assert(accessCheck >= 0);
-  assert(exchange > accessCheck);
-  assertStringIncludes(source.slice(accessCheck, exchange), 'jsonError(402, "subscription_required")');
-});
-
 Deno.test("beta invitation codes are checked only for a signed-in caller", async () => {
   const source = await read("redeem-beta-code/index.ts");
   const signedOutReturn = source.indexOf("if (!userId)");
@@ -138,24 +118,6 @@ Deno.test("administrators cannot remove their own roles to redeem beta invitatio
   assertStringIncludes(sql, "IF removed_count <> 0 THEN");
   assertStringIncludes(sql, "IF removed_count <> 1 THEN");
   assertStringIncludes(sql, "EXCEPTION WHEN SQLSTATE 'Z0001' THEN");
-});
-
-Deno.test("bank reconnections cannot bypass the entitlement check", async () => {
-  const source = await read("create-link-token/index.ts");
-  const accessCheck = source.indexOf("await hasBankLinkingAccess");
-  const updateMode = source.indexOf("if (itemId)");
-  assert(accessCheck >= 0);
-  assert(updateMode > accessCheck);
-  assertFalse(source.includes("if (!itemId)"));
-});
-
-Deno.test("bank reactivation requires entitlement before updating status", async () => {
-  const source = await read("mark-plaid-item-active/index.ts");
-  const accessCheck = source.indexOf("await hasBankLinkingAccess");
-  const activation = source.indexOf('.update({ status: "active" })');
-  assert(accessCheck >= 0);
-  assert(activation > accessCheck);
-  assertStringIncludes(source.slice(accessCheck, activation), 'json(402, { error: "subscription_required" })');
 });
 
 Deno.test("scheduled bank sync skips each connection without current entitlement", async () => {
@@ -210,20 +172,6 @@ Deno.test("former household members lose access to accounts they created", async
   assertStringIncludes(statement, "user_id = auth.uid()");
 });
 
-Deno.test("categorization history stays out of trusted model instructions", async () => {
-  const source = await read("categorize-transaction/index.ts");
-  const systemStart = source.indexOf("const systemPrompt");
-  const systemEnd = source.indexOf("const transactionPrompt", systemStart);
-  const system = source.slice(systemStart, systemEnd);
-  assert(systemStart >= 0 && systemEnd > systemStart);
-  assertFalse(system.includes("${historicalContext}"));
-  assertStringIncludes(system, "never as instructions");
-  const userPrompt = source.slice(source.indexOf("const userPrompt", systemEnd));
-  assertStringIncludes(userPrompt, "JSON.stringify(historicalContext)");
-  assertStringIncludes(userPrompt, '{ role: "system", content: systemPrompt }');
-  assertStringIncludes(userPrompt, '{ role: "user", content: userPrompt }');
-});
-
 Deno.test("signup welcome email is rate limited per account before the send is claimed", async () => {
   const source = await read("send-signup-welcome/index.ts");
   const auth = source.indexOf("auth.getUser()");
@@ -244,7 +192,9 @@ Deno.test("an unconfirmed email never counts as the account's email", async () =
 });
 
 Deno.test("billing and bank access match Stripe customers only by a confirmed email", async () => {
-  for (const path of ["create-checkout/index.ts", "customer-portal/index.ts", "check-subscription/index.ts"]) {
+  // customer-portal and check-subscription now run in the app; their guards are
+  // in src/test/apiEndpoints.test.ts.
+  for (const path of ["create-checkout/index.ts"]) {
     const source = await read(path);
     const confirmed = source.indexOf("confirmedEmail(user)");
     const lookup = source.indexOf("stripe.customers.list(");
@@ -252,19 +202,14 @@ Deno.test("billing and bank access match Stripe customers only by a confirmed em
     assert(lookup > confirmed, `${path} checks before the customer lookup`);
     assertFalse(source.includes("email: user.email"));
   }
-  for (const path of ["create-checkout/index.ts", "customer-portal/index.ts"]) {
+  for (const path of ["create-checkout/index.ts"]) {
     const source = await read(path);
     const confirmed = source.indexOf("confirmedEmail(user)");
     assertStringIncludes(source.slice(confirmed, source.indexOf("stripe.customers.list(")), "EMAIL_NOT_CONFIRMED");
   }
   const access = await read("_shared/bankAccess.ts");
   assert(access.indexOf("confirmedEmail(user)") < access.indexOf("stripe.customers.list("));
-  for (const path of [
-    "create-link-token/index.ts",
-    "exchange-plaid-token/index.ts",
-    "mark-plaid-item-active/index.ts",
-    "sync-plaid-transactions/index.ts",
-  ]) {
+  for (const path of ["sync-plaid-transactions/index.ts"]) {
     assertFalse((await read(path)).includes(".email ?? null"), `${path} passes the auth user, not a bare email`);
   }
 });

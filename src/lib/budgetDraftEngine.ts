@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { invokeApi } from '@/lib/apiInvoke';
 import type { Expense } from "@/hooks/useLocalExpenses";
 import type { Transaction } from "@/hooks/useLocalTransactions";
 import { strategyTargetDebt, strategyReason, type PayoffStrategy } from "@/lib/strategyTarget";
@@ -260,7 +260,7 @@ export async function generateBudgetDraft(input: DraftBudgetInput, isAuthenticat
     return generateLocalDraft(input);
   }
 
-  const { data, error } = await supabase.functions.invoke("draft-budget", {
+  const { data, error } = await invokeApi("draft-budget", {
     body: {
       income: input.income,
       expenses: input.expenses.map((e) => ({

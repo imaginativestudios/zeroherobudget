@@ -17,6 +17,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { invokeApi } from '@/lib/apiInvoke';
 import { createBackup, downloadBackup } from '@/lib/dataBackup';
 import { clearAllUserData } from '@/lib/dataClear';
 
@@ -97,7 +98,7 @@ export function DeleteAccountDialog({ open, onOpenChange }: DeleteAccountDialogP
     setIsVerifying(true);
     try {
       // Verify the code first
-      const { data: verifyData, error: verifyError } = await supabase.functions.invoke('verify-deletion-code', {
+      const { data: verifyData, error: verifyError } = await invokeApi('verify-deletion-code', {
         body: { code: verificationCode },
       });
 
@@ -117,7 +118,7 @@ export function DeleteAccountDialog({ open, onOpenChange }: DeleteAccountDialogP
 
       // Server-side hard delete: purges rows across all user-owned tables,
       // revokes linked bank items, and deletes the auth user.
-      const { error: deleteError } = await supabase.functions.invoke('delete-account', {
+      const { error: deleteError } = await invokeApi('delete-account', {
         body: {},
       });
 

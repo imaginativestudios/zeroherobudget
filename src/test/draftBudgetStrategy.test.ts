@@ -1,5 +1,7 @@
-import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { alignDraftToStrategy, debtExtraFloor, keepDebtExtra, parseStrategy, strategyTarget } from "./strategy.ts";
+import { expect, test } from "vitest";
+import { alignDraftToStrategy, debtExtraFloor, keepDebtExtra, parseStrategy, strategyTarget } from "@/lib/api/draftBudgetStrategy";
+
+const assertEquals = (actual: unknown, expected: unknown) => expect(actual).toEqual(expected);
 
 const debts = [
   { name: "Best Egg Loan", balance: 14000, interestRate: 12 },
@@ -8,14 +10,14 @@ const debts = [
   { name: "Paid card", balance: 0, interestRate: 29 },
 ];
 
-Deno.test("Snowball targets the smallest balance, Avalanche the highest APR", () => {
+test("Snowball targets the smallest balance, Avalanche the highest APR", () => {
   assertEquals(strategyTarget(debts, "Snowball")?.name, "Chase Freedom");
   assertEquals(strategyTarget(debts, "Avalanche")?.name, "Amex");
   assertEquals(strategyTarget([], "Snowball"), null);
   assertEquals(parseStrategy("anything else"), "Snowball");
 });
 
-Deno.test("the extra debt line is renamed to the strategy target and names the strategy", () => {
+test("the extra debt line is renamed to the strategy target and names the strategy", () => {
   const draft = {
     summary: "Budget drafted.",
     allocations: [
@@ -28,14 +30,14 @@ Deno.test("the extra debt line is renamed to the strategy target and names the s
   const aligned = alignDraftToStrategy(draft, debts, "Snowball");
   const extras = aligned.allocations.filter((a) => a.name.startsWith("Extra"));
   assertEquals(extras.length, 1);
-  assertEquals(extras[0].name, "Extra Chase Freedom Payment");
-  assertEquals(extras[0].category, "Debt Payments");
-  assertEquals(extras[0].suggestedAmount, 64);
-  assertEquals(extras[0].reasoning.includes("Snowball"), true);
+  assertEquals(extras[0]!.name, "Extra Chase Freedom Payment");
+  assertEquals(extras[0]!.category, "Debt Payments");
+  assertEquals(extras[0]!.suggestedAmount, 64);
+  assertEquals(extras[0]!.reasoning.includes("Snowball"), true);
   assertEquals(aligned.summary.includes("Snowball") && aligned.summary.includes("Chase Freedom"), true);
   // Existing minimum-payment lines and savings are untouched.
   assertEquals(aligned.allocations.length, 3);
-  assertEquals(aligned.allocations[0].suggestedAmount, 90);
+  assertEquals(aligned.allocations[0]!.suggestedAmount, 90);
 });
 
 const lines = [
@@ -49,12 +51,12 @@ const alloc = (expenseId: string, name: string, category: string, suggestedAmoun
 const amount = (d: { allocations: { name: string; suggestedAmount: number }[] }, name: string) =>
   d.allocations.find((a) => a.name === name)?.suggestedAmount;
 
-Deno.test("the floor is unassigned income plus existing extra debt lines", () => {
+test("the floor is unassigned income plus existing extra debt lines", () => {
   assertEquals(debtExtraFloor(2000, lines), 700);
   assertEquals(debtExtraFloor(1000, lines), 100);
 });
 
-Deno.test("money already going to debt is kept; savings only gets what is beyond it", () => {
+test("money already going to debt is kept; savings only gets what is beyond it", () => {
   // The model sent 10% to debt and the rest to savings, and raised groceries.
   const draft = {
     summary: "Budget drafted.",
@@ -76,7 +78,7 @@ Deno.test("money already going to debt is kept; savings only gets what is beyond
   assertEquals(kept.summary.includes("Snowball"), true);
 });
 
-Deno.test("a draft that already keeps the debt money is left alone", () => {
+test("a draft that already keeps the debt money is left alone", () => {
   const draft = {
     summary: "Budget drafted.",
     allocations: [
@@ -88,7 +90,7 @@ Deno.test("a draft that already keeps the debt money is left alone", () => {
   assertEquals(keepDebtExtra(draft, debts, "Snowball", 2000, lines, 700), draft);
 });
 
-Deno.test("when fixed bills leave less, the coach says so plainly", () => {
+test("when fixed bills leave less, the coach says so plainly", () => {
   const draft = {
     summary: "Budget drafted.",
     allocations: [

@@ -1,7 +1,6 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.56.0';
-import { buildCors } from "../_shared/cors.ts";
-import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
+// Server handler for POST /api/categorize-transaction. Runs only on the server.
+import { NO_STORE, bearerToken, createClient, env } from "./http.server";
+import { callerIdentity, checkRateLimit, tooManyRequests } from "./rateLimit.server";
 
 // ── Category groups with keyword hints ───────────────────────────────
 const CATEGORY_GROUPS = [
@@ -30,8 +29,8 @@ const sanitizeForLike = (str: string): string => {
 // reset constantly and the limit was far looser than the 10/minute it looked
 // like. See _shared/rateLimit.ts.
 
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
@@ -60,13 +59,13 @@ serve(async (req) => {
       );
     }
 
-    const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-    const supabaseKey = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
+    const supabaseUrl = env("SUPABASE_URL") ?? '';
+    const supabaseKey = env("SUPABASE_PUBLISHABLE_KEY") ?? '';
     const supabase = createClient(supabaseUrl, supabaseKey, {
       global: { headers: { Authorization: authHeader } }
     });
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await supabase.auth.getUser(bearerToken(authHeader));
     if (!user) {
       return new Response(
         JSON.stringify({ error: "Invalid authentication token" }),
@@ -104,7 +103,7 @@ serve(async (req) => {
       }
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    const LOVABLE_API_KEY = env("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
       console.error("LOVABLE_API_KEY is not configured");
       return new Response(
@@ -202,4 +201,4 @@ Examples:
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
-});
+}

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { invokeApi } from '@/lib/apiInvoke';
 import { useAuth } from '@/hooks/useAuth';
 import type { PricingInterval } from '@/lib/constants';
 
@@ -41,7 +42,7 @@ export const useSubscriptionStatus = () => {
 
     try {
       setError(null);
-      const { data, error: fnError } = await supabase.functions.invoke('check-subscription', {
+      const { data, error: fnError } = await invokeApi('check-subscription', {
         headers: {
           Authorization: `Bearer ${session.access_token}`,
         },
@@ -139,7 +140,7 @@ export const useSubscriptionStatus = () => {
       throw new Error('You must be logged in to manage your subscription');
     }
 
-    const { data, error: fnError } = await supabase.functions.invoke('customer-portal', {
+    const { data, error: fnError } = await invokeApi('customer-portal', {
       headers: {
         Authorization: `Bearer ${session.access_token}`,
       },

@@ -38,110 +38,110 @@
   },
   {
    "name": "create-link-token",
-   "classification": "internal-only",
-   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; returns status codes callers read, so it is a server route at src/routes/api/create-link-token.ts",
+   "outcome": "migrated"
   },
   {
    "name": "exchange-plaid-token",
-   "classification": "internal-only",
-   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; returns status codes callers read, so it is a server route at src/routes/api/exchange-plaid-token.ts",
+   "outcome": "migrated"
   },
   {
    "name": "mark-plaid-item-active",
-   "classification": "internal-only",
-   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; returns status codes callers read, so it is a server route at src/routes/api/mark-plaid-item-active.ts",
+   "outcome": "migrated"
   },
   {
    "name": "remove-plaid-item",
-   "classification": "internal-only",
-   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called via callEdgeFunction in src/lib/plaidProvider.ts; returns status codes callers read, so it is a server route at src/routes/api/remove-plaid-item.ts",
+   "outcome": "migrated"
   },
   {
    "name": "categorize-transaction",
-   "classification": "internal-only",
-   "signal": "called from 2 src files; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from 2 src files; returns status codes callers read, so it is a server route at src/routes/api/categorize-transaction.ts",
+   "outcome": "migrated"
   },
   {
    "name": "check-subscription",
-   "classification": "internal-only",
-   "signal": "called from src/hooks/useSubscriptionStatus.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src/hooks/useSubscriptionStatus.ts; returns status codes callers read, so it is a server route at src/routes/api/check-subscription.ts",
+   "outcome": "migrated"
   },
   {
    "name": "create-checkout",
    "classification": "internal-only",
-   "signal": "called from src/hooks/useSubscriptionStatus.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "signal": "called from src/hooks/useSubscriptionStatus.ts; applies the US-only rule from the visitor IP and fails closed without one; cannot be verified on the new host before publish",
    "outcome": "left"
   },
   {
    "name": "customer-portal",
-   "classification": "internal-only",
-   "signal": "called from src/hooks/useSubscriptionStatus.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src/hooks/useSubscriptionStatus.ts; returns status codes callers read, so it is a server route at src/routes/api/customer-portal.ts",
+   "outcome": "migrated"
   },
   {
    "name": "delete-account",
-   "classification": "internal-only",
-   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; returns status codes callers read, so it is a server route at src/routes/api/delete-account.ts",
+   "outcome": "migrated"
   },
   {
    "name": "draft-budget",
-   "classification": "internal-only",
-   "signal": "called from src/lib/budgetDraftEngine.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src/lib/budgetDraftEngine.ts; returns status codes callers read, so it is a server route at src/routes/api/draft-budget.ts",
+   "outcome": "migrated"
   },
   {
    "name": "redeem-beta-code",
    "classification": "internal-only",
-   "signal": "called from src/pages/internal/JoinBeta.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "signal": "called from src/pages/internal/JoinBeta.tsx; attempts are rate limited by visitor IP before sign-in is checked; cannot be verified on the new host before publish",
    "outcome": "left"
   },
   {
    "name": "send-deletion-code",
    "classification": "internal-only",
-   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; renders React Email templates, which cannot be verified on the new host before publish",
    "outcome": "left"
   },
   {
    "name": "send-invitation",
    "classification": "internal-only",
-   "signal": "called from src/components/InvitationForm.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "signal": "called from src/components/InvitationForm.tsx; renders React Email templates, which cannot be verified on the new host before publish",
    "outcome": "left"
   },
   {
    "name": "send-signup-welcome",
    "classification": "internal-only",
-   "signal": "called from src/hooks/useRealAuth.ts; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "signal": "called from src/hooks/useRealAuth.ts; renders React Email templates, which cannot be verified on the new host before publish",
    "outcome": "left"
   },
   {
    "name": "subscribe-waitlist",
    "classification": "internal-only",
-   "signal": "called from 2 src files; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "signal": "called from 2 src files; signed-out callers are rate limited by visitor IP; cannot be verified on the new host before publish. Also sends email",
    "outcome": "left"
   },
   {
    "name": "verify-deletion-code",
-   "classification": "internal-only",
-   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
-   "outcome": "left"
+   "classification": "internal-only (custom response)",
+   "signal": "called from src/components/backup/DeleteAccountDialog.tsx; returns status codes callers read, so it is a server route at src/routes/api/verify-deletion-code.ts",
+   "outcome": "migrated"
   },
   {
    "name": "faq-chat",
    "classification": "internal-only",
-   "signal": "raw fetch in src/components/ChatbotWidget.tsx, streamed response; needs SUPABASE_SERVICE_ROLE_KEY, absent from the app server runtime and Lovable Secrets",
+   "signal": "raw fetch in src/components/ChatbotWidget.tsx, streamed response; streamed response, and signed-out callers are rate limited by visitor IP; cannot be verified on the new host before publish",
    "outcome": "left"
   },
   {
    "name": "geo-check",
    "classification": "internal-only",
-   "signal": "called from src/hooks/useGeoAccess.ts; depends on client-IP headers set by the Supabase edge proxy, cannot be verified on the new host before publish",
+   "signal": "called from src/hooks/useGeoAccess.ts; reads the visitor IP to apply the US-only rule; the IP headers on the new host cannot be verified before publish",
    "outcome": "left"
   }
  ]

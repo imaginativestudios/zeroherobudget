@@ -1,8 +1,7 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildCors } from "../_shared/cors.ts";
-import { checkRateLimit, callerIdentity, tooManyRequests } from "../_shared/rateLimit.ts";
-import { alignDraftToStrategy, debtExtraFloor, extraLineName, keepDebtExtra, parseStrategy, strategyReason, strategyTarget, type CoachDebt, type ExistingLine } from "./strategy.ts";
+// Server handler for POST /api/draft-budget. Runs only on the server.
+import { NO_STORE, createClient, env } from "./http.server";
+import { callerIdentity, checkRateLimit, tooManyRequests } from "./rateLimit.server";
+import { alignDraftToStrategy, debtExtraFloor, extraLineName, keepDebtExtra, parseStrategy, strategyReason, strategyTarget, type CoachDebt, type ExistingLine } from "./draftBudgetStrategy";
 
 function escapeHtml(str: string): string {
   return str
@@ -12,8 +11,8 @@ function escapeHtml(str: string): string {
     .replace(/"/g, "&quot;");
 }
 
-serve(async (req) => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -29,8 +28,8 @@ serve(async (req) => {
     }
 
     const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      env("SUPABASE_URL")!,
+      env("SUPABASE_PUBLISHABLE_KEY")!,
       { global: { headers: { Authorization: authHeader } } }
     );
 
@@ -53,7 +52,7 @@ serve(async (req) => {
       return tooManyRequests(verdict, corsHeaders, "You've drafted a lot of budgets in a short time. Please try again shortly.");
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    const LOVABLE_API_KEY = env("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
@@ -267,4 +266,4 @@ Please draft budget allocations for ALL my categories. For each, suggest the rig
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
-});
+}

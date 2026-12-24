@@ -2,10 +2,10 @@ import { test, expect } from '@playwright/test';
 
 test.describe('API Integration - Edge Functions', () => {
   test('categorize-transaction endpoint responds', async ({ request }) => {
-    // Test that the edge function endpoint is reachable
+    // Test that the app's server endpoint is reachable
     // Note: Actual functionality requires auth and valid payload
     const response = await request.post(
-      'https://ukpejgrghpewwdfztryg.supabase.co/functions/v1/categorize-transaction',
+      '/api/categorize-transaction',
       {
         headers: {
           'Content-Type': 'application/json',
@@ -21,7 +21,7 @@ test.describe('API Integration - Edge Functions', () => {
 
   test('check-subscription endpoint responds', async ({ request }) => {
     const response = await request.post(
-      'https://ukpejgrghpewwdfztryg.supabase.co/functions/v1/check-subscription',
+      '/api/check-subscription',
       {
         headers: {
           'Content-Type': 'application/json',

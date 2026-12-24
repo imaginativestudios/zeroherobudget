@@ -1,13 +1,12 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.56.0";
-import { buildCors } from "../_shared/cors.ts";
+// Server handler for POST /api/verify-deletion-code. Runs only on the server.
+import { NO_STORE, bearerToken, createClient, env } from "./http.server";
 
 interface VerifyCodeRequest {
   code: string;
 }
 
-const handler = async (req: Request): Promise<Response> => {
-  const corsHeaders = buildCors(req);
+export async function handle(req: Request): Promise<Response> {
+  const corsHeaders = NO_STORE;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -22,12 +21,12 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const supabaseClient = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+      env("SUPABASE_URL") ?? "",
+      env("SUPABASE_PUBLISHABLE_KEY") ?? "",
       { global: { headers: { Authorization: authHeader } } }
     );
 
-    const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+    const { data: { user }, error: authError } = await supabaseClient.auth.getUser(bearerToken(authHeader));
     if (authError || !user) {
       return new Response(
         JSON.stringify({ error: "Unauthorized" }),
@@ -46,8 +45,8 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Get the stored code using admin client
     const supabaseAdmin = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
+      env("SUPABASE_URL") ?? "",
+      env("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
     const MAX_ATTEMPTS = 5;
@@ -222,6 +221,4 @@ const handler = async (req: Request): Promise<Response> => {
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
-};
-
-serve(handler);
+}

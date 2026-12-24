@@ -31,7 +31,7 @@
 ## Browser storage
 - Access localStorage/sessionStorage only through `src/lib/safeStorage` helpers; browsers that block site data throw on access, which otherwise blanks the app.
 - Import `src/lib/storageFallback` first in `main.tsx`; when the browser blocks site data it swaps in per-visit in-memory storage so the generated Supabase auth client never throws, while working storage is untouched.
-- Bank linking and manual bank sync share the server-side access check in `supabase/functions/_shared/bankAccess.ts` (beta or active/trialing subscription), so paid gating cannot drift between functions.
+- Paid bank access (beta or active/trialing subscription): `src/lib/api/bankAccess.server.ts` and its `supabase/functions/_shared/` copy; a test fails if they differ.
 
 ## Planned budget
 - Synchronize `usePriorityLocalStorage` writes by account-scoped key across mounted readers and tabs, including visit-only updates, so Dashboard editors and derived budget views cannot retain stale amounts.
@@ -64,7 +64,7 @@
 
 ## Money going to debt
 - One number, `monthlyDebtExtra` in `src/lib/budgetMath` (hook `useDebtExtra`): leftover + Debt Payments lines named "Extra ..." + `bdt_plan_extra`. All payoff and available-for-debt figures use its `total`.
-- The coach's extra line targets `strategyTargetDebt` and keeps the pre-draft leftover + extra lines; mirrored in `draft-budget/strategy.ts`.
+- The coach's extra line targets `strategyTargetDebt` and keeps the pre-draft leftover + extra lines; mirrored in `src/lib/api/draftBudgetStrategy.ts`.
 
 ## Calculator to onboarding
 - Calculator entries reach onboarding only via sessionStorage (`src/lib/calculatorHandoff`); both completion writers save its debts and payment, so nothing leaves the browser before sign-up.

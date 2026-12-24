@@ -88,6 +88,17 @@ serve(async (req) => {
     }
 
     if (!data?.id) {
+      // Holding the link proves this is the visitor's own signup. If it has
+      // expired, clear it now so signing up again sends a fresh link right
+      // away instead of waiting for the daily clean-up.
+      const { error: expiredError } = await supabase
+        .from("waitlist_signups")
+        .delete()
+        .eq("confirmation_token_hash", tokenHash)
+        .is("confirmed_at", null)
+        .lte("confirmation_expires_at", now);
+      if (expiredError) console.error("Failed to clear expired waitlist signup");
+
       return new Response(renderPage("Link not valid", "This confirmation link is invalid, expired, or already used. Please sign up again for a new link."), {
         status: 400,
         headers,

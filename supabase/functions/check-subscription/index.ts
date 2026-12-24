@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { buildCors } from "../_shared/cors.ts";
+import { confirmedEmail } from "../_shared/verifiedEmail.ts";
 
 serve(async (req) => {
   const corsHeaders = buildCors(req);
@@ -29,8 +30,13 @@ serve(async (req) => {
     const user = userData.user;
     if (!user?.email) throw new Error("User not authenticated or email not available");
 
+    // The Stripe customer is matched by email, so an address the account owner
+    // has not confirmed is treated as having no subscription at all.
+    const email = confirmedEmail(user);
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    const customers = await stripe.customers.list({ email: user.email, limit: 1 });
+    const customers = email
+      ? await stripe.customers.list({ email, limit: 1 })
+      : { data: [] };
 
     if (customers.data.length === 0) {
       return new Response(JSON.stringify({ 

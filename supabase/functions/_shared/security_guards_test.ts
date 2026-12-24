@@ -189,13 +189,12 @@ Deno.test("waitlist signup never looks up, deletes or reveals a row by the submi
   assertFalse(source.includes("emailId"));
   assertStringIncludes(source, ".insert({");
   assertStringIncludes(source, 'dbError?.code === "23505"');
-  // Expired pending rows are swept by age only, before the insert.
-  const sweep = source.indexOf('.lt("confirmation_expires_at", now.toISOString())');
-  const insert = source.indexOf(".insert({");
-  assert(sweep >= 0 && sweep < insert);
-  const sweepStatement = source.slice(source.lastIndexOf("await supabase", sweep), sweep);
-  assertStringIncludes(sweepStatement, '.is("confirmed_at", null)');
-  assertFalse(sweepStatement.includes(".eq("));
+  // The public handler never clears expired signups itself; the only row it
+  // may delete is the one it just created, when its email could not be sent.
+  assertFalse(source.includes('.lt("confirmation_expires_at"'));
+  assert(source.split(".delete()").length - 1 === 1);
+  const cleanup = source.indexOf(".delete()");
+  assertStringIncludes(source.slice(cleanup, cleanup + 80), '.eq("id", signupData.id)');
   // Every accepted request gets the same reply.
   assert(source.split("return genericResponse();").length - 1 === 3);
 });
@@ -245,14 +244,18 @@ Deno.test("an unconfirmed email never counts as the account's email", async () =
 });
 
 Deno.test("billing and bank access match Stripe customers only by a confirmed email", async () => {
-  for (const path of ["create-checkout/index.ts", "customer-portal/index.ts"]) {
+  for (const path of ["create-checkout/index.ts", "customer-portal/index.ts", "check-subscription/index.ts"]) {
     const source = await read(path);
     const confirmed = source.indexOf("confirmedEmail(user)");
     const lookup = source.indexOf("stripe.customers.list(");
     assert(confirmed >= 0, `${path} checks the confirmed email`);
     assert(lookup > confirmed, `${path} checks before the customer lookup`);
-    assertStringIncludes(source.slice(confirmed, lookup), "EMAIL_NOT_CONFIRMED");
     assertFalse(source.includes("email: user.email"));
+  }
+  for (const path of ["create-checkout/index.ts", "customer-portal/index.ts"]) {
+    const source = await read(path);
+    const confirmed = source.indexOf("confirmedEmail(user)");
+    assertStringIncludes(source.slice(confirmed, source.indexOf("stripe.customers.list(")), "EMAIL_NOT_CONFIRMED");
   }
   const access = await read("_shared/bankAccess.ts");
   assert(access.indexOf("confirmedEmail(user)") < access.indexOf("stripe.customers.list("));
@@ -264,4 +267,28 @@ Deno.test("billing and bank access match Stripe customers only by a confirmed em
   ]) {
     assertFalse((await read(path)).includes(".email ?? null"), `${path} passes the auth user, not a bare email`);
   }
+});
+
+Deno.test("expired waitlist signups are cleared by a database job, never by a public request", async () => {
+  let found = false;
+  for await (const entry of Deno.readDir(new URL("../migrations/", functionsRoot))) {
+    if (!entry.name.endsWith(".sql")) continue;
+    const sql = await read(`../migrations/${entry.name}`);
+    if (!sql.includes("waitlist-expired-pending-cleanup")) continue;
+    found = true;
+    assertStringIncludes(sql, "confirmed_at IS NULL AND confirmation_expires_at < now()");
+    assertFalse(sql.includes("net.http_post"));
+  }
+  assert(found, "the cleanup job is scheduled in a migration");
+});
+
+Deno.test("an expired waitlist signup is cleared only by the holder of its own link", async () => {
+  const source = await read("confirm-waitlist/index.ts");
+  assert(source.split(".delete()").length - 1 === 1);
+  const del = source.indexOf(".delete()");
+  const statement = source.slice(del, del + 200);
+  assertStringIncludes(statement, '.eq("confirmation_token_hash", tokenHash)');
+  assertStringIncludes(statement, '.is("confirmed_at", null)');
+  assertStringIncludes(statement, '.lte("confirmation_expires_at", now)');
+  assert(del > source.indexOf("isWaitlistConfirmationToken(token)"));
 });

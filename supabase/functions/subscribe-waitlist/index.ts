@@ -72,18 +72,12 @@ const handler = async (req: Request): Promise<Response> => {
         { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
 
-    // Retention sweep: pending signups whose link has expired are removed by
-    // age alone. No row is looked up or deleted by the submitted address, so a
-    // caller cannot act on, or learn about, someone else's signup.
+    // This public handler never removes other people's signups. Pending rows
+    // whose link has expired are cleared by the database's own daily job
+    // (waitlist-expired-pending-cleanup), which no request can trigger.
     const now = new Date();
-    const { error: sweepError } = await supabase
-      .from("waitlist_signups")
-      .delete()
-      .is("confirmed_at", null)
-      .lt("confirmation_expires_at", now.toISOString());
-    if (sweepError) console.error("Failed to sweep expired pending signups");
 
-    // New signups, and addresses whose expired signup was swept, receive a
+    // New signups, and addresses whose expired signup was cleared, receive a
     // single-use, 24-hour confirmation link. Only its digest is stored. The
     // address remains pending until the recipient proves inbox ownership.
     const confirmationToken = createWaitlistConfirmationToken();

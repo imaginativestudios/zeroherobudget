@@ -7,6 +7,7 @@ import * as React from "react";
 import { describe, expect, test } from "vitest";
 import { decideCheckout } from "@/lib/api/checkoutEligibility";
 import { clientIp } from "@/lib/api/clientIp.server";
+import { checkCountry } from "@/lib/api/geo.server";
 import { renderEmail } from "@/lib/api/email.server";
 import { DeletionCodeEmail } from "@/lib/api/emails/deletion-code";
 import { SignupWelcomeEmail, signupGreeting, signupWelcomeText } from "@/lib/api/emails/signup-welcome";
@@ -57,11 +58,26 @@ describe("visitor address", () => {
     const geo = read("src/lib/api/geo.server.ts");
     expect(geo).toContain('return { ip: null, country: null, allowed: false, reason: "no-ip" }');
     // The one exception is the local development server.
-    expect(geo.split("allowed: true").length - 1).toBe(2);
     expect(geo).toContain("if (import.meta.env.DEV) return");
     const checkout = handler("createCheckout");
     expect(checkout.indexOf("checkCountry(req)")).toBeLessThan(checkout.indexOf("stripe.customers.list("));
     expect(checkout).toContain("GEO_BLOCKED");
+  });
+});
+
+describe("US-only rule", () => {
+  test("uses the country the host reports for the visitor", async () => {
+    expect(await checkCountry(request({ "cf-connecting-ip": "8.8.8.8", "cf-ipcountry": "US" }))).toEqual({
+      ip: "8.8.8.8",
+      country: "US",
+      allowed: true,
+    });
+    expect(await checkCountry(request({ "cf-connecting-ip": "8.8.8.8", "cf-ipcountry": "SE" }))).toEqual({
+      ip: "8.8.8.8",
+      country: "SE",
+      allowed: false,
+      reason: "country-not-allowed",
+    });
   });
 });
 

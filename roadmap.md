@@ -35,3 +35,9 @@
 
 - [ ] On hold until after Product Hunt launch (Dec 15, 2026): "Since your last visit" dashboard card. Plan in .lovable/plan.md.
 - [x] Budget coach never reduces the money already going to debt: its extra debt line keeps at least the pre-draft amount, savings only gets what is beyond it, and a shortfall from fixed bills is stated plainly. Not published.
+
+# Phone app for the App Store
+- [x] Phone app screens (Plan, Budget, Debt Strategy, Transactions) with example data, brand look, app icon and a first store listing. 16 rule tests pass; add, edit, delete with undo, strategy switch and clearing the example checked in Quick view, light and dark. Not checked on an iPhone.
+- [ ] Website saves budgets and debts to the account (owner approved Dec 27), bringing each browser's existing budget and debts along once, so any device shows them.
+- [ ] Phone sign-in with the Zero Hero account, reading and writing the same budget, debts and transactions; in-app account deletion.
+- [ ] Store listing, privacy policy link, no in-app selling of the subscription until Apple in-app purchase is set up (owner step), Apple developer account (owner).

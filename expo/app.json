@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "zerohero",
+    "name": "Zero Hero",
     "slug": "p33f67e628c564bb1b4f8e1c8a3c81742",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p33f67e628c564bb1b4f8e1c8a3c81742",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ],
     "android": {
       "package": "app.zerohero.xvtssm"

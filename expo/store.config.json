@@ -1,0 +1,24 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Zero Hero: Debt Payoff Plan",
+        "subtitle": "Budget, snowball and avalanche",
+        "description": "Zero Hero shows the date you will be debt-free and the next debt to pay, so every dollar has a job. Enter what you owe and what you plan to spend, and the plan updates as you go.\n\n- See your debt-free date, and how it moves when you change your budget\n- Choose snowball (smallest balance first) or avalanche (highest interest rate first)\n- Know your next priority debt and when each debt will be paid off\n- Plan a monthly budget by group and see what is left to assign\n- See how much goes to debt each month beyond your minimum payments, and the interest it saves\n- Log transactions; a payment you log against a debt lowers its balance\n- Works in light and dark mode\n\nEducational information, not personalized financial, legal, or tax advice.",
+        "keywords": ["tracker", "planner", "loan", "credit", "card", "money", "interest", "expense", "finance", "bills", "calculator"],
+        "promoText": "See your debt-free date, your next priority debt and what is left to assign in this month's budget.",
+        "privacyPolicyUrl": "https://zeroherobudget.com/privacy"
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Zero Hero: Debt Payoff Plan",
+        "shortDescription": "See your debt-free date, plan your budget and track what you spend.",
+        "fullDescription": "Zero Hero is a debt payoff planner and budget app. It shows your debt-free date and the next debt to pay, using the snowball or avalanche method.\n\nEnter your debts with their balance, interest rate and minimum payment. Zero Hero orders them by the strategy you choose, snowball for the smallest balance first or avalanche for the highest interest rate first, and shows when each one will be paid off.\n\nPlan a monthly budget by group, from housing to food, and see what is left to assign. Money left over and extra debt payments go toward your payoff plan, and the app shows how much interest that saves.\n\nLog transactions as you spend. A payment you log against a debt lowers that debt's balance, so your debt-free date stays current.\n\nEducational information, not personalized financial, legal, or tax advice."
+      }
+    }
+  }
+}

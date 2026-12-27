@@ -72,3 +72,6 @@
 ## Framework
 - TanStack Start routes in `src/routes/`; root is `ssr: false`.
 - Signed-in pages go under `src/routes/_app/` to inherit the `Layout` auth gate.
+
+## Phone app
+- The Expo app in `expo/` carries verbatim copies of the pure money rules in `expo/lib/shared/` (Metro cannot import `src/`); edit the `src/lib` original and copy it over, and a test fails if they differ, so phone and website show the same payoff dates.

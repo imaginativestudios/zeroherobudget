@@ -1,0 +1,2 @@
+ALTER TABLE public.transactions DROP CONSTRAINT transactions_flow_check;
+ALTER TABLE public.transactions ADD CONSTRAINT transactions_flow_check CHECK (flow = ANY (ARRAY['in'::text, 'out'::text, 'income'::text, 'expense'::text]));

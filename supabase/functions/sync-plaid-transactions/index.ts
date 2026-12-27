@@ -92,6 +92,7 @@ Deno.serve(async (req) => {
     let totalModified = 0;
     let totalRemoved = 0;
     let syncedItems = 0;
+    let failedItems = 0;
     const scheduledAccess = new Map<string, boolean>();
 
     for (const item of items) {
@@ -162,6 +163,11 @@ Deno.serve(async (req) => {
 
       if (loginRequired) continue;
 
+      // Set when a page of changes could not be stored. The sync position
+      // then stays where it was, so the next sync pulls the same changes again
+      // instead of skipping them for good.
+      let writeFailed = false;
+
       // Upsert added + modified
       const upserts = [...added, ...modified].map((tx: any) => {
         const accountId = accMap.get(tx.account_id);
@@ -190,7 +196,10 @@ Deno.serve(async (req) => {
         const { error: txErr } = await supabaseAdmin
           .from("transactions")
           .upsert(upserts, { onConflict: "plaid_transaction_id" });
-        if (txErr) console.error("transactions upsert error:", txErr);
+        if (txErr) {
+          console.error("transactions upsert error:", txErr.code);
+          writeFailed = true;
+        }
       }
 
       // Delete removed
@@ -200,7 +209,10 @@ Deno.serve(async (req) => {
           .from("transactions")
           .delete()
           .in("plaid_transaction_id", ids);
-        if (delErr) console.error("transactions delete error:", delErr);
+        if (delErr) {
+          console.error("transactions delete error:", delErr.code);
+          writeFailed = true;
+        }
       }
 
       // Refresh balances
@@ -226,7 +238,12 @@ Deno.serve(async (req) => {
         console.error("balance refresh error:", e);
       }
 
-      // Save new cursor + last_synced_at
+      if (writeFailed) {
+        failedItems += 1;
+        continue;
+      }
+
+      // Save new cursor + last_synced_at, only now that every change is stored
       await supabaseAdmin
         .from("plaid_items")
         .update({ cursor, last_synced_at: new Date().toISOString() })
@@ -243,6 +260,7 @@ Deno.serve(async (req) => {
         added: totalAdded,
         modified: totalModified,
         removed: totalRemoved,
+        failed: failedItems,
       }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );

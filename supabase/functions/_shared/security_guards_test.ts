@@ -163,3 +163,19 @@ Deno.test("an expired waitlist signup is cleared only by the holder of its own l
   assertStringIncludes(statement, '.lte("confirmation_expires_at", now)');
   assert(del > source.indexOf("isWaitlistConfirmationToken(token)"));
 });
+
+Deno.test("bank sync keeps its position when transactions could not be stored", async () => {
+  const source = await read("sync-plaid-transactions/index.ts");
+  const upsertError = source.indexOf("if (txErr) {");
+  const deleteError = source.indexOf("if (delErr) {");
+  const guard = source.indexOf("if (writeFailed) {");
+  const saveCursor = source.indexOf(".update({ cursor, last_synced_at");
+  assert(upsertError > 0 && deleteError > 0 && guard > 0 && saveCursor > 0);
+  // Both write failures set the flag, and the flag is checked before the
+  // only place the position is saved.
+  assertStringIncludes(source.slice(upsertError, upsertError + 140), "writeFailed = true");
+  assertStringIncludes(source.slice(deleteError, deleteError + 140), "writeFailed = true");
+  assert(guard < saveCursor);
+  assertStringIncludes(source.slice(guard, saveCursor), "continue;");
+  assert(source.split(".update({ cursor").length === 2);
+});

@@ -50,7 +50,7 @@ type NewTransaction = Omit<Transaction, 'id' | 'user_id' | 'created_at' | 'updat
  * (placeholder accounts like "default-checking") are dropped so one bad
  * reference cannot reject a whole import.
  */
-const toDbRow = (t: NewTransaction) => ({
+export const toDbRow = (t: NewTransaction) => ({
   date: String(t.date).slice(0, 10),
   description: String(t.description ?? '').slice(0, 500) || 'Imported',
   amount: Number(t.amount) || 0,
@@ -62,6 +62,30 @@ const toDbRow = (t: NewTransaction) => ({
   notes: t.notes ?? null,
   household_id: t.household_id ?? null,
 });
+
+/**
+ * Shape an edit for the database: only real columns, so screen-only fields
+ * (accountId, debtId) cannot reject the save, and placeholder ids are dropped.
+ */
+type TransactionPatch = {
+  date?: string; description?: string; amount?: number; category?: string; flow?: string;
+  notes?: string | null; account_id?: string | null; expense_id?: string | null;
+  debt_id?: string | null; household_id?: string | null;
+};
+export const toDbPatch = (u: Partial<Transaction>): TransactionPatch => {
+  const patch: TransactionPatch = {};
+  if (u.date !== undefined) patch.date = String(u.date).slice(0, 10);
+  if (u.description !== undefined) patch.description = String(u.description).slice(0, 500);
+  if (u.amount !== undefined) patch.amount = Number(u.amount) || 0;
+  if (u.category !== undefined) patch.category = u.category || 'Uncategorized';
+  if (u.flow !== undefined) patch.flow = flowToDb(u.flow);
+  if (u.notes !== undefined) patch.notes = u.notes ?? null;
+  if (u.account_id !== undefined) patch.account_id = uuidOrNull(u.account_id);
+  if (u.expense_id !== undefined) patch.expense_id = uuidOrNull(u.expense_id);
+  if (u.debt_id !== undefined) patch.debt_id = uuidOrNull(u.debt_id);
+  if (u.household_id !== undefined) patch.household_id = u.household_id ?? null;
+  return patch;
+};
 
 const mapRowToTransaction = (row: any): Transaction => ({
   id: row.id,
@@ -131,27 +155,20 @@ export function useLocalTransactions(priority: 'critical' | 'secondary' = 'secon
     transaction: Omit<Transaction, 'id' | 'user_id' | 'created_at' | 'updated_at'>
   ) => {
     if (isAuthed) {
-      const { data, error } = await supabase
-        .from('transactions')
-        .insert({
-          date: transaction.date,
-          description: transaction.description,
-          amount: transaction.amount,
-          category: transaction.category,
-          account_id: transaction.account_id,
-          flow: flowToDb(transaction.flow),
-          expense_id: transaction.expense_id ?? null,
-          debt_id: transaction.debt_id ?? null,
-          notes: transaction.notes ?? null,
-          household_id: transaction.household_id ?? null,
-        })
-        .select('*')
-        .single();
+      let row = toDbRow(transaction);
+      let { data, error } = await supabase.from('transactions').insert(row).select('*').single();
+      // Debts are stored in the browser, so a debt link may not exist in the
+      // database. Retry without it instead of losing the transaction.
+      if (error && error.code === '23503') {
+        row = { ...row, debt_id: null };
+        ({ data, error } = await supabase.from('transactions').insert(row).select('*').single());
+      }
       if (error) {
-        console.error('addTransaction error:', error);
+        console.error('addTransaction error:', error.code, error.message);
         return;
       }
       setRemoteTransactions((prev) => [mapRowToTransaction(data), ...prev]);
+      notifyTransactionsChanged();
       return;
     }
 
@@ -205,25 +222,26 @@ export function useLocalTransactions(priority: 'critical' | 'secondary' = 'secon
 
   const updateTransaction = async (id: string, updates: Partial<Transaction>) => {
     if (isAuthed) {
-      const patch: any = { ...updates };
-      if (updates.flow) patch.flow = flowToDb(updates.flow);
-      delete patch.id;
-      delete patch.user_id;
-      delete patch.created_at;
-      delete patch.updated_at;
-      const { data, error } = await supabase
+      let patch = toDbPatch(updates);
+      if (Object.keys(patch).length === 0) return;
+      let { data, error } = await supabase
         .from('transactions')
         .update(patch)
         .eq('id', id)
         .select('*')
         .single();
+      if (error && error.code === '23503') {
+        patch = { ...patch, debt_id: null };
+        ({ data, error } = await supabase.from('transactions').update(patch).eq('id', id).select('*').single());
+      }
       if (error) {
-        console.error('updateTransaction error:', error);
+        console.error('updateTransaction error:', error.code, error.message);
         return;
       }
       setRemoteTransactions((prev) =>
         prev.map((t) => (t.id === id ? mapRowToTransaction(data) : t))
       );
+      notifyTransactionsChanged();
       return;
     }
 
@@ -243,6 +261,7 @@ export function useLocalTransactions(priority: 'critical' | 'secondary' = 'secon
         return;
       }
       setRemoteTransactions((prev) => prev.filter((t) => t.id !== id));
+      notifyTransactionsChanged();
       return;
     }
     setLocalTransactions(prev => prev.filter((transaction) => transaction.id !== id));

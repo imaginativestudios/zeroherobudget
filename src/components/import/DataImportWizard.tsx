@@ -211,7 +211,7 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Import {getImportTypeLabel(importType)}</DialogTitle>
         </DialogHeader>

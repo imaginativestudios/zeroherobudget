@@ -1,3 +1,5 @@
+import { findMoneyColumns, resolveMoney } from './moneyDirection';
+
 export interface Transaction {
   id: string;
   date: string;
@@ -36,45 +38,30 @@ export interface Debt {
   _orig?: number | undefined;
 }
 
-export function mapTransactionCsv(rows: string[][], accounts: Account[], expenses?: any[]): Transaction[] {
+export function mapTransactionCsv(
+  rows: string[][],
+  accounts: Account[],
+  expenses?: any[],
+  options: { swapDirection?: boolean } = {},
+): Transaction[] {
   if (!rows.length) return [];
   
   const header = rows[0]!.map(h => h.trim().toLowerCase());
   const getIndex = (key: string) => header.indexOf(key);
   
-  // Try to find account mapping - common bank CSV headers
-  const accountMapping = new Map<string, string>();
   const defaultAccount = accounts.find(a => a.isActive) || accounts[0];
+
+  // Money in or out comes from the rule shared with the import wizard.
+  const dataRows = rows.slice(1);
+  const money = resolveMoney(dataRows, findMoneyColumns(header), { swap: options.swapDirection === true });
   
   const result: Transaction[] = [];
-  for (let r = 1; r < rows.length; r++) {
-    const row = rows[r];
+  for (let r = 0; r < dataRows.length; r++) {
+    const row = dataRows[r];
     if (!row || row.every(x => !String(x || "").trim())) continue;
     
-    // Parse amount - handle different formats
-    let amount = 0;
-    let flow: 'in' | 'out' = 'out';
-    
-    const amountStr = row[getIndex("amount")] || row[getIndex("transaction amount")] || 
-                     row[getIndex("debit")] || row[getIndex("credit")] || "";
-    
-    // Check for separate debit/credit columns
-    const debitAmount = parseFloat(row[getIndex("debit")] || "0");
-    const creditAmount = parseFloat(row[getIndex("credit")] || "0");
-    
-    if (debitAmount > 0) {
-      amount = debitAmount;
-      flow = 'out';
-    } else if (creditAmount > 0) {
-      amount = creditAmount;
-      flow = 'in';
-    } else {
-      const parsedAmount = parseFloat(amountStr.replace(/[,$]/g, ''));
-      if (!isNaN(parsedAmount)) {
-        amount = Math.abs(parsedAmount);
-        flow = parsedAmount < 0 ? 'out' : 'in';
-      }
-    }
+    const amount = money[r]?.amount ?? 0;
+    const flow: 'in' | 'out' = money[r]?.flow ?? 'out';
     
     if (amount <= 0) continue;
     

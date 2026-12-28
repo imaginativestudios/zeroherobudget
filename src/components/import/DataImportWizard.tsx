@@ -45,6 +45,7 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
   const [validation, setValidation] = useState<ValidationResult | null>(null);
   const [skipDuplicates, setSkipDuplicates] = useState(true);
   const [importedCount, setImportedCount] = useState(0);
+  const [swapDirection, setSwapDirection] = useState(false);
   
   const { toast } = useToast();
   const { transactions, addTransactionsBulk } = useLocalTransactions();
@@ -68,6 +69,7 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
     setValidation(null);
     setSkipDuplicates(true);
     setImportedCount(0);
+    setSwapDirection(false);
   }, []);
 
   const handleClose = useCallback(() => {
@@ -83,6 +85,7 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
     // Auto-map columns
     const autoMapping = autoMapColumns(parsedHeaders, importType);
     setMapping(autoMapping);
+    setSwapDirection(false);
     
     setCurrentStep(2);
   }, [importType]);
@@ -96,15 +99,24 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
     });
   }, []);
 
-  const handlePreview = useCallback(() => {
-    const mapped = applyMapping(rows, headers, mapping, importType);
+  const buildPreview = useCallback((swap: boolean) => {
+    const mapped = applyMapping(rows, headers, mapping, importType, { swapDirection: swap });
     const withDuplicates = detectDuplicates(mapped, existingData, importType);
     const validationResult = validateImport(withDuplicates);
     
     setParsedRows(withDuplicates);
     setValidation(validationResult);
-    setCurrentStep(3);
   }, [rows, headers, mapping, importType, existingData]);
+
+  const handlePreview = useCallback(() => {
+    buildPreview(swapDirection);
+    setCurrentStep(3);
+  }, [buildPreview, swapDirection]);
+
+  const handleSwapDirectionChange = useCallback((swap: boolean) => {
+    setSwapDirection(swap);
+    buildPreview(swap);
+  }, [buildPreview]);
 
   const handleImport = useCallback(async () => {
     const rowsToImport = parsedRows.filter(row => {
@@ -231,6 +243,8 @@ export function DataImportWizard({ open, onOpenChange, importType }: DataImportW
               validation={validation}
               skipDuplicates={skipDuplicates}
               onSkipDuplicatesChange={setSkipDuplicates}
+              swapDirection={swapDirection}
+              onSwapDirectionChange={handleSwapDirectionChange}
             />
           )}
 

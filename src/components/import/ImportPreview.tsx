@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ImportType, ParsedRow, ValidationResult, IMPORT_FIELD_CONFIGS, getImportTypeLabel } from '@/lib/importUtils';
 import { formatCurrency } from '@/lib/constants';
+import { countFlows, isAmountRule } from '@/lib/moneyDirection';
 
 interface ImportPreviewProps {
   importType: ImportType;
@@ -14,6 +15,8 @@ interface ImportPreviewProps {
   validation: ValidationResult;
   skipDuplicates: boolean;
   onSkipDuplicatesChange: (skip: boolean) => void;
+  swapDirection?: boolean | undefined;
+  onSwapDirectionChange?: ((swap: boolean) => void) | undefined;
 }
 
 export function ImportPreview({
@@ -22,6 +25,8 @@ export function ImportPreview({
   validation,
   skipDuplicates,
   onSkipDuplicatesChange,
+  swapDirection = false,
+  onSwapDirectionChange,
 }: ImportPreviewProps) {
   const fieldConfigs = IMPORT_FIELD_CONFIGS[importType];
   
@@ -41,6 +46,16 @@ export function ImportPreview({
       toImport: rowsToImport.length,
     };
   }, [parsedRows, skipDuplicates]);
+
+  // Money in or out, shown for transactions only
+  const showDirection = importType === 'transactions';
+  const direction = useMemo(() => {
+    const valid = parsedRows.filter(r => r.errors.length === 0);
+    return {
+      ...countFlows(valid.map(r => ({ flow: r.data["flow"] === 'in' ? 'in' as const : 'out' as const }))),
+      decidedByAmount: valid.filter(r => r.data["flowRule"] && isAmountRule(r.data["flowRule"])).length,
+    };
+  }, [parsedRows]);
 
   const displayRows = useMemo(() => {
     return parsedRows.slice(0, 50); // Show first 50 rows
@@ -130,7 +145,33 @@ export function ImportPreview({
             )}
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-3">
+          {showDirection && (
+            <div className="flex flex-col gap-3">
+              <p className="text-sm text-muted-foreground">
+                {direction.moneyIn} money in, {direction.moneyOut} money out
+              </p>
+              {direction.decidedByAmount > 0 && onSwapDirectionChange && (
+                <div className="flex items-start gap-3">
+                  <Checkbox
+                    id="swap-direction"
+                    className="mt-0.5"
+                    checked={swapDirection}
+                    onCheckedChange={(checked) => onSwapDirectionChange(!!checked)}
+                    aria-describedby="swap-direction-hint"
+                  />
+                  <div className="space-y-1">
+                    <label htmlFor="swap-direction" className="text-sm cursor-pointer">
+                      Swap money in and money out
+                    </label>
+                    <p id="swap-direction-hint" className="text-xs text-muted-foreground">
+                      For card files that list purchases as positive amounts. Changes {direction.decidedByAmount} row(s) decided by the amount.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
           <ScrollArea className="h-[300px]">
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-background">
@@ -142,6 +183,9 @@ export function ImportPreview({
                       {field.label}
                     </th>
                   ))}
+                  {showDirection && (
+                    <th className="text-left p-2 font-medium text-muted-foreground">Direction</th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -176,6 +220,17 @@ export function ImportPreview({
                           : row.data[field.name] ?? '-'}
                       </td>
                     ))}
+                    {showDirection && (
+                      <td className="p-2 whitespace-nowrap">
+                        {row.errors.length > 0 ? (
+                          '-'
+                        ) : row.data["flow"] === 'in' ? (
+                          <Badge variant="success" className="text-xs">Money in</Badge>
+                        ) : (
+                          <Badge variant="secondary" className="text-xs">Money out</Badge>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

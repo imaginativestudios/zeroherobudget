@@ -28,6 +28,7 @@ import { Transaction } from "@/types/transactions";
 /** A transaction as listed on this page; older rows may have no account. */
 type DisplayTransaction = Omit<Transaction, "accountId"> & { accountId: string | null };
 import { toCsv, downloadCsv, parseCsv, validateCsvFile, mapTransactionCsv } from "@/lib/csvUtils";
+import { countFlows } from "@/lib/moneyDirection";
 import { importFromClipboard, ImportResult, ProcessedTransaction } from "@/lib/connectorImportHandler";
 import { SwipeablePageWrapper } from '@/components/SwipeablePageWrapper';
 
@@ -378,7 +379,12 @@ const [expenses] = useExpenses();
       const dates = parsedTransactions.map(t => t.date).sort();
       const mostRecentMonth = dates[dates.length - 1]!.slice(0, 7);
       setSelectedMonth(mostRecentMonth);
-      toast.success(`Successfully imported ${savedCount} transactions`);
+      const { moneyIn, moneyOut } = countFlows(parsedTransactions);
+      toast.success(
+        savedCount === parsedTransactions.length
+          ? `Imported ${savedCount} transactions: ${moneyIn} money in, ${moneyOut} money out`
+          : `Imported ${savedCount} of ${parsedTransactions.length} transactions`
+      );
     } catch (error) {
       toast.error("Failed to import file. Please check the format and try again.");
       console.error("Import error:", error);

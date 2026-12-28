@@ -75,3 +75,6 @@
 
 ## Phone app
 - The Expo app in `expo/` carries verbatim copies of the pure money rules in `expo/lib/shared/` (Metro cannot import `src/`); edit the `src/lib` original and copy it over, and a test fails if they differ, so phone and website show the same payoff dates.
+
+## CSV money direction
+- Both transaction importers (`mapTransactionCsv`, `applyMapping`) take amount and money in or out from `src/lib/moneyDirection` (direction column, then debit and credit columns, then signed amounts, then positive-only with income categories); never decide direction or parse money cells locally, so the two screens cannot disagree.

@@ -1,4 +1,5 @@
 import { parseCsv, sanitizeTextInput } from './csvUtils';
+import { findMoneyColumns, parseMoney, resolveMoney } from './moneyDirection';
 
 export type ImportType = 'transactions' | 'expenses' | 'debts';
 
@@ -102,10 +103,8 @@ export function parseValue(value: string, type: 'string' | 'number' | 'date'): a
   const trimmed = value.trim();
   
   if (type === 'number') {
-    // Remove currency symbols and commas
-    const cleaned = trimmed.replace(/[$,]/g, '').replace(/\((.+)\)/, '-$1');
-    const parsed = parseFloat(cleaned);
-    return isNaN(parsed) ? 0 : Math.abs(parsed);
+    // Same reading as every other money column: commas, currency signs, parentheses
+    return Math.abs(parseMoney(trimmed) ?? 0);
   }
   
   if (type === 'date') {
@@ -138,9 +137,23 @@ export function applyMapping(
   rows: string[][],
   headers: string[],
   mapping: Record<string, string>,
-  importType: ImportType
+  importType: ImportType,
+  options: { swapDirection?: boolean } = {}
 ): ParsedRow[] {
   const fieldConfigs = IMPORT_FIELD_CONFIGS[importType];
+
+  // Money in or out comes from the rule shared with the Transactions page import.
+  const columnOf = (field: string) => {
+    const source = mapping[field];
+    return source ? headers.indexOf(source) : -1;
+  };
+  const money = importType === 'transactions'
+    ? resolveMoney(
+        rows,
+        findMoneyColumns(headers, { amount: columnOf('amount'), category: columnOf('category') }),
+        { swap: options.swapDirection === true },
+      )
+    : [];
   
   return rows.map((row, index) => {
     const data: Record<string, any> = {};
@@ -154,23 +167,18 @@ export function applyMapping(
           data[field.name] = parseValue(row[columnIndex]!, field.type);
         }
       }
+
+      // The shared rule reads debit and credit columns together, so it sets the amount.
+      const resolved = money[index];
+      if (resolved && field.name === 'amount') {
+        data["amount"] = resolved.amount;
+        data["flow"] = resolved.flow;
+        data["flowRule"] = resolved.rule;
+      }
       
       // Check required fields
       if (field.required && (!data[field.name] || data[field.name] === '' || data[field.name] === 0)) {
         errors.push(`Missing required field: ${field.label}`);
-      }
-    }
-    
-    // Handle transaction flow detection
-    if (importType === 'transactions') {
-      const amountCol = mapping['amount'];
-      if (amountCol) {
-        const colIndex = headers.indexOf(amountCol);
-        const rawAmount = row[colIndex] || '';
-        const isNegative = rawAmount.includes('-') || rawAmount.includes('(');
-        data["flow"] = isNegative ? 'out' : 'in';
-      } else {
-        data["flow"] = 'out';
       }
     }
     

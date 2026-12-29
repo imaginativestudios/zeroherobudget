@@ -23,6 +23,7 @@ import { HouseholdViewProvider } from "@/contexts/HouseholdViewContext";
 import { BehavioralTriggerProvider } from "@/contexts/BehavioralTriggerContext";
 import { useLocation } from "@/lib/router-compat";
 import { publicRouteHead } from "@/lib/publicRouteHead";
+import { isFocusedPage } from "@/lib/focusedPages";
 import { founderArticleSchema } from "@/lib/articles";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import NotFound from "@/pages/NotFound";
@@ -194,6 +195,19 @@ function RouteIndexing() {
   );
 }
 
+// Feedback and Ask Zoe (with her intro bubble) stay off pages where someone is
+// finishing one step. They return on the next app page without a reload.
+function FloatingHelp() {
+  const { pathname } = useLocation();
+  if (isFocusedPage(pathname)) return null;
+  return (
+    <>
+      <BetaTesterBadge />
+      <ChatbotWidget />
+    </>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
@@ -209,8 +223,7 @@ function RootComponent() {
                 <Outlet />
                 <PublicPageFooter />
                 <OfflineBanner />
-                <BetaTesterBadge />
-                <ChatbotWidget />
+                <FloatingHelp />
               </BehavioralTriggerProvider>
             </HouseholdViewProvider>
           </TooltipProvider>

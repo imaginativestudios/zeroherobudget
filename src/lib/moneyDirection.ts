@@ -44,7 +44,7 @@ const normalize = (value: string | undefined): string =>
 
 /**
  * Reads a money value the same way for every column: "1,200.00", "$45.10",
- * "(20.00)" and "-25.50" all work. Returns a signed number, or null when the
+ * "(20.00)", "-25.50", "18.99%" and "1500 USD" all work. Returns a signed number, or null when the
  * cell holds no number.
  */
 export function parseMoney(raw: string | number | null | undefined): number | null {
@@ -59,6 +59,14 @@ export function parseMoney(raw: string | number | null | undefined): number | nu
     text = inParens[1] ?? '';
   }
   text = text.replace(/[$€£,\s]/g, '');
+  // A percent sign or a short unit around the number ("18.99%", "1500 USD",
+  // "USD 45.10", "45.10 CR") is not part of the value. DR marks a debit.
+  text = text.replace(/%$/, '').replace(/^[A-Za-z]{1,4}(?=[-+.\d])/, '');
+  const unit = /[\d.]([A-Za-z]{1,4})$/.exec(text)?.[1];
+  if (unit) {
+    text = text.slice(0, -unit.length);
+    if (unit.toLowerCase() === 'dr') negative = true;
+  }
   if (text.startsWith('-') || text.endsWith('-')) {
     negative = true;
     text = text.replace(/^-|-$/g, '');

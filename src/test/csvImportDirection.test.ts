@@ -182,3 +182,25 @@ describe("shared amount and direction reading", () => {
     for (const v of ["", "Payment", "Groceries", "transfer"]) expect(readDirection(v)).toBeNull();
   });
 });
+
+describe("numbers with a percent sign or a unit", () => {
+  it("a percent sign or a short unit around a number is ignored", async () => {
+    const { parseMoney } = await import("@/lib/moneyDirection");
+    expect(parseMoney("18.99%")).toBe(18.99);
+    expect(parseMoney("1500 USD")).toBe(1500);
+    expect(parseMoney("USD 1,500.00")).toBe(1500);
+    expect(parseMoney("45.10 CR")).toBe(45.1);
+    expect(parseMoney("45.10 DR")).toBe(-45.1);
+    expect(parseMoney("-45.10 USD")).toBe(-45.1);
+    expect(parseMoney("N/A")).toBeNull();
+    expect(parseMoney("1e5")).toBeNull();
+    expect(parseMoney("12 Main St")).toBeNull();
+  });
+
+  it("the wizard reads a percent APR and a balance with a unit", async () => {
+    const { parseValue } = await import("@/lib/importUtils");
+    expect(parseValue("18.99%", "number")).toBe(18.99);
+    expect(parseValue("1500 USD", "number")).toBe(1500);
+    expect(parseValue("$2,400.50", "number")).toBe(2400.5);
+  });
+});

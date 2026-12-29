@@ -84,3 +84,6 @@
 
 ## Trial wording
 - Signed-in trial and checkout wording comes from `src/lib/trialOffer` using `trialOffer` from `useSubscriptionStatus`; `check-subscription` and checkout both decide eligibility through `listPastSubscriptions` and `decideCheckout`, so pages never promise a trial checkout will not give.
+
+## Checkout page styling
+- Only the styled checkout-session request uses Stripe-Version `2025-09-30.clover` (with `billing_mode` classic); every other Stripe call stays on the pinned version, and a 400 to the styled request retries once as the plain request, so styling can never block payment.

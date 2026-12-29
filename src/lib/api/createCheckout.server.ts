@@ -1,7 +1,12 @@
 // Server handler for POST /api/create-checkout. Runs only on the server.
 import { NO_STORE, createClient, env, isAllowedOrigin } from "./http.server";
 import { checkCountry } from "./geo.server";
-import { stripeClient, type CheckoutSessionParams } from "./stripe.server";
+import {
+  CHECKOUT_STYLE_VERSION,
+  StripeRequestError,
+  stripeClient,
+  type CheckoutSessionParams,
+} from "./stripe.server";
 import { confirmedEmail } from "./verifiedEmail";
 import { decideCheckout } from "./checkoutEligibility";
 import { listPastSubscriptions } from "./pastSubscriptions.server";
@@ -14,6 +19,39 @@ const PRICING = {
 } as const;
 
 type PricingInterval = keyof typeof PRICING;
+
+// How Stripe's hosted checkout page looks. Stripe fetches the logo itself, so it
+// is always the live site's copy: this project's preview answers 401 to anyone
+// who is not signed in, so its copy cannot be used.
+const CHECKOUT_LOGO_URL = "https://zeroherobudget.com/checkout-logo.png";
+const BRAND_TEAL = "#0F756D";
+const PLAN_DESCRIPTION = "Link your bank, track your payoff plan and see your debt-free date.";
+
+/** The plain request plus the Zero Hero look, card and Link only, billed as before. */
+function styledSession(plain: CheckoutSessionParams): CheckoutSessionParams {
+  return {
+    ...plain,
+    line_items: plain.line_items.map((item) => ({
+      ...item,
+      price_data: {
+        ...item.price_data,
+        product_data: { ...item.price_data.product_data, description: PLAN_DESCRIPTION },
+      },
+    })),
+    // Apple Pay comes with card.
+    payment_method_types: ["card", "link"],
+    // From 2025-09-30.clover new subscriptions default to flexible billing.
+    subscription_data: { ...plain.subscription_data, billing_mode: { type: "classic" } },
+    branding_settings: {
+      background_color: BRAND_TEAL,
+      button_color: BRAND_TEAL,
+      border_style: "rounded",
+      font_family: "montserrat",
+      display_name: "Zero Hero",
+      logo: { type: "url", url: CHECKOUT_LOGO_URL },
+    },
+  };
+}
 
 export async function handle(req: Request): Promise<Response> {
   const corsHeaders = NO_STORE;
@@ -122,7 +160,16 @@ export async function handle(req: Request): Promise<Response> {
       sessionConfig.subscription_data.trial_period_days = 7;
     }
     
-    const session = await stripe.checkout.sessions.create(sessionConfig);
+    let session: { url: string | null };
+    try {
+      session = await stripe.checkout.sessions.create(styledSession(sessionConfig), CHECKOUT_STYLE_VERSION);
+    } catch (error) {
+      // A styling problem must never stop someone from paying: when Stripe
+      // rejects the styled request, send the plain one once. Other errors stand.
+      if (!(error instanceof StripeRequestError) || error.status !== 400) throw error;
+      console.error("Styled checkout was rejected by Stripe; retrying without styling:", error.detail);
+      session = await stripe.checkout.sessions.create(sessionConfig);
+    }
 
     return new Response(JSON.stringify({ url: session.url }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

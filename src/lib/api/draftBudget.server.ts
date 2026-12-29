@@ -1,5 +1,6 @@
 // Server handler for POST /api/draft-budget. Runs only on the server.
 import { NO_STORE, createClient, env } from "./http.server";
+import { addDaysToKey, dayKey, daysBetweenKeys, isDayWithin, monthStartKey, todayKey } from "./calendarDays";
 import { callerIdentity, checkRateLimit, tooManyRequests } from "./rateLimit.server";
 import { alignDraftToStrategy, debtExtraFloor, extraLineName, keepDebtExtra, parseStrategy, strategyReason, strategyTarget, type CoachDebt, type ExistingLine } from "./draftBudgetStrategy";
 
@@ -89,12 +90,14 @@ export async function handle(req: Request): Promise<Response> {
     const debtFloor = Math.round(debtExtraFloor(income, existingLines));
 
     // Build 3-month category averages from transactions
+    // Dates are compared as calendar days, so the server's time zone never
+    // moves a transaction or bill into a neighboring day.
     const now = new Date();
-    const threeMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 3, 1);
+    const today = todayKey(now);
+    const windowStart = monthStartKey(now, 3);
     const recentTx = (transactions || []).filter((t: any) => {
       if (t.flow !== "out") return false;
-      const d = new Date(t.date);
-      return d >= threeMonthsAgo && d <= now;
+      return isDayWithin(dayKey(t.date), windowStart, today);
     });
 
     const categoryTotals: Record<string, number> = {};
@@ -102,25 +105,24 @@ export async function handle(req: Request): Promise<Response> {
       const cat = t.category || "Other";
       categoryTotals[cat] = (categoryTotals[cat] || 0) + (t.amount || 0);
     });
-    const monthsElapsed = Math.max(1, Math.min(3, (now.getTime() - threeMonthsAgo.getTime()) / (30 * 24 * 60 * 60 * 1000)));
+    const monthsElapsed = Math.max(1, Math.min(3, daysBetweenKeys(windowStart, today) / 30));
     const categoryAverages = Object.entries(categoryTotals).map(([category, total]) => ({
       category,
       monthlyAverage: Math.round(total / monthsElapsed),
     }));
 
     // Upcoming bills (subscriptions due within 14 days)
-    const fourteenDaysFromNow = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+    const lastBillDay = addDaysToKey(today, 14);
     const upcomingBills = (subscriptions || [])
       .filter((s: any) => {
         if (!s.is_active || !s.next_billing_date) return false;
-        const d = new Date(s.next_billing_date);
-        return d >= now && d <= fourteenDaysFromNow;
+        return isDayWithin(dayKey(s.next_billing_date), today, lastBillDay);
       })
       .map((s: any) => ({
         name: escapeHtml(String(s.name || "").slice(0, 100)),
         amount: s.amount,
         dueDate: s.next_billing_date,
-        daysUntilDue: Math.ceil((new Date(s.next_billing_date).getTime() - now.getTime()) / (24 * 60 * 60 * 1000)),
+        daysUntilDue: daysBetweenKeys(today, dayKey(s.next_billing_date)),
       }));
 
     // The debt the user's chosen payoff strategy targets next. Extra debt money

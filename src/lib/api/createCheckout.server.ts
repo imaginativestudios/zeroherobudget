@@ -3,7 +3,8 @@ import { NO_STORE, createClient, env, isAllowedOrigin } from "./http.server";
 import { checkCountry } from "./geo.server";
 import { stripeClient, type CheckoutSessionParams } from "./stripe.server";
 import { confirmedEmail } from "./verifiedEmail";
-import { decideCheckout, type PastSubscription } from "./checkoutEligibility";
+import { decideCheckout } from "./checkoutEligibility";
+import { listPastSubscriptions } from "./pastSubscriptions.server";
 
 // Inline pricing — defined here so we don't depend on Stripe-side Price IDs.
 // Amounts are in cents (USD).
@@ -70,13 +71,7 @@ export async function handle(req: Request): Promise<Response> {
     const stripe = stripeClient(stripeKey);
     
     // One email can have several Stripe customers, so check them all.
-    const customers = await stripe.customers.list({ email, limit: 100 });
-    const customerId: string | undefined = customers.data[0]?.id;
-    const subscriptions: PastSubscription[] = [];
-    for (const customer of customers.data) {
-      const list = await stripe.subscriptions.list({ customer: customer.id, status: "all", limit: 100 });
-      for (const { status } of list.data) subscriptions.push({ status, customerId: customer.id });
-    }
+    const { customerId, subscriptions } = await listPastSubscriptions(stripe, email);
 
     const reqOrigin = req.headers.get("origin");
     const origin = isAllowedOrigin(reqOrigin) ? reqOrigin! : "https://zeroherobudget.com";

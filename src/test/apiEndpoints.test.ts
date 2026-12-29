@@ -246,7 +246,41 @@ describe("subscription status", () => {
     const result = await run({ id: "u1", email: "a@example.com", email_confirmed_at: null }, () => ({ data: [{ id: "cus_1" }] }));
     expect(result.status).toBe(200);
     expect(result.body.subscribed).toBe(false);
+    // Checkout refuses an unconfirmed address, so no trial is promised.
+    expect(result.body.trial_eligible).toBeNull();
     expect(result.requested).toEqual([]);
+  });
+
+  const confirmed = { id: "u1", email: "a@example.com", email_confirmed_at: "2026-12-01T00:00:00Z" };
+
+  test("a person with no past plan can get the trial", async () => {
+    const result = await run(confirmed, () => ({ data: [] }));
+    expect(result.body.subscribed).toBe(false);
+    expect(result.body.trial_eligible).toBe(true);
+  });
+
+  test("a canceled plan on any customer for the email means no trial, as at checkout", async () => {
+    const result = await run(confirmed, (url) => {
+      if (url.includes("/customers")) return { data: url.includes("limit=100") ? [{ id: "cus_1" }, { id: "cus_2" }] : [{ id: "cus_1" }] };
+      if (url.includes("status=all") && url.includes("cus_2")) return { data: [{ status: "canceled", items: { data: [] } }] };
+      return { data: [] };
+    });
+    expect(result.body.subscribed).toBe(false);
+    expect(result.body.trial_eligible).toBe(false);
+    expect(result.requested.some((url) => url.includes("status=all") && url.includes("cus_2"))).toBe(true);
+  });
+
+  test("a customer record with no plan ever still gets the trial", async () => {
+    const result = await run(confirmed, (url) => (url.includes("/customers") ? { data: [{ id: "cus_1" }] } : { data: [] }));
+    expect(result.body.trial_eligible).toBe(true);
+  });
+
+  test("checkout and the subscription check read past plans through the same list and rule", () => {
+    for (const name of ["createCheckout", "checkSubscription"]) {
+      expect(handler(name)).toContain("listPastSubscriptions(stripe, email");
+      expect(handler(name)).toContain("decideCheckout(");
+    }
+    expect(read("src/lib/api/pastSubscriptions.server.ts")).toContain('status: "all"');
   });
 
   test("a trialing annual plan is reported with its amount and trial end", async () => {
@@ -262,6 +296,7 @@ describe("subscription status", () => {
       amount: 99,
       subscription_end: null,
       trial_end: new Date(1798761600 * 1000).toISOString(),
+      trial_eligible: false,
     });
   });
 });

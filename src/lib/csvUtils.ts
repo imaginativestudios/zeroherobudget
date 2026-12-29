@@ -1,3 +1,4 @@
+import { formatDate, parseLocalDate } from '@/lib/dateUtils';
 import { findMoneyColumns, resolveMoney } from './moneyDirection';
 
 export interface Transaction {
@@ -78,14 +79,11 @@ export function mapTransactionCsv(
     let date = row[getIndex("date")] || row[getIndex("transaction date")] || row[getIndex("post date")];
     if (date) {
       // Try to parse different date formats
-      const parsedDate = new Date(date);
-      if (!isNaN(parsedDate.getTime())) {
-        date = parsedDate.toISOString().split('T')[0]!;
-      } else {
-        date = new Date().toISOString().split('T')[0]!;
-      }
+      // Keep the calendar day as written in the file, in the person's own time zone.
+      const parsedDate = parseLocalDate(date);
+      date = formatDate(isNaN(parsedDate.getTime()) ? new Date() : parsedDate);
     } else {
-      date = new Date().toISOString().split('T')[0]!;
+      date = formatDate(new Date());
     }
     
     // Parse category

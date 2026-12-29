@@ -78,3 +78,9 @@
 
 ## CSV money direction
 - Both transaction importers (`mapTransactionCsv`, `applyMapping`) take amount and money in or out from `src/lib/moneyDirection` (direction column, then debit and credit columns, then signed amounts, then positive-only with income categories); never decide direction or parse money cells locally, so the two screens cannot disagree.
+
+## Calendar dates
+- Read a date-only string (YYYY-MM-DD) with `parseLocalDate` from `src/lib/dateUtils`, never `new Date(text)`, which means midnight UTC and shows the day before in US time zones; server code compares days as text with `src/lib/api/calendarDays`.
+
+## Trial wording
+- Signed-in trial and checkout wording comes from `src/lib/trialOffer` using `trialOffer` from `useSubscriptionStatus`; `check-subscription` and checkout both decide eligibility through `listPastSubscriptions` and `decideCheckout`, so pages never promise a trial checkout will not give.

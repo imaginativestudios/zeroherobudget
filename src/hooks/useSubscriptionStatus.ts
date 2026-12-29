@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { invokeApi } from '@/lib/apiInvoke';
 import { useAuth } from '@/hooks/useAuth';
 import type { PricingInterval } from '@/lib/constants';
+import { resolveTrialOffer } from '@/lib/trialOffer';
 
 interface SubscriptionStatus {
   subscribed: boolean;
@@ -11,6 +12,8 @@ interface SubscriptionStatus {
   amount: number | null;
   subscriptionEnd: string | null;
   trialEnd: string | null;
+  // Whether checkout would give the 7-day trial; null until the check answers.
+  trialEligible: boolean | null;
 }
 
 export const useSubscriptionStatus = () => {
@@ -22,6 +25,7 @@ export const useSubscriptionStatus = () => {
     amount: null,
     subscriptionEnd: null,
     trialEnd: null,
+    trialEligible: null,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +39,7 @@ export const useSubscriptionStatus = () => {
         amount: null,
         subscriptionEnd: null,
         trialEnd: null,
+        trialEligible: null,
       });
       setLoading(false);
       return;
@@ -63,6 +68,7 @@ export const useSubscriptionStatus = () => {
         amount: data.amount,
         subscriptionEnd: data.subscription_end,
         trialEnd: data.trial_end || null,
+        trialEligible: typeof data.trial_eligible === 'boolean' ? data.trial_eligible : null,
       });
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to check subscription';
@@ -157,8 +163,16 @@ export const useSubscriptionStatus = () => {
     return data.url;
   };
 
+  const trialOffer = resolveTrialOffer({
+    signedIn: !!user,
+    loading,
+    failed: error !== null,
+    trialEligible: status.trialEligible,
+  });
+
   return {
     ...status,
+    trialOffer,
     loading,
     error,
     checkSubscription,

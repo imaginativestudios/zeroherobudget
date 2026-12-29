@@ -60,7 +60,10 @@ describe("visitor address", () => {
     // The one exception is the local development server.
     expect(geo).toContain("if (import.meta.env.DEV) return");
     const checkout = handler("createCheckout");
-    expect(checkout.indexOf("checkCountry(req)")).toBeLessThan(checkout.indexOf("stripe.customers.list("));
+    // Checkout reaches Stripe's customer list only through the shared lookup.
+    expect(checkout).not.toContain("stripe.customers.list(");
+    expect(checkout.indexOf("listPastSubscriptions(stripe, email)")).toBeGreaterThan(checkout.indexOf("checkCountry(req)"));
+    expect(checkout.indexOf("checkCountry(req)")).toBeGreaterThanOrEqual(0);
     expect(checkout).toContain("GEO_BLOCKED");
   });
 });
@@ -108,10 +111,13 @@ describe("checkout", () => {
 
   test("checkout asks Stripe for canceled subscriptions too, and only for a confirmed email", () => {
     const source = handler("createCheckout");
-    expect(count(source, "subscriptions.list(")).toBe(1);
-    expect(source).toContain('status: "all"');
+    // The lookup is shared with the subscription check, so both see the same plans.
+    const shared = read("src/lib/api/pastSubscriptions.server.ts");
+    expect(count(shared, "subscriptions.list(")).toBe(1);
+    expect(shared).toContain('status: "all"');
+    expect(count(source, "subscriptions.list(")).toBe(0);
     const confirmed = source.indexOf("confirmedEmail(user)");
-    const lookup = source.indexOf("stripe.customers.list(");
+    const lookup = source.indexOf("listPastSubscriptions(stripe, email)");
     expect(confirmed).toBeGreaterThanOrEqual(0);
     expect(lookup).toBeGreaterThan(confirmed);
     expect(source.slice(confirmed, lookup)).toContain("EMAIL_NOT_CONFIRMED");

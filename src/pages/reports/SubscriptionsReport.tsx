@@ -1,3 +1,4 @@
+import { parseLocalDate } from '@/lib/dateUtils';
 import { useState, useMemo } from 'react';
 import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -388,7 +389,7 @@ export function SubscriptionsReport() {
                    </TableCell>
                    <TableCell>{subscription.accountName}</TableCell>
                    <TableCell>
-                     {subscription.next_billing_date && format(new Date(subscription.next_billing_date), 'MMM d, yyyy')}
+                     {subscription.next_billing_date && format(parseLocalDate(subscription.next_billing_date), 'MMM d, yyyy')}
                    </TableCell>
                    <TableCell>{getStatusBadge(subscription.is_active ? 'active' : 'inactive')}</TableCell>
                 </TableRow>

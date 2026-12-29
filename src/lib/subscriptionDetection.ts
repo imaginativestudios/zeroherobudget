@@ -1,3 +1,4 @@
+import { formatDate, parseLocalDate } from '@/lib/dateUtils';
 import { Transaction } from '@/types/transactions';
 import { SubscriptionSuggestion } from '@/types/subscriptions';
 import { findProviderByKeyword } from './providerDirectory';
@@ -57,7 +58,7 @@ export const findRecurringPatterns = (group: TransactionGroup): SubscriptionSugg
 
   // Sort transactions by date
   const sortedTransactions = [...transactions].sort((a, b) => 
-    new Date(a.date).getTime() - new Date(b.date).getTime()
+    parseLocalDate(a.date).getTime() - parseLocalDate(b.date).getTime()
   );
 
   // Calculate intervals between transactions
@@ -115,7 +116,7 @@ export const autoDetectSubscriptions = (
   twelveMonthsAgo.setMonth(twelveMonthsAgo.getMonth() - 12);
 
   const recentTransactions = transactions.filter(t => 
-    new Date(t.date) >= twelveMonthsAgo
+    parseLocalDate(t.date) >= twelveMonthsAgo
   );
 
   const groups = groupByMerchantAndAmount(recentTransactions, tolerance);
@@ -145,7 +146,7 @@ export const calculateNextChargeDate = (
   cycle: 'monthly' | 'yearly' | 'weekly' | 'custom',
   everyN: number = 1
 ): string => {
-  const lastDate = new Date(lastCharge);
+  const lastDate = parseLocalDate(lastCharge);
   const nextDate = new Date(lastDate);
 
   switch (cycle) {
@@ -163,5 +164,5 @@ export const calculateNextChargeDate = (
       break;
   }
 
-  return nextDate.toISOString().split('T')[0]!;
+  return formatDate(nextDate);
 };

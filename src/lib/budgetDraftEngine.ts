@@ -1,3 +1,4 @@
+import { parseLocalDate } from '@/lib/dateUtils';
 import { invokeApi } from '@/lib/apiInvoke';
 import type { Expense } from "@/hooks/useLocalExpenses";
 import type { Transaction } from "@/hooks/useLocalTransactions";
@@ -44,7 +45,7 @@ export function generateLocalDraft(input: DraftBudgetInput): BudgetDraft {
   const threeMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 3, 1);
   const recentOutflows = transactions.filter((t) => {
     if (t.flow !== "out") return false;
-    const d = new Date(t.date);
+    const d = parseLocalDate(t.date);
     return d >= threeMonthsAgo && d <= now;
   });
 
@@ -64,13 +65,13 @@ export function generateLocalDraft(input: DraftBudgetInput): BudgetDraft {
   const upcomingBills = subscriptions
     .filter((s) => {
       if (!s.is_active || !s.next_billing_date) return false;
-      const d = new Date(s.next_billing_date);
+      const d = parseLocalDate(s.next_billing_date);
       return d >= now && d.getTime() <= now.getTime() + fourteenDays;
     })
     .map((s) => ({
       name: s.name,
       amount: s.amount,
-      daysUntilDue: Math.ceil((new Date(s.next_billing_date!).getTime() - now.getTime()) / (24 * 60 * 60 * 1000)),
+      daysUntilDue: Math.ceil((parseLocalDate(s.next_billing_date!).getTime() - now.getTime()) / (24 * 60 * 60 * 1000)),
     }));
 
   // Fixed categories that get priority

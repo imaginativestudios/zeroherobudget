@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
+import { ChatMessageContent } from "@/components/ChatMessageContent";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { safeLocalStorage } from '@/lib/safeStorage';
@@ -356,7 +357,9 @@ export const ChatbotWidget = () => {
                           : "bg-muted text-foreground"
                       )}
                     >
-                      {message.content || (
+                      {message.content ? (
+                        message.role === "assistant" ? <ChatMessageContent text={message.content} /> : message.content
+                      ) : (
                         <div className="flex items-center gap-2" role="status" aria-label="Loading response">
                           <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                           <span className="text-xs text-muted-foreground">Thinking...</span>

@@ -1,3 +1,4 @@
+import { checkoutButtonLabel, checkoutTerms, closingLine } from '@/lib/trialOffer';
 import { LegalFooterNotice } from "@/components/LegalFooterNotice";
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from '@/lib/router-compat';
@@ -32,6 +33,7 @@ const Pricing = () => {
     amount: currentAmount, 
     subscriptionEnd,
     trialEnd,
+    trialOffer,
     loading: subLoading,
     createCheckout,
     openCustomerPortal,
@@ -408,11 +410,11 @@ const Pricing = () => {
                           Processing...
                         </>
                       ) : (
-                        'Start 7-day free trial'
+                        checkoutButtonLabel(trialOffer)
                       )}
                     </Button>
                     <p className="text-xs text-muted-foreground text-center">
-                      Card required to start. Free for 7 days, then ${selectedPrice.amount}/{selectedInterval === 'annual' ? 'year' : 'month'}. Cancel before day 7 and you won't be charged.
+                      {checkoutTerms(trialOffer, selectedInterval)}
                     </p>
                   </div>
                 </CardContent>
@@ -454,7 +456,7 @@ const Pricing = () => {
               Budgeting is free for everyone. Premium adds bank sync.
             </p>
             <p>
-              Start your 7-day free trial today and cancel anytime if it's not right for you.
+              {closingLine(trialOffer)}
             </p>
           </div>
         </motion.div>

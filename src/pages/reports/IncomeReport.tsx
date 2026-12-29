@@ -1,3 +1,4 @@
+import { parseLocalDate } from '@/lib/dateUtils';
 import { useMemo, useState } from "react";
 import { DollarSign, ArrowLeft, Download, FileText } from "lucide-react";
 import { Link } from "@/lib/router-compat";
@@ -225,7 +226,7 @@ export const IncomeReport = () => {
                     {monthTransactions.map((transaction) => (
                       <TableRow key={transaction.id}>
                         <TableCell>
-                          {new Date(transaction.date).toLocaleDateString()}
+                          {parseLocalDate(transaction.date).toLocaleDateString()}
                         </TableCell>
                         <TableCell>{transaction.description}</TableCell>
                         <TableCell>{transaction.category || "Uncategorized"}</TableCell>

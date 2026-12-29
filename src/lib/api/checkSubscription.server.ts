@@ -2,6 +2,8 @@
 import { NO_STORE, createClient, env } from "./http.server";
 import { stripeClient } from "./stripe.server";
 import { confirmedEmail } from "./verifiedEmail";
+import { decideCheckout, type PastSubscription } from "./checkoutEligibility";
+import { listPastSubscriptions } from "./pastSubscriptions.server";
 
 export async function handle(req: Request): Promise<Response> {
   const corsHeaders = NO_STORE;
@@ -37,18 +39,29 @@ export async function handle(req: Request): Promise<Response> {
       ? await stripe.customers.list({ email, limit: 1 })
       : { data: [] };
 
-    if (customers.data.length === 0) {
-      return new Response(JSON.stringify({ 
+    // Whether checkout would give this person the 7-day trial: the same list
+    // and the same rule checkout uses, so the pages and checkout agree.
+    const canStartTrial = (subscriptions: PastSubscription[]) => {
+      const decision = decideCheckout(subscriptions);
+      return decision.kind === "checkout" && decision.trial;
+    };
+    const notSubscribed = (trialEligible: boolean | null) =>
+      new Response(JSON.stringify({
         subscribed: false,
         is_trialing: false,
         interval: null,
         amount: null,
         subscription_end: null,
         trial_end: null,
+        trial_eligible: trialEligible,
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 200,
       });
+
+    if (customers.data.length === 0) {
+      // An unconfirmed address cannot check out, so its trial is unknown.
+      return notSubscribed(email ? canStartTrial([]) : null);
     }
 
     const customerId = customers.data[0]!.id;
@@ -71,17 +84,8 @@ export async function handle(req: Request): Promise<Response> {
     const subscription = activeSubscriptions.data[0] || trialingSubscriptions.data[0];
 
     if (!subscription) {
-      return new Response(JSON.stringify({ 
-        subscribed: false,
-        is_trialing: false,
-        interval: null,
-        amount: null,
-        subscription_end: null,
-        trial_end: null,
-      }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 200,
-      });
+      const past = await listPastSubscriptions(stripe, email!);
+      return notSubscribed(canStartTrial(past.subscriptions));
     }
 
     const isTrialing = subscription.status === "trialing";
@@ -110,6 +114,7 @@ export async function handle(req: Request): Promise<Response> {
       amount: amountCents / 100,
       subscription_end: subscriptionEnd,
       trial_end: trialEnd,
+      trial_eligible: false,
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,

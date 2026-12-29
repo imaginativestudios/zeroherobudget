@@ -1,3 +1,4 @@
+import { checklistBankOffer } from '@/lib/trialOffer';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from '@/lib/router-compat';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -66,7 +67,8 @@ export function GettingStartedChecklist({
   const [isHidden, setIsHidden] = useState(false);
   const { linkedAccounts } = useLinkedAccounts();
   const { user } = useAuth();
-  const { subscribed, isTrialing, loading: subLoading } = useSubscriptionStatus();
+  const { subscribed, isTrialing, loading: subLoading, trialOffer } = useSubscriptionStatus();
+  const bankOffer = checklistBankOffer(trialOffer);
   const { eligible: betaEligible, loading: betaLoading } = useBetaAccess();
   const needsSubscription =
     !!user && !subLoading && !betaLoading && !subscribed && !isTrialing && !betaEligible;
@@ -153,8 +155,8 @@ export function GettingStartedChecklist({
     {
       id: 'bank', 
       title: 'Link a bank account', 
-      description: needsSubscription ? 'Included in your 7-day free trial' : 'Auto-import account names securely',
-      badge: needsSubscription ? 'Free trial' : undefined,
+      description: needsSubscription ? bankOffer.description : 'Auto-import account names securely',
+      badge: needsSubscription ? bankOffer.badge : undefined,
       icon: Building2,
       isComplete: linkedAccounts.length > 0, 
       href: '/accounts'

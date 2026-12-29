@@ -1,3 +1,4 @@
+import { parseLocalDate } from '@/lib/dateUtils';
 import { useUserLocalStorage } from './useUserLocalStorage';
 import { useTransactions } from './useTransactions';
 import { Subscription, SubscriptionMatch, SubscriptionSuggestion, SubscriptionSpend } from '@/types/subscriptions';
@@ -75,8 +76,8 @@ export function useSubscriptions() {
     if (transaction) {
       const subscription = subscriptions.find(s => s.id === subscriptionId);
       if (subscription) {
-        const transactionDate = new Date(transaction.date);
-        const lastChargeDate = subscription.lastCharge ? new Date(subscription.lastCharge) : null;
+        const transactionDate = parseLocalDate(transaction.date);
+        const lastChargeDate = subscription.lastCharge ? parseLocalDate(subscription.lastCharge) : null;
         
         if (!lastChargeDate || transactionDate > lastChargeDate) {
           const nextCharge = calculateNextChargeDate(transaction.date, subscription.cycle, subscription.everyN);
@@ -106,7 +107,7 @@ export function useSubscriptions() {
   };
 
   const getMonthlySubscriptionSpend = (monthStr: string, accountId?: string): SubscriptionSpend[] => {
-    const monthStart = startOfMonth(new Date(monthStr + '-01'));
+    const monthStart = startOfMonth(parseLocalDate(monthStr + '-01'));
     const monthEnd = endOfMonth(monthStart);
 
     const monthlySpend: { [subscriptionId: string]: SubscriptionSpend } = {};
@@ -118,7 +119,7 @@ export function useSubscriptions() {
       if (!transaction || !subscription) return;
       if (accountId && transaction.accountId !== accountId) return;
 
-      const transactionDate = new Date(transaction.date);
+      const transactionDate = parseLocalDate(transaction.date);
       if (transactionDate < monthStart || transactionDate > monthEnd) return;
 
       if (!monthlySpend[subscription.id]) {
@@ -145,10 +146,10 @@ export function useSubscriptions() {
     return subscriptions
       .filter(s => s.status === 'active' && s.nextCharge)
       .filter(s => {
-        const nextCharge = new Date(s.nextCharge);
+        const nextCharge = parseLocalDate(s.nextCharge);
         return nextCharge >= now && nextCharge <= endDate;
       })
-      .sort((a, b) => new Date(a.nextCharge).getTime() - new Date(b.nextCharge).getTime());
+      .sort((a, b) => parseLocalDate(a.nextCharge).getTime() - parseLocalDate(b.nextCharge).getTime());
   };
 
   const getMonthlyEquivalent = (subscription: Subscription): number => {

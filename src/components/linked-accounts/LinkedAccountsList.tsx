@@ -1,3 +1,4 @@
+import { bankLinkOffer } from '@/lib/trialOffer';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from '@/lib/router-compat';
 import { toast } from '@/hooks/use-toast';
@@ -28,7 +29,8 @@ export function LinkedAccountsList({ refreshSignal = 0 }: { refreshSignal?: numb
   const [isLinking, setIsLinking] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const navigate = useNavigate();
-  const { subscribed, isTrialing, loading: subLoading, createCheckout } = useSubscriptionStatus();
+  const { subscribed, isTrialing, loading: subLoading, createCheckout, trialOffer } = useSubscriptionStatus();
+  const bankOffer = bankLinkOffer(trialOffer);
   const trialCardRef = useRef<HTMLDivElement>(null);
   const [highlightTrial, setHighlightTrial] = useState(false);
   const [isStartingTrial, setIsStartingTrial] = useState(false);
@@ -83,17 +85,17 @@ export function LinkedAccountsList({ refreshSignal = 0 }: { refreshSignal?: numb
               <Building2 className="h-5 w-5 text-primary" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-base font-semibold text-foreground">Link your bank with a 7-day free trial</h4>
+              <h4 className="text-base font-semibold text-foreground">{bankOffer.heading}</h4>
               <p className="text-sm text-foreground">Your transactions sync on their own. No more manual entry.</p>
               <p className="text-sm text-muted-foreground">
-                Free for 7 days, then ${STRIPE_PRICES.monthly.amount}/month or ${STRIPE_PRICES.annual.amount}/year. Cancel anytime. Budgeting stays free.
+                {bankOffer.terms}
               </p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
             <Button onClick={handleStartTrial} disabled={isStartingTrial} className="min-h-[44px]">
               {isStartingTrial && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              Start free trial
+              {bankOffer.button}
             </Button>
             <Button variant="outline" onClick={() => navigate('/pricing')} className="min-h-[44px]">
               See plans
@@ -246,7 +248,7 @@ export function LinkedAccountsList({ refreshSignal = 0 }: { refreshSignal?: numb
             Link Account
             {needsSubscription && (
               <span className="ml-2 rounded-full bg-primary-foreground/20 px-1.5 py-0.5 text-[10px] font-semibold leading-none">
-                Free trial
+                {bankOffer.badge}
               </span>
             )}
           </Button>

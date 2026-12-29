@@ -1,3 +1,4 @@
+import { parseLocalDate } from '@/lib/dateUtils';
 import { subDays } from 'date-fns';
 
 export interface CategorySuggestion {
@@ -41,7 +42,7 @@ export function detectUncoveredCategories(
 
   for (const t of transactions) {
     if (t.flow !== 'out') continue;
-    if (new Date(t.date) < cutoff) continue;
+    if (parseLocalDate(t.date) < cutoff) continue;
 
     const cat = t.category?.trim();
     if (!cat || existingCategories.has(cat.toLowerCase())) continue;

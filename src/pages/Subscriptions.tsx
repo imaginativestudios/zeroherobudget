@@ -1,3 +1,4 @@
+import { parseLocalDate } from '@/lib/dateUtils';
 import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -94,7 +95,7 @@ export function Subscriptions() {
     return formattedSubscriptions.filter(sub => 
       sub.status === 'active' && 
       sub.nextCharge && 
-      new Date(sub.nextCharge) <= futureDate
+      parseLocalDate(sub.nextCharge) <= futureDate
     );
   };
 
@@ -298,7 +299,7 @@ export function Subscriptions() {
                   <div>
                     <div className="font-medium">{subscription.name}</div>
                     <div className="text-sm text-muted-foreground">
-                      {formatCurrency(subscription.expectedAmount)} on {format(new Date(subscription.nextCharge), 'MMM d, yyyy')}
+                      {formatCurrency(subscription.expectedAmount)} on {format(parseLocalDate(subscription.nextCharge), 'MMM d, yyyy')}
                     </div>
                   </div>
                   <div className="flex gap-2">
@@ -356,7 +357,7 @@ export function Subscriptions() {
                       <TableCell className="text-sm">{formatCurrency(subscription.expectedAmount)}</TableCell>
                       <TableCell className="capitalize hidden sm:table-cell">{subscription.cycle}</TableCell>
                       <TableCell className="hidden md:table-cell">
-                        {subscription.nextCharge && format(new Date(subscription.nextCharge), 'MMM d, yyyy')}
+                        {subscription.nextCharge && format(parseLocalDate(subscription.nextCharge), 'MMM d, yyyy')}
                       </TableCell>
                       <TableCell>{getStatusBadge(subscription.status)}</TableCell>
                       <TableCell>

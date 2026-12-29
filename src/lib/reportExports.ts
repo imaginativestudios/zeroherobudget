@@ -1,3 +1,4 @@
+import { parseLocalDate } from '@/lib/dateUtils';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { toCsv, downloadCsv } from './csvUtils';
@@ -254,7 +255,7 @@ export function exportSubscriptionsPDF(data: SubscriptionReportData) {
       formatCurrency(sub.amount),
       sub.billingCycle,
       formatCurrency(sub.monthlyEquivalent),
-      sub.nextBillingDate ? format(new Date(sub.nextBillingDate), 'MMM d, yyyy') : 'N/A',
+      sub.nextBillingDate ? format(parseLocalDate(sub.nextBillingDate), 'MMM d, yyyy') : 'N/A',
       sub.status
     ]),
     theme: 'striped',

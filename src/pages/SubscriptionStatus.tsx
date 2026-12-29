@@ -1,3 +1,4 @@
+import { noPlanLine } from "@/lib/trialOffer";
 import { useNavigate } from "@/lib/router-compat";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,7 @@ export default function SubscriptionStatus() {
     amount,
     subscriptionEnd,
     trialEnd,
+    trialOffer,
     loading,
     error,
     checkSubscription,
@@ -97,7 +99,7 @@ export default function SubscriptionStatus() {
           <CardHeader>
             <CardTitle>No active plan</CardTitle>
             <CardDescription>
-              You don't have an active subscription yet. Start your 7-day free trial.
+              {noPlanLine(trialOffer)}
             </CardDescription>
           </CardHeader>
           <CardContent>

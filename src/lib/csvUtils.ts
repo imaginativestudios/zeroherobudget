@@ -1,5 +1,5 @@
 import { formatDate, parseLocalDate } from '@/lib/dateUtils';
-import { findMoneyColumns, resolveMoney } from './moneyDirection';
+import { findMoneyColumns, parseMoney, resolveMoney } from './moneyDirection';
 
 export interface Transaction {
   id: string;
@@ -200,6 +200,10 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
+// A plain number from a CSV cell, read like every other imported amount, so
+// "$2,400.00", "1,200" and "18.99%" keep their value.
+const readNumber = (cell: string | undefined): number => Math.abs(parseMoney(cell) ?? 0);
+
 export function mapExpenseCsv(rows: string[][]): Expense[] {
   if (!rows.length) return [];
   
@@ -215,7 +219,7 @@ export function mapExpenseCsv(rows: string[][]): Expense[] {
     const name = sanitizeTextInput(row[getIndex("name")] || "");
     const notes = sanitizeTextInput(row[getIndex("notes")] || "");
     const category = sanitizeTextInput(row[getIndex("category")] || "Uncategorized");
-    const planned = Math.max(0, Math.min(1000000, parseFloat(row[getIndex("planned")] ?? "") || 0));
+    const planned = Math.max(0, Math.min(1000000, readNumber(row[getIndex("planned")])));
     
     result.push({
       id: crypto.randomUUID(),
@@ -243,9 +247,9 @@ export function mapDebtCsv(rows: string[][]): Debt[] {
     // Sanitize and validate input values
     const name = sanitizeTextInput(row[getIndex("name")] || "");
     const type = sanitizeTextInput(row[getIndex("type")] || "debt");
-    const balance = Math.max(0, Math.min(10000000, parseFloat(row[getIndex("balance")] ?? "") || 0));
-    const apr = Math.max(0, Math.min(100, parseFloat(row[getIndex("apr")] ?? "") || 0));
-    const min = Math.max(0, Math.min(balance, parseFloat(row[getIndex("min")] ?? "") || 0));
+    const balance = Math.max(0, Math.min(10000000, readNumber(row[getIndex("balance")])));
+    const apr = Math.max(0, Math.min(100, readNumber(row[getIndex("apr")])));
+    const min = Math.max(0, Math.min(balance, readNumber(row[getIndex("min")])));
     
     result.push({
       id: crypto.randomUUID(),

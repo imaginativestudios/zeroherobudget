@@ -203,4 +203,12 @@ describe("numbers with a percent sign or a unit", () => {
     expect(parseValue("1500 USD", "number")).toBe(1500);
     expect(parseValue("$2,400.50", "number")).toBe(2400.5);
   });
+
+  it("Budget and Debt strategy imports read the same formats", async () => {
+    const { mapDebtCsv, mapExpenseCsv } = await import("@/lib/csvUtils");
+    const [debt] = mapDebtCsv(parseCsv('name,type,balance,apr,min\nCard,credit_card,"$2,400.50",18.99%,"1,200"\n'));
+    expect(debt).toMatchObject({ balance: 2400.5, apr: 18.99, min: 1200 });
+    const [line] = mapExpenseCsv(parseCsv('name,planned,category\nRent,"$1,450.00",Housing\n'));
+    expect(line?.planned).toBe(1450);
+  });
 });

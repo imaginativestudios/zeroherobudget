@@ -1,151 +1,69 @@
-import React from "react";
-import {
-  Html,
-  Head,
-  Preview,
-  Body,
-  Container,
-  Section,
-  Heading,
-  Text,
-} from "@react-email/components";
+import { Body, Head, Html, Preview } from "@react-email/components";
+import * as React from "react";
+import { EMAIL_COLORS, EmailLayout, emailStyles } from "./email-layout";
 
 interface DeletionCodeEmailProps {
   code: string;
 }
 
 export const DeletionCodeEmail = ({ code }: DeletionCodeEmailProps) => (
-  <Html>
+  <Html lang="en">
     <Head />
     <Preview>Your account deletion confirmation code</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        {/* Header */}
-        <Section style={header}>
-          <Heading style={headerTitle}>Zero Hero</Heading>
-        </Section>
+    <Body style={emailStyles.body}>
+      <EmailLayout>
+        <h1 style={emailStyles.dangerHeading}>Account Deletion Request</h1>
+        <p style={emailStyles.text}>
+          You've requested to delete your Zero Hero account. To confirm this
+          action, please enter the following code:
+        </p>
 
-        {/* Content */}
-        <Section style={content}>
-          <Heading as="h2" style={warningTitle}>
-            Account Deletion Request
-          </Heading>
-          <Text style={paragraph}>
-            You've requested to delete your Zero Hero account. To confirm this
-            action, please enter the following code:
-          </Text>
+        <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={codeTable}>
+          <tbody>
+            <tr>
+              <td align="center" style={codeCell}>
+                {code}
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
-          {/* Code Box */}
-          <Section style={codeBox}>
-            <Text style={codeText}>{code}</Text>
-          </Section>
+        <p style={emailStyles.small}>
+          This code will expire in 10 minutes. If you didn't request this,
+          please ignore this email and your account will remain safe.
+        </p>
 
-          <Text style={expiryText}>
-            This code will expire in 10 minutes. If you didn't request this,
-            please ignore this email and your account will remain safe.
-          </Text>
-
-          <Text style={warningText}>
-            Warning: Account deletion is permanent and cannot be undone.
-          </Text>
-        </Section>
-
-        {/* Footer */}
-        <Section style={footer}>
-          <Text style={footerText}>
-            © 2026 Zero Hero. From balances due to a more balanced you.
-          </Text>
-        </Section>
-      </Container>
+        <p style={warningText}>
+          Warning: Account deletion is permanent and cannot be undone.
+        </p>
+      </EmailLayout>
     </Body>
   </Html>
 );
 
-// Styles
-const main = {
-  backgroundColor: "#f6f9fc",
-  fontFamily:
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, sans-serif',
-};
-
-const container = {
-  backgroundColor: "#ffffff",
-  margin: "0 auto",
-  maxWidth: "600px",
-};
-
-const header = {
-  backgroundColor: "#0D7377",
-  padding: "32px 40px",
-  textAlign: "center" as const,
-};
-
-const headerTitle = {
-  color: "#ffffff",
-  fontSize: "28px",
-  fontWeight: "700",
-  margin: "0",
-  padding: "0",
-};
-
-const content = {
-  padding: "40px",
-};
-
-const warningTitle = {
-  color: "#dc2626",
-  fontSize: "24px",
-  fontWeight: "600",
+const codeTable: React.CSSProperties = {
+  borderCollapse: "separate",
   margin: "0 0 24px 0",
+  width: "100%",
 };
 
-const paragraph = {
-  color: "#374151",
-  fontSize: "16px",
-  lineHeight: "1.6",
-  margin: "0 0 24px 0",
-};
-
-const codeBox = {
+const codeCell: React.CSSProperties = {
   backgroundColor: "#f3f4f6",
-  borderRadius: "8px",
-  padding: "24px",
-  textAlign: "center" as const,
-  margin: "0 0 24px 0",
-};
-
-const codeText = {
-  color: "#111827",
-  fontSize: "32px",
-  fontWeight: "700",
-  letterSpacing: "8px",
-  margin: "0",
+  borderRadius: "6px",
+  color: EMAIL_COLORS.text,
   fontFamily: "monospace",
+  fontSize: "32px",
+  fontWeight: 700,
+  letterSpacing: "8px",
+  lineHeight: "40px",
+  padding: "24px",
+  textAlign: "center",
 };
 
-const expiryText = {
-  color: "#6b7280",
-  fontSize: "14px",
-  lineHeight: "1.6",
-  margin: "0 0 16px 0",
-};
-
-const warningText = {
-  color: "#dc2626",
-  fontSize: "14px",
-  fontWeight: "500",
-  margin: "0",
-};
-
-const footer = {
-  backgroundColor: "#f9fafb",
-  padding: "24px 40px",
-  textAlign: "center" as const,
-};
-
-const footerText = {
-  color: "#6b7280",
-  fontSize: "12px",
+const warningText: React.CSSProperties = {
+  ...emailStyles.small,
+  color: EMAIL_COLORS.danger,
+  fontWeight: 500,
   margin: "0",
 };
 

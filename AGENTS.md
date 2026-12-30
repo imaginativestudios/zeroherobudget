@@ -87,3 +87,6 @@
 
 ## Checkout page styling
 - Only the styled checkout-session request uses Stripe-Version `2025-09-30.clover` (with `billing_mode` classic); every other Stripe call stays on the pinned version, and a 400 to the styled request retries once as the plain request, so styling can never block payment.
+
+## Email branding
+- Email templates take header, footer, colors and button from `email-layout.tsx` (`src/lib/api/emails`, with an identical copy in `supabase/functions/stripe-webhook/_templates`; a test fails if they differ), so no template styles its own header or footer.

@@ -6,6 +6,7 @@ import path from "node:path";
 import * as React from "react";
 import { describe, expect, test } from "vitest";
 import { renderEmail } from "@/lib/api/email.server";
+import { EMAIL_HEADER } from "@/lib/api/emails/email-layout";
 import { EMAIL_IMAGES, FOUNDER_NAME, FOUNDER_TITLE, founderSignoffText } from "@/lib/api/emails/founder-signoff";
 import {
   SIGNUP_WELCOME_PS,
@@ -15,7 +16,7 @@ import {
 } from "@/lib/api/emails/signup-welcome";
 import logoAsset from "@/assets/email/zero-hero-email-logo.png.asset.json";
 import photoAsset from "@/assets/email/gina-founder-photo-v2.png.asset.json";
-import signatureAsset from "@/assets/email/gina-signature.png.asset.json";
+import signatureAsset from "@/assets/email/gina-signature-v2.png.asset.json";
 
 const root = path.resolve(__dirname, "../..");
 const read = (file: string) => readFileSync(path.join(root, file), "utf8");
@@ -55,6 +56,8 @@ describe("founder sign-off", () => {
       alt: "Photo of Gina Bartley",
     });
     expect(photoAsset.original_filename).toBe("gina-founder-photo-v2.png");
+    // The earlier signature sat on white, which showed as a white box in dark mode.
+    expect(signatureAsset.original_filename).toBe("gina-signature-v2.png");
     for (const image of Object.values(EMAIL_IMAGES)) {
       expect(image.src).toMatch(/^https:\/\/zeroherobudget\.com\/__l5e\/assets-v1\/[0-9a-f-]{36}\/[a-z0-9-]+\.png$/);
     }
@@ -75,14 +78,18 @@ describe("signup welcome email", () => {
     ].map((piece) => html.indexOf(piece));
     expect(order.every((at) => at >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(html.indexOf(EMAIL_IMAGES.logo.src)).toBeLessThan(html.indexOf("Hi Sam,"));
+    expect(html.indexOf(EMAIL_HEADER.src)).toBeGreaterThanOrEqual(0);
+    expect(html.indexOf(EMAIL_HEADER.src)).toBeLessThan(html.indexOf("Hi Sam,"));
+    // The small logo on a teal cell is gone: the header is one band image.
+    expect(html).not.toContain(EMAIL_IMAGES.logo.src);
+    expect(html).not.toContain("/gina-signature.png");
     expect(html).not.toContain("gina-founder-photo.png");
   });
 
   test("every image has its size, alt text, display block and no border", async () => {
     const tags = imgTags(decode(await render("Sam")));
     expect(tags).toHaveLength(3);
-    for (const image of Object.values(EMAIL_IMAGES)) {
+    for (const image of [EMAIL_HEADER, EMAIL_IMAGES.signature, EMAIL_IMAGES.photo]) {
       const tag = tags.find((candidate) => candidate.includes(image.src));
       expect(tag, image.src).toBeDefined();
       expect(tag).toContain(`width="${image.width}"`);
@@ -92,7 +99,7 @@ describe("signup welcome email", () => {
       expect(tag).toMatch(/border:\s*0/);
       expect(tag).not.toContain("border-radius");
     }
-    const logo = tags.find((candidate) => candidate.includes(EMAIL_IMAGES.logo.src)) ?? "";
+    const logo = tags.find((candidate) => candidate.includes(EMAIL_HEADER.src)) ?? "";
     expect(logo).toMatch(/color:\s*#ffffff/i);
     expect(logo).toMatch(/font-weight:\s*700/);
     expect(logo).toMatch(/font-size:\s*24px/);
@@ -106,6 +113,8 @@ describe("signup welcome email", () => {
     expect(html).toMatch(/font-size:\s*16px;[^"]*line-height:\s*25px/);
     expect(html).toMatch(/font-size:\s*14px/);
     expect(html).toMatch(/padding:\s*40px 40px 40px 40px/);
+    // A founder letter with no footer.
+    expect(html).not.toContain("From balances due");
   });
 
   test("falls back to Hi there, and uses no italics, dashes or emoji", async () => {
@@ -133,7 +142,7 @@ describe("subscriber welcome email", () => {
 
   test("ends with the shared sign-off and has no PS", () => {
     expect(template).toContain('import { FounderSignoff } from "./founder-signoff.tsx";');
-    const thanks = template.indexOf("Thank you!</Text>");
+    const thanks = template.indexOf("Thank you!</p>");
     const signoff = template.indexOf("<FounderSignoff />");
     const manage = template.indexOf("Need to manage your subscription?");
     expect(thanks).toBeGreaterThanOrEqual(0);

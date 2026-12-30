@@ -1,15 +1,6 @@
-import {
-  Body,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Link,
-  Preview,
-  Section,
-  Text,
-} from "npm:@react-email/components@0.0.22";
+import { Body, Head, Html, Preview } from "npm:@react-email/components@0.0.22";
 import * as React from "npm:react@18.3.1";
+import { EMAIL_COLORS, EmailButton, EmailLayout, emailStyles } from "./email-layout.tsx";
 
 interface PaymentFailedEmailProps {
   email: string;
@@ -38,84 +29,75 @@ export const PaymentFailedEmail = ({
     : null;
 
   return (
-    <Html>
+    <Html lang="en">
       <Head />
       <Preview>Action needed: We couldn't process your Zero Hero payment</Preview>
-      <Body style={main}>
-        <Container style={container}>
-          {/* Header */}
-          <Section style={header}>
-            <Heading style={headerTitle}>Zero Hero</Heading>
-          </Section>
+      <Body style={emailStyles.body}>
+        <EmailLayout>
+          <h1 style={emailStyles.dangerHeading}>We Couldn't Process Your Payment</h1>
+          <p style={{ ...emailStyles.text, margin: "0 0 24px 0" }}>
+            Hi there, we tried to charge your payment method for your {planDisplayName} ({planType === 'annual' ? `$${amount}/year` : `$${amount}/month`}), but the payment didn't go through.
+          </p>
 
-          {/* Content */}
-          <Section style={content}>
-            {/* Icon */}
-            <Text style={iconStyle}>⚠️</Text>
-            <Heading style={title}>We Couldn't Process Your Payment</Heading>
-            <Text style={subtitle}>
-              Hi there, we tried to charge your payment method for your {planDisplayName} ({planType === 'annual' ? `$${amount}/year` : `$${amount}/month`}), but the payment didn't go through.
-            </Text>
+          {/* What happened box */}
+          <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={boxTable}>
+            <tbody>
+              <tr>
+                <td align="left" style={alertBox}>
+                  <p style={alertTitle}>Why did this happen?</p>
+                  <p style={alertText}>This can occur for a few common reasons:</p>
+                  <p style={alertItem}>• Your card may have expired</p>
+                  <p style={alertItem}>• Insufficient funds in the account</p>
+                  <p style={alertItem}>• Your bank flagged it as unusual activity</p>
+                  <p style={alertItem}>• The card details need updating</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
 
-            {/* What happened box */}
-            <Section style={alertBox}>
-              <Text style={alertTitle}>Why did this happen?</Text>
-              <Text style={alertText}>
-                This can occur for a few common reasons:
-              </Text>
-              <Text style={alertItem}>• Your card may have expired</Text>
-              <Text style={alertItem}>• Insufficient funds in the account</Text>
-              <Text style={alertItem}>• Your bank flagged it as unusual activity</Text>
-              <Text style={alertItem}>• The card details need updating</Text>
-            </Section>
+          {/* What to do */}
+          <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={boxTable}>
+            <tbody>
+              <tr>
+                <td align="left" style={infoBox}>
+                  <p style={infoTitle}>What you can do</p>
+                  <p style={infoText}>
+                    To keep your subscription active and avoid any interruption to your financial tracking, please update your payment method.
+                  </p>
+                  {formattedRetryDate && (
+                    <p style={retryText}>
+                      We'll automatically retry the payment on <strong>{formattedRetryDate}</strong>.
+                    </p>
+                  )}
+                </td>
+              </tr>
+            </tbody>
+          </table>
 
-            {/* What to do */}
-            <Section style={infoBox}>
-              <Text style={infoTitle}>What you can do</Text>
-              <Text style={infoText}>
-                To keep your subscription active and avoid any interruption to your financial tracking, please update your payment method.
-              </Text>
-              {formattedRetryDate && (
-                <Text style={retryText}>
-                  We'll automatically retry the payment on <strong>{formattedRetryDate}</strong>.
-                </Text>
-              )}
-            </Section>
+          <EmailButton href={portalUrl}>Update Payment Method</EmailButton>
 
-            {/* CTA Button */}
-            <Section style={buttonContainer}>
-              <Link href={portalUrl} style={primaryButton}>
-                Update Payment Method
-              </Link>
-            </Section>
+          {/* Reassurance */}
+          <p style={{ ...emailStyles.small, margin: "0 0 24px 0" }}>
+            Your data is safe. We're simply waiting for payment to restore full access. If you have any questions or need help, just reply to this email or contact us at{" "}
+            <a href={`mailto:${supportEmail}`} style={emailStyles.link}>
+              {supportEmail}
+            </a>
+            .
+          </p>
 
-            {/* Reassurance */}
-            <Text style={reassurance}>
-              Your data is safe—we're simply waiting for payment to restore full access. If you have any questions or need help, just reply to this email or contact us at{" "}
-              <Link href={`mailto:${supportEmail}`} style={link}>
-                {supportEmail}
-              </Link>
-              .
-            </Text>
-
-            {/* Note about access */}
-            <Section style={noteBox}>
-              <Text style={noteText}>
-                <strong>Note:</strong> Your subscription is currently marked as past due. You'll retain access for a grace period, but please update your payment soon to avoid any interruption.
-              </Text>
-            </Section>
-          </Section>
-
-          {/* Footer */}
-          <Section style={footer}>
-            <Text style={footerText}>
-              © {new Date().getFullYear()} Zero Hero.
-            </Text>
-            <Text style={footerTagline}>
-              From balances due to a more balanced you.
-            </Text>
-          </Section>
-        </Container>
+          {/* Note about access */}
+          <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={{ ...boxTable, margin: "0" }}>
+            <tbody>
+              <tr>
+                <td align="left" style={noteBox}>
+                  <p style={noteText}>
+                    <strong>Note:</strong> Your subscription is currently marked as past due. You'll retain access for a grace period, but please update your payment soon to avoid any interruption.
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </EmailLayout>
       </Body>
     </Html>
   );
@@ -123,172 +105,67 @@ export const PaymentFailedEmail = ({
 
 export default PaymentFailedEmail;
 
-// Styles
-const main: React.CSSProperties = {
-  backgroundColor: "#f6f9fc",
-  fontFamily:
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, sans-serif',
-};
-
-const container: React.CSSProperties = {
-  backgroundColor: "#ffffff",
-  margin: "0 auto",
-  marginBottom: "64px",
-  maxWidth: "600px",
-};
-
-const header: React.CSSProperties = {
-  backgroundColor: "#0D7377",
-  padding: "24px",
-  textAlign: "center" as const,
-};
-
-const headerTitle: React.CSSProperties = {
-  color: "#ffffff",
-  fontSize: "28px",
-  fontWeight: "700",
-  margin: "0",
-  letterSpacing: "0.5px",
-};
-
-const content: React.CSSProperties = {
-  padding: "40px 32px",
-  textAlign: "center" as const,
-};
-
-const iconStyle: React.CSSProperties = {
-  fontSize: "48px",
-  margin: "0 0 16px 0",
-};
-
-const title: React.CSSProperties = {
-  color: "#dc2626",
-  fontSize: "24px",
-  fontWeight: "700",
-  margin: "0 0 12px 0",
-};
-
-const subtitle: React.CSSProperties = {
-  color: "#4a5568",
-  fontSize: "16px",
-  lineHeight: "24px",
+const boxTable: React.CSSProperties = {
+  borderCollapse: "separate",
   margin: "0 0 24px 0",
+  width: "100%",
 };
 
 const alertBox: React.CSSProperties = {
   backgroundColor: "#fef2f2",
-  borderRadius: "8px",
-  margin: "0 0 24px 0",
+  borderRadius: "6px",
   padding: "20px 24px",
-  textAlign: "left" as const,
 };
 
 const alertTitle: React.CSSProperties = {
+  ...emailStyles.small,
   color: "#991b1b",
-  fontSize: "14px",
-  fontWeight: "600",
+  fontWeight: 700,
   margin: "0 0 8px 0",
 };
 
 const alertText: React.CSSProperties = {
+  ...emailStyles.small,
   color: "#7f1d1d",
-  fontSize: "14px",
-  lineHeight: "20px",
   margin: "0 0 8px 0",
 };
 
 const alertItem: React.CSSProperties = {
+  ...emailStyles.small,
   color: "#7f1d1d",
-  fontSize: "13px",
-  lineHeight: "22px",
   margin: "0",
 };
 
 const infoBox: React.CSSProperties = {
-  backgroundColor: "#f8fafc",
-  borderRadius: "8px",
-  margin: "0 0 24px 0",
+  backgroundColor: EMAIL_COLORS.footer,
+  borderRadius: "6px",
   padding: "20px 24px",
-  textAlign: "left" as const,
 };
 
 const infoTitle: React.CSSProperties = {
-  color: "#1a202c",
-  fontSize: "16px",
-  fontWeight: "600",
+  ...emailStyles.text,
+  fontWeight: 700,
   margin: "0 0 8px 0",
 };
 
 const infoText: React.CSSProperties = {
-  color: "#4a5568",
-  fontSize: "14px",
-  lineHeight: "22px",
-  margin: "0 0 8px 0",
+  ...emailStyles.small,
+  margin: "0",
 };
 
 const retryText: React.CSSProperties = {
-  color: "#4a5568",
-  fontSize: "14px",
-  lineHeight: "22px",
+  ...emailStyles.small,
   margin: "8px 0 0 0",
-};
-
-const buttonContainer: React.CSSProperties = {
-  margin: "0 0 24px 0",
-};
-
-const primaryButton: React.CSSProperties = {
-  backgroundColor: "#0D7377",
-  borderRadius: "6px",
-  color: "#ffffff",
-  display: "inline-block",
-  fontSize: "16px",
-  fontWeight: "600",
-  padding: "14px 32px",
-  textDecoration: "none",
-};
-
-const reassurance: React.CSSProperties = {
-  color: "#718096",
-  fontSize: "14px",
-  lineHeight: "22px",
-  margin: "0 0 24px 0",
-};
-
-const link: React.CSSProperties = {
-  color: "#0D7377",
-  textDecoration: "underline",
 };
 
 const noteBox: React.CSSProperties = {
   backgroundColor: "#fef3c7",
   borderRadius: "6px",
   padding: "12px 16px",
-  textAlign: "left" as const,
 };
 
 const noteText: React.CSSProperties = {
+  ...emailStyles.small,
   color: "#92400e",
-  fontSize: "13px",
-  lineHeight: "20px",
-  margin: "0",
-};
-
-const footer: React.CSSProperties = {
-  backgroundColor: "#f8fafc",
-  padding: "24px",
-  textAlign: "center" as const,
-};
-
-const footerText: React.CSSProperties = {
-  color: "#718096",
-  fontSize: "12px",
-  margin: "0 0 4px 0",
-};
-
-const footerTagline: React.CSSProperties = {
-  color: "#a0aec0",
-  fontSize: "12px",
-  fontStyle: "italic" as const,
   margin: "0",
 };

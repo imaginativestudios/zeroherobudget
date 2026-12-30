@@ -8,6 +8,8 @@ import * as React from "npm:react@18.3.1";
 const ASSETS = "https://zeroherobudget.com/__l5e/assets-v1";
 
 export const EMAIL_IMAGES = {
+  // No longer shown: the header is now one band image (see email-layout).
+  // Kept because emails already sent point at it.
   logo: {
     src: `${ASSETS}/2277f21e-2c7c-4b98-99ff-669c05b7a5de/zero-hero-email-logo.png`,
     width: 230,
@@ -15,7 +17,7 @@ export const EMAIL_IMAGES = {
     alt: "Zero Hero",
   },
   signature: {
-    src: `${ASSETS}/14f46e73-7acc-49aa-ad88-ab9046655c49/gina-signature.png`,
+    src: `${ASSETS}/9568bd51-e546-42fa-992d-62cbdc3a8131/gina-signature-v2.png`,
     width: 220,
     height: 78,
     alt: "Gina Bartley's signature",

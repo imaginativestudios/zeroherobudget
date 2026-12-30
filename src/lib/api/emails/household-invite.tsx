@@ -1,15 +1,6 @@
-import {
-  Body,
-  Button,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Preview,
-  Section,
-  Text,
-} from "@react-email/components";
+import { Body, Head, Html, Preview } from "@react-email/components";
 import * as React from "react";
+import { EMAIL_COLORS, EmailButton, EmailLayout, emailStyles } from "./email-layout";
 
 interface HouseholdInviteEmailProps {
   inviterName: string;
@@ -26,193 +17,78 @@ export const HouseholdInviteEmail = ({
   role,
   inviteUrl,
 }: HouseholdInviteEmailProps) => (
-  <Html>
+  <Html lang="en">
     <Head />
     <Preview>{inviterName} invited you to join {householdName} on Zero Hero</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        {/* Header with solid background */}
-        <Section style={header}>
-          <Heading style={headerTitle}>Zero Hero</Heading>
-        </Section>
+    <Body style={emailStyles.body}>
+      <EmailLayout>
+        <h1 style={emailStyles.heading}>You're Invited</h1>
 
-        {/* Main content */}
-        <Section style={content}>
-          <Heading style={h2}>You're Invited</Heading>
-          
-          <Text style={paragraph}>
-            <strong>{inviterName}</strong> invited you to join "<strong>{householdName}</strong>" on Zero Hero as a <strong>{role}</strong>.
-          </Text>
+        <p style={emailStyles.text}>
+          <strong>{inviterName}</strong> invited you to join "<strong>{householdName}</strong>" on Zero Hero as a <strong>{role}</strong>.
+        </p>
 
-          {/* Benefits Box */}
-          <Section style={boxSection}>
-            <Text style={listItem}>- Shared budgets and expense tracking</Text>
-            <Text style={listItem}>- Collaborative debt payoff planning</Text>
-            <Text style={listItem}>- Real-time financial insights</Text>
-          </Section>
+        {/* Benefits box */}
+        <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={boxTable}>
+          <tbody>
+            <tr>
+              <td align="left" style={boxCell}>
+                <p style={listItem}>- Shared budgets and expense tracking</p>
+                <p style={listItem}>- Collaborative debt payoff planning</p>
+                <p style={{ ...listItem, margin: "0" }}>- Real-time financial insights</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
-          <Text style={paragraph}>
-            Click below to accept your invitation.
-          </Text>
+        <p style={{ ...emailStyles.text, margin: "0 0 24px 0" }}>
+          Click below to accept your invitation.
+        </p>
 
-          {/* CTA Button */}
-          <Section style={buttonContainer}>
-            <Button style={button} href={inviteUrl}>
-              Accept Invitation
-            </Button>
-          </Section>
+        <EmailButton href={inviteUrl}>Accept Invitation</EmailButton>
 
-          <Text style={smallText}>
-            Or copy and paste this link into your browser:
-            <br />
-            <span style={linkText}>{inviteUrl}</span>
-          </Text>
+        <p style={{ ...emailStyles.small, margin: "0" }}>
+          Or copy and paste this link into your browser:
+          <br />
+          <span style={linkText}>{inviteUrl}</span>
+        </p>
 
-          <Section style={divider} />
+        <div style={emailStyles.divider} />
 
-          <Text style={paragraph}>
-            <em style={italic}>
-              This invitation expires in 7 days. If you didn't expect this, you can ignore this email.
-            </em>
-          </Text>
+        <p style={emailStyles.small}>
+          This invitation expires in 7 days. If you didn't expect this, you can ignore this email.
+        </p>
 
-          <Text style={footer}>
-            Questions? Reply to this email.
-            <br />
-            <strong>- The Zero Hero Team</strong>
-          </Text>
-        </Section>
-
-        {/* Footer */}
-        <Section style={footerSection}>
-          <Text style={footerText}>
-            © 2026 Zero Hero. From balances due to a more balanced you.
-          </Text>
-        </Section>
-      </Container>
+        <p style={{ ...emailStyles.small, margin: "0" }}>
+          Questions? Reply to this email.
+          <br />
+          <strong>- The Zero Hero Team</strong>
+        </p>
+      </EmailLayout>
     </Body>
   </Html>
 );
 
 export default HouseholdInviteEmail;
 
-// Styles - clean, professional, no spam triggers
-const main = {
-  backgroundColor: '#f6f9fc',
-  fontFamily:
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+const boxTable: React.CSSProperties = {
+  borderCollapse: "separate",
+  margin: "0 0 24px 0",
+  width: "100%",
 };
 
-const container = {
-  backgroundColor: '#ffffff',
-  margin: '0 auto',
-  maxWidth: '600px',
-  borderRadius: '8px',
-  overflow: 'hidden',
+const boxCell: React.CSSProperties = {
+  backgroundColor: EMAIL_COLORS.footer,
+  borderRadius: "6px",
+  padding: "20px 24px",
 };
 
-const header = {
-  backgroundColor: '#0D7377',
-  padding: '32px 30px',
-  textAlign: 'center' as const,
+const listItem: React.CSSProperties = {
+  ...emailStyles.text,
+  margin: "0 0 8px 0",
 };
 
-const headerTitle = {
-  color: '#ffffff',
-  fontSize: '28px',
-  fontWeight: 'bold',
-  margin: '0',
-  lineHeight: '1.2',
-};
-
-const content = {
-  padding: '40px 30px',
-};
-
-const h2 = {
-  color: '#0D7377',
-  fontSize: '22px',
-  fontWeight: 'bold',
-  marginTop: '0',
-  marginBottom: '20px',
-};
-
-const paragraph = {
-  color: '#333333',
-  fontSize: '16px',
-  lineHeight: '1.6',
-  margin: '16px 0',
-};
-
-const boxSection = {
-  backgroundColor: '#f9fafb',
-  borderRadius: '6px',
-  padding: '20px 24px',
-  margin: '24px 0',
-};
-
-const listItem = {
-  color: '#333333',
-  fontSize: '15px',
-  lineHeight: '1.6',
-  margin: '8px 0',
-};
-
-const buttonContainer = {
-  textAlign: 'center' as const,
-  margin: '32px 0',
-};
-
-const button = {
-  backgroundColor: '#0D7377',
-  borderRadius: '6px',
-  color: '#ffffff',
-  display: 'inline-block',
-  fontSize: '16px',
-  fontWeight: '600',
-  padding: '14px 32px',
-  textDecoration: 'none',
-  textAlign: 'center' as const,
-};
-
-const smallText = {
-  color: '#6B7280',
-  fontSize: '13px',
-  lineHeight: '1.6',
-  textAlign: 'center' as const,
-  margin: '16px 0',
-};
-
-const linkText = {
-  color: '#0D7377',
-  wordBreak: 'break-all' as const,
-};
-
-const italic = {
-  fontStyle: 'italic',
-  color: '#555555',
-};
-
-const divider = {
-  borderTop: '1px solid #e5e7eb',
-  margin: '32px 0',
-};
-
-const footer = {
-  color: '#6B7280',
-  fontSize: '14px',
-  lineHeight: '1.6',
-  marginTop: '30px',
-};
-
-const footerSection = {
-  backgroundColor: '#f9fafb',
-  padding: '20px 30px',
-  textAlign: 'center' as const,
-};
-
-const footerText = {
-  color: '#9CA3AF',
-  fontSize: '12px',
-  margin: '0',
+const linkText: React.CSSProperties = {
+  color: EMAIL_COLORS.brand,
+  wordBreak: "break-all",
 };

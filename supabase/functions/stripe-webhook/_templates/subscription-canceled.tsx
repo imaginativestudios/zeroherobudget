@@ -1,15 +1,6 @@
 import * as React from "npm:react@18.3.1";
-import {
-  Html,
-  Head,
-  Body,
-  Container,
-  Section,
-  Heading,
-  Text,
-  Link,
-  Preview,
-} from "npm:@react-email/components@0.0.22";
+import { Body, Head, Html, Preview } from "npm:@react-email/components@0.0.22";
+import { EMAIL_COLORS, EmailButton, EmailLayout, emailStyles } from "./email-layout.tsx";
 
 interface SubscriptionCanceledEmailProps {
   email: string;
@@ -38,244 +29,124 @@ export const SubscriptionCanceledEmail: React.FC<SubscriptionCanceledEmailProps>
     : null;
 
   return (
-    <Html>
+    <Html lang="en">
       <Head />
       <Preview>Your subscription is cancelled. Your data stays put if you come back.</Preview>
-      <Body style={main}>
-        <Container style={container}>
-          {/* Header */}
-          <Section style={header}>
-            <Heading style={headerTitle}>Zero Hero</Heading>
-          </Section>
+      <Body style={emailStyles.body}>
+        <EmailLayout>
+          <h1 style={emailStyles.heading}>Your subscription is cancelled</h1>
+          <p style={emailStyles.text}>
+            Thank you for being part of Zero Hero, {email.split("@")[0]}.
+          </p>
 
-          {/* Content */}
-          <Section style={content}>
-            <Text style={iconStyle}>👋</Text>
-            <Heading style={title}>Your subscription is cancelled</Heading>
-            <Text style={subtitle}>
-              Thank you for being part of Zero Hero, {email.split("@")[0]}.
-            </Text>
+          <p style={{ ...emailStyles.text, margin: "0 0 24px 0" }}>
+            Thank you for trusting us with your <strong>{planDisplayName}</strong>. We hope
+            Zero Hero helped you make progress on your debt.
+          </p>
 
-            <Text style={paragraph}>
-              We're grateful you chose to join us on your financial adventure with our{" "}
-              <strong>{planDisplayName}</strong>. Every step you took on your quest toward 
-              financial freedom matters, and we hope Zero Hero helped light the way.
-            </Text>
+          {/* What happens next box */}
+          <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={boxTable}>
+            <tbody>
+              <tr>
+                <td align="left" style={infoBox}>
+                  <p style={infoBoxTitle}>What happens next</p>
+                  <p style={infoBoxItem}>
+                    ✓ You'll have full access until{" "}
+                    {formattedEndDate ? (
+                      <strong>{formattedEndDate}</strong>
+                    ) : (
+                      <>the end of your current billing period</>
+                    )}
+                  </p>
+                  <p style={infoBoxItem}>
+                    ✓ Your account data remains available if you resubscribe
+                  </p>
+                  <p style={{ ...infoBoxItem, margin: "0" }}>
+                    ✓ You can resubscribe anytime to pick up where you left off
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
 
-            {/* What happens next box */}
-            <Section style={infoBox}>
-              <Text style={infoBoxTitle}>What happens next</Text>
-              <Text style={infoBoxItem}>
-                ✓ You'll have full access until{" "}
-                {formattedEndDate ? (
-                  <strong>{formattedEndDate}</strong>
-                ) : (
-                  <>the end of your current billing period</>
-                )}
-              </Text>
-              <Text style={infoBoxItem}>
-                ✓ Your account data remains available if you resubscribe
-              </Text>
-              <Text style={infoBoxItem}>
-                ✓ You can resubscribe anytime to pick up where you left off
-              </Text>
-            </Section>
+          {/* Welcome back box */}
+          <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={boxTable}>
+            <tbody>
+              <tr>
+                <td align="left" style={welcomeBackBox}>
+                  <p style={welcomeBackTitle}>We'd love to have you back</p>
+                  <p style={welcomeBackText}>
+                    If you want to pick this back up later, your budget, debts and
+                    history are all still here.
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
 
-            {/* Welcome back box */}
-            <Section style={welcomeBackBox}>
-              <Text style={welcomeBackTitle}>We'd love to have you back</Text>
-              <Text style={welcomeBackText}>
-                If you want to pick this back up later, your budget, debts and
-                history are all still here.
-              </Text>
-            </Section>
+          <EmailButton href={pricingUrl}>Resubscribe</EmailButton>
 
-            {/* CTA Button */}
-            <Section style={buttonContainer}>
-              <Link href={pricingUrl} style={button}>
-                Resubscribe
-              </Link>
-            </Section>
+          {/* Support note */}
+          <p style={emailStyles.small}>
+            Questions, feedback, or just want to say hi? We're all ears at{" "}
+            <a href={`mailto:${supportEmail}`} style={emailStyles.link}>
+              {supportEmail}
+            </a>
+          </p>
 
-            {/* Support note */}
-            <Text style={supportNote}>
-              Questions, feedback, or just want to say hi? We're all ears at{" "}
-              <Link href={`mailto:${supportEmail}`} style={supportLink}>
-                {supportEmail}
-              </Link>
-            </Text>
-
-            <Text style={closingNote}>
-              Wishing you all the best,<br />
-              <strong>The Zero Hero Team</strong>
-            </Text>
-          </Section>
-
-          {/* Footer */}
-          <Section style={footer}>
-            <Text style={footerText}>
-              © 2026 Zero Hero. From balances due to a more balanced you.
-            </Text>
-          </Section>
-        </Container>
+          <p style={{ ...emailStyles.small, margin: "0" }}>
+            Wishing you all the best,<br />
+            <strong>The Zero Hero Team</strong>
+          </p>
+        </EmailLayout>
       </Body>
     </Html>
   );
 };
 
-// Styles
-const main: React.CSSProperties = {
-  backgroundColor: "#f4f4f5",
-  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif',
-  padding: "20px 0",
-};
-
-const container: React.CSSProperties = {
-  backgroundColor: "#ffffff",
-  borderRadius: "8px",
-  margin: "0 auto",
-  maxWidth: "600px",
-  overflow: "hidden",
-  boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
-};
-
-const header: React.CSSProperties = {
-  backgroundColor: "#0D7377",
-  padding: "32px 40px",
-  textAlign: "center" as const,
-};
-
-const headerTitle: React.CSSProperties = {
-  color: "#ffffff",
-  fontSize: "28px",
-  fontWeight: "700",
-  margin: "0",
-  letterSpacing: "0.5px",
-};
-
-const content: React.CSSProperties = {
-  padding: "40px",
-};
-
-const iconStyle: React.CSSProperties = {
-  fontSize: "48px",
-  textAlign: "center" as const,
-  margin: "0 0 16px 0",
-};
-
-const title: React.CSSProperties = {
-  color: "#1e293b",
-  fontSize: "28px",
-  fontWeight: "700",
-  margin: "0 0 8px 0",
-  textAlign: "center" as const,
-};
-
-const subtitle: React.CSSProperties = {
-  color: "#64748b",
-  fontSize: "16px",
+const boxTable: React.CSSProperties = {
+  borderCollapse: "separate",
   margin: "0 0 24px 0",
-  textAlign: "center" as const,
-};
-
-const paragraph: React.CSSProperties = {
-  color: "#334155",
-  fontSize: "16px",
-  lineHeight: "1.6",
-  margin: "0 0 24px 0",
+  width: "100%",
 };
 
 const infoBox: React.CSSProperties = {
   backgroundColor: "#f0fdfa",
   border: "1px solid #99f6e4",
-  borderRadius: "8px",
+  borderRadius: "6px",
   padding: "20px",
-  marginBottom: "24px",
 };
 
 const infoBoxTitle: React.CSSProperties = {
-  color: "#0D7377",
-  fontSize: "16px",
-  fontWeight: "600",
+  ...emailStyles.text,
+  color: EMAIL_COLORS.brand,
+  fontWeight: 700,
   margin: "0 0 12px 0",
 };
 
 const infoBoxItem: React.CSSProperties = {
-  color: "#334155",
-  fontSize: "14px",
-  lineHeight: "1.6",
+  ...emailStyles.small,
+  color: EMAIL_COLORS.text,
   margin: "0 0 8px 0",
 };
 
 const welcomeBackBox: React.CSSProperties = {
   backgroundColor: "#fefce8",
   border: "1px solid #fde047",
-  borderRadius: "8px",
+  borderRadius: "6px",
   padding: "20px",
-  marginBottom: "24px",
 };
 
 const welcomeBackTitle: React.CSSProperties = {
+  ...emailStyles.text,
   color: "#854d0e",
-  fontSize: "16px",
-  fontWeight: "600",
+  fontWeight: 700,
   margin: "0 0 8px 0",
 };
 
 const welcomeBackText: React.CSSProperties = {
+  ...emailStyles.small,
   color: "#713f12",
-  fontSize: "14px",
-  lineHeight: "1.6",
-  margin: "0",
-};
-
-const buttonContainer: React.CSSProperties = {
-  textAlign: "center" as const,
-  marginBottom: "24px",
-};
-
-const button: React.CSSProperties = {
-  backgroundColor: "#0D7377",
-  borderRadius: "6px",
-  color: "#ffffff",
-  display: "inline-block",
-  fontSize: "16px",
-  fontWeight: "600",
-  padding: "14px 28px",
-  textDecoration: "none",
-};
-
-const supportNote: React.CSSProperties = {
-  color: "#64748b",
-  fontSize: "14px",
-  lineHeight: "1.6",
-  margin: "0 0 24px 0",
-  textAlign: "center" as const,
-};
-
-const supportLink: React.CSSProperties = {
-  color: "#0D7377",
-  textDecoration: "underline",
-};
-
-const closingNote: React.CSSProperties = {
-  color: "#334155",
-  fontSize: "14px",
-  lineHeight: "1.6",
-  margin: "0",
-  textAlign: "center" as const,
-};
-
-const footer: React.CSSProperties = {
-  backgroundColor: "#f8fafc",
-  borderTop: "1px solid #e2e8f0",
-  padding: "24px 40px",
-  textAlign: "center" as const,
-};
-
-const footerText: React.CSSProperties = {
-  color: "#94a3b8",
-  fontSize: "12px",
   margin: "0",
 };
 

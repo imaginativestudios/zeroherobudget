@@ -13,112 +13,67 @@
    - [Household Invitation](#2-household-invitation)
    - [Account Deletion Code](#3-account-deletion-code)
 4. [Supabase Auth Templates](#supabase-auth-templates)
-   - [Confirm Signup](#1-confirm-signup)
-   - [Reset Password](#2-reset-password)
-   - [Magic Link](#3-magic-link)
-   - [Change Email Address](#4-change-email-address)
 5. [Testing Checklist](#testing-checklist)
 
 ---
 
 ## Design System
 
-All emails follow a deliverability-optimized design system.
+Every Zero Hero email shares one header, one set of colors and one footer.
+
+**Shared files:** `src/lib/api/emails/email-layout.tsx` (app emails) and `supabase/functions/stripe-webhook/_templates/email-layout.tsx` (subscription emails). The two run in different places, so each has a copy; below the import line they must be identical, and `src/test/emailBranding.test.ts` fails if they differ. They export `EmailLayout` (page, letter, header, footer), `EmailButton`, `emailStyles`, `EMAIL_COLORS` and `EMAIL_HEADER`.
+
+### Header
+
+One full-width image of the teal band with the logo on it, not text or a small logo on a colored cell. Gmail's dark mode recolors a teal table cell to a washed-out teal and turns white text dark, but leaves images alone, so one band image looks the same in light and dark mode.
+
+| Property | Value |
+|----------|-------|
+| File | `zero-hero-email-header.png` (1080x180) |
+| Address | `https://zeroherobudget.com/__l5e/assets-v1/b35e580b-07d0-4a54-a5a0-6d82c19ce28f/zero-hero-email-header.png` |
+| Shown at | 540x90, `width: 100%`, `height: auto`, `display: block`, no border, no padding around it |
+| Cell behind it | `#0F726A` |
+| Alt text | `Zero Hero`, styled white, bold, 24px, so it reads well with images blocked |
 
 ### Color Palette
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| Primary (Teal) | `#0D7377` | Header background, buttons, links |
-| White | `#ffffff` | Header text, button text |
-| Body Text | `#333333` | Primary content |
-| Secondary Text | `#6B7280` | Muted content, footers |
-| Light Gray | `#e5e7eb` | Borders, dividers |
-| Footer Background | `#f9fafb` | Footer section |
-| Danger (Red) | `#dc2626` | Warning/deletion context only |
+| Page | `#EEF3F3` | Background around the letter |
+| Letter | `#ffffff` | The 540px letter |
+| Brand (Teal) | `#0F726A` | Header cell, headings, buttons, links |
+| Body Text | `#1A202C` | Primary content |
+| Small Text | `#5B6573` | Secondary lines and the footer |
+| Line | `#D9DEE3` | Thin dividers |
+| Footer Background | `#F6F9F9` | Footer band |
+| Danger (Red) | `#dc2626` | Headings on account deletion and payment failed only |
+
+The earlier teal `#0D7377` is no longer used in any email.
 
 ### Typography
 
-| Element | Font | Size | Weight |
-|---------|------|------|--------|
-| Header Title | System Sans | 28px | Bold |
-| Body Text | System Sans | 16px | Normal |
-| Secondary/Footer | System Sans | 14px | Normal |
-| Small Text | System Sans | 12px | Normal |
+| Element | Size | Weight | Color |
+|---------|------|--------|-------|
+| Heading | 22px | Bold | `#0F726A`, left aligned |
+| Body Text | 16px on a 25px line | Normal | `#1A202C`, left aligned |
+| Small Text | 14px | Normal | `#5B6573` |
+| Footer | 12px | Normal | `#5B6573`, centered |
 
-**Font Stack:** `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`
+**Font Stack:** `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
 
 ### Layout
 
 | Property | Value |
 |----------|-------|
-| Max Width | 600px |
-| Container Padding | 0 (no side gaps) |
-| Section Padding | 32px horizontal, 24-32px vertical |
-| Border Radius | 0 (email client compatibility) |
+| Letter | 540px wide, centered, fluid on phones, square corners |
+| Body padding | 40px top and bottom, 32px sides (the two founder letters keep 40px sides) |
+| Button | `#0F726A`, white bold 16px text, 6px corners, 14px by 28px padding, left aligned |
+| Links | `#0F726A` |
+| Footer | `#F6F9F9` band, one centered line: `(c) {current year} Zero Hero. From balances due to a more balanced you.` with the copyright sign |
 
-### Shared Styles Reference
+The Signup Welcome letter takes the header only and has no footer.
 
-```css
-/* Container */
-.container {
-  max-width: 600px;
-  margin: 0 auto;
-  background-color: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-}
-
-/* Header */
-.header {
-  background-color: #0D7377;
-  padding: 32px;
-  text-align: center;
-}
-
-.header-title {
-  color: #ffffff;
-  font-size: 28px;
-  font-weight: bold;
-  margin: 0;
-}
-
-/* Content */
-.content {
-  padding: 32px;
-}
-
-.paragraph {
-  color: #333333;
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 0 0 16px 0;
-}
-
-/* Button */
-.button {
-  display: inline-block;
-  background-color: #0D7377;
-  color: #ffffff;
-  padding: 14px 28px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 16px;
-}
-
-/* Footer */
-.footer {
-  background-color: #f9fafb;
-  padding: 24px 32px;
-  text-align: center;
-  border-top: 1px solid #e5e7eb;
-}
-
-.footer-text {
-  color: #6B7280;
-  font-size: 14px;
-  margin: 0;
-}
-```
+No italics, no em or en dashes and no emoji in the body of any email.
 
 ---
 
@@ -128,16 +83,16 @@ All templates adhere to these anti-spam guidelines:
 
 ### ✅ Required
 
-- [x] **Text-only headers** - No images in header (use `<h1>Zero Hero</h1>`)
+- [x] **One band image as the header** - The full teal band with the logo is a single hosted image with alt text `Zero Hero` (see Design System). The earlier text-only header rule no longer holds: text on a teal cell is recolored by Gmail's dark mode, an image is not
 - [x] **System fonts only** - No web fonts or @import
 - [x] **Solid colors** - No gradients or complex backgrounds
 - [x] **Transactional language** - Utility-focused, not promotional
-- [x] **Alt text** - On any images (if used)
+- [x] **Alt text** - On every image, with width and height attributes
 - [x] **Proper structure** - DOCTYPE, html, head, body tags
 
 ### ❌ Avoid
 
-- [ ] Emojis in subject lines or headers
+- [ ] Emojis in the body or header
 - [ ] Marketing buzzwords ("exclusive", "free", "limited time")
 - [ ] Image-only emails or high image-to-text ratio
 - [ ] Excessive links or large attachments
@@ -161,7 +116,7 @@ These templates are defined in code and rendered using React Email.
 
 ### 1. Waitlist Welcome
 
-**Location:** `supabase/functions/subscribe-waitlist/_templates/waitlist-welcome.tsx`
+**Location:** `src/lib/api/emails/waitlist-welcome.tsx`
 
 **Type:** Marketing (requires List-Unsubscribe)
 
@@ -180,15 +135,14 @@ headers: {
 ```
 
 **Template Notes:**
-- Uses React Email components (`Html`, `Head`, `Body`, etc.)
-- Includes unsubscribe link in footer
-- Rendered via `renderAsync()` from `@react-email/components`
+- Shared header, footer, teal heading and left aligned button
+- The line about leaving the waitlist is small text at the end of the letter, so the footer stays one line
 
 ---
 
 ### 2. Household Invitation
 
-**Location:** `supabase/functions/send-invitation/_templates/household-invite.tsx`
+**Location:** `src/lib/api/emails/household-invite.tsx` (not sent today; kept matching the shared design)
 
 **Type:** Transactional
 
@@ -213,13 +167,14 @@ interface HouseholdInviteEmailProps {
 - Displays inviter name and household
 - Shows assigned role (owner, admin, member, viewer)
 - Contains "Accept Invitation" CTA button
-- Expires after 7 days (mentioned in footer)
+- Expires after 7 days (said in small text after the divider, not in italics)
+- Shared header, footer, teal heading and left aligned button
 
 ---
 
 ### 3. Account Deletion Code
 
-**Location:** `supabase/functions/send-deletion-code/_templates/deletion-code.tsx`
+**Location:** `src/lib/api/emails/deletion-code.tsx`
 
 **Type:** Transactional (Security)
 
@@ -237,8 +192,8 @@ interface DeletionCodeEmailProps {
 ```
 
 **Special Styling:**
-- Teal header (`#0D7377`) for brand consistency
-- **Red accent** (`#dc2626`) for warning title and permanence warning
+- Shared header band and footer
+- **Red accent** (`#dc2626`) for the heading and the permanence warning
 - Code displayed in large monospace font with letter-spacing
 - Gray code box background (`#f3f4f6`)
 - Expires in 10 minutes
@@ -299,13 +254,13 @@ Thank you!
 Need to manage your subscription? Visit your account settings.
 ```
 
-The header, button, account settings line and footer are unchanged. The letter ends with the shared founder sign-off (see "Founder sign-off" below) and has no PS. The webhook sends an HTML version and a plain text version rendered from the same template; the plain text carries the name and title and leaves the images out.
+The letter uses the shared header band, button and footer, with 40px sides. It ends with the shared founder sign-off (see "Founder sign-off" below) and has no PS. The webhook sends an HTML version and a plain text version rendered from the same template; the plain text carries the name and title and leaves the images out.
 
 **Styling Notes:**
-- Teal header (`#0D7377`) for brand consistency
+- Shared header band, 40px sides
 - Left aligned letter style, no emoji, no feature list
 - Primary CTA: "Go to my dashboard" linking to dashboard
-- Footer tagline in normal (not italic) text: `From balances due to a more balanced you.`
+- Shared one-line footer
 
 ---
 
@@ -362,8 +317,9 @@ The header, button, account settings line and footer are unchanged. The letter e
 - `supportEmail`: string - Support email address
 
 **Styling Notes:**
-- Red accent color for alert (`#dc2626`)
-- Warning emoji (⚠️) in subject
+- Shared header band and footer; red heading (`#dc2626`), left aligned
+- Warning emoji in the subject line only, none in the body
+- Reassurance reads: `Your data is safe. We're simply waiting for payment to restore full access.`
 - Clear explanation of common failure reasons
 - Reassuring tone about data safety
 - Prominent CTA to update payment method
@@ -392,11 +348,12 @@ The header, button, account settings line and footer are unchanged. The letter e
 - `supportEmail`: string - Support email address
 
 **Styling Notes:**
-- Wave emoji (👋) for friendly farewell
+- Shared header band and footer; teal heading, left aligned, no emoji in the body
+- Thanks paragraph reads: `Thank you for trusting us with your {plan name}. We hope Zero Hero helped you make progress on your debt.`
 - Teal info box with access end date and data reassurance
 - Amber "welcome back" box encouraging return
 - No guilt-tripping - respectful, warm tone
-- CTA: "Start a New Quest" linking to pricing page
+- CTA: "Resubscribe" linking to pricing page
 - Support contact for feedback
 
 ---
@@ -450,405 +407,32 @@ PS: Zero Hero will never email you to ask for your password.
 
 **Design (a letter from the founder, built with tables and inline styles):**
 - Page background `#EEF3F3`; white letter 540px wide, centered, fluid on phones, 40px side padding.
-- Top band `#0F726A`, 90px tall, logo centered at 230x40 with alt `Zero Hero` (alt text styled white, bold, 24px for when images are blocked).
+- The shared header band image (see Design System). No footer.
 - Body text 16px on a 25px line, color `#1A202C`, system sans-serif stack, left aligned.
 - After the sign-off: a thin light gray line, then the PS in 14px text.
 
 Greeting is `Hi {first_name},` when `profiles.first_name` is non-empty after trimming, otherwise `Hi there,`.
 
 **Styling Notes:**
-- Plain personal email: no header banner, no buttons, no images
+- Founder letter: shared header band, no buttons, no footer
 - System font, 16px, left aligned
 
 ---
 
 ## Supabase Auth Templates
 
-These templates are configured in the Supabase Dashboard under **Authentication → Email Templates**.
+The four Supabase account emails are not in this repository. **The live versions are kept in the Supabase dashboard** under **Authentication → Email Templates**, and that is the only place to read or change them. The HTML that used to be copied here was removed because it could fall out of date with the dashboard.
 
-Copy the full HTML into each template field.
+They follow the same Design System as the emails above (band image header, colors, button, one-line footer).
 
----
+| Email | Subject | Dashboard location |
+|-------|---------|--------------------|
+| 1. Confirm Signup | `Confirm your Zero Hero account` | Authentication → Email Templates → Confirm signup |
+| 2. Reset Password | `Zero Hero - Reset your password` | Authentication → Email Templates → Reset password |
+| 3. Magic Link | `Your Zero Hero sign-in link` | Authentication → Email Templates → Magic link |
+| 4. Change Email Address | `Confirm your new email address` | Authentication → Email Templates → Change email address |
 
-### 1. Confirm Signup
-
-**Subject:** `Confirm your Zero Hero account`
-
-**Dashboard Location:** Authentication → Email Templates → Confirm signup
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Confirm your email</title>
-  <!--[if mso]>
-  <noscript>
-    <xml>
-      <o:OfficeDocumentSettings>
-        <o:PixelsPerInch>96</o:PixelsPerInch>
-      </o:OfficeDocumentSettings>
-    </xml>
-  </noscript>
-  <![endif]-->
-</head>
-<body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-  <!-- Preview text -->
-  <div style="display: none; max-height: 0; overflow: hidden;">
-    Confirm your email to get started with Zero Hero
-    &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
-  </div>
-  
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6;">
-    <tr>
-      <td align="center" style="padding: 40px 20px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff;">
-          
-          <!-- Header -->
-          <tr>
-            <td style="background-color: #0D7377; padding: 32px; text-align: center;">
-              <h1 style="color: #ffffff; font-size: 28px; font-weight: bold; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Zero Hero
-              </h1>
-            </td>
-          </tr>
-          
-          <!-- Content -->
-          <tr>
-            <td style="padding: 32px;">
-              <h2 style="color: #333333; font-size: 24px; font-weight: 600; margin: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Confirm your email address
-              </h2>
-              <p style="color: #333333; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Thanks for signing up for Zero Hero. Please confirm your email address by clicking the button below.
-              </p>
-              
-              <!-- Button -->
-              <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 0 24px 0;">
-                <tr>
-                  <td style="background-color: #0D7377;">
-                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display: inline-block; padding: 14px 28px; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                      Confirm Email Address
-                    </a>
-                  </td>
-                </tr>
-              </table>
-              
-              <p style="color: #6B7280; font-size: 14px; line-height: 1.6; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                If you didn't create an account with Zero Hero, you can safely ignore this email.
-              </p>
-            </td>
-          </tr>
-          
-          <!-- Footer -->
-          <tr>
-            <td style="background-color: #f9fafb; padding: 24px 32px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6B7280; font-size: 14px; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Zero Hero - Your path to financial freedom
-              </p>
-              <p style="color: #9CA3AF; font-size: 12px; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                This is an automated message. Please do not reply.
-              </p>
-            </td>
-          </tr>
-          
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-```
-
----
-
-### 2. Reset Password
-
-**Subject:** `Zero Hero - Reset your password`
-
-**Dashboard Location:** Authentication → Email Templates → Reset password
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Reset your password</title>
-  <!--[if mso]>
-  <noscript>
-    <xml>
-      <o:OfficeDocumentSettings>
-        <o:PixelsPerInch>96</o:PixelsPerInch>
-      </o:OfficeDocumentSettings>
-    </xml>
-  </noscript>
-  <![endif]-->
-</head>
-<body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-  <!-- Preview text -->
-  <div style="display: none; max-height: 0; overflow: hidden;">
-    Reset your Zero Hero password
-    &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
-  </div>
-  
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6;">
-    <tr>
-      <td align="center" style="padding: 40px 20px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff;">
-          
-          <!-- Header -->
-          <tr>
-            <td style="background-color: #0D7377; padding: 32px; text-align: center;">
-              <h1 style="color: #ffffff; font-size: 28px; font-weight: bold; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Zero Hero
-              </h1>
-            </td>
-          </tr>
-          
-          <!-- Content -->
-          <tr>
-            <td style="padding: 32px;">
-              <h2 style="color: #333333; font-size: 24px; font-weight: 600; margin: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Reset your password
-              </h2>
-              <p style="color: #333333; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                We received a request to reset your password. Click the button below to choose a new password.
-              </p>
-              
-              <!-- Button -->
-              <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 0 24px 0;">
-                <tr>
-                  <td style="background-color: #0D7377;">
-                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display: inline-block; padding: 14px 28px; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                      Reset Password
-                    </a>
-                  </td>
-                </tr>
-              </table>
-              
-              <p style="color: #6B7280; font-size: 14px; line-height: 1.6; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                This link will expire in 24 hours.
-              </p>
-              <p style="color: #6B7280; font-size: 14px; line-height: 1.6; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                If you didn't request a password reset, you can safely ignore this email.
-              </p>
-            </td>
-          </tr>
-          
-          <!-- Footer -->
-          <tr>
-            <td style="background-color: #f9fafb; padding: 24px 32px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6B7280; font-size: 14px; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Zero Hero - Your path to financial freedom
-              </p>
-              <p style="color: #9CA3AF; font-size: 12px; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                This is an automated message. Please do not reply.
-              </p>
-            </td>
-          </tr>
-          
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-```
-
----
-
-### 3. Magic Link
-
-**Subject:** `Your Zero Hero sign-in link`
-
-**Dashboard Location:** Authentication → Email Templates → Magic link
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Sign in to Zero Hero</title>
-  <!--[if mso]>
-  <noscript>
-    <xml>
-      <o:OfficeDocumentSettings>
-        <o:PixelsPerInch>96</o:PixelsPerInch>
-      </o:OfficeDocumentSettings>
-    </xml>
-  </noscript>
-  <![endif]-->
-</head>
-<body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-  <!-- Preview text -->
-  <div style="display: none; max-height: 0; overflow: hidden;">
-    Sign in to Zero Hero
-    &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
-  </div>
-  
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6;">
-    <tr>
-      <td align="center" style="padding: 40px 20px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff;">
-          
-          <!-- Header -->
-          <tr>
-            <td style="background-color: #0D7377; padding: 32px; text-align: center;">
-              <h1 style="color: #ffffff; font-size: 28px; font-weight: bold; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Zero Hero
-              </h1>
-            </td>
-          </tr>
-          
-          <!-- Content -->
-          <tr>
-            <td style="padding: 32px;">
-              <h2 style="color: #333333; font-size: 24px; font-weight: 600; margin: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Sign in to your account
-              </h2>
-              <p style="color: #333333; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Click the button below to sign in to your Zero Hero account. No password needed.
-              </p>
-              
-              <!-- Button -->
-              <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 0 24px 0;">
-                <tr>
-                  <td style="background-color: #0D7377;">
-                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display: inline-block; padding: 14px 28px; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                      Sign In
-                    </a>
-                  </td>
-                </tr>
-              </table>
-              
-              <p style="color: #6B7280; font-size: 14px; line-height: 1.6; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                This link will expire in 1 hour.
-              </p>
-              <p style="color: #6B7280; font-size: 14px; line-height: 1.6; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                If you didn't request this link, you can safely ignore this email.
-              </p>
-            </td>
-          </tr>
-          
-          <!-- Footer -->
-          <tr>
-            <td style="background-color: #f9fafb; padding: 24px 32px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6B7280; font-size: 14px; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Zero Hero - Your path to financial freedom
-              </p>
-              <p style="color: #9CA3AF; font-size: 12px; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                This is an automated message. Please do not reply.
-              </p>
-            </td>
-          </tr>
-          
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-```
-
----
-
-### 4. Change Email Address
-
-**Subject:** `Confirm your new email address`
-
-**Dashboard Location:** Authentication → Email Templates → Change email address
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Confirm email change</title>
-  <!--[if mso]>
-  <noscript>
-    <xml>
-      <o:OfficeDocumentSettings>
-        <o:PixelsPerInch>96</o:PixelsPerInch>
-      </o:OfficeDocumentSettings>
-    </xml>
-  </noscript>
-  <![endif]-->
-</head>
-<body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-  <!-- Preview text -->
-  <div style="display: none; max-height: 0; overflow: hidden;">
-    Confirm your email address change for Zero Hero
-    &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
-  </div>
-  
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6;">
-    <tr>
-      <td align="center" style="padding: 40px 20px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff;">
-          
-          <!-- Header -->
-          <tr>
-            <td style="background-color: #0D7377; padding: 32px; text-align: center;">
-              <h1 style="color: #ffffff; font-size: 28px; font-weight: bold; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Zero Hero
-              </h1>
-            </td>
-          </tr>
-          
-          <!-- Content -->
-          <tr>
-            <td style="padding: 32px;">
-              <h2 style="color: #333333; font-size: 24px; font-weight: 600; margin: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Confirm your new email
-              </h2>
-              <p style="color: #333333; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                You requested to change your email address. Click the button below to confirm this change.
-              </p>
-              
-              <!-- Button -->
-              <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 0 24px 0;">
-                <tr>
-                  <td style="background-color: #0D7377;">
-                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display: inline-block; padding: 14px 28px; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                      Confirm New Email
-                    </a>
-                  </td>
-                </tr>
-              </table>
-              
-              <p style="color: #6B7280; font-size: 14px; line-height: 1.6; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                If you didn't request this change, please contact support immediately.
-              </p>
-            </td>
-          </tr>
-          
-          <!-- Footer -->
-          <tr>
-            <td style="background-color: #f9fafb; padding: 24px 32px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6B7280; font-size: 14px; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                Zero Hero - Your path to financial freedom
-              </p>
-              <p style="color: #9CA3AF; font-size: 12px; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                This is an automated message. Please do not reply.
-              </p>
-            </td>
-          </tr>
-          
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-```
+The subjects above are as last recorded here; the dashboard is the source of truth.
 
 ---
 
@@ -896,11 +480,17 @@ Shared by the Signup Welcome and Subscription Welcome emails, left aligned, in t
 
 | Image | Shown at | Address |
 |-------|----------|---------|
-| Logo (`zero-hero-email-logo.png`, 460x80) | 230x40 | `https://zeroherobudget.com/__l5e/assets-v1/2277f21e-2c7c-4b98-99ff-669c05b7a5de/zero-hero-email-logo.png` |
-| Signature (`gina-signature.png`, 440x156) | 220x78 | `https://zeroherobudget.com/__l5e/assets-v1/14f46e73-7acc-49aa-ad88-ab9046655c49/gina-signature.png` |
+| Signature (`gina-signature-v2.png`, 660x234, transparent, teal ink) | 220x78 | `https://zeroherobudget.com/__l5e/assets-v1/9568bd51-e546-42fa-992d-62cbdc3a8131/gina-signature-v2.png` |
 | Photo (`gina-founder-photo-v2.png`, 300x300) | 150x150 | `https://zeroherobudget.com/__l5e/assets-v1/4c6c112b-8ae7-4481-bc6d-0f7f0ad00705/gina-founder-photo-v2.png` |
 
-Emails already sent keep pointing at these addresses, so never delete these assets. To change an image, add a new asset and update both sign-off copies.
+No longer used in new emails, but emails already sent still point at them, so keep them hosted:
+
+| Image | Address |
+|-------|---------|
+| Logo (`zero-hero-email-logo.png`), replaced by the header band image | `https://zeroherobudget.com/__l5e/assets-v1/2277f21e-2c7c-4b98-99ff-669c05b7a5de/zero-hero-email-logo.png` |
+| Signature (`gina-signature.png`, white background, which showed as a white box in dark mode) | `https://zeroherobudget.com/__l5e/assets-v1/14f46e73-7acc-49aa-ad88-ab9046655c49/gina-signature.png` |
+
+Emails already sent keep pointing at their image addresses, so never delete any of these assets, the header band included. To change an image, add a new asset and update both sign-off copies.
 
 Every image has width and height attributes, `display: block` and no border. The name and title are real text, so the letter reads well with images blocked. No italics, no em or en dashes, no emoji.
 
@@ -914,6 +504,8 @@ Every image has width and height attributes, `display: block` and no border. The
 | 2026-12-16 | Added Signup Welcome; reworded Subscription Welcome | AI |
 | 2026-12-30 | Signup Welcome restyled as a founder letter with a PS; shared founder sign-off added to both welcome emails; Subscription Welcome also sent as plain text | AI |
 
+| 2026-12-30 | One shared header band image, colors and footer for all seven code emails; new transparent signature; wording changes in Payment Failed and Subscription Canceled; Supabase account emails now documented as kept in the dashboard | AI |
+
 ---
 
-*Last updated: January 2026*
+*Last updated: December 2026*

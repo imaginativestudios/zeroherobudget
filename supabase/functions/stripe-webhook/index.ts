@@ -170,19 +170,20 @@ serve(async (req) => {
               .maybeSingle();
 
             // Render email template
-            const html = await renderAsync(
-              React.createElement(SubscriptionWelcomeEmail, {
-                email: customerEmail,
-                firstName: welcomeProfile?.first_name ?? null,
-                planType,
-                planDisplayName,
-                amount: amountCents / 100,
-                isTrialing,
-                trialEndDate,
-                dashboardUrl,
-                portalUrl,
-              })
-            );
+            const welcomeEmail = React.createElement(SubscriptionWelcomeEmail, {
+              email: customerEmail,
+              firstName: welcomeProfile?.first_name ?? null,
+              planType,
+              planDisplayName,
+              amount: amountCents / 100,
+              isTrialing,
+              trialEndDate,
+              dashboardUrl,
+              portalUrl,
+            });
+            const html = await renderAsync(welcomeEmail);
+            // Plain text from the same template; images are left out of it.
+            const text = await renderAsync(welcomeEmail, { plainText: true });
 
             // Send email
             const emailResponse = await resend.emails.send({
@@ -191,6 +192,7 @@ serve(async (req) => {
               replyTo: "info@zeroherobudget.com",
               subject: "Thank you for subscribing to Zero Hero!",
               html,
+              text,
             });
 
             // Update log with result

@@ -293,10 +293,13 @@ Your plan: {Monthly plan or Annual plan}, {$amount/month or $amount/year}
 If you ever have a question or an idea, reply to this email anytime. It comes straight to me.
 
 Thank you!
-Gina
+
+[Founder sign-off]
 
 Need to manage your subscription? Visit your account settings.
 ```
+
+The header, button, account settings line and footer are unchanged. The letter ends with the shared founder sign-off (see "Founder sign-off" below) and has no PS. The webhook sends an HTML version and a plain text version rendered from the same template; the plain text carries the name and title and leaves the images out.
 
 **Styling Notes:**
 - Teal header (`#0D7377`) for brand consistency
@@ -400,7 +403,7 @@ Need to manage your subscription? Visit your account settings.
 
 ### 8. Signup Welcome
 
-**Location:** `supabase/functions/send-signup-welcome/_templates/signup-welcome.tsx`
+**Location:** `src/lib/api/emails/signup-welcome.tsx`
 
 **Type:** Transactional (personal note, sent once per new account)
 
@@ -428,8 +431,28 @@ Thank you so much for signing up for Zero Hero! I'm Gina, and I built it after w
 If you ever have a question, an idea, or just want to tell me how your plan is going, reply to this email anytime. It comes straight to me and I read every one.
 
 Thank you!
-Gina
+
+[Founder sign-off]
+
+PS: Zero Hero will never email you to ask for your password.
 ```
+
+The plain text version ends:
+
+```
+Thank you!
+
+Gina Bartley
+Founder, Zero Hero
+
+PS: Zero Hero will never email you to ask for your password.
+```
+
+**Design (a letter from the founder, built with tables and inline styles):**
+- Page background `#EEF3F3`; white letter 540px wide, centered, fluid on phones, 40px side padding.
+- Top band `#0F726A`, 90px tall, logo centered at 230x40 with alt `Zero Hero` (alt text styled white, bold, 24px for when images are blocked).
+- Body text 16px on a 25px line, color `#1A202C`, system sans-serif stack, left aligned.
+- After the sign-off: a thin light gray line, then the PS in 14px text.
 
 Greeting is `Hi {first_name},` when `profiles.first_name` is non-empty after trimming, otherwise `Hi there,`.
 
@@ -858,12 +881,38 @@ Before deploying email template changes, verify across these clients:
 
 ---
 
+## Founder sign-off
+
+Shared by the Signup Welcome and Subscription Welcome emails, left aligned, in this order:
+
+1. `Gina Bartley` in bold
+2. `Founder, Zero Hero` on the next line, regular weight
+3. Signature image at 220x78, alt `Gina Bartley's signature`
+4. Photo at 150x150, alt `Photo of Gina Bartley` (the circle is in the image file, not a rounded corner style)
+
+**Files:** `src/lib/api/emails/founder-signoff.tsx` (app) and `supabase/functions/stripe-webhook/_templates/founder-signoff.tsx` (webhook). The two run in different places, so each has a copy; below the import line they must be identical, and `src/test/founderLetterEmails.test.ts` fails if they differ.
+
+**Images:** hosted as Lovable assets (pointers in `src/assets/email/`) and referenced by full, permanent addresses with no token:
+
+| Image | Shown at | Address |
+|-------|----------|---------|
+| Logo (`zero-hero-email-logo.png`, 460x80) | 230x40 | `https://zeroherobudget.com/__l5e/assets-v1/2277f21e-2c7c-4b98-99ff-669c05b7a5de/zero-hero-email-logo.png` |
+| Signature (`gina-signature.png`, 440x156) | 220x78 | `https://zeroherobudget.com/__l5e/assets-v1/14f46e73-7acc-49aa-ad88-ab9046655c49/gina-signature.png` |
+| Photo (`gina-founder-photo-v2.png`, 300x300) | 150x150 | `https://zeroherobudget.com/__l5e/assets-v1/4c6c112b-8ae7-4481-bc6d-0f7f0ad00705/gina-founder-photo-v2.png` |
+
+Emails already sent keep pointing at these addresses, so never delete these assets. To change an image, add a new asset and update both sign-off copies.
+
+Every image has width and height attributes, `display: block` and no border. The name and title are real text, so the letter reads well with images blocked. No italics, no em or en dashes, no emoji.
+
+---
+
 ## Changelog
 
 | Date | Change | Author |
 |------|--------|--------|
 | 2026-01-18 | Initial documentation created | AI |
 | 2026-12-16 | Added Signup Welcome; reworded Subscription Welcome | AI |
+| 2026-12-30 | Signup Welcome restyled as a founder letter with a PS; shared founder sign-off added to both welcome emails; Subscription Welcome also sent as plain text | AI |
 
 ---
 

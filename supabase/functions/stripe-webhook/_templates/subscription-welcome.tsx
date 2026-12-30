@@ -10,6 +10,7 @@ import {
   Text,
 } from "npm:@react-email/components@0.0.22";
 import * as React from "npm:react@18.3.1";
+import { FounderSignoff } from "./founder-signoff.tsx";
 
 interface SubscriptionWelcomeEmailProps {
   email: string;
@@ -97,11 +98,16 @@ export const SubscriptionWelcomeEmail = ({
             <Text style={paragraph}>
               If you ever have a question or an idea, reply to this email anytime. It comes straight to me.
             </Text>
-            <Text style={paragraph}>
-              Thank you!
-              <br />
-              Gina
-            </Text>
+            <Text style={paragraph}>Thank you!</Text>
+            <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={signoffTable}>
+              <tbody>
+                <tr>
+                  <td align="left" style={signoffCell}>
+                    <FounderSignoff />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
 
             {/* Manage Subscription Link */}
             <Text style={manageText}>
@@ -183,6 +189,14 @@ const button: React.CSSProperties = {
   fontWeight: "600",
   padding: "14px 32px",
   textDecoration: "none",
+};
+
+const signoffTable: React.CSSProperties = {
+  borderCollapse: "collapse",
+};
+
+const signoffCell: React.CSSProperties = {
+  padding: "0 0 24px 0",
 };
 
 const manageText: React.CSSProperties = {

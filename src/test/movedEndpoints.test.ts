@@ -224,8 +224,10 @@ describe("emails", () => {
     expect(signupGreeting("   ")).toBe("Hi there,");
     expect(signupGreeting(null)).toBe("Hi there,");
     expect(signupWelcomeText("Sam")).toBe(
-      "Hi Sam,\n\nThank you so much for signing up for Zero Hero! I'm Gina, and I built it after we paid off more than $75K in debt. It took us four years, and I wish we'd had something like this back then.\n\nIf you ever have a question, an idea, or just want to tell me how your plan is going, reply to this email anytime. It comes straight to me and I read every one.\n\nThank you!\nGina",
+      "Hi Sam,\n\nThank you so much for signing up for Zero Hero! I'm Gina, and I built it after we paid off more than $75K in debt. It took us four years, and I wish we'd had something like this back then.\n\nIf you ever have a question, an idea, or just want to tell me how your plan is going, reply to this email anytime. It comes straight to me and I read every one.\n\nThank you!\n\nGina Bartley\nFounder, Zero Hero\n\nPS: Zero Hero will never email you to ask for your password.",
     );
+    expect(signupWelcomeText(null).startsWith("Hi there,\n\n")).toBe(true);
+    expect(signupWelcomeText(null)).not.toMatch(/https?:|\.png/);
     expect(/[\u2013\u2014]|\p{Extended_Pictographic}/u.test(signupWelcomeText(null))).toBe(false);
   });
 
